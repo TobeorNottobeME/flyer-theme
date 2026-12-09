@@ -5,10 +5,11 @@
 >
   <div class="fl-richtext__inner">
     {%- for block in section.blocks -%}
+      {%- assign block_text = block.settings.text -%}
       {%- case block.type -%}
         {%- when 'eyebrow' -%}
-          {%- if block.settings.text != blank -%}
-            <span class="fl-eyebrow" {{ block.shopify_attributes }}>{{ block.settings.text | escape }}</span>
+          {%- if block_text != blank -%}
+            <span class="fl-eyebrow" {{ block.shopify_attributes }}>{{ block_text | escape }}</span>
           {%- endif -%}
 
         {%- when 'heading' -%}
@@ -17,8 +18,8 @@
           {%- endif -%}
 
         {%- when 'text' -%}
-          {%- if block.settings.text != blank -%}
-            <div class="fl-richtext__text" {{ block.shopify_attributes }}>{{ block.settings.text }}</div>
+          {%- if block_text != blank -%}
+            <div class="fl-richtext__text" {{ block.shopify_attributes }}>{{ block_text }}</div>
           {%- endif -%}
 
         {%- when 'button' -%}
@@ -79,7 +80,7 @@
       "min": 0,
       "max": 120,
       "step": 4,
-      "unit": "px",
+      "unit": "t:units.px",
       "label": "t:labels.top_padding",
       "default": 48
     },
@@ -89,7 +90,7 @@
       "min": 0,
       "max": 120,
       "step": 4,
-      "unit": "px",
+      "unit": "t:units.px",
       "label": "t:labels.bottom_padding",
       "default": 48
     }
@@ -104,7 +105,7 @@
           "type": "text",
           "id": "text",
           "label": "t:labels.eyebrow",
-          "default": "Our story"
+          "default": "t:text_defaults.our_story"
         }
       ]
     },
@@ -116,7 +117,7 @@
           "type": "text",
           "id": "heading",
           "label": "t:labels.heading",
-          "default": "Made in small runs"
+          "default": "t:text_defaults.talk_about_your_brand"
         }
       ]
     },
@@ -128,7 +129,7 @@
           "type": "richtext",
           "id": "text",
           "label": "t:labels.text",
-          "default": "<p>We design a few pieces each season and make them well: honest fabrics, clean seams, and shapes that last beyond one summer.</p>"
+          "default": "t:html_defaults.share_information_about_your_brand"
         }
       ]
     },
@@ -140,7 +141,7 @@
           "type": "text",
           "id": "label",
           "label": "t:labels.button_label",
-          "default": "Read our story"
+          "default": "t:text_defaults.read_our_story"
         },
         {
           "type": "url",

@@ -33,14 +33,14 @@
   class="fl-collections"
   style="--grid-cols: {{ section.settings.columns_desktop }}; --grid-cols-mobile: {{ section.settings.columns_mobile }};"
 >
-  <h1 class="fl-collections__title">{{ 'collections.general.title' | t }}</h1>
+  <h1 class="fl-collections__title">{{ 'collections.general.collections_title' | t }}</h1>
 
   {%- paginate collections by 24 -%}
     {%- if collections.size == 0 -%}
       <div class="fl-collections__empty">
         <p class="fl-collections__empty-text">{{ 'collections.general.no_collections' | t }}</p>
         <a class="fl-btn" href="{{ routes.all_products_collection_url }}">
-          {{ 'cart.continue_shopping' | t }}
+          {{ 'cart.general.continue_shopping' | t }}
         </a>
       </div>
     {%- else -%}
@@ -93,12 +93,12 @@
     {%- endif -%}
 
     {%- if paginate.pages > 1 -%}
-      <nav class="fl-collections__pagination" aria-label="{{ 'general.pagination.label' | t }}">
+      <nav class="fl-collections__pagination" aria-label="{{ 'general.pagination.nav_label' | t }}">
         {%- if paginate.previous -%}
-          <a href="{{ paginate.previous.url }}">{{ 'general.pagination.previous' | t }}</a>
+          <a href="{{ paginate.previous.url }}">{{ 'general.pagination.previous_page' | t }}</a>
         {%- endif -%}
         {%- if paginate.next -%}
-          <a href="{{ paginate.next.url }}">{{ 'general.pagination.next' | t }}</a>
+          <a href="{{ paginate.next.url }}">{{ 'general.pagination.next_page' | t }}</a>
         {%- endif -%}
       </nav>
     {%- endif -%}
@@ -169,7 +169,7 @@
   }
 
   @media (hover: hover) {
-    .fl-collections__link:hover .fl-collections__media img {
+    .fl-collections__link:hover .fl-collections__media :where(img) {
       transform: scale(1.03);
     }
   }
@@ -177,7 +177,7 @@
   .fl-collections__info {
     display: flex;
     flex-direction: column;
-    gap: 2px;
+    gap: 4px;
   }
 
   .fl-collections__name {
@@ -185,7 +185,7 @@
   }
 
   .fl-collections__count {
-    font-size: 0.875em;
+    font-size: var(--font-size-sm);
     color: var(--color-muted);
   }
 

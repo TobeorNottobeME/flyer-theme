@@ -61,7 +61,7 @@
   assign small_sizes = '(min-width: ' | append: settings.max_page_width | append: 'px) ' | append: small_cap | append: 'px, ' | append: mobile_small | append: 'calc((100vw - ' | append: collage_inset | append: 'px) / ' | append: collage_cols | append: ')'
   assign large_sizes = '(min-width: ' | append: settings.max_page_width | append: 'px) ' | append: large_cap | append: 'px, (max-width: 749px) calc(100vw - ' | append: page_margins | append: 'px), calc((100vw - ' | append: collage_inset | append: 'px) / ' | append: collage_cols | append: ' * 2 + ' | append: settings.spacing_grid_horizontal | append: 'px)'
 
-  assign video_label = 'accessibility.play_video' | t
+  assign video_label = 'accessibility.video.play_video' | t
 -%}
 
 <section
@@ -84,7 +84,8 @@
           {%- liquid
             # A product tile with no product picked is an editor preview only:
             # shoppers would get an "Example product" card.
-            if block.type == 'product' and block.settings.product == blank and request.design_mode == false
+            assign tile_product = block.settings.product
+            if block.type == 'product' and tile_product == blank and request.design_mode == false
               continue
             endif
 
@@ -152,7 +153,7 @@
                 </{{ tile_tag }}>
 
               {%- when 'product' -%}
-                {%- if block.settings.product != blank -%}
+                {%- if tile_product != blank -%}
                   {%- comment -%}
                     The "Card" product card style pads the image inside the
                     tile, so the hover layer has to be inset by the same amount.
@@ -161,20 +162,20 @@
                     class="fl-collage__tile fl-collage__product{% if settings.card_style == 'card' %} fl-collage__product--boxed{% endif %}"
                   >
                     {% render 'product-card',
-                      product: block.settings.product,
+                      product: tile_product,
                       sizes: tile_sizes,
                       show_quick_add: block.settings.quick_add,
                       heading_level: tile_heading,
                       loading: tile_loading,
                       priority: tile_priority
                     %}
-                    {%- if block.settings.second_image and block.settings.product.images[1] -%}
+                    {%- if block.settings.second_image and tile_product.images[1] -%}
                       {%- comment -%}
                         Layered over the card rather than inside it: the shared
                         product-card snippet is reused untouched.
                       {%- endcomment -%}
                       {{
-                        block.settings.product.images[1]
+                        tile_product.images[1]
                         | image_url: width: 1200
                         | image_tag:
                           widths: '300, 500, 700, 900, 1200',
@@ -243,7 +244,7 @@
                     <{{ tile_heading }} class="fl-collage__title">{{ coll.title | escape }}</{{ tile_heading }}>
                   {%- else -%}
                     <{{ tile_heading }} class="fl-collage__title">
-                      {{- 'collections.general.title' | t -}}
+                      {{- 'collections.general.collections_title' | t -}}
                     </{{ tile_heading }}>
                   {%- endif -%}
                 </{{ tile_tag }}>
@@ -312,7 +313,7 @@
                         </span>
                         <span class="visually-hidden">
                           {%- if video_title != video_label -%}
-                            {{ 'accessibility.play_video_named' | t: description: video_title }}
+                            {{ 'accessibility.video.play_video_named' | t: description: video_title }}
                           {%- else -%}
                             {{ video_label }}
                           {%- endif -%}
@@ -428,7 +429,7 @@
 
   .fl-collage__title {
     margin-block-start: 12px;
-    font-size: 1em;
+    font-size: inherit;
     font-weight: 500;
   }
 
@@ -469,9 +470,12 @@
     opacity: 1;
   }
 
+  /* On hover the swap waits 150 ms, so a pointer crossing the grid does not
+     flash every second image; keyboard focus and leaving stay immediate. */
   @media (hover: hover) {
     .fl-collage__product:hover .fl-collage__second {
       opacity: 1;
+      transition: opacity 0.3s ease 150ms;
     }
   }
 
@@ -561,6 +565,10 @@
     min-height: 44px;
     cursor: pointer;
   }
+
+  .fl-collage__transcript > summary::-webkit-details-marker {
+    display: none;
+  }
 {% endstylesheet %}
 
 {% javascript %}
@@ -606,7 +614,7 @@
       "type": "text",
       "id": "heading",
       "label": "t:labels.heading",
-      "default": "Multimedia collage",
+      "default": "t:text_defaults.multimedia_collage",
       "info": "t:info.leave_blank_to_hide_the_heading"
     },
     {
@@ -632,7 +640,7 @@
         }
       ],
       "default": "left",
-      "info": "t:info.the_centered_layout_needs_three_blocks"
+      "info": "t:info.the_centered_layout_needs_3_blocks"
     },
     {
       "type": "select",
@@ -683,7 +691,7 @@
       "min": 0,
       "max": 120,
       "step": 4,
-      "unit": "px",
+      "unit": "t:units.px",
       "label": "t:labels.top_padding",
       "default": 48
     },
@@ -693,7 +701,7 @@
       "min": 0,
       "max": 120,
       "step": 4,
-      "unit": "px",
+      "unit": "t:units.px",
       "label": "t:labels.bottom_padding",
       "default": 48
     }
@@ -779,7 +787,7 @@
           "type": "richtext",
           "id": "transcript",
           "label": "t:labels.transcript",
-          "info": "t:info.transcript"
+          "info": "t:info.text_version_of_the_video"
         }
       ]
     }

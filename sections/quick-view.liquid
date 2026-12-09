@@ -1,8 +1,9 @@
 {% comment %}
   Utility section, never added to a template. Rendered through the Section
   Rendering API on a product URL (/products/<handle>?section_id=quick-view);
-  assets/quick-view.js lifts .fl-qv out of the response and drops it into the
-  <dialog data-quick-view> printed by snippets/quick-view-dialog.liquid.
+  the fl-quick-view element (snippets/quick-view-dialog.liquid) lifts .fl-qv
+  out of the response and drops it into the <dialog data-quick-view> that
+  snippet prints.
   Layout lives in assets/critical.css (.fl-qv). Without JS the form posts to
   /cart/add natively.
 {% endcomment %}
@@ -18,6 +19,7 @@
     data-product-id="{{ product.id }}"
     data-product-handle="{{ product.handle }}"
     data-product-title="{{ product.title | escape }}"
+    data-product-url="{{ product.url }}"
   >
     {%- comment -%} shopify:product:view at each opening (context dialog). {%- endcomment -%}
     <fl-view-event view-event-trigger="dialog" view-event-payload='{{ product | standard_event_data: 'view', context: 'dialog' | escape }}'></fl-view-event>
@@ -59,7 +61,7 @@
                 aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}"
               >
                 {{ media | image_url: width: 160 | image_tag: alt: '', loading: 'lazy', widths: '80, 120, 160', sizes: '56px', class: 'fl-qv__thumb-img' }}
-                <span class="visually-hidden">{{ 'products.product.media_item' | t: index: forloop.index, count: qv_thumb_count }}</span>
+                <span class="visually-hidden">{{ 'products.product.media_position' | t: index: forloop.index, total: qv_thumb_count }}</span>
               </button>
             </li>
           {%- endfor -%}
@@ -81,81 +83,111 @@
         <a href="{{ product.url }}">{{ product.title | escape }}</a>
       </h2>
 
+      {%- comment -%}
+        On a variant change the fl-quick-view element asks this section again
+        with the chosen option_values and copies this region from the answer,
+        so the price keeps exactly what snippets/price.liquid prints (currency
+        code setting, struck-through compare price and its screen reader
+        labels, sold out label, unit price). The region is aria-live, so the
+        new price is announced.
+      {%- endcomment -%}
+      {%- liquid
+        # Out of stock but still sold (inventory policy "continue"): the
+        # button stays on, and this region, copied again on every change,
+        # says when it ships.
+        assign backorder = false
+        if current_variant.available and current_variant.inventory_management == 'shopify' and current_variant.inventory_quantity <= 0
+          if current_variant.inventory_policy == 'continue'
+            assign backorder = true
+          endif
+        endif
+      -%}
       <div class="fl-qv__price" data-qv-price aria-live="polite">
         {% render 'price', product: product, variant: current_variant, show_from: false %}
+        {%- if backorder -%}
+          <p class="fl-qv__backorder">
+            {%- if current_variant.next_incoming_date -%}
+              {%- capture incoming_date -%}
+                {%- render 'date-long', date: current_variant.next_incoming_date -%}
+              {%- endcapture -%}
+              {{ 'products.backorder.ships_on_date_html' | t: date: incoming_date }}
+            {%- else -%}
+              {{ 'products.backorder.ships_later' | t }}
+            {%- endif -%}
+          </p>
+        {%- endif -%}
       </div>
-
-      {%- if product.variants.size > 1 -%}
-        {%- comment -%}
-          One inert copy of snippets/price.liquid per variant. On a variant
-          change assets/quick-view.js clones the matching one into
-          [data-qv-price], so the price keeps exactly what the snippet prints
-          (currency code setting, struck-through compare price and its
-          screen reader labels, sold out label, unit price) instead of a bare
-          amount rebuilt in JS.
-        {%- endcomment -%}
-        {%- for variant in product.variants -%}
-          <template data-qv-price-for="{{ variant.id }}">
-            {%- render 'price', product: product, variant: variant, show_from: false -%}
-          </template>
-        {%- endfor -%}
-      {%- endif -%}
 
       {%- if product.description != blank -%}
         <p class="fl-qv__desc">{{ product.description | strip_html | truncatewords: 40, '…' }}</p>
       {%- endif -%}
 
-      <form
-        action="{{ routes.cart_add_url }}"
-        method="post"
-        enctype="multipart/form-data"
-        class="fl-qv__form"
-        data-quick-add
-      >
+      {%- comment -%}
+        The product form of Shopify: it carries the Shop Pay Installments
+        banner (payment_terms), which follows the variant id field.
+      {%- endcomment -%}
+      {% form 'product', product, class: 'fl-qv__form', data-quick-add: '' %}
+        {{ form | payment_terms }}
         {%- unless product.has_only_default_variant -%}
           {%- comment -%}
             Each option as a row of choices, as on the product page: a sold-out
             size is seen at once (struck through, and said to screen readers),
-            instead of being hidden in a list. The variant id follows.
+            instead of being hidden in a list. Availability comes from the
+            server (product_option_value), rendered again through the Section
+            Rendering API with option_values on every change: no list of every
+            variant in the page, so a product with more than 250 variants
+            still says the truth. The variant id follows.
           {%- endcomment -%}
           <input type="hidden" name="id" value="{{ current_variant.id }}" data-qv-variant-id>
-          <script type="application/json" data-qv-variants>
-            {{ product.variants | json }}
-          </script>
-          {%- for option in product.options_with_values -%}
-            {%- assign option_index = forloop.index0 -%}
-            <fieldset class="fl-qv__option" data-option-name="{{ option.name | escape }}">
-              <legend class="fl-label">{{ option.name | escape }}</legend>
-              <div class="fl-qv__values">
-                {%- for value in option.values -%}
-                  {%- assign value_id = qv_id | append: '-' | append: option.position | append: '-' | append: forloop.index -%}
-                  <input
-                    type="radio"
-                    class="fl-qv__radio visually-hidden"
-                    id="{{ value_id }}"
-                    name="{{ qv_id }}-option-{{ option.position }}"
-                    value="{{ value | escape }}"
-                    data-qv-option="{{ option_index }}"
-                    {% if option.selected_value == value %}checked{% endif %}
-                  >
-                  <label class="fl-qv__value{% unless value.available %} is-unavailable{% endunless %}" for="{{ value_id }}">
-                    {%- if value.swatch.color -%}
-                      <span class="fl-qv__swatch" style="background-color: {{ value.swatch.color }}" aria-hidden="true"></span>
-                    {%- elsif value.swatch.image -%}
-                      <span class="fl-qv__swatch" aria-hidden="true">{{ value.swatch.image | image_url: width: 64 | image_tag: alt: '', loading: 'lazy', width: 18, height: 18, widths: '32, 64', sizes: '18px', class: 'fl-qv__swatch-img' }}</span>
-                    {%- endif -%}
-                    {{- value | escape -}}
-                    {%- unless value.available %}<span class="visually-hidden fl-qv__soldout">, {{ 'products.product.sold_out' | t }}</span>{% endunless -%}
-                  </label>
-                {%- endfor -%}
-              </div>
-            </fieldset>
-          {%- endfor -%}
+          <script type="application/json" data-qv-variant-json>{{ product.selected_variant | json }}</script>
+          <div data-qv-picker>
+            {%- for option in product.options_with_values -%}
+              <fieldset class="fl-qv__option" data-option-name="{{ option.name | escape }}">
+                <legend class="fl-label">{{ option.name | escape }}</legend>
+                <div class="fl-qv__values">
+                  {%- for value in option.values -%}
+                    {%- assign value_id = qv_id | append: '-' | append: option.position | append: '-' | append: forloop.index -%}
+                    {%- comment -%}
+                      Combined listings: a value that belongs to another
+                      product of the group carries that product's address;
+                      fl-quick-view then loads that product in its place.
+                    {%- endcomment -%}
+                    <input
+                      type="radio"
+                      class="fl-qv__radio visually-hidden"
+                      id="{{ value_id }}"
+                      name="{{ qv_id }}-option-{{ option.position }}"
+                      value="{{ value | escape }}"
+                      data-qv-option
+                      data-option-value-id="{{ value.id }}"
+                      data-product-url="{{ value.product_url }}"
+                      {% if value.selected %}checked{% endif %}
+                    >
+                    <label class="fl-qv__value{% unless value.available %} is-unavailable{% endunless %}" for="{{ value_id }}">
+                      {%- if value.swatch.color -%}
+                        <span class="fl-qv__swatch" style="background-color: {{ value.swatch.color }}" aria-hidden="true"></span>
+                      {%- elsif value.swatch.image -%}
+                        <span class="fl-qv__swatch" aria-hidden="true">{{ value.swatch.image | image_url: width: 64 | image_tag: alt: '', loading: 'lazy', width: 18, height: 18, widths: '32, 64', sizes: '18px', class: 'fl-qv__swatch-img' }}</span>
+                      {%- endif -%}
+                      {{- value | escape -}}
+                      {%- unless value.exists -%}
+                        <span class="visually-hidden fl-qv__soldout">, {{ 'products.product.unavailable' | t }}</span>
+                      {%- else -%}
+                        {%- unless value.available %}<span class="visually-hidden fl-qv__soldout">, {{ 'products.product.sold_out' | t }}</span>{% endunless -%}
+                      {%- endunless -%}
+                    </label>
+                  {%- endfor -%}
+                </div>
+              </fieldset>
+            {%- endfor -%}
+          </div>
         {%- else -%}
           <input type="hidden" name="id" value="{{ current_variant.id }}">
         {%- endunless -%}
 
-        {% render 'selling-plan-picker', product: product, variant: current_variant, section: section %}
+        <div data-selling-plans>
+          {% render 'selling-plan-picker', product: product, variant: current_variant, section: section %}
+        </div>
 
         <div class="fl-field">
           <label class="fl-label" for="{{ qv_id }}-qty">{{ 'products.product.quantity' | t }}</label>
@@ -177,19 +209,54 @@
           <p class="fl-field__error" id="{{ qv_id }}-qty-error" data-qty-error hidden></p>
         </div>
 
-        <button type="submit" class="fl-btn fl-qv__submit"{% unless product.available %} disabled{% endunless %}>
-          {%- if product.available -%}
-            {{ 'products.product.add_to_cart' | t }}
+        {%- comment -%}
+          The button follows the chosen variant, not the product: a product
+          with one size left but the sold-out size ticked cannot be added.
+        {%- endcomment -%}
+        {%- liquid
+          # A plan is required but none is allocated to this variant: the
+          # picker says why and the button stays off.
+          assign plan_blocked = false
+          if product.requires_selling_plan and current_variant.selling_plan_allocations.size == 0
+            assign plan_blocked = true
+          endif
+          assign add_disabled = true
+          if current_variant.available and plan_blocked == false
+            assign add_disabled = false
+          endif
+        -%}
+        <button type="submit" class="fl-btn fl-qv__submit"{% if add_disabled %} disabled{% endif %}>
+          {%- if current_variant == blank or plan_blocked -%}
+            {{ 'products.product.unavailable' | t }}
+          {%- elsif current_variant.available -%}
+            {%- if product.requires_selling_plan -%}
+              {{ 'products.subscription.subscribe_button' | t }}
+            {%- else -%}
+              {{ 'products.product.add_to_cart' | t }}
+            {%- endif -%}
           {%- else -%}
             {{ 'products.product.sold_out' | t }}
           {%- endif -%}
         </button>
-      </form>
+      {% endform %}
+      {%- comment -%}
+        Filled by <fl-quick-view> when a choice cannot be checked; present and
+        empty from the start so the alert is announced.
+      {%- endcomment -%}
+      <p class="fl-qv__status" data-qv-status role="alert"></p>
 
       <a class="fl-qv__details" href="{{ product.url }}">{{ 'products.product.view_details' | t }}</a>
     </div>
   </div>
 {%- endif -%}
+
+{% stylesheet %}
+  /* Out of stock but still sold: when it ships, under the price. */
+  .fl-qv__backorder {
+    margin: 8px 0 0;
+    font-size: var(--font-size-xs);
+  }
+{% endstylesheet %}
 
 {% schema %}
 {

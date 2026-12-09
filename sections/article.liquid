@@ -7,9 +7,7 @@
     {%- if section.settings.show_date or section.settings.show_author -%}
       <p class="fl-eyebrow">
         {%- if section.settings.show_date -%}
-          <time datetime="{{ article.published_at | date: '%Y-%m-%d' }}">
-            {%- render 'date-long', date: article.published_at -%}
-          </time>
+          {%- render 'date-long', date: article.published_at -%}
         {%- endif -%}
         {%- if section.settings.show_date and section.settings.show_author %} — {% endif -%}
         {%- if section.settings.show_author -%}
@@ -36,13 +34,13 @@
   </div>
 
   <p class="fl-article__back">
-    <a href="{{ blog.url }}">{{ 'blog.back_to_blog' | t: title: blog.title }}</a>
+    <a href="{{ blog.url }}">{{ 'blog.article.back_to_blog' | t: title: blog.title }}</a>
   </p>
 
   {%- if blog.comments_enabled? -%}
     <section class="fl-article__comments">
       <h2 class="fl-article__comments-title">
-        {{- 'blog.comments' | t: count: article.comments_count -}}
+        {{- 'blog.article.comment_count' | t: count: article.comments_count -}}
       </h2>
 
       {%- paginate article.comments by 20 -%}
@@ -59,12 +57,12 @@
           </ul>
 
           {%- if paginate.pages > 1 -%}
-            <nav class="fl-article__pagination" aria-label="{{ 'general.pagination.label' | t }}">
+            <nav class="fl-article__pagination" aria-label="{{ 'general.pagination.nav_label' | t }}">
               {%- if paginate.previous -%}
-                <a href="{{ paginate.previous.url }}">{{ 'general.pagination.previous' | t }}</a>
+                <a href="{{ paginate.previous.url }}">{{ 'general.pagination.previous_page' | t }}</a>
               {%- endif -%}
               {%- if paginate.next -%}
-                <a href="{{ paginate.next.url }}">{{ 'general.pagination.next' | t }}</a>
+                <a href="{{ paginate.next.url }}">{{ 'general.pagination.next_page' | t }}</a>
               {%- endif -%}
             </nav>
           {%- endif -%}
@@ -72,7 +70,7 @@
       {%- endpaginate -%}
 
       {%- form 'new_comment', article, class: 'fl-article__form' -%}
-        <h3 class="fl-article__form-title">{{ 'blog.comment_form.title' | t }}</h3>
+        <h3 class="fl-article__form-title">{{ 'blog.comment_form.form_title' | t }}</h3>
 
         {%- if form.posted_successfully? -%}
           <p class="fl-form-status" role="status">
@@ -94,20 +92,20 @@
         {%- endcomment -%}
         {%- if form.errors -%}
           <div id="FlCommentErrors" class="fl-form-status fl-form-status--error" tabindex="-1" data-autofocus>
-            <p class="fl-form-status__title" role="alert">{{ 'contact.form.error' | t }}</p>
+            <p class="fl-form-status__title" role="alert">{{ 'general.forms.error_summary' | t }}</p>
             <ul class="fl-form-status__list">
               {%- for field in form.errors -%}
                 {%- liquid
                   case field
                     when 'author'
                       assign field_target = 'FlCommentName'
-                      assign field_label = 'blog.comment_form.name' | t
+                      assign field_label = 'blog.comment_form.name_label' | t
                     when 'email'
                       assign field_target = 'FlCommentEmail'
                       assign field_label = 'blog.comment_form.email' | t
                     when 'body'
                       assign field_target = 'FlCommentBody'
-                      assign field_label = 'blog.comment_form.body' | t
+                      assign field_label = 'blog.comment_form.comment_label' | t
                     else
                       assign field_target = blank
                       assign field_label = blank
@@ -134,7 +132,7 @@
 
         <div class="fl-field">
           <label class="fl-label" for="FlCommentName">
-            {{- 'blog.comment_form.name' | t -}}
+            {{- 'blog.comment_form.name_label' | t -}}
             <span class="fl-label__req" aria-hidden="true">*</span>
           </label>
           <input
@@ -145,6 +143,7 @@
             value="{{ form.author }}"
             data-form-echo
             autocomplete="name"
+            spellcheck="false"
             required
             aria-required="true"
             {% if form.errors contains 'author' %}
@@ -154,7 +153,7 @@
           >
           {%- if form.errors contains 'author' -%}
             <p class="fl-field__error" id="FlCommentName-error">
-              {{- 'blog.comment_form.name' | t }} {{ form.errors.messages.author -}}
+              {{- 'blog.comment_form.name_label' | t }} {{ form.errors.messages.author -}}
             </p>
           {%- endif -%}
         </div>
@@ -173,6 +172,8 @@
             data-form-echo
             autocomplete="email"
             autocapitalize="off"
+            autocorrect="off"
+            spellcheck="false"
             required
             aria-required="true"
             {% if form.errors contains 'email' %}
@@ -189,7 +190,7 @@
 
         <div class="fl-field">
           <label class="fl-label" for="FlCommentBody">
-            {{- 'blog.comment_form.body' | t -}}
+            {{- 'blog.comment_form.comment_label' | t -}}
             <span class="fl-label__req" aria-hidden="true">*</span>
           </label>
           <textarea
@@ -209,7 +210,7 @@
           </textarea>
           {%- if form.errors contains 'body' -%}
             <p class="fl-field__error" id="FlCommentBody-error">
-              {{- 'blog.comment_form.body' | t }} {{ form.errors.messages.body -}}
+              {{- 'blog.comment_form.comment_label' | t }} {{ form.errors.messages.body -}}
             </p>
           {%- endif -%}
         </div>
@@ -276,7 +277,7 @@
   .fl-article__comments-title,
   .fl-article__form-title {
     margin-bottom: 24px;
-    font-size: 1em;
+    font-size: inherit;
     letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--color-muted);
@@ -295,13 +296,13 @@
 
   .fl-comment__meta {
     margin-bottom: 8px;
-    font-size: 0.875em;
+    font-size: var(--font-size-sm);
     color: var(--color-muted);
   }
 
   .fl-article__note {
     margin-bottom: 16px;
-    font-size: 0.875em;
+    font-size: var(--font-size-sm);
     color: var(--color-muted);
   }
 

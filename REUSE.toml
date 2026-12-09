@@ -1,0 +1,9 @@
+# Licensing inventory (REUSE 3.3). The licence text is LICENSE.md,
+# copied as LICENSES/LicenseRef-KIOSK-FLYER.md.
+version = 1
+
+[[annotations]]
+path = "**"
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 KIOSK <https://kioskthemes.com>"
+SPDX-License-Identifier = "LicenseRef-KIOSK-FLYER"

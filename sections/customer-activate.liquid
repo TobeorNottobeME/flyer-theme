@@ -7,7 +7,7 @@
 <div class="fl-account">
   <div class="fl-account__inner">
     <div class="fl-account__head">
-      <h1 class="fl-account__title">{{ 'customer.activate_account.title' | t }}</h1>
+      <h1 class="fl-account__title">{{ 'customer.activate_account.activate_title' | t }}</h1>
       <p class="fl-account__subtext">{{ 'customer.activate_account.subtext' | t }}</p>
     </div>
 
@@ -20,7 +20,7 @@
       {%- endcomment -%}
       {%- if form.errors -%}
         <div id="FlActivateErrors" class="fl-form-status fl-form-status--error" tabindex="-1" data-autofocus>
-          <p class="fl-form-status__title" role="alert">{{ 'contact.form.error' | t }}</p>
+          <p class="fl-form-status__title" role="alert">{{ 'general.forms.error_summary' | t }}</p>
           <ul class="fl-form-status__list">
             {%- for field in form.errors -%}
               {%- liquid
@@ -111,7 +111,7 @@
           blocking this button on the two required fields.
         {%- endcomment -%}
         <button type="submit" name="decline" class="fl-account__link" formnovalidate>
-          {{- 'customer.activate_account.cancel' | t -}}
+          {{- 'customer.activate_account.decline_button' | t -}}
         </button>
       </div>
     {%- endform -%}

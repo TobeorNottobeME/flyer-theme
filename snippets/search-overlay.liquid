@@ -30,9 +30,9 @@
   {% if predictive %}
     data-predictive="true"
     data-predictive-url="{{ routes.predictive_search_url }}"
-    data-label-loading="{{ 'accessibility.loading' | t }}"
-    data-label-error="{{ 'search.suggestions_error' | t }}"
-    data-label-retry="{{ 'search.retry_later' | t }}"
+    data-label-loading="{{ 'accessibility.status.loading' | t }}"
+    data-label-error="{{ 'search.predictive.suggestions_error' | t }}"
+    data-label-retry="{{ 'search.predictive.retry_later' | t }}"
   {% endif %}
 >
   <div
@@ -40,7 +40,7 @@
     id="FlSearchOverlay"
     role="dialog"
     aria-modal="true"
-    aria-label="{{ 'search.title' | t }}"
+    aria-label="{{ 'search.general.search_title' | t }}"
     data-search-overlay
     hidden
   >
@@ -51,20 +51,24 @@
     {%- endcomment -%}
     <div class="fl-search__panel fl-popup" tabindex="-1">
       <div class="fl-search__container">
+        {%- comment -%}
+          A visible label above the field: the placeholder only gives an
+          example and disappears as soon as the visitor types.
+        {%- endcomment -%}
+        <label class="fl-label fl-search__label" for="FlSearchOverlayInput">{{ 'search.general.field_label' | t }}</label>
         <div class="fl-search__bar">
           <form class="fl-search__form" action="{{ routes.search_url }}" method="get" role="search">
             <svg class="fl-search__icon" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false">
               <circle cx="9" cy="9" r="5.5" stroke="currentColor" stroke-width="1.5"/>
               <path d="m13.5 13.5 3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
             </svg>
-            <label class="visually-hidden" for="FlSearchOverlayInput">{{ 'search.title' | t }}</label>
             <input
               id="FlSearchOverlayInput"
               class="fl-search__input"
               type="search"
               name="q"
               data-search-input
-              placeholder="{{ 'search.placeholder' | t }}"
+              placeholder="{{ 'search.general.input_placeholder' | t }}"
               {% if predictive %}
                 role="combobox"
                 aria-autocomplete="list"
@@ -81,20 +85,18 @@
               <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false">
                 <path d="m5 5 10 10M15 5 5 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
               </svg>
-              <span class="visually-hidden">{{ 'search.clear' | t }}</span>
+              <span class="visually-hidden">{{ 'search.general.clear_button' | t }}</span>
             </button>
-            {%- unless predictive -%}
-              {%- comment -%}
-                Without suggestions the overlay is a plain form, so it needs a
-                visible way to submit on touch keyboards that hide the Go key.
-              {%- endcomment -%}
-              <button type="submit" class="fl-search__submit">
-                {{- 'search.submit_button' | t -}}
-              </button>
-            {%- endunless -%}
+            {%- comment -%}
+              Always a visible way to submit, right beside the field, with or
+              without suggestions: touch keyboards do not all show a Go key.
+            {%- endcomment -%}
+            <button type="submit" class="fl-search__submit">
+              {{- 'search.general.submit_button' | t -}}
+            </button>
           </form>
           <button type="button" class="fl-search__close" data-search-close>
-            {{ 'accessibility.close' | t }}
+            {{ 'accessibility.dialog.close_button' | t }}
           </button>
         </div>
 
@@ -104,11 +106,11 @@
             class="fl-search__groups"
             id="FlSearchResults"
             role="listbox"
-            aria-label="{{ 'search.suggestions' | t }}"
+            aria-label="{{ 'search.predictive.suggestions' | t }}"
             data-search-results
           ></div>
           <a class="fl-search__viewall" data-search-viewall href="{{ routes.search_url }}" hidden>
-            {{- 'search.view_all' | t -}}
+            {{- 'search.predictive.view_all' | t -}}
           </a>
         {%- endif -%}
       </div>
@@ -124,7 +126,7 @@
   .fl-search__overlay {
     position: fixed;
     inset: 0;
-    z-index: 70;
+    z-index: var(--z-index-drawer);
   }
 
   .fl-search__overlay[hidden] {
@@ -168,6 +170,10 @@
     padding: 24px var(--page-margin) 36px;
   }
 
+  .fl-label.fl-search__label {
+    margin-bottom: 4px;
+  }
+
   .fl-search__bar {
     display: flex;
     align-items: center;
@@ -203,7 +209,7 @@
     border: 0;
     background: transparent;
     color: var(--color-ink);
-    font-size: 1.25em;
+    font-size: var(--font-size-2xl);
   }
 
   .fl-search__input::placeholder {
@@ -234,7 +240,7 @@
     }
   }
 
-  .fl-search__form:has(.fl-search__input:placeholder-shown) .fl-search__clear {
+  .fl-search__form:has(:where(.fl-search__input):placeholder-shown) .fl-search__clear {
     visibility: hidden;
   }
 
@@ -242,11 +248,11 @@
   .fl-search__submit {
     flex: 0 0 auto;
     min-height: 44px;
-    padding: 10px 4px;
+    padding: 8px 4px;
     border: 0;
     background: none;
     font: inherit;
-    font-size: 0.875em;
+    font-size: var(--font-size-sm);
     color: var(--color-muted);
     cursor: pointer;
   }
@@ -265,8 +271,8 @@
   }
 
   .fl-search__status {
-    margin: 18px 0 0;
-    font-size: 0.875em;
+    margin: 16px 0 0;
+    font-size: var(--font-size-sm);
     color: var(--color-muted);
   }
 
@@ -331,7 +337,7 @@
     }
 
     .fl-search__input {
-      font-size: 1.0625em;
+      font-size: var(--font-size-lg);
     }
   }
 
@@ -391,6 +397,21 @@
         }
       };
       document.addEventListener('click', this._onDocClick, { signal: this.flSignal });
+
+      // The open search field of the header (750px and up): with suggestions
+      // on, the first letters typed there open this dialog, carried into its
+      // field, where the suggestions follow.
+      this._onInlineInput = (event) => {
+        const field = event.target && event.target.closest ? event.target.closest('[data-search-inline]') : null;
+        if (!field || !this.predictive || !this.input || this.isOpen()) return;
+        this.open(field);
+        this.input.value = field.value;
+        this.typed = field.value;
+        const end = this.input.value.length;
+        this.input.setSelectionRange(end, end);
+        this.search(this.input.value.trim());
+      };
+      document.addEventListener('input', this._onInlineInput, { signal: this.flSignal });
 
       this.querySelectorAll('[data-search-close]').forEach((el) => {
         el.addEventListener('click', () => this.close(), { signal: this.flSignal });
@@ -488,10 +509,17 @@
         this.input.focus();
         this.input.select();
       }
+      // Back (button or gesture) closes the search instead of leaving the
+      // page: the shared overlay-history snippet adds the entry and its
+      // popstate listener calls close().
+      if (window.flHistory) window.flHistory.open('search', () => this.close());
     }
 
-    close() {
+    // keepHistory: a suggestion was followed, the page is leaving; going back
+    // to take the entry off would cancel that navigation.
+    close(keepHistory) {
       if (!this.overlay || !this.isOpen()) return;
+      if (window.flHistory && keepHistory !== true) window.flHistory.close('search');
       document.removeEventListener('keydown', this._onKeydown);
       document.removeEventListener('focusin', this._onFocusIn, true);
       this.overlay.classList.remove('is-open');
@@ -613,7 +641,9 @@
       const url = new URL(this.predictiveUrl, window.location.origin);
       url.searchParams.set('q', query);
       url.searchParams.set('resources[type]', 'query,product,collection,page,article');
-      url.searchParams.set('resources[limit]', '4');
+      // Two per type over the five types: ten suggestions at most, the most
+      // a list can hold before it stops helping (Baymard).
+      url.searchParams.set('resources[limit]', '2');
       url.searchParams.set('resources[limit_scope]', 'each');
       url.searchParams.set('resources[options][unavailable_products]', 'last');
       url.searchParams.set('section_id', 'predictive-search');
@@ -647,7 +677,7 @@
       this.setStatus(status ? status.textContent.trim() : '');
       const found = this.options().length > 0;
       this.options().forEach((option) => {
-        option.addEventListener('click', () => this.close());
+        option.addEventListener('click', () => this.close(true));
       });
       this.setExpanded(found);
       if (this.viewAll) {

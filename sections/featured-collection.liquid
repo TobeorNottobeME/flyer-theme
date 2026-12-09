@@ -80,8 +80,9 @@
     {%- endif -%}
 
     {%- if col.products.size > 0 -%}
-      <div
-        class="fl-product-grid{% if section.settings.layout == 'editorial' %} fl-product-grid--editorial{% endif %}"
+      <ul
+        class="fl-product-grid fl-featured__grid{% if section.settings.layout == 'editorial' %} fl-product-grid--editorial{% endif %}"
+        role="list"
         style="--grid-cols: {{ cols }}; --grid-cols-tablet: 3; --grid-cols-mobile: 2"
       >
         {%- for product in col.products limit: limit -%}
@@ -113,36 +114,41 @@
             first screen.
           {%- endcomment -%}
           {%- assign eager_count = cols | at_most: 2 -%}
-          {%- if section.index == 1 and forloop.first -%}
-            {% render 'product-card', product: product, sizes: this_sizes, loading: 'eager', priority: true %}
-          {%- elsif section.index == 1 and forloop.index <= eager_count -%}
-            {% render 'product-card', product: product, sizes: this_sizes, loading: 'eager' %}
-          {%- else -%}
-            {% render 'product-card', product: product, sizes: this_sizes %}
-          {%- endif -%}
+          <li class="fl-featured__cell">
+            {%- if section.index == 1 and forloop.first -%}
+              {% render 'product-card', product: product, sizes: this_sizes, loading: 'eager', priority: true %}
+            {%- elsif section.index == 1 and forloop.index <= eager_count -%}
+              {% render 'product-card', product: product, sizes: this_sizes, loading: 'eager' %}
+            {%- else -%}
+              {% render 'product-card', product: product, sizes: this_sizes %}
+            {%- endif -%}
+          </li>
         {%- endfor -%}
-      </div>
+      </ul>
     {%- else -%}
       {%- comment -%}
         Also covers a chosen but empty collection, which used to render a heading
         with nothing under it.
       {%- endcomment -%}
-      <div
-        class="fl-product-grid"
+      <ul
+        class="fl-product-grid fl-featured__grid"
+        role="list"
         style="--grid-cols: {{ cols }}; --grid-cols-tablet: 3; --grid-cols-mobile: 2"
       >
         {%- for i in (1..4) -%}
           {%- assign placeholder_name = 'product-' | append: i -%}
-          <article class="fl-card">
-            <div class="fl-card__media">
-              {{ placeholder_name | placeholder_svg_tag: 'fl-featured__ph' | replace: '<svg ', '<svg aria-hidden="true" focusable="false" ' }}
-            </div>
-            <div class="fl-card__info">
-              <h3 class="fl-card__title">{{ 'products.card.placeholder_title' | t }}</h3>
-            </div>
-          </article>
+          <li class="fl-featured__cell">
+            <article class="fl-card">
+              <div class="fl-card__media">
+                {{ placeholder_name | placeholder_svg_tag: 'fl-featured__ph' | replace: '<svg ', '<svg aria-hidden="true" focusable="false" ' }}
+              </div>
+              <div class="fl-card__info">
+                <h3 class="fl-card__title">{{ 'products.card.placeholder_title' | t }}</h3>
+              </div>
+            </article>
+          </li>
         {%- endfor -%}
-      </div>
+      </ul>
     {%- endif -%}
   </div>
 </section>
@@ -169,11 +175,22 @@
     min-width: 0;
   }
 
+  /* A list (one item per card), so screen readers announce the count. */
+  .fl-featured__grid {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .fl-featured__cell {
+    min-width: 0;
+  }
+
   .fl-featured__viewall {
     display: inline-flex;
     align-items: center;
     min-height: 44px;
-    font-size: 0.875em;
+    font-size: var(--font-size-sm);
     white-space: nowrap;
     color: var(--color-muted);
     transition: color 0.15s ease;
@@ -272,7 +289,7 @@
       "min": 0,
       "max": 120,
       "step": 4,
-      "unit": "px",
+      "unit": "t:units.px",
       "label": "t:labels.top_padding",
       "default": 48
     },
@@ -282,7 +299,7 @@
       "min": 0,
       "max": 120,
       "step": 4,
-      "unit": "px",
+      "unit": "t:units.px",
       "label": "t:labels.bottom_padding",
       "default": 48
     }

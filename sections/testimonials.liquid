@@ -42,11 +42,11 @@
         class="fl-testimonials__body{% if carousel %} fl-testimonials__body--carousel{% endif %}"
         {% if carousel %}
           role="region"
-          aria-roledescription="{{ 'accessibility.carousel_role' | t }}"
+          aria-roledescription="{{ 'accessibility.carousel.carousel_role' | t }}"
           {%- if section.settings.heading != blank %}
             aria-label="{{ section.settings.heading | escape }}"
           {%- else %}
-            aria-label="{{ 'sections.testimonials.label' | t }}"
+            aria-label="{{ 'sections.testimonials.region_label' | t }}"
           {%- endif %}
         {% endif %}
       >
@@ -61,7 +61,7 @@
               type="button"
               class="fl-testimonials__nav"
               data-prev
-              aria-label="{{ 'accessibility.previous' | t }}"
+              aria-label="{{ 'accessibility.carousel.previous_slide' | t }}"
             >
               <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false">
                 <path d="M12.5 4 6.5 10l6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -71,7 +71,7 @@
               type="button"
               class="fl-testimonials__nav"
               data-next
-              aria-label="{{ 'accessibility.next' | t }}"
+              aria-label="{{ 'accessibility.carousel.next_slide' | t }}"
             >
               <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false">
                 <path d="m7.5 4 6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -94,7 +94,7 @@
               <figure class="fl-testimonials__figure">
                 <span class="fl-testimonials__mark" aria-hidden="true">&ldquo;</span>
 
-                {%- if section.settings.show_rating -%}
+                {%- if section.settings.show_rating and rating > 0 -%}
                   <div class="fl-testimonials__stars" role="img" aria-label="{{ rating_label }}">
                     {%- for i in (1..5) -%}
                       <svg
@@ -117,16 +117,17 @@
                   </blockquote>
                 {%- endif -%}
 
-                {%- if block.settings.author != blank or block.settings.detail != blank or block.settings.image != blank -%}
+                {%- assign author_image = block.settings.image -%}
+                {%- if block.settings.author != blank or block.settings.detail != blank or author_image != blank -%}
                   <figcaption class="fl-testimonials__author">
-                    {%- if block.settings.image != blank -%}
+                    {%- if author_image != blank -%}
                       {{
-                        block.settings.image
+                        author_image
                         | image_url: width: 96
                         | image_tag:
                           widths: '48, 96',
                           sizes: '48px',
-                          alt: block.settings.image.alt,
+                          alt: author_image.alt,
                           loading: 'lazy',
                           class: 'fl-testimonials__avatar'
                       }}
@@ -151,6 +152,12 @@
 </section>
 
 {% stylesheet %}
+  /* Component tokens: the size of the opening quotation mark (relative to the
+     quote around it, as before). */
+  .fl-testimonials {
+    --testimonials-mark-size: 3.5em;
+  }
+
   .fl-testimonials__inner {
     width: var(--content-width);
     margin-inline: auto;
@@ -178,7 +185,7 @@
   .fl-testimonials__figure {
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 16px;
     margin: 0;
     height: 100%;
   }
@@ -186,7 +193,7 @@
   .fl-testimonials__mark {
     display: block;
     font-family: var(--font-heading-family);
-    font-size: 3.5em;
+    font-size: var(--testimonials-mark-size);
     line-height: 0.7;
     color: var(--color-ink);
     margin-block-end: 4px;
@@ -194,7 +201,7 @@
 
   .fl-testimonials__stars {
     display: inline-flex;
-    gap: 2px;
+    gap: 4px;
     color: var(--color-ink);
   }
 
@@ -210,7 +217,7 @@
 
   .fl-testimonials__quote {
     margin: 0;
-    font-size: 1.0625em;
+    font-size: var(--font-size-lg);
     line-height: 1.55;
   }
 
@@ -219,7 +226,7 @@
     align-items: center;
     gap: 12px;
     margin-block-start: auto;
-    padding-block-start: 6px;
+    padding-block-start: 8px;
   }
 
   .fl-testimonials__avatar {
@@ -234,7 +241,7 @@
   .fl-testimonials__meta {
     display: flex;
     flex-direction: column;
-    gap: 2px;
+    gap: 4px;
     min-width: 0;
   }
 
@@ -244,7 +251,7 @@
   }
 
   .fl-testimonials__detail {
-    font-size: 0.875em;
+    font-size: var(--font-size-sm);
     color: var(--color-muted);
   }
 
@@ -431,7 +438,7 @@
       "type": "text",
       "id": "eyebrow",
       "label": "t:labels.eyebrow",
-      "default": "What customers say"
+      "default": "t:text_defaults.what_customers_say"
     },
     {
       "type": "text",
@@ -470,7 +477,7 @@
       "min": 0,
       "max": 120,
       "step": 4,
-      "unit": "px",
+      "unit": "t:units.px",
       "label": "t:labels.top_padding",
       "default": 48
     },
@@ -480,7 +487,7 @@
       "min": 0,
       "max": 120,
       "step": 4,
-      "unit": "px",
+      "unit": "t:units.px",
       "label": "t:labels.bottom_padding",
       "default": 48
     }
@@ -494,28 +501,29 @@
           "type": "textarea",
           "id": "quote",
           "label": "t:labels.quote",
-          "default": "Add a review that a customer shared with you, in their own words."
+          "default": "t:text_defaults.add_a_review"
         },
         {
           "type": "text",
           "id": "author",
           "label": "t:labels.author",
-          "default": "Customer name"
+          "default": "t:text_defaults.customer_name"
         },
         {
           "type": "text",
           "id": "detail",
           "label": "t:labels.detail",
-          "info": "t:info.for_example_verified_buyer_lyon"
+          "info": "t:info.for_example_the_product_they_bought"
         },
         {
           "type": "range",
           "id": "rating",
-          "min": 1,
+          "min": 0,
           "max": 5,
           "step": 1,
           "label": "t:labels.rating",
-          "default": 5
+          "info": "t:info.set_to_0_to_hide_the_stars",
+          "default": 0
         },
         {
           "type": "image_picker",
@@ -533,25 +541,22 @@
         {
           "type": "testimonial",
           "settings": {
-            "quote": "Add a review that a customer shared with you, in their own words.",
-            "author": "Customer name",
-            "rating": 5
+            "quote": "t:text_defaults.add_a_review",
+            "author": "t:text_defaults.customer_name"
           }
         },
         {
           "type": "testimonial",
           "settings": {
-            "quote": "Add a review that a customer shared with you, in their own words.",
-            "author": "Customer name",
-            "rating": 5
+            "quote": "t:text_defaults.add_a_review",
+            "author": "t:text_defaults.customer_name"
           }
         },
         {
           "type": "testimonial",
           "settings": {
-            "quote": "Add a review that a customer shared with you, in their own words.",
-            "author": "Customer name",
-            "rating": 4
+            "quote": "t:text_defaults.add_a_review",
+            "author": "t:text_defaults.customer_name"
           }
         }
       ]

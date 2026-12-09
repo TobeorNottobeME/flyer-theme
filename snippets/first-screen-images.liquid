@@ -27,37 +27,37 @@
 <script>
   (function () {
     'use strict';
-    var fold = window.innerHeight || document.documentElement.clientHeight;
-    var edge = window.innerWidth || document.documentElement.clientWidth;
+    const fold = window.innerHeight || document.documentElement.clientHeight;
+    const edge = window.innerWidth || document.documentElement.clientWidth;
     function onScreen(img) {
-      var box = img.getBoundingClientRect();
+      const box = img.getBoundingClientRect();
       if (!box.width || !box.height || box.top >= fold || box.bottom <= 0 || box.left >= edge || box.right <= 0) return 0;
       // A picture waiting for its turn (a card's hover view, a slide behind
       // the current one) is not on screen yet.
-      var style = getComputedStyle(img);
+      const style = getComputedStyle(img);
       if (style.opacity === '0' || style.visibility === 'hidden') return 0;
-      var w = Math.min(box.right, edge) - Math.max(box.left, 0);
-      var h = Math.min(box.bottom, fold) - Math.max(box.top, 0);
+      const w = Math.min(box.right, edge) - Math.max(box.left, 0);
+      const h = Math.min(box.bottom, fold) - Math.max(box.top, 0);
       return w * h;
     }
-    var images = document.querySelectorAll('[id^="shopify-section"] img[loading="lazy"]');
-    var shown = [];
-    var areas = [];
-    var largestArea = 0;
-    for (var i = 0; i < images.length; i++) {
-      var area = onScreen(images[i]);
+    const images = document.querySelectorAll('[id^="shopify-section"] img[loading="lazy"]');
+    const shown = [];
+    const areas = [];
+    let largestArea = 0;
+    for (let i = 0; i < images.length; i++) {
+      const area = onScreen(images[i]);
       if (!area) continue;
       shown.push(images[i]);
       areas.push(area);
       if (area > largestArea && images[i].getAttribute('fetchpriority') !== 'low') largestArea = area;
     }
-    var ranked = false;
-    var high = document.querySelectorAll('[id^="shopify-section"] img[fetchpriority="high"]');
-    for (var j = 0; j < high.length; j++) {
+    let ranked = false;
+    const high = document.querySelectorAll('[id^="shopify-section"] img[fetchpriority="high"]');
+    for (let j = 0; j < high.length; j++) {
       if (onScreen(high[j])) ranked = true;
     }
-    var given = 0;
-    for (var k = 0; k < shown.length; k++) {
+    let given = 0;
+    for (let k = 0; k < shown.length; k++) {
       // Equal sizes are measured a fraction of a pixel apart: 2 % of slack.
       if (!ranked && largestArea && given < 4 && areas[k] >= largestArea * 0.98 && shown[k].getAttribute('fetchpriority') !== 'low') {
         shown[k].setAttribute('fetchpriority', 'high');

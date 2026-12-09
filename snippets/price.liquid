@@ -102,7 +102,22 @@
   {%- if prior_amount != blank -%}
     <span class="fl-price__prior">{{ 'products.card.prior_price_html' | t: price: prior_amount }}</span>
   {%- endif -%}
+  {%- comment -%}
+    Unit price, written here rather than rendered from snippets/unit-price
+    (same sentences): listing loops render this snippet (predictive search,
+    quick order list), and a render under it was one level too many. The
+    product card writes the same markup itself; keep both in step.
+  {%- endcomment -%}
   {%- if sel_variant.unit_price_measurement -%}
-    {% render 'unit-price', price: unit_amount, measurement: sel_variant.unit_price_measurement, class: 'fl-price__unit' %}
+    {%- liquid
+      assign unit_ref = sel_variant.unit_price_measurement.reference_unit
+      if sel_variant.unit_price_measurement.reference_value != 1
+        assign unit_ref = sel_variant.unit_price_measurement.reference_value | append: sel_variant.unit_price_measurement.reference_unit
+      endif
+    -%}
+    <span class="fl-price__unit">
+      <span class="visually-hidden">{{ 'products.product.unit_price_label_html' | t: price: unit_amount, unit: unit_ref }}</span>
+      <span aria-hidden="true">{{ 'products.product.unit_price_value_html' | t: price: unit_amount, unit: unit_ref }}</span>
+    </span>
   {%- endif -%}
 </span>

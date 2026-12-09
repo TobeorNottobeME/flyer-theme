@@ -11,9 +11,9 @@
   <fl-announcement-bar
     class="fl-announce full-width color-{{ section.settings.color_scheme }}"
     role="region"
-    aria-label="{{ 'general.announcement.label' | t }}"
+    aria-label="{{ 'general.announcement.region_label' | t }}"
     {% if msg_count > 1 %}
-      aria-roledescription="{{ 'accessibility.carousel_role' | t }}"
+      aria-roledescription="{{ 'accessibility.carousel.carousel_role' | t }}"
     {% endif %}
     data-interval="{{ section.settings.rotate_interval }}"
     {% if section.settings.autoplay %}
@@ -28,9 +28,9 @@
           class="fl-announce__toggle"
           data-toggle
           aria-controls="Announcements-{{ section.id }}"
-          aria-label="{{ 'accessibility.pause_slideshow' | t }}"
-          data-label-pause="{{ 'accessibility.pause_slideshow' | t }}"
-          data-label-play="{{ 'accessibility.play_slideshow' | t }}"
+          aria-label="{{ 'accessibility.carousel.pause_slideshow' | t }}"
+          data-label-pause="{{ 'accessibility.carousel.pause_slideshow' | t }}"
+          data-label-play="{{ 'accessibility.carousel.play_slideshow' | t }}"
         >
           <svg
             class="fl-announce__icon fl-announce__icon--pause"
@@ -57,7 +57,7 @@
           data-prev
           aria-controls="Announcements-{{ section.id }}"
         >
-          {{ 'accessibility.previous' | t }}
+          {{ 'accessibility.carousel.previous_slide' | t }}
         </button>
       {%- endif -%}
 
@@ -70,7 +70,8 @@
       >
         {%- assign shown = 0 -%}
         {%- for block in section.blocks -%}
-          {%- if block.settings.text != blank -%}
+          {%- assign announcement_text = block.settings.text -%}
+          {%- if announcement_text != blank -%}
             {%- assign shown = shown | plus: 1 -%}
             {%- if block.settings.link != blank -%}
               <a
@@ -78,13 +79,21 @@
                 href="{{ block.settings.link }}"
                 data-announcement
                 {{ block.shopify_attributes }}
-              >{{ block.settings.text | escape }}</a>
+              >{{ announcement_text | escape }}</a>
             {%- else -%}
               <p
                 class="fl-announce__msg{% if shown == 1 %} is-active{% endif %}"
                 data-announcement
                 {{ block.shopify_attributes }}
-              >{{ block.settings.text | escape }}</p>
+              >{{ announcement_text | escape }}</p>
+            {%- endif -%}
+            {%- comment -%}
+              Only the active message is displayed (the others are display: none, so the editor
+              never outlines an invisible block); the hidden copies keep the bar at the height of
+              its longest message, so rotation never moves the page.
+            {%- endcomment -%}
+            {%- if msg_count > 1 -%}
+              <span class="fl-announce__ghost" aria-hidden="true">{{ announcement_text | escape }}</span>
             {%- endif -%}
           {%- endif -%}
         {%- endfor -%}
@@ -97,7 +106,7 @@
           data-next
           aria-controls="Announcements-{{ section.id }}"
         >
-          {{ 'accessibility.next' | t }}
+          {{ 'accessibility.carousel.next_slide' | t }}
         </button>
 
       {%- endif -%}
@@ -110,7 +119,7 @@
 {% stylesheet %}
   .fl-announce {
     display: block;
-    font-size: 0.8125em;
+    font-size: var(--font-size-xs);
     border-bottom: 1px solid var(--color-line);
   }
 
@@ -129,7 +138,11 @@
     display: grid;
   }
 
-  .fl-announce__msg {
+  /* The ghosts are hidden copies of every message, stacked in the same cell
+     and sized by this same rule: the bar keeps the height of its longest
+     message whichever one is shown. */
+  .fl-announce__msg,
+  .fl-announce__ghost {
     grid-area: 1 / 1;
     display: flex;
     align-items: center;
@@ -137,19 +150,34 @@
     gap: 8px;
     min-width: 0;
     margin: 0;
-    padding: 10px var(--page-margin);
+    padding: 8px var(--page-margin);
     text-align: center;
-    opacity: 0;
-    visibility: hidden;
-    transition:
-      opacity 0.3s ease,
-      visibility 0s linear 0.3s;
   }
 
-  .fl-announce__msg.is-active {
-    opacity: 1;
-    visibility: visible;
-    transition: opacity 0.3s ease;
+  .fl-announce__msg:not(.is-active) {
+    display: none;
+  }
+
+  .fl-announce__ghost {
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  /* Fade only after a move (never on page load). */
+  @media (prefers-reduced-motion: no-preference) {
+    .fl-announce:where(.is-moved) .fl-announce__msg.is-active {
+      animation: fl-announce-in 0.3s ease;
+    }
+  }
+
+  @keyframes fl-announce-in {
+    from {
+      opacity: 0;
+    }
+
+    to {
+      opacity: 1;
+    }
   }
 
   .fl-announce__msg--link {
@@ -180,7 +208,7 @@
     background: transparent;
     color: inherit;
     font: inherit;
-    font-size: 0.875em;
+    font-size: var(--font-size-sm);
     cursor: pointer;
   }
 
@@ -203,7 +231,7 @@
     padding: 0 12px;
     overflow: visible;
     clip: auto;
-    z-index: 1;
+    z-index: var(--z-index-raised);
     background-color: var(--color-bg);
     border-radius: var(--radius-btn);
   }
@@ -373,6 +401,7 @@
         show(i) {
           const count = this.messages.length;
           this.index = ((i % count) + count) % count;
+          this.classList.add('is-moved');
           this.messages.forEach((msg, j) => msg.classList.toggle('is-active', j === this.index));
         }
 
@@ -440,7 +469,7 @@
       "min": 5,
       "max": 10,
       "step": 1,
-      "unit": "s",
+      "unit": "t:units.seconds",
       "label": "t:labels.rotation_speed",
       "info": "t:info.used_when_there_is_more_than_one",
       "default": 5
@@ -455,7 +484,7 @@
           "type": "text",
           "id": "text",
           "label": "t:labels.text",
-          "default": "Welcome to our store"
+          "default": "t:text_defaults.share_an_offer_or_news"
         },
         {
           "type": "url",
@@ -476,7 +505,7 @@
         {
           "type": "announcement",
           "settings": {
-            "text": "Shop the new collection"
+            "text": "t:text_defaults.shop_the_new_collection"
           }
         }
       ]

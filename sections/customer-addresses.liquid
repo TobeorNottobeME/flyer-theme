@@ -20,14 +20,18 @@
     </a>
 
     <div class="fl-account__head">
-      <h1 class="fl-account__title">{{ 'customer.addresses.title' | t }}</h1>
+      <h1 class="fl-account__title">{{ 'customer.addresses.addresses_title' | t }}</h1>
     </div>
 
     {%- assign addr_focus_taken = false -%}
     {%- paginate customer.addresses by 20 -%}
       {%- for address in customer.addresses -%}
         {%- assign form_has_errors = false -%}
-        {%- capture address_name -%}{{ address.address1 }}, {{ address.city }}{%- endcapture -%}
+        {%- comment -%}
+          The address on one line, in the order of its country (format_address),
+          to name the Edit and Delete buttons and the confirmation.
+        {%- endcomment -%}
+        {%- capture address_name -%}{{ address | format_address | replace: '<br />', ', ' | replace: '<br/>', ', ' | replace: '<br>', ', ' | strip_html | strip }}{%- endcapture -%}
         {%- capture address_form -%}
           {%- form 'customer_address', address, class: 'fl-account__form' -%}
             {%- if form.errors -%}
@@ -39,7 +43,7 @@
                 {% unless addr_focus_taken %}data-autofocus{% endunless %}
               >
                 {%- assign addr_focus_taken = true -%}
-                <p class="fl-form-status__title" role="alert">{{ 'contact.form.error' | t }}</p>
+                <p class="fl-form-status__title" role="alert">{{ 'general.forms.error_summary' | t }}</p>
                 <ul class="fl-form-status__list">
                   {%- for field in form.errors -%}
                     {%- liquid
@@ -91,7 +95,7 @@
 
             <div class="fl-account__actions">
               <button type="submit" class="fl-btn">
-                {{- 'customer.addresses.update' | t -}}
+                {{- 'customer.addresses.update_button' | t -}}
                 <span class="visually-hidden">, {{ address_name | escape }}</span>
               </button>
             </div>
@@ -119,7 +123,7 @@
             >
               <input type="hidden" name="_method" value="delete">
               <button type="submit" class="fl-account__link">
-                {{- 'customer.addresses.delete' | t -}}
+                {{- 'customer.addresses.delete_button' | t -}}
                 <span class="visually-hidden">, {{ address_name | escape }}</span>
               </button>
             </form>
@@ -140,7 +144,7 @@
             {% unless addr_focus_taken %}data-autofocus{% endunless %}
           >
             {%- assign addr_focus_taken = true -%}
-            <p class="fl-form-status__title" role="alert">{{ 'contact.form.error' | t }}</p>
+            <p class="fl-form-status__title" role="alert">{{ 'general.forms.error_summary' | t }}</p>
             <ul class="fl-form-status__list">
               {%- for field in form.errors -%}
                 {%- liquid
@@ -191,7 +195,7 @@
         </label>
 
         <div class="fl-account__actions">
-          <button type="submit" class="fl-btn">{{ 'customer.addresses.add' | t }}</button>
+          <button type="submit" class="fl-btn">{{ 'customer.addresses.add_button' | t }}</button>
         </div>
       {%- endform -%}
     {%- endcapture -%}
@@ -262,12 +266,18 @@
           this._dialog.querySelector('[data-confirm-text]').textContent = form.getAttribute('data-confirm');
           this._dialog.showModal();
           this._dialog.querySelector('[data-confirm-no]').focus();
+          // Back (button or gesture) closes the confirmation instead of
+          // leaving the page (shared overlay-history snippet).
+          if (window.flHistory) window.flHistory.open('address-confirm', () => this._dialog.close());
         };
 
         _onDialogClick = (event) => {
           if (event.target.closest('[data-confirm-yes]')) {
             const form = this._pendingForm;
             this._pendingForm = null;
+            // The form is sent right away: going back to take the history
+            // entry off would cancel that request.
+            this._keepHistory = true;
             this._dialog.close();
             if (form) form.submit();
             return;
@@ -278,6 +288,8 @@
         };
 
         _onDialogClose = () => {
+          if (window.flHistory && !this._keepHistory) window.flHistory.close('address-confirm');
+          this._keepHistory = false;
           if (this._pendingForm && this._returnFocus) this._returnFocus.focus();
           this._pendingForm = null;
         };
@@ -292,7 +304,7 @@
             let values = [];
             try {
               values = JSON.parse(option.getAttribute('data-provinces') || '[]');
-            } catch (error) {
+            } catch {
               values = [];
             }
             province.innerHTML = '';

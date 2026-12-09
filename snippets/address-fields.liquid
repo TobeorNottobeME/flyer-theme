@@ -26,8 +26,9 @@
         aria-describedby="FlAddrFirst-{{ uid }}-error"
       {% endif %}
       name="address[first_name]"
-      value="{{ form.first_name | escape_once }}"
+      value="{{ form.first_name | escape }}"
       autocomplete="given-name"
+      spellcheck="false"
     >
     {%- if form.errors contains 'first_name' -%}
       <p class="fl-field__error" id="FlAddrFirst-{{ uid }}-error">
@@ -47,8 +48,9 @@
         aria-describedby="FlAddrLast-{{ uid }}-error"
       {% endif %}
       name="address[last_name]"
-      value="{{ form.last_name | escape_once }}"
+      value="{{ form.last_name | escape }}"
       autocomplete="family-name"
+      spellcheck="false"
     >
     {%- if form.errors contains 'last_name' -%}
       <p class="fl-field__error" id="FlAddrLast-{{ uid }}-error">
@@ -68,7 +70,7 @@
         aria-describedby="FlAddrCompany-{{ uid }}-error"
       {% endif %}
       name="address[company]"
-      value="{{ form.company | escape_once }}"
+      value="{{ form.company | escape }}"
       autocomplete="organization"
     >
     {%- if form.errors contains 'company' -%}
@@ -94,7 +96,7 @@
         aria-describedby="FlAddrOne-{{ uid }}-error"
       {% endif %}
       name="address[address1]"
-      value="{{ form.address1 | escape_once }}"
+      value="{{ form.address1 | escape }}"
       autocomplete="address-line1"
     >
     {%- if form.errors contains 'address1' -%}
@@ -115,7 +117,7 @@
         aria-describedby="FlAddrTwo-{{ uid }}-error"
       {% endif %}
       name="address[address2]"
-      value="{{ form.address2 | escape_once }}"
+      value="{{ form.address2 | escape }}"
       autocomplete="address-line2"
     >
     {%- if form.errors contains 'address2' -%}
@@ -141,7 +143,7 @@
         aria-describedby="FlAddrCity-{{ uid }}-error"
       {% endif %}
       name="address[city]"
-      value="{{ form.city | escape_once }}"
+      value="{{ form.city | escape }}"
       autocomplete="address-level2"
     >
     {%- if form.errors contains 'city' -%}
@@ -152,7 +154,15 @@
   </div>
 
   <div class="fl-field">
-    <label class="fl-label" for="FlAddrZip-{{ uid }}">{{ 'customer.addresses.zip' | t }}</label>
+    {%- comment -%}
+      Shopify requires a postal code only in the countries that use one. The
+      label keeps the Shopify wording and adds that it is optional in some
+      countries, inside the label so it is read with the field.
+    {%- endcomment -%}
+    <label class="fl-label" for="FlAddrZip-{{ uid }}">
+      {{- 'customer.addresses.zip' | t }}
+      <span class="fl-label__optional">{{ 'customer.addresses.optional_some_countries' | t }}</span>
+    </label>
     <input
       class="fl-input"
       type="text"
@@ -162,7 +172,7 @@
         aria-describedby="FlAddrZip-{{ uid }}-error"
       {% endif %}
       name="address[zip]"
-      value="{{ form.zip | escape_once }}"
+      value="{{ form.zip | escape }}"
       autocomplete="postal-code"
     >
     {%- if form.errors contains 'zip' -%}
@@ -189,7 +199,7 @@
       name="address[country]"
       autocomplete="country"
       data-country-select="{{ uid }}"
-      data-default="{{ form.country | escape_once }}"
+      data-default="{{ form.country | escape }}"
     >
       {{ all_country_option_tags }}
     </select>
@@ -217,7 +227,7 @@
       {% endif %}
       name="address[province]"
       autocomplete="address-level1"
-      data-default="{{ form.province | escape_once }}"
+      data-default="{{ form.province | escape }}"
     ></select>
     {%- if form.errors contains 'province' -%}
       <p class="fl-field__error" id="FlAddrProvince-{{ uid }}-error">
@@ -237,7 +247,7 @@
         aria-describedby="FlAddrPhone-{{ uid }}-error"
       {% endif %}
       name="address[phone]"
-      value="{{ form.phone | escape_once }}"
+      value="{{ form.phone | escape }}"
       autocomplete="tel"
     >
     {%- if form.errors contains 'phone' -%}

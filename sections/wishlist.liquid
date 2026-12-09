@@ -33,17 +33,17 @@
   <div class="fl-wishlist__inner">
     <div class="fl-wishlist__head">
       <div class="fl-section-head">
-        <h1>{{ 'wishlist.title' | t }}</h1>
+        <h1>{{ 'wishlist.page.wishlist_title' | t }}</h1>
       </div>
       <button type="button" class="fl-btn fl-btn--secondary fl-wishlist__clear" data-wishlist-clear hidden>
-        {{ 'wishlist.clear' | t }}
+        {{ 'wishlist.page.clear_button' | t }}
       </button>
     </div>
 
     <div class="fl-wishlist__empty" data-wishlist-empty tabindex="-1" hidden>
-      <p>{{ 'wishlist.empty' | t }}</p>
+      <p>{{ 'wishlist.page.empty_wishlist' | t }}</p>
       <a class="fl-wishlist__continue" href="{{ routes.all_products_collection_url }}">
-        {{- '404.back_to_shopping' | t -}}
+        {{- '404.page.back_to_shopping' | t -}}
       </a>
     </div>
 
@@ -57,11 +57,11 @@
       class="visually-hidden"
       role="status"
       data-wishlist-status
-      data-removed-text="{{ 'wishlist.removed' | t: title: '%TITLE%' }}"
+      data-removed-text="{{ 'wishlist.page.removed_named' | t: title: '%TITLE%' }}"
     ></p>
 
     <noscript>
-      <p class="fl-wishlist__noscript">{{ 'wishlist.needs_js' | t }}</p>
+      <p class="fl-wishlist__noscript">{{ 'wishlist.page.needs_js' | t }}</p>
     </noscript>
   </div>
 </fl-wishlist>
@@ -143,7 +143,7 @@
       try {
         const list = JSON.parse(localStorage.getItem('fl:wishlist') || '[]');
         return Array.isArray(list) ? list : [];
-      } catch (e) {
+      } catch {
         return [];
       }
     }
@@ -154,7 +154,7 @@
       } else {
         try {
           localStorage.removeItem('fl:wishlist');
-        } catch (e) {
+        } catch {
           /* storage unavailable */
         }
       }
@@ -219,7 +219,7 @@
             if (sizes) card.querySelectorAll('img[sizes]').forEach((img) => { img.sizes = sizes; });
             return card;
           }
-        } catch (e) {
+        } catch {
           // network error: try again
         }
       }
@@ -297,7 +297,7 @@
       "min": 0,
       "max": 120,
       "step": 4,
-      "unit": "px",
+      "unit": "t:units.px",
       "label": "t:labels.top_padding",
       "default": 48
     },
@@ -307,7 +307,7 @@
       "min": 0,
       "max": 120,
       "step": 4,
-      "unit": "px",
+      "unit": "t:units.px",
       "label": "t:labels.bottom_padding",
       "default": 48
     }

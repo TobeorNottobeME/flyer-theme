@@ -195,7 +195,7 @@
   }
 
   .fl-multirow__heading {
-    margin-block-end: 14px;
+    margin-block-end: 16px;
   }
 
   .fl-multirow__text > p + p {
@@ -203,7 +203,7 @@
   }
 
   .fl-multirow__cta {
-    margin-block-start: 26px;
+    margin-block-start: 24px;
   }
 
   @media screen and (min-width: 750px) {
@@ -403,7 +403,7 @@
       "min": 0,
       "max": 120,
       "step": 4,
-      "unit": "px",
+      "unit": "t:units.px",
       "label": "t:labels.top_padding",
       "default": 48
     },
@@ -413,7 +413,7 @@
       "min": 0,
       "max": 120,
       "step": 4,
-      "unit": "px",
+      "unit": "t:units.px",
       "label": "t:labels.bottom_padding",
       "default": 48
     }
@@ -432,19 +432,19 @@
           "type": "text",
           "id": "caption",
           "label": "t:labels.caption",
-          "default": "Add a caption"
+          "default": "t:text_defaults.add_a_caption"
         },
         {
           "type": "text",
           "id": "heading",
           "label": "t:labels.heading",
-          "default": "Row heading"
+          "default": "t:text_defaults.row_heading"
         },
         {
           "type": "richtext",
           "id": "text",
           "label": "t:labels.text",
-          "default": "<p>Our pieces are sewn in small runs by a family workshop, from fabrics chosen for how they wear over the years.</p>"
+          "default": "t:html_defaults.use_this_text_to_tell"
         },
         {
           "type": "text",

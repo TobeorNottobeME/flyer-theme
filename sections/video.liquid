@@ -49,17 +49,9 @@
     assign frame_title = section.settings.heading | escape
   endif
   if frame_title == blank
-    assign frame_title = 'accessibility.play_video' | t
+    assign frame_title = 'accessibility.video.play_video' | t
   endif
 -%}
-
-{%- capture play_label -%}
-  {%- if description != blank -%}
-    {{- 'accessibility.play_video_named' | t: description: description -}}
-  {%- else -%}
-    {{- 'accessibility.play_video' | t -}}
-  {%- endif -%}
-{%- endcapture -%}
 
 <div
   class="fl-video full-width color-{{ section.settings.color_scheme }}"
@@ -87,7 +79,19 @@
   >
     <div class="fl-video__stage" data-stage style="--fl-video-ratio: {{ ratio }};">
       {%- if has_video -%}
-        <button type="button" class="fl-video__poster" data-play aria-label="{{ play_label }}">
+        {%- comment -%}
+          The button says what it does; the merchant's description of the
+          video, when there is one, is read after it (aria-describedby).
+        {%- endcomment -%}
+        <button
+          type="button"
+          class="fl-video__poster"
+          data-play
+          aria-label="{{ 'accessibility.video.play_video' | t }}"
+          {% if description != blank %}
+            aria-describedby="FlVideoDescription-{{ section.id }}"
+          {% endif %}
+        >
           {%- if poster != blank -%}
             {{
               poster
@@ -109,6 +113,9 @@
             </svg>
           </span>
         </button>
+        {%- if description != blank -%}
+          <p class="visually-hidden" id="FlVideoDescription-{{ section.id }}">{{ description | escape }}</p>
+        {%- endif -%}
 
         <template>
           {%- if video != null -%}
@@ -285,7 +292,7 @@
   .fl-video__icon {
     width: 24px;
     height: 24px;
-    margin-left: 3px;
+    margin-left: 4px;
   }
 
   .fl-video__stage iframe,
@@ -318,6 +325,10 @@
     display: flex;
     align-items: center;
     cursor: pointer;
+  }
+
+  .fl-video__transcript > summary::-webkit-details-marker {
+    display: none;
   }
 {% endstylesheet %}
 
@@ -386,7 +397,7 @@
     {
       "type": "video",
       "id": "video",
-      "label": "t:labels.video"
+      "label": "t:labels.file"
     },
     {
       "type": "header",
@@ -403,7 +414,7 @@
         "youtube",
         "vimeo"
       ],
-      "label": "t:labels.video_url",
+      "label": "t:labels.link",
       "info": "t:info.accepts_a_youtube_or_vimeo_link",
       "default": "https://www.youtube.com/watch?v=_9VUPq3SxOc"
     },
@@ -419,14 +430,14 @@
     {
       "type": "text",
       "id": "description",
-      "label": "t:labels.video_alt_text",
+      "label": "t:labels.alt_text",
       "info": "t:info.describe_the_video_for_customers_using_a"
     },
     {
       "type": "richtext",
       "id": "transcript",
       "label": "t:labels.transcript",
-      "info": "t:info.transcript"
+      "info": "t:info.text_version_of_the_video"
     },
     {
       "type": "header",
@@ -435,7 +446,7 @@
     {
       "type": "checkbox",
       "id": "full_width",
-      "label": "t:labels.make_video_full_width",
+      "label": "t:labels.full_width",
       "default": false
     },
     {
@@ -444,8 +455,8 @@
       "min": 0,
       "max": 40,
       "step": 4,
-      "unit": "px",
-      "label": "t:labels.padding_around_video",
+      "unit": "t:units.px",
+      "label": "t:labels.padding_around_the_player",
       "default": 0
     },
     {
@@ -464,7 +475,7 @@
       "min": 0,
       "max": 120,
       "step": 4,
-      "unit": "px",
+      "unit": "t:units.px",
       "label": "t:labels.top_padding",
       "default": 48
     },
@@ -474,7 +485,7 @@
       "min": 0,
       "max": 120,
       "step": 4,
-      "unit": "px",
+      "unit": "t:units.px",
       "label": "t:labels.bottom_padding",
       "default": 48
     }

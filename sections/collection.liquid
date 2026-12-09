@@ -99,7 +99,8 @@
     count_text: count_text,
     clear_url: clear_url,
     wrapper_class: 'fl-collection__toolbar',
-    section_id: section.id
+    section_id: section.id,
+    open_filters: section.settings.filters_open
   %}
 
   {%- paginate collection.products by section.settings.products_per_page -%}
@@ -119,8 +120,9 @@
         {%- endif -%}
       </div>
     {%- else -%}
-      <div
+      <ul
         class="fl-product-grid fl-collection__grid"
+        role="list"
         style="--grid-cols: {{ section.settings.cols_desktop }}; --grid-cols-mobile: {{ section.settings.cols_mobile }}"
       >
         {%- comment -%}
@@ -147,22 +149,24 @@
           endif
         -%}
         {%- for product in collection.products -%}
-          {%- if forloop.first and first_card_priority -%}
-            {% render 'product-card',
-              product: product,
-              sizes: card_sizes,
-              heading_level: 'h2',
-              loading: 'eager',
-              priority: true,
-              view_context: 'collection'
-            %}
-          {%- elsif forloop.index <= eager_count -%}
-            {% render 'product-card', product: product, sizes: card_sizes, heading_level: 'h2', loading: 'eager', view_context: 'collection' %}
-          {%- else -%}
-            {% render 'product-card', product: product, sizes: card_sizes, heading_level: 'h2', view_context: 'collection' %}
-          {%- endif -%}
+          <li class="fl-collection__cell">
+            {%- if forloop.first and first_card_priority -%}
+              {% render 'product-card',
+                product: product,
+                sizes: card_sizes,
+                heading_level: 'h2',
+                loading: 'eager',
+                priority: true,
+                view_context: 'collection'
+              %}
+            {%- elsif forloop.index <= eager_count -%}
+              {% render 'product-card', product: product, sizes: card_sizes, heading_level: 'h2', loading: 'eager', view_context: 'collection' %}
+            {%- else -%}
+              {% render 'product-card', product: product, sizes: card_sizes, heading_level: 'h2', view_context: 'collection' %}
+            {%- endif -%}
+          </li>
         {%- endfor -%}
-      </div>
+      </ul>
 
       {%- comment -%}
         Load more: a real link to the next page, so it still works without
@@ -183,10 +187,10 @@
         {%- endif -%}
       {%- elsif paginate.pages > 1 -%}
         {%- assign current_page_str = paginate.current_page | append: '' -%}
-        <nav class="fl-pagination" aria-label="{{ 'general.pagination.label' | t }}">
+        <nav class="fl-pagination" aria-label="{{ 'general.pagination.nav_label' | t }}">
           {%- if paginate.previous -%}
             <a class="fl-pagination__item fl-pagination__item--label" href="{{ paginate.previous.url }}">
-              {{- 'general.pagination.previous' | t -}}
+              {{- 'general.pagination.previous_page' | t -}}
             </a>
           {%- endif -%}
           {%- for part in paginate.parts -%}
@@ -210,7 +214,7 @@
           {%- endfor -%}
           {%- if paginate.next -%}
             <a class="fl-pagination__item fl-pagination__item--label" href="{{ paginate.next.url }}">
-              {{- 'general.pagination.next' | t -}}
+              {{- 'general.pagination.next_page' | t -}}
             </a>
           {%- endif -%}
         </nav>
@@ -242,7 +246,7 @@
     justify-content: space-between;
     flex-wrap: wrap;
     gap: 8px 20px;
-    padding-block: 10px;
+    padding-block: 12px;
     border-block: 1px solid var(--color-line);
   }
 
@@ -260,11 +264,12 @@
     align-items: center;
     gap: 8px;
     min-height: 44px;
-    padding: 8px 14px;
+    padding: 8px 16px;
     border: 1px solid var(--color-line);
     border-radius: var(--radius-btn);
     cursor: pointer;
     list-style: none;
+    -webkit-user-select: none;
     user-select: none;
   }
 
@@ -278,7 +283,7 @@
     }
   }
 
-  .fl-toolbar__drawer[open] > .fl-toolbar__drawer-toggle .fl-caret {
+  .fl-toolbar__drawer[open] > .fl-toolbar__drawer-toggle :where(.fl-caret) {
     transform: rotate(180deg);
   }
 
@@ -287,7 +292,7 @@
     top: calc(100% + 8px);
     left: 0;
     right: 0;
-    z-index: 40;
+    z-index: var(--z-index-facets);
     max-height: 70vh;
     max-height: 70dvh;
     overflow-y: auto;
@@ -348,10 +353,10 @@
   }
 
   @media (max-width: 749px) {
-    .fl-toolbar__drawer:not(.fl-toolbar__drawer--inline)[open] > .fl-toolbar__facets {
+    .fl-toolbar__drawer:where(:not(.fl-toolbar__drawer--inline))[open] > .fl-toolbar__facets {
       position: fixed;
       inset: 0;
-      z-index: 1000;
+      z-index: var(--z-index-sheet);
       display: flex;
       flex-direction: column;
       height: 100vh;
@@ -363,10 +368,10 @@
       box-shadow: none;
     }
 
-    .fl-toolbar__drawer:not(.fl-toolbar__drawer--inline)[open] .fl-toolbar__sheet-head {
+    .fl-toolbar__drawer:where(:not(.fl-toolbar__drawer--inline))[open] .fl-toolbar__sheet-head {
       position: sticky;
       top: 0;
-      z-index: 1;
+      z-index: var(--z-index-raised);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -381,7 +386,7 @@
       font-weight: 600;
     }
 
-    .fl-toolbar__drawer:not(.fl-toolbar__drawer--inline)[open] .fl-toolbar__sheet-foot {
+    .fl-toolbar__drawer:where(:not(.fl-toolbar__drawer--inline))[open] .fl-toolbar__sheet-foot {
       position: sticky;
       bottom: 0;
       display: block;
@@ -402,7 +407,7 @@
       display: none;
     }
 
-    html.fl-facets-sheet-open {
+    :root.fl-facets-sheet-open {
       overflow: hidden;
       scrollbar-gutter: stable;
     }
@@ -421,9 +426,10 @@
     align-items: center;
     gap: 8px;
     min-height: 44px;
-    padding-block: 10px;
+    padding-block: 8px;
     cursor: pointer;
     list-style: none;
+    -webkit-user-select: none;
     user-select: none;
   }
 
@@ -436,7 +442,7 @@
     min-width: 0;
   }
 
-  .fl-facet[open] > .fl-facet__toggle .fl-caret {
+  .fl-facet[open] > .fl-facet__toggle :where(.fl-caret) {
     transform: rotate(180deg);
   }
 
@@ -446,16 +452,16 @@
     justify-content: center;
     min-width: 18px;
     height: 18px;
-    padding-inline: 5px;
+    padding-inline: 4px;
     border-radius: 999px;
     background: var(--color-ink);
     color: var(--color-bg);
-    font-size: 0.6875em;
+    font-size: var(--font-size-3xs);
     font-weight: 500;
   }
 
   .fl-facet__panel {
-    padding-block-end: 14px;
+    padding-block-end: 16px;
   }
 
   .fl-facet__list {
@@ -469,7 +475,7 @@
   .fl-facet__option {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 12px;
     min-width: 44px;
     min-height: 44px;
     cursor: pointer;
@@ -480,23 +486,46 @@
     cursor: default;
   }
 
+  /* 24 x 24, the size Shopify's guide asks for a checkbox. */
   .fl-facet__checkbox {
     flex: none;
-    width: 16px;
-    height: 16px;
+    width: 24px;
+    height: 24px;
     margin: 0;
     accent-color: var(--color-ink);
   }
 
   .fl-facet__option-count {
     margin-inline-start: auto;
-    font-size: 0.8125em;
+    font-size: var(--font-size-xs);
     color: var(--color-muted);
+  }
+
+  /* Long value lists: past the tenth value (ticked ones excepted) the values
+     wait behind "Show more" instead of a scroll area. Without JavaScript the
+     whole list stays visible and the button is not shown. */
+  .js .fl-facet__list--truncated .fl-facet__item--extra {
+    display: none;
+  }
+
+  .fl-facet__more {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: var(--font-size-sm);
+    color: var(--color-ink);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    cursor: pointer;
   }
 
   .fl-facet__note {
     margin-block-end: 12px;
-    font-size: 0.8125em;
+    font-size: var(--font-size-xs);
     color: var(--color-muted);
   }
 
@@ -519,12 +548,12 @@
     flex-shrink: 0;
     min-height: 44px;
     padding-block: 8px;
-    padding-inline: 14px;
+    padding-inline: 16px;
   }
 
   .fl-toolbar__apply {
     width: 100%;
-    margin-block-start: 14px;
+    margin-block-start: 16px;
   }
 
   .fl-toolbar__end {
@@ -539,7 +568,7 @@
   }
 
   .fl-toolbar__count {
-    font-size: 0.875em;
+    font-size: var(--font-size-sm);
     color: var(--color-muted);
     white-space: nowrap;
   }
@@ -553,7 +582,7 @@
   }
 
   .fl-toolbar__sort-label {
-    font-size: 0.875em;
+    font-size: var(--font-size-sm);
     color: var(--color-muted);
     white-space: nowrap;
   }
@@ -611,7 +640,7 @@
   }
 
   .fl-toolbar__drawer--inline .fl-facet__toggle {
-    padding: 8px 14px;
+    padding: 8px 16px;
     border: 1px solid var(--color-line);
     border-radius: var(--radius-btn);
   }
@@ -630,14 +659,13 @@
     position: absolute;
     top: calc(100% + 8px);
     inset-inline-start: 0;
-    z-index: 30;
+    z-index: var(--z-index-popover);
     width: max-content;
     min-width: 260px;
-    /* Never wider than the page content box. */
+    /* Never wider than the page content box. No height limit: a long list is
+       cut at ten values with "Show more" rather than scrolled inside. */
     max-width: min(340px, var(--content-width, 100%));
-    max-height: 340px;
-    overflow-y: auto;
-    padding: 6px 16px 16px;
+    padding: 8px 16px 16px;
     background: var(--color-bg);
     border: 1px solid var(--color-line);
     border-radius: var(--radius-card);
@@ -645,7 +673,7 @@
   }
 
   .fl-active-filters {
-    padding-block: 14px 0;
+    padding-block: 16px 0;
   }
 
   .fl-active-filters__list {
@@ -663,10 +691,10 @@
     align-items: center;
     gap: 8px;
     min-height: 44px;
-    padding: 6px 16px;
+    padding: 8px 16px;
     background: var(--color-surface);
     border-radius: 999px;
-    font-size: 0.875em;
+    font-size: var(--font-size-sm);
     text-decoration: none;
     transition: background 0.15s ease;
   }
@@ -682,12 +710,19 @@
     align-items: center;
     min-height: 44px;
     margin-inline-start: 4px;
-    font-size: 0.875em;
+    font-size: var(--font-size-sm);
     color: var(--color-muted);
   }
 
+  /* A list (one item per card), so screen readers announce the count. */
   .fl-collection__grid {
-    margin-block-start: 28px;
+    margin: 28px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .fl-collection__cell {
+    min-width: 0;
   }
 
   .fl-collection__empty {
@@ -739,23 +774,10 @@
     margin-block-end: 24px;
   }
 
-  .fl-load-more {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 12px;
-    margin-block-start: 40px;
-  }
-
-  .fl-load-more__count {
-    margin: 0;
-    font-size: 0.875rem;
-    color: var(--color-muted);
-  }
-
-  .fl-load-more__btn[aria-busy='true'] {
-    cursor: progress;
-    opacity: 0.6;
+  /* Room kept for an app block above the grid (a review summary is about
+     48px tall), so the grid does not jump down when the app loads. */
+  .fl-collection__app .shopify-app-block {
+    min-height: 48px;
   }
 {% endstylesheet %}
 
@@ -801,7 +823,7 @@
           this.link.remove();
           this.link = null;
         }
-      } catch (error) {
+      } catch {
         // The link still leads to the next page.
         window.location.href = pageUrl.toString();
       } finally {
@@ -838,13 +860,13 @@
     {
       "type": "checkbox",
       "id": "show_description",
-      "label": "t:labels.show_collection_description",
+      "label": "t:labels.show_description",
       "default": true
     },
     {
       "type": "checkbox",
       "id": "show_image",
-      "label": "t:labels.show_collection_image",
+      "label": "t:labels.show_image",
       "default": true
     },
     {
@@ -887,10 +909,10 @@
       "type": "range",
       "id": "products_per_page",
       "label": "t:labels.products_per_page",
-      "min": 12,
-      "max": 48,
-      "step": 4,
-      "default": 24
+      "min": 10,
+      "max": 50,
+      "step": 2,
+      "default": 50
     },
     {
       "type": "select",
@@ -909,6 +931,27 @@
       "default": "load_more"
     },
     {
+      "type": "select",
+      "id": "filters_open",
+      "label": "t:labels.filters.open_groups",
+      "info": "t:info.filters.open_groups",
+      "options": [
+        {
+          "value": "key",
+          "label": "t:labels.filters.open_key_groups"
+        },
+        {
+          "value": "all",
+          "label": "t:labels.filters.open_all_groups"
+        },
+        {
+          "value": "none",
+          "label": "t:labels.filters.open_no_groups"
+        }
+      ],
+      "default": "key"
+    },
+    {
       "type": "header",
       "content": "t:content.spacing"
     },
@@ -918,7 +961,7 @@
       "min": 0,
       "max": 120,
       "step": 4,
-      "unit": "px",
+      "unit": "t:units.px",
       "label": "t:labels.top_padding",
       "default": 48
     },
@@ -928,7 +971,7 @@
       "min": 0,
       "max": 120,
       "step": 4,
-      "unit": "px",
+      "unit": "t:units.px",
       "label": "t:labels.bottom_padding",
       "default": 48
     }

@@ -28,7 +28,7 @@
     </a>
 
     <div class="fl-account__head">
-      <h1 class="fl-account__title">{{ 'customer.order.title' | t: name: order.name }}</h1>
+      <h1 class="fl-account__title">{{ 'customer.order.order_title' | t: name: order.name }}</h1>
       <p class="fl-account__subtext">
         {%- capture order_date -%}{%- render 'date-long', date: order.created_at -%}{%- endcapture -%}
         {{ 'customer.order.date_html' | t: date: order_date }}
@@ -50,7 +50,7 @@
       own discounts and its subscription plan.
     {%- endcomment -%}
     <table class="fl-order__table">
-      <caption class="visually-hidden">{{ 'customer.order.title' | t: name: order.name }}</caption>
+      <caption class="visually-hidden">{{ 'customer.order.order_title' | t: name: order.name }}</caption>
       <thead>
         <tr>
           <th class="fl-order__th" scope="col">{{ 'customer.order.product' | t }}</th>
@@ -194,7 +194,7 @@
             endif
           -%}
           <div class="fl-order__total-row">
-            <span>{{ 'cart.discount_named' | t: title: discount_application.title }}</span>
+            <span>{{ 'cart.summary.discount_named' | t: title: discount_application.title }}</span>
             <span>-{{ discount_amount }}</span>
           </div>
         {%- endfor -%}
@@ -233,7 +233,7 @@
 
   .fl-order__th {
     padding: 12px 0;
-    font-size: 0.75em;
+    font-size: var(--font-size-2xs);
     font-weight: 500;
     letter-spacing: 0.08em;
     text-align: start;
@@ -280,7 +280,7 @@
     margin: 0;
     padding: 0;
     list-style: none;
-    font-size: 0.875em;
+    font-size: var(--font-size-sm);
     color: var(--color-muted);
   }
 
@@ -305,7 +305,7 @@
     }
 
     .fl-order__line td {
-      padding: 6px 0;
+      padding: 8px 0;
       border: 0;
       text-align: start;
     }
@@ -333,7 +333,7 @@
   }
 
   .fl-order__meta {
-    font-size: 0.875em;
+    font-size: var(--font-size-sm);
     color: var(--color-muted);
   }
 
@@ -357,7 +357,7 @@
 
   .fl-order__addr-title {
     margin-bottom: 8px;
-    font-size: 0.75em;
+    font-size: var(--font-size-2xs);
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--color-muted);
@@ -367,7 +367,7 @@
     display: flex;
     gap: 20px;
     justify-content: space-between;
-    padding: 10px 0;
+    padding: 12px 0;
     border-bottom: 1px solid var(--color-line);
   }
 

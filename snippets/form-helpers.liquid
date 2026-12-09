@@ -18,24 +18,40 @@
 
 <script>
   (function () {
-    var messages = {
-      required: {{ 'general.forms.validation.required' | t | json }},
-      choice: {{ 'general.forms.validation.choice' | t | json }},
-      checkbox: {{ 'general.forms.validation.checkbox' | t | json }},
-      email: {{ 'general.forms.validation.email' | t | json }},
-      url: {{ 'general.forms.validation.url' | t | json }},
-      format: {{ 'general.forms.validation.format' | t | json }},
-      tooShort: {{ 'general.forms.validation.too_short' | t: min: '[min]' | json }},
-      tooLong: {{ 'general.forms.validation.too_long' | t: max: '[max]' | json }},
-      min: {{ 'general.forms.validation.min' | t: min: '[min]' | json }},
-      max: {{ 'general.forms.validation.max' | t: max: '[max]' | json }},
-      step: {{ 'general.forms.validation.step' | t: step: '[step]' | json }},
-      number: {{ 'general.forms.validation.number' | t | json }}
+    const messages = {
+      required: {{ 'general.validation.required' | t | json }},
+      choice: {{ 'general.validation.choice' | t | json }},
+      checkbox: {{ 'general.validation.checkbox' | t | json }},
+      email: {{ 'general.validation.email' | t | json }},
+      url: {{ 'general.validation.url' | t | json }},
+      format: {{ 'general.validation.format' | t | json }},
+      // Plural forms rendered with a sample count each (1, 2, 1000000), then
+      // chosen from the field's own limit by the page language's rules.
+      tooShort: {
+        one: {{ 'general.validation.too_short' | t: count: 1, min: '[min]' | json }},
+        many: {{ 'general.validation.too_short' | t: count: 1000000, min: '[min]' | json }},
+        other: {{ 'general.validation.too_short' | t: count: 2, min: '[min]' | json }}
+      },
+      tooLong: {
+        one: {{ 'general.validation.too_long' | t: count: 1, max: '[max]' | json }},
+        many: {{ 'general.validation.too_long' | t: count: 1000000, max: '[max]' | json }},
+        other: {{ 'general.validation.too_long' | t: count: 2, max: '[max]' | json }}
+      },
+      min: {{ 'general.validation.min' | t: min: '[min]' | json }},
+      max: {{ 'general.validation.max' | t: max: '[max]' | json }},
+      step: {{ 'general.validation.step' | t: step: '[step]' | json }},
+      number: {{ 'general.validation.number' | t | json }}
     };
 
+    const pluralRules = window.Intl && Intl.PluralRules ? new Intl.PluralRules({{ request.locale.iso_code | json }}) : null;
+    function plural(forms, n) {
+      const form = pluralRules ? pluralRules.select(n) : 'other';
+      return forms[form] || forms.other;
+    }
+
     function messageFor(field) {
-      var v = field.validity;
-      var type = (field.getAttribute('type') || '').toLowerCase();
+      const v = field.validity;
+      const type = (field.getAttribute('type') || '').toLowerCase();
       if (v.valueMissing) {
         if (type === 'checkbox') return messages.checkbox;
         if (type === 'radio' || field.tagName === 'SELECT') return messages.choice;
@@ -44,8 +60,8 @@
       if (v.badInput) return messages.number;
       if (v.typeMismatch) return type === 'email' ? messages.email : type === 'url' ? messages.url : messages.format;
       if (v.patternMismatch) return messages.format;
-      if (v.tooShort) return messages.tooShort.replace('[min]', field.minLength);
-      if (v.tooLong) return messages.tooLong.replace('[max]', field.maxLength);
+      if (v.tooShort) return plural(messages.tooShort, field.minLength).replace('[min]', field.minLength);
+      if (v.tooLong) return plural(messages.tooLong, field.maxLength).replace('[max]', field.maxLength);
       if (v.rangeUnderflow) return messages.min.replace('[min]', field.min);
       if (v.rangeOverflow) return messages.max.replace('[max]', field.max);
       if (v.stepMismatch) return messages.step.replace('[step]', field.step);
@@ -54,19 +70,19 @@
 
     // "invalid" does not bubble: it is caught on the way down.
     document.addEventListener('invalid', function (event) {
-      var field = event.target;
+      const field = event.target;
       if (!field || !field.validity || typeof field.setCustomValidity !== 'function') return;
       // A message set by another script is left as it is.
       if (field.validity.customError && !field.hasAttribute('data-fl-validity')) return;
       if (field.hasAttribute('data-fl-validity')) field.setCustomValidity('');
-      var message = messageFor(field);
+      const message = messageFor(field);
       if (!message) return;
       field.setCustomValidity(message);
       field.setAttribute('data-fl-validity', '');
     }, true);
 
     function clearOwnMessage(event) {
-      var field = event.target;
+      const field = event.target;
       if (!field || !field.hasAttribute || !field.hasAttribute('data-fl-validity')) return;
       field.setCustomValidity('');
       field.removeAttribute('data-fl-validity');
@@ -78,10 +94,10 @@
     // no input event: before the browser checks a form being sent, the
     // messages set here are taken off, so only the current values count.
     document.addEventListener('click', function (event) {
-      var button = event.target.closest ? event.target.closest('button, input[type="submit"]') : null;
+      const button = event.target.closest ? event.target.closest('button, input[type="submit"]') : null;
       if (!button || !button.form || (button.type && button.type !== 'submit')) return;
-      var fields = button.form.elements;
-      for (var i = 0; i < fields.length; i++) {
+      const fields = button.form.elements;
+      for (let i = 0; i < fields.length; i++) {
         if (fields[i].hasAttribute && fields[i].hasAttribute('data-fl-validity')) {
           fields[i].setCustomValidity('');
           fields[i].removeAttribute('data-fl-validity');
@@ -90,18 +106,18 @@
     }, true);
 
     function revealToggles() {
-      var toggles = document.querySelectorAll('[data-password-toggle][hidden]');
-      for (var i = 0; i < toggles.length; i++) toggles[i].hidden = false;
+      const toggles = document.querySelectorAll('[data-password-toggle][hidden]');
+      for (let i = 0; i < toggles.length; i++) toggles[i].hidden = false;
     }
     revealToggles();
     document.addEventListener('shopify:section:load', revealToggles);
 
     document.addEventListener('click', function (event) {
-      var button = event.target.closest ? event.target.closest('[data-password-toggle]') : null;
+      const button = event.target.closest ? event.target.closest('[data-password-toggle]') : null;
       if (!button) return;
-      var field = document.getElementById(button.getAttribute('aria-controls'));
+      const field = document.getElementById(button.getAttribute('aria-controls'));
       if (!field) return;
-      var show = field.type === 'password';
+      const show = field.type === 'password';
       field.type = show ? 'text' : 'password';
       button.setAttribute('aria-pressed', show ? 'true' : 'false');
     });

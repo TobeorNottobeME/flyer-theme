@@ -1,25 +1,342 @@
 {% doc %}
   Empty quick view dialog, printed once from layout/theme.liquid (before
   </body>) when Wishlist and quick view > Enable quick view is on. Filled by
-  assets/quick-view.js with the .fl-qv block of sections/quick-view.liquid.
+  the fl-quick-view element (this snippet's javascript tag, at the end of the
+  file) with the .fl-qv block of sections/quick-view.liquid.
 
   @example
   {% render 'quick-view-dialog' %}
 {% enddoc %}
 
-<fl-quick-view
-  data-add-label="{{ 'products.product.add_to_cart' | t }}"
-  data-sold-out-label="{{ 'products.product.sold_out' | t }}"
->
-  <dialog class="fl-popup fl-qv-dialog" data-quick-view data-scroll-lock aria-label="{{ 'products.quick_view.title' | t }}">
+<fl-quick-view data-option-error="{{ 'products.product.variant_load_error' | t }}">
+  <dialog class="fl-popup fl-qv-dialog" data-quick-view data-scroll-lock aria-label="{{ 'products.quick_view.dialog_title' | t }}">
     <button type="button" class="fl-qv-dialog__close" data-quick-view-close>
       <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false">
         <path d="m5 5 10 10M15 5 5 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
       </svg>
-      <span class="visually-hidden">{{ 'accessibility.close' | t }}</span>
+      <span class="visually-hidden">{{ 'accessibility.dialog.close_button' | t }}</span>
     </button>
     <div class="fl-qv-dialog__body" data-quick-view-content>
-      <p class="fl-qv-dialog__loading" data-quick-view-loading hidden>{{ 'accessibility.loading' | t }}</p>
+      <p class="fl-qv-dialog__loading" data-quick-view-loading hidden>{{ 'accessibility.status.loading' | t }}</p>
     </div>
   </dialog>
 </fl-quick-view>
+
+{% javascript %}
+  // Quick view: <fl-quick-view> wraps the <dialog data-quick-view> above. Any
+  // [data-quick-view-open] with a data-handle fetches
+  // /products/<handle>?section_id=quick-view and shows its .fl-qv block. The
+  // cart drawer intercepts the [data-quick-add] form inside; on fl:cart:change
+  // the dialog closes.
+  {
+    class FlQuickView extends HTMLElement {
+      connectedCallback() {
+        // Listeners set here are removed together on disconnect, so a
+        // re-inserted element never stacks a second copy of them.
+        if (this.flListeners) this.flListeners.abort();
+        this.flListeners = new AbortController();
+        this.flSignal = this.flListeners.signal;
+        this.dialog = this.querySelector('[data-quick-view]');
+        this.content = this.querySelector('[data-quick-view-content]');
+        this.loading = this.querySelector('[data-quick-view-loading]');
+        this.root = (window.Shopify && window.Shopify.routes && window.Shopify.routes.root) || '/';
+        this.opener = null;
+        if (!this.dialog || typeof this.dialog.showModal !== 'function') return;
+
+        this._onDocClick = (event) => {
+          const trigger = event.target.closest('[data-quick-view-open]');
+          if (trigger) {
+            event.preventDefault();
+            this.open(trigger);
+            return;
+          }
+          if (event.target.closest('[data-quick-view-close]')) {
+            this.close();
+            return;
+          }
+          // Click on the backdrop: the dialog itself is the target, not a child.
+          if (event.target === this.dialog) this.close();
+        };
+        document.addEventListener('click', this._onDocClick, { signal: this.flSignal });
+
+        this._onCartChange = () => {
+          if (this.dialog.open) this.close();
+        };
+        document.addEventListener('fl:cart:change', this._onCartChange, { signal: this.flSignal });
+
+        // Variant change: the section is asked again with the chosen
+        // option_values (Section Rendering API), as on the product page. The
+        // server says which values can still be bought (product_option_value),
+        // prints the price with snippets/price.liquid and the button's state:
+        // nothing is worked out here from a list of variants, which Shopify
+        // caps at 250.
+        this._onVariantChange = (event) => {
+          const radio = event.target.closest('[data-qv-option]');
+          if (!radio) return;
+          const block = radio.closest('[data-qv]');
+          if (block) this.renderVariant(block, radio);
+        };
+        this.addEventListener('change', this._onVariantChange, { signal: this.flSignal });
+
+        // Thumbnails: the chosen image goes into the main frame.
+        this._onThumb = (event) => {
+          const thumb = event.target.closest('[data-qv-thumb]');
+          if (!thumb) return;
+          const block = thumb.closest('[data-qv]');
+          const main = block && block.querySelector('.fl-qv__main-img');
+          if (!main) return;
+          main.src = thumb.dataset.src;
+          main.srcset = thumb.dataset.srcset;
+          main.alt = thumb.dataset.alt || '';
+          block.querySelectorAll('[data-qv-thumb]').forEach((other) => {
+            other.setAttribute('aria-pressed', other === thumb ? 'true' : 'false');
+          });
+        };
+        this.addEventListener('click', this._onThumb, { signal: this.flSignal });
+
+        // ESC closes natively; restore focus and clear the body on close.
+        this._onClose = () => {
+          if (window.flHistory) window.flHistory.close('quick-view');
+          // A variant still on its way would land in a block that is gone.
+          if (this.variantController) this.variantController.abort();
+          this.content.querySelectorAll('.fl-qv').forEach((el) => el.remove());
+          if (this.opener && document.contains(this.opener)) this.opener.focus();
+          this.opener = null;
+        };
+        this.dialog.addEventListener('close', this._onClose, { signal: this.flSignal });
+      }
+
+      disconnectedCallback() {
+
+        if (this.flListeners) this.flListeners.abort();
+        document.removeEventListener('click', this._onDocClick);
+        document.removeEventListener('fl:cart:change', this._onCartChange);
+        this.removeEventListener('change', this._onVariantChange);
+        this.removeEventListener('click', this._onThumb);
+        if (this.dialog) this.dialog.removeEventListener('close', this._onClose);
+      }
+
+      async open(trigger) {
+        const handle = trigger.getAttribute('data-handle');
+        if (!handle) return;
+        this.opener = trigger;
+        this.content.querySelectorAll('.fl-qv').forEach((el) => el.remove());
+        this.dialog.setAttribute('aria-busy', 'true');
+        if (this.loading) this.loading.hidden = false;
+        if (!this.dialog.open) {
+          this.dialog.showModal();
+          // Back closes the quick view and leaves the visitor on the list.
+          if (window.flHistory) window.flHistory.open('quick-view', () => this.close());
+        }
+
+        try {
+          const url = this.root + 'products/' + encodeURIComponent(handle) + '?section_id=quick-view';
+          const res = await fetch(url);
+          if (!res.ok) throw new Error(res.status);
+          const doc = new DOMParser().parseFromString(await res.text(), 'text/html');
+          const block = doc.querySelector('.fl-qv');
+          if (!block) throw new Error('no-content');
+          this.content.appendChild(block);
+          const title = block.querySelector('[data-qv-title]');
+          // preventScroll: without it the browser scrolls the dialog down to the
+          // heading, dragging the close button out of view before the shopper
+          // touches anything.
+          if (title) title.focus({ preventScroll: true });
+        } catch {
+          // Fall back to the product page rather than an empty box.
+          this.close();
+          window.location.href = this.root + 'products/' + encodeURIComponent(handle);
+          return;
+        } finally {
+          this.dialog.removeAttribute('aria-busy');
+          if (this.loading) this.loading.hidden = true;
+        }
+      }
+
+      close() {
+        if (this.dialog.open) this.dialog.close();
+      }
+
+      /**
+       * Asks sections/quick-view.liquid again for the values ticked in block,
+       * then copies its answer in (see applyVariant). A value of another
+       * product of a combined listing (its data-product-url differs) loads
+       * that product instead, and its block replaces this one.
+       * @param {HTMLElement} block - the .fl-qv block of the open product
+       * @param {HTMLInputElement} radio - the radio that changed
+       */
+      async renderVariant(block, radio) {
+        const fieldsets = Array.from(block.querySelectorAll('[data-option-name]'));
+        const checked = fieldsets.map((fieldset) => fieldset.querySelector('[data-qv-option]:checked'));
+        const submit = block.querySelector('.fl-qv__submit');
+        const status = block.querySelector('[data-qv-status]');
+        if (status) status.textContent = '';
+        const current = new URL(block.dataset.productUrl || this.root + 'products/' + encodeURIComponent(block.dataset.productHandle), window.location.origin);
+        const target = radio.dataset.productUrl ? new URL(radio.dataset.productUrl, window.location.origin) : current;
+        const sibling = target.pathname !== current.pathname;
+        const changedFieldset = fieldsets.indexOf(radio.closest('[data-option-name]'));
+        // shopify:product:select from the quick view's product element, resolved
+        // with the variant the section renders (null for a missing combination).
+        if (this.selectEvent) this.selectEvent.reject(new Error('superseded'));
+        this.selectEvent = window.flEvents
+          ? window.flEvents.productSelect(
+              block,
+              { id: block.dataset.productId, title: block.dataset.productTitle, handle: block.dataset.productHandle },
+              fieldsets.map((fieldset, i) => ({ name: fieldset.dataset.optionName || '', value: checked[i] ? checked[i].value : '' }))
+            )
+          : null;
+        // Nothing is added while the answer is on its way: the id field still
+        // holds the variant of the previous choice.
+        if (submit) submit.disabled = true;
+        if (this.variantController) this.variantController.abort();
+        this.variantController = new AbortController();
+        const url = new URL(target.pathname, window.location.origin);
+        url.searchParams.set('section_id', 'quick-view');
+        url.searchParams.set(
+          'option_values',
+          checked
+            .filter(Boolean)
+            .map((input) => input.dataset.optionValueId)
+            .join(',')
+        );
+        try {
+          const res = await fetch(url.toString(), { signal: this.variantController.signal });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const doc = new DOMParser().parseFromString(await res.text(), 'text/html');
+          const fresh = doc.querySelector('.fl-qv');
+          if (!fresh) throw new Error('no-content');
+          if (sibling) this.swapProduct(block, fresh, changedFieldset);
+          else this.applyVariant(block, fresh, radio.id);
+        } catch (error) {
+          if (error && error.name === 'AbortError') return;
+          if (this.selectEvent) {
+            this.selectEvent.reject(error);
+            this.selectEvent = null;
+          }
+          // The choice could not be checked: the button stays off, the line
+          // under it says so (choosing again retries), and "View full
+          // details" still leads to the product page.
+          if (submit) submit.disabled = true;
+          if (status) status.textContent = this.dataset.optionError || '';
+        }
+      }
+
+      /**
+       * Another product of a combined listing: its whole block takes the place
+       * of this one (title, images, price, choices), and the focus goes to the
+       * choice now ticked in the option that changed.
+       * @param {HTMLElement} block - the .fl-qv block on the page
+       * @param {HTMLElement} fresh - the .fl-qv block of the other product
+       * @param {number} fieldsetIndex - position of the option that changed
+       */
+      swapProduct(block, fresh, fieldsetIndex) {
+        this.resolveSelect(fresh);
+        block.replaceWith(fresh);
+        const fieldset = fresh.querySelectorAll('[data-option-name]')[fieldsetIndex];
+        const again = fieldset ? fieldset.querySelector('[data-qv-option]:checked') : null;
+        if (again) {
+          again.focus();
+          return;
+        }
+        const title = fresh.querySelector('[data-qv-title]');
+        if (title) title.focus({ preventScroll: true });
+      }
+
+      /**
+       * Resolves shopify:product:select with the variant the section rendered,
+       * or null for a combination that does not exist or JSON that cannot be read.
+       * @param {HTMLElement} fresh - the .fl-qv block of the answer
+       */
+      resolveSelect(fresh) {
+        if (!this.selectEvent) return;
+        let variant = null;
+        try {
+          const node = fresh.querySelector('[data-qv-variant-json]');
+          variant = node ? JSON.parse(node.textContent) : null;
+        } catch {
+          variant = null;
+        }
+        this.selectEvent.resolveWith(variant);
+        this.selectEvent = null;
+      }
+
+      /**
+       * Copies the server's answer into the open quick view: price, choices
+       * (focus kept on the radio that changed), variant id, button and the
+       * quantity rule of the new variant.
+       * @param {HTMLElement} block - the .fl-qv block on the page
+       * @param {HTMLElement} fresh - the .fl-qv block of the answer
+       * @param {string} focusId - id of the radio to focus again
+       */
+      applyVariant(block, fresh, focusId) {
+        // The purchase options belong to the variant: a plan the new variant
+        // cannot be sold with would be refused at checkout. The plan the
+        // customer chose stays checked when the new variant offers it too.
+        const chosenPlan = block.querySelector('[data-selling-plans] input[name="selling_plan"]:checked');
+        const chosenValue = chosenPlan ? chosenPlan.value : null;
+        for (const selector of ['[data-qv-price]', '[data-qv-picker]', '[data-selling-plans]']) {
+          const current = block.querySelector(selector);
+          const next = fresh.querySelector(selector);
+          if (current && next) current.innerHTML = next.innerHTML;
+        }
+        if (chosenValue !== null) {
+          for (const input of block.querySelectorAll('[data-selling-plans] input[name="selling_plan"]')) {
+            if (input.value === chosenValue) input.checked = true;
+          }
+        }
+        // The picker came back from the server: the radio that changed is a
+        // new element with the same id.
+        const again = focusId ? document.getElementById(focusId) : null;
+        if (again) again.focus();
+        this.resolveSelect(fresh);
+        this.syncForm(block, fresh);
+        this.syncQuantity(block, fresh);
+      }
+
+      /**
+       * The variant id field and the add button take the server's values.
+       * @param {HTMLElement} block - the .fl-qv block on the page
+       * @param {HTMLElement} fresh - the .fl-qv block of the answer
+       */
+      syncForm(block, fresh) {
+        const idInput = block.querySelector('[data-qv-variant-id]');
+        const freshId = fresh.querySelector('[data-qv-variant-id]');
+        if (idInput && freshId && idInput.value !== freshId.value) {
+          idInput.value = freshId.value;
+          // Shop Pay Installments and other listeners follow the form's id field.
+          idInput.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+        const submit = block.querySelector('.fl-qv__submit');
+        const freshSubmit = fresh.querySelector('.fl-qv__submit');
+        if (submit && freshSubmit) {
+          submit.disabled = freshSubmit.disabled;
+          submit.textContent = freshSubmit.textContent.trim();
+        }
+      }
+
+      /**
+       * The quantity field takes the new variant's rule (min, step, max), and
+       * the paragraph that states the rule follows.
+       * @param {HTMLElement} block - the .fl-qv block on the page
+       * @param {HTMLElement} fresh - the .fl-qv block of the answer
+       */
+      syncQuantity(block, fresh) {
+        const qty = block.querySelector('.fl-qv__qty');
+        const freshQty = fresh.querySelector('.fl-qv__qty');
+        if (!qty || !freshQty) return;
+        for (const name of ['min', 'step', 'max']) {
+          if (freshQty.hasAttribute(name)) qty.setAttribute(name, freshQty.getAttribute(name));
+          else qty.removeAttribute(name);
+        }
+        const min = parseInt(qty.getAttribute('min'), 10) || 1;
+        if ((parseInt(qty.value, 10) || 0) < min) qty.value = min;
+        const rulesId = (qty.getAttribute('aria-describedby') || '').split(' ')[0];
+        const rules = rulesId ? document.getElementById(rulesId) : null;
+        const freshRules = rulesId ? fresh.querySelector('[id="' + rulesId + '"]') : null;
+        if (rules && freshRules) rules.replaceWith(freshRules);
+      }
+    }
+
+    if (!customElements.get('fl-quick-view')) customElements.define('fl-quick-view', FlQuickView);
+  }
+{% endjavascript %}

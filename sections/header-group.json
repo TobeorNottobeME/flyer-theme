@@ -2,10 +2,10 @@
   "type": "header",
   "name": "Header",
   "sections": {
-    "announcement-bar": {
+    "announcement_bar": {
       "type": "announcement-bar",
       "blocks": {
-        "announcement-1": {
+        "announcement_1": {
           "type": "announcement",
           "settings": {
             "text": "New season pieces are now in the shop"
@@ -13,7 +13,7 @@
         }
       },
       "block_order": [
-        "announcement-1"
+        "announcement_1"
       ],
       "settings": {
         "color_scheme": "scheme-3"
@@ -29,7 +29,7 @@
     }
   },
   "order": [
-    "announcement-bar",
+    "announcement_bar",
     "header"
   ]
 }

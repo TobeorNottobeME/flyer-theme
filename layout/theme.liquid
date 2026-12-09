@@ -52,9 +52,6 @@
     {% if settings.wishlist_enabled %}
       <script src="{{ 'wishlist.js' | asset_url }}" defer></script>
     {% endif %}
-    {% if settings.quick_view_enabled %}
-      <script src="{{ 'quick-view.js' | asset_url }}" defer></script>
-    {% endif %}
 
     {% if settings.favicon %}
       <link rel="icon" href="{{ settings.favicon | image_url: width: 96, height: 96 }}">
@@ -70,7 +67,7 @@
   </head>
 
   <body{% if settings.section_numbering %} class="fl-numbered"{% endif %}>
-    <a href="#MainContent" class="skip-link">{{ 'accessibility.skip_to_content' | t }}</a>
+    <a href="#MainContent" class="skip-link">{{ 'accessibility.page.skip_to_content' | t }}</a>
 
     {% sections 'header-group' %}
 
@@ -103,7 +100,7 @@
         // testimonials) brings the block into view. The slideshow and the
         // announcement bar move to their own slide in their own handler.
         document.addEventListener('shopify:block:select', function (event) {
-          var block = event.target;
+          const block = event.target;
           if (!block || !block.getElementsByTagName) return;
           if (block.tagName === 'DETAILS') block.open = true;
           Array.prototype.forEach.call(block.getElementsByTagName('details'), function (details) {

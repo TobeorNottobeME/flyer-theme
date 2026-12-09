@@ -7,7 +7,7 @@
 <div class="fl-account">
   <div class="fl-account__inner">
     <div class="fl-account__head">
-      <h1 class="fl-account__title">{{ 'customer.register.title' | t }}</h1>
+      <h1 class="fl-account__title">{{ 'customer.register.register_title' | t }}</h1>
     </div>
 
     {%- form 'create_customer', class: 'fl-account__form' -%}
@@ -19,7 +19,7 @@
       {%- endcomment -%}
       {%- if form.errors -%}
         <div id="FlRegisterErrors" class="fl-form-status fl-form-status--error" tabindex="-1" data-autofocus>
-          <p class="fl-form-status__title" role="alert">{{ 'contact.form.error' | t }}</p>
+          <p class="fl-form-status__title" role="alert">{{ 'general.forms.error_summary' | t }}</p>
           <ul class="fl-form-status__list">
             {%- for field in form.errors -%}
               {%- liquid
@@ -68,6 +68,7 @@
           value="{{ form.first_name }}"
           data-form-echo
           autocomplete="given-name"
+          spellcheck="false"
           {% if form.errors contains 'first_name' %}
             aria-invalid="true"
             aria-describedby="FlRegisterFirst-error"
@@ -90,6 +91,7 @@
           value="{{ form.last_name }}"
           data-form-echo
           autocomplete="family-name"
+          spellcheck="false"
           {% if form.errors contains 'last_name' %}
             aria-invalid="true"
             aria-describedby="FlRegisterLast-error"
@@ -114,8 +116,11 @@
           id="FlRegisterEmail"
           value="{{ form.email }}"
           data-form-echo
+          data-fl-email-check="{{ 'general.forms.email_format' | t }}"
           autocomplete="email"
           autocapitalize="off"
+          autocorrect="off"
+          spellcheck="false"
           required
           aria-required="true"
           {% if form.errors contains 'email' %}
@@ -173,6 +178,70 @@
     </p>
   </div>
 </div>
+
+{% javascript %}
+  // Inline e-mail check, shared by every form section that holds an e-mail
+  // field (each file carries the same copy; the first one loaded installs it).
+  // The format is checked when the visitor leaves a field marked
+  // data-fl-email-check, the message is written under the field with an icon
+  // and named by aria-describedby, and it is taken off as soon as the address
+  // is valid. An empty field is left to the required check on submit.
+  (() => {
+    if (window.flEmailCheck) return;
+    window.flEmailCheck = true;
+
+    const ICON = '<svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 16 16" style="vertical-align:-2px;margin-inline-end:6px"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 4.5v4.5M8 11.2v.3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
+
+    const clearEmailMessage = (field, message, others) => {
+      message.remove();
+      if (others.length) field.setAttribute('aria-describedby', others.join(' '));
+      else field.removeAttribute('aria-describedby');
+      if (field.hasAttribute('data-fl-live-invalid')) {
+        field.removeAttribute('aria-invalid');
+        field.removeAttribute('data-fl-live-invalid');
+      }
+    };
+
+    const showEmailState = (field) => {
+      const id = `${field.id}-live`;
+      const invalid = field.value.trim() !== '' && field.validity.typeMismatch;
+      const others = (field.getAttribute('aria-describedby') || '').split(' ').filter((x) => x && x !== id);
+      let message = document.getElementById(id);
+      if (!invalid) {
+        if (message) clearEmailMessage(field, message, others);
+        return;
+      }
+      if (!message) {
+        message = document.createElement('p');
+        message.id = id;
+        message.className = 'fl-field__error';
+        message.setAttribute('aria-live', 'polite');
+        message.innerHTML = ICON;
+        const text = document.createElement('span');
+        message.append(text);
+        // Under the field, or under the row it shares with its button.
+        (field.closest('[data-fl-email-row]') || field).after(message);
+        requestAnimationFrame(() => {
+          text.textContent = field.dataset.flEmailCheck || '';
+        });
+      }
+      field.setAttribute('aria-describedby', [...others, id].join(' '));
+      if (field.getAttribute('aria-invalid') !== 'true') {
+        field.setAttribute('aria-invalid', 'true');
+        field.setAttribute('data-fl-live-invalid', '');
+      }
+    };
+
+    document.addEventListener('focusout', (event) => {
+      const field = event.target.closest ? event.target.closest('[data-fl-email-check]') : null;
+      if (field) showEmailState(field);
+    });
+    document.addEventListener('input', (event) => {
+      const field = event.target.closest ? event.target.closest('[data-fl-email-check]') : null;
+      if (field && document.getElementById(`${field.id}-live`)) showEmailState(field);
+    });
+  })();
+{% endjavascript %}
 
 {% schema %}
 {

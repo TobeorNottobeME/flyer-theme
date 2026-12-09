@@ -2,8 +2,11 @@
   Main product section (product template).
   Two columns >= 990px: gallery 55% / sticky info 45%, stacked on mobile.
   Info column is block-based (reorderable in the editor).
-  <fl-product> handles gallery swap, variant selection, price/availability
-  updates and add-to-cart button states. Works without JS (native form post).
+  <fl-product> handles gallery swap and swipe, variant selection (combined
+  listings included), price/availability updates, purchase options and
+  add-to-cart button states. Works without JS (native form post).
+  Optional breadcrumb with a back to results link above the grid; optional
+  blocks for delivery and returns, a gift option and a Proposition 65 warning.
 {% endcomment %}
 
 {%- liquid
@@ -45,20 +48,58 @@
   data-text-added="{{ 'products.product.added_to_cart' | t }}"
   data-text-soldout="{{ 'products.product.sold_out' | t }}"
   data-text-unavailable="{{ 'products.product.unavailable' | t }}"
-  data-text-pickup-error="{{ 'products.product.pickup.error' | t }}"
-  data-text-refresh="{{ 'general.refresh' | t }}"
+  data-text-option-error="{{ 'products.product.variant_load_error' | t }}"
+  data-text-option-link="{{ 'products.product.open_option_page' | t }}"
+  data-text-add-subscription="{{ 'products.subscription.subscribe_button' | t }}"
   data-section-id="{{ section.id }}"
   data-product-id="{{ product.id }}"
   data-product-handle="{{ product.handle }}"
   data-product-title="{{ product.title | escape }}"
+  data-product-url="{{ product.url }}"
 >
+  {%- if section.settings.show_breadcrumbs -%}
+    {%- liquid
+      # The collection of the URL (/collections/x/products/y) when the shopper
+      # came through one, else the product's first collection.
+      assign crumb_collection = collection
+      if crumb_collection == blank
+        assign crumb_collection = product.collections.first
+      endif
+    -%}
+    <div class="fl-product__trail">
+      {%- comment -%}
+        Back to results: revealed by <fl-product> when the previous page of
+        this store was a collection or a search, and pointed at that exact
+        address, so filters, sorting and the query are kept.
+      {%- endcomment -%}
+      <a class="fl-product__back" href="{{ crumb_collection.url | default: routes.all_products_collection_url }}" data-back-to-results hidden>
+        <span aria-hidden="true">&larr;</span>
+        {{ 'products.breadcrumbs.return_to_results' | t }}
+      </a>
+      <nav class="fl-breadcrumbs" aria-label="{{ 'products.breadcrumbs.breadcrumb_nav_label' | t }}">
+        <ol class="fl-breadcrumbs__list" role="list">
+          <li class="fl-breadcrumbs__item">
+            <a class="fl-breadcrumbs__link" href="{{ routes.root_url }}">{{ 'products.breadcrumbs.home' | t }}</a>
+          </li>
+          {%- if crumb_collection != blank -%}
+            <li class="fl-breadcrumbs__item">
+              <a class="fl-breadcrumbs__link" href="{{ crumb_collection.url }}">{{ crumb_collection.title | escape }}</a>
+            </li>
+          {%- endif -%}
+          <li class="fl-breadcrumbs__item">
+            <span class="fl-breadcrumbs__current" aria-current="page">{{ product.title | escape }}</span>
+          </li>
+        </ol>
+      </nav>
+    </div>
+  {%- endif -%}
   {%- comment -%}
-    shopify:product:view, once per load (context page); the selected variant
-    as JSON, read again from each Section Rendering answer for
-    shopify:product:select.
+    shopify:product:view, once per load (context page), from the view element
+    that wraps the product (gallery and form); the selected variant as JSON,
+    read again from each Section Rendering answer for shopify:product:select.
   {%- endcomment -%}
-  <fl-view-event view-event-payload='{{ product | standard_event_data: 'view', context: 'page' | escape }}'></fl-view-event>
   <script type="application/json" data-variant-json>{{ product.selected_variant | json }}</script>
+  <fl-view-event class="fl-product__view" view-event-payload='{{ product | standard_event_data: 'view', context: 'page' | escape }}'>
   <div class="fl-product__grid">
     {%- comment -%} Gallery {%- endcomment -%}
     <div class="fl-product__gallery" role="group" aria-label="{{ 'products.product.media_label' | t }}">
@@ -101,7 +142,12 @@
                     | image_tag: widths: '1200, 2000, 3000', sizes: '100vw', alt: zoom_alt, loading: 'lazy', class: 'fl-zoom__img'
                   }}
                 </template>
-                <button type="button" class="fl-gallery__zoom" data-zoom-open>
+                <button
+                  type="button"
+                  class="fl-gallery__zoom"
+                  data-zoom-open
+                  data-zoom-position="{{ 'products.product.media_position' | t: index: forloop.index, total: forloop.length }}"
+                >
                   <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false">
                     <circle cx="8.5" cy="8.5" r="5.75" stroke="currentColor" stroke-width="1.5"/>
                     <path d="m13 13 4.5 4.5M8.5 6v5M6 8.5h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
@@ -132,11 +178,11 @@
             {%- liquid
               case media.media_type
                 when 'video', 'external_video'
-                  assign media_item_key = 'products.product.media_item_video'
+                  assign media_item_key = 'products.product.media_position_video'
                 when 'model'
-                  assign media_item_key = 'products.product.media_item_model'
+                  assign media_item_key = 'products.product.media_position_model'
                 else
-                  assign media_item_key = 'products.product.media_item'
+                  assign media_item_key = 'products.product.media_position'
               endcase
             -%}
             <button
@@ -144,7 +190,7 @@
               class="fl-gallery__thumb"
               data-thumb
               data-media-id="{{ media.id }}"
-              aria-label="{{ media_item_key | t: index: forloop.index, count: product.media.size }}"
+              aria-label="{{ media_item_key | t: index: forloop.index, total: product.media.size }}"
               {% if forloop.first %}
                 aria-current="true"
               {% endif %}
@@ -202,21 +248,58 @@
                 shipping_policy_url: shipping_policy_url,
                 class: 'fl-product__tax'
               %}
+              {%- comment -%}
+                Volume pricing (quantity price breaks of a B2B catalog) of the
+                selected variant: refreshed with the price on every change.
+                Empty when the catalog sets none.
+              {%- endcomment -%}
+              <div class="fl-product__breaks" data-price-breaks>
+                {%- if product.quantity_price_breaks_configured? and current_variant.quantity_price_breaks.size > 0 -%}
+                  <p class="fl-product__breaks-title">{{ 'products.price_breaks.volume_pricing_heading' | t }}</p>
+                  <ul class="fl-product__breaks-list" role="list">
+                    {%- liquid
+                      assign break_min = current_variant.quantity_rule.min
+                      if settings.currency_code_enabled
+                        assign break_amount = current_variant.price | money_with_currency
+                      else
+                        assign break_amount = current_variant.price | money
+                      endif
+                    -%}
+                    <li>{{ 'products.price_breaks.row_html' | t: quantity: break_min, price: break_amount }}</li>
+                    {%- for price_break in current_variant.quantity_price_breaks -%}
+                      {%- liquid
+                        if settings.currency_code_enabled
+                          assign break_amount = price_break.price | money_with_currency
+                        else
+                          assign break_amount = price_break.price | money
+                        endif
+                      -%}
+                      <li>{{ 'products.price_breaks.row_html' | t: quantity: price_break.minimum_quantity, price: break_amount }}</li>
+                    {%- endfor -%}
+                  </ul>
+                {%- endif -%}
+              </div>
             </div>
 
           {%- when 'variant_picker' -%}
             {%- unless product.has_only_default_variant -%}
+              {%- assign show_swatches = block.settings.show_swatches -%}
               <div class="fl-product__block" data-variant-picker {{ block.shopify_attributes }}>
                 {%- for option in product.options_with_values -%}
                   {%- assign option_loop_index = forloop.index -%}
                   <fieldset class="fl-product__option" data-option-fieldset data-option-name="{{ option.name | escape }}">
                     <legend class="fl-product__legend">
-                      {{ 'general.label_colon' | t: label: option.name }}
+                      {{ 'general.format.label_colon' | t: label: option.name }}
                       <span class="fl-product__legend-value" data-option-value>{{ option.selected_value | escape }}</span>
                     </legend>
                     <div class="fl-product__values">
                       {%- for value in option.values -%}
                         {%- assign input_id = 'Option-' | append: section.id | append: '-' | append: option_loop_index | append: '-' | append: forloop.index -%}
+                        {%- comment -%}
+                          Combined listings: a value that belongs to another
+                          product of the group carries that product's address;
+                          <fl-product> then loads that product in place.
+                        {%- endcomment -%}
                         <input
                           type="radio"
                           id="{{ input_id }}"
@@ -224,6 +307,7 @@
                           name="Option-{{ section.id }}-{{ option_loop_index }}"
                           value="{{ value | escape }}"
                           data-option-value-id="{{ value.id }}"
+                          data-product-url="{{ value.product_url }}"
                           {% if value.selected %}
                             checked
                           {% endif %}
@@ -237,10 +321,12 @@
                           class="fl-product__value{% unless value.exists %} is-unavailable{% else %}{% unless value.available %} is-soldout{% endunless %}{% endunless %}"
                           for="{{ input_id }}"
                         >
-                          {%- if value.swatch.image -%}
-                            <span class="fl-product__swatch" aria-hidden="true">{{ value.swatch.image | image_url: width: 64 | image_tag: alt: '', loading: 'lazy', width: 22, height: 22, widths: '32, 64', sizes: '22px', class: 'fl-product__swatch-img' }}</span>
-                          {%- elsif value.swatch.color -%}
-                            <span class="fl-product__swatch" style="background-color: {{ value.swatch.color }}" aria-hidden="true"></span>
+                          {%- if show_swatches -%}
+                            {%- if value.swatch.image -%}
+                              <span class="fl-product__swatch" aria-hidden="true">{{ value.swatch.image | image_url: width: 64 | image_tag: alt: '', loading: 'lazy', width: 22, height: 22, widths: '32, 64', sizes: '22px', class: 'fl-product__swatch-img' }}</span>
+                            {%- elsif value.swatch.color -%}
+                              <span class="fl-product__swatch" style="background-color: {{ value.swatch.color }}" aria-hidden="true"></span>
+                            {%- endif -%}
                           {%- endif -%}
                           {{ value | escape }}
                           {%- unless value.exists -%}
@@ -255,45 +341,65 @@
                     </div>
                   </fieldset>
                 {%- endfor -%}
+                {%- comment -%}
+                  Filled by <fl-product> when a choice cannot be shown: the
+                  previous choice comes back and this line says why. Present
+                  and empty from the start so the alert is announced.
+                {%- endcomment -%}
+                <p class="fl-product__option-error" data-option-error role="alert"></p>
 
                 {%- comment -%}
                   Without JS the radios are decorative: they carry no name="id"
-                  and the hidden id field is only rewritten by <fl-product>, so
-                  submitting bought the first variant whatever was ticked.
-                  This select is the real control when scripting is off.
+                  and the hidden id field is only rewritten by <fl-product>.
+                  With scripting off, each option lists its values as links:
+                  a link opens the variant that combines this value with the
+                  other values already chosen (option_value.variant), or the
+                  product it belongs to in a combined listing, and the page
+                  comes back with that variant in the hidden id field. No loop
+                  over product.variants: the list stops at 250 variants and a
+                  product can have 2,048.
                 {%- endcomment -%}
                 <noscript>
                   <div class="fl-product__nojs">
-                    <label class="fl-label" for="NoJsVariant-{{ section.id }}">
-                      {{ 'products.product.choose_variant' | t }}
-                    </label>
-                    <select
-                      id="NoJsVariant-{{ section.id }}"
-                      class="fl-select"
-                      name="id"
-                      form="{{ product_form_id }}"
-                    >
-                      {%- for variant in product.variants -%}
-                        <option
-                          value="{{ variant.id }}"
-                          {% if variant == current_variant %}
-                            selected
-                          {% endif %}
-                          {% unless variant.available %}
-                            disabled
-                          {% endunless %}
-                        >
-                          {{ variant.title }}
-                          {%- unless variant.available %} — {{ 'products.card.sold_out' | t }}{% endunless -%}
-                          —
-                              {%- if settings.currency_code_enabled -%}
-                                {{ variant.price | money_with_currency }}
-                              {%- else -%}
-                                {{ variant.price | money }}
-                              {%- endif -%}
-                        </option>
-                      {%- endfor -%}
-                    </select>
+                    <p class="fl-label">{{ 'products.product.choose_variant' | t }}</p>
+                    {%- for option in product.options_with_values -%}
+                      <p class="fl-product__nojs-option" role="group" aria-label="{{ option.name | escape }}">
+                        {{ 'general.format.label_colon' | t: label: option.name }}
+                        {%- for value in option.values %}
+                          {% liquid
+                            assign value_url = value.variant.url
+                            if value.product_url != blank and value.product_url != product.url
+                              assign value_url = value.product_url
+                            endif
+                          -%}
+                          {%- comment -%}
+                            The native swatch of the value (image or colour),
+                            decorative: the name always follows as text, which
+                            is also all a value without a swatch shows.
+                          {%- endcomment -%}
+                          {%- capture nojs_swatch -%}
+                            {%- if value.swatch.image -%}
+                              <span class="fl-product__nojs-swatch" aria-hidden="true">
+                                {{- value.swatch.image | image_url: width: 32 | image_tag: alt: '', loading: 'lazy', width: 16, height: 16, widths: '16, 32', sizes: '16px', class: 'fl-product__nojs-swatch-img' -}}
+                              </span>
+                            {%- elsif value.swatch.color -%}
+                              <span class="fl-product__nojs-swatch" style="background-color: {{ value.swatch.color }}" aria-hidden="true"></span>
+                            {%- endif -%}
+                          {%- endcapture -%}
+                          {%- if value.selected -%}
+                            <strong aria-current="true">{{ nojs_swatch }}{{ value | escape }}</strong>
+                          {%- elsif value_url != blank -%}
+                            <a href="{{ value_url }}">
+                              {{- nojs_swatch -}}
+                              {{- value | escape -}}
+                              {%- unless value.available %} ({{ 'products.card.sold_out' | t }}){% endunless -%}
+                            </a>
+                          {%- else -%}
+                            <span>{{ nojs_swatch }}{{ value | escape }} ({{ 'products.product.unavailable' | t }})</span>
+                          {%- endif -%}
+                        {%- endfor -%}
+                      </p>
+                    {%- endfor -%}
                   </div>
                 </noscript>
               </div>
@@ -372,31 +478,74 @@
                   {% if has_noscript_variant_select %}disabled{% endif %}
                 >
 
-                {% render 'selling-plan-picker', product: product, variant: current_variant, section: section %}
+                {%- comment -%}
+                  Purchase options of the selected variant: the plans allocated
+                  to it differ from one variant to the next, so the list is
+                  rendered again with the price on every change.
+                {%- endcomment -%}
+                <div data-selling-plans>
+                  {% render 'selling-plan-picker', product: product, variant: current_variant, section: section %}
+                </div>
 
                 {%- if product.gift_card? -%}
                   {% render 'gift-card-recipient', id_prefix: product_form_id %}
                 {%- endif -%}
 
+                {%- liquid
+                  # A plan is required but none is allocated to this variant:
+                  # the picker says why and the button stays off.
+                  assign plan_blocked = false
+                  if product.requires_selling_plan and current_variant.selling_plan_allocations.size == 0
+                    assign plan_blocked = true
+                  endif
+                  # Out of stock but still sold (inventory policy "continue"):
+                  # the button stays on and a note says when it ships.
+                  assign backorder = false
+                  if current_variant.available and current_variant.inventory_management == 'shopify' and current_variant.inventory_quantity <= 0
+                    if current_variant.inventory_policy == 'continue'
+                      assign backorder = true
+                    endif
+                  endif
+                -%}
                 <button
                   type="submit"
                   name="add"
                   class="fl-btn fl-product__add"
                   data-add-button
-                  {% unless current_variant.available %}
+                  {% unless current_variant.available and plan_blocked == false %}
                     disabled
                   {% endunless %}
                 >
                   <span data-add-label>
-                    {%- if current_variant == blank -%}
+                    {%- if current_variant == blank or plan_blocked -%}
                       {{ 'products.product.unavailable' | t }}
                     {%- elsif current_variant.available -%}
-                      {{ 'products.product.add_to_cart' | t }}
+                      {%- if product.requires_selling_plan -%}
+                        {{ 'products.subscription.subscribe_button' | t }}
+                      {%- else -%}
+                        {{ 'products.product.add_to_cart' | t }}
+                      {%- endif -%}
                     {%- else -%}
                       {{ 'products.product.sold_out' | t }}
                     {%- endif -%}
                   </span>
                 </button>
+                <div class="fl-product__backorder" data-backorder aria-live="polite">
+                  {%- if backorder -%}
+                    <p class="fl-product__backorder-note">
+                      {%- if current_variant.next_incoming_date -%}
+                        {%- capture incoming_date -%}
+                          <time datetime="{{ current_variant.next_incoming_date | date: '%Y-%m-%d' }}">
+                            {%- render 'date-long', date: current_variant.next_incoming_date -%}
+                          </time>
+                        {%- endcapture -%}
+                        {{ 'products.backorder.ships_on_date_html' | t: date: incoming_date }}
+                      {%- else -%}
+                        {{ 'products.backorder.ships_later' | t }}
+                      {%- endif -%}
+                    </p>
+                  {%- endif -%}
+                </div>
                 <span class="visually-hidden" role="status" data-add-status></span>
                 {%- if block.settings.show_dynamic_checkout -%}
                   {%- unless product.gift_card? -%}{{ form | payment_button }}{%- endunless -%}
@@ -451,6 +600,118 @@
               <p class="fl-product__text" {{ block.shopify_attributes }}>{{ block.settings.text | escape }}</p>
             {%- endif -%}
 
+          {%- when 'shipping_returns' -%}
+            {%- comment -%}
+              Delivery and returns, near the buy button: the merchant's estimate
+              (plain text, or a product metafield connected in the editor) and
+              links to the store's shipping and refund policies. A policy the
+              store has not written is not linked; an empty block renders
+              nothing on the storefront.
+            {%- endcomment -%}
+            {%- liquid
+              assign delivery_estimate = block.settings.delivery_estimate
+              assign show_shipping_link = false
+              if block.settings.show_shipping_policy and shop.shipping_policy.body != blank
+                assign show_shipping_link = true
+              endif
+              assign show_refund_link = false
+              if block.settings.show_refund_policy and shop.refund_policy.body != blank
+                assign show_refund_link = true
+              endif
+            -%}
+            {%- if delivery_estimate != blank or show_shipping_link or show_refund_link -%}
+              <div class="fl-product__block fl-product__delivery" {{ block.shopify_attributes }}>
+                {%- if delivery_estimate != blank -%}
+                  <p class="fl-product__delivery-estimate">{{ delivery_estimate | escape }}</p>
+                {%- endif -%}
+                {%- if show_shipping_link or show_refund_link -%}
+                  <ul class="fl-product__policies" role="list">
+                    {%- if show_shipping_link -%}
+                      <li>
+                        <a class="fl-product__policy-link" href="{{ shop.shipping_policy.url }}">{{ 'products.delivery.shipping_policy' | t }}</a>
+                      </li>
+                    {%- endif -%}
+                    {%- if show_refund_link -%}
+                      <li>
+                        <a class="fl-product__policy-link" href="{{ shop.refund_policy.url }}">{{ 'products.delivery.refund_policy' | t }}</a>
+                      </li>
+                    {%- endif -%}
+                  </ul>
+                {%- endif -%}
+              </div>
+            {%- elsif request.design_mode -%}
+              <p class="fl-editor-empty" {{ block.shopify_attributes }}>{{ 'general.editor.empty_block' | t }}</p>
+            {%- endif -%}
+
+          {%- when 'gift_option' -%}
+            {%- comment -%}
+              Gift option of this item: a gift wrap request and, if the merchant
+              keeps it, a gift message, sent with the item as line item
+              properties (shown in the cart and on the order). The fields join
+              the product form through their form attribute.
+            {%- endcomment -%}
+            {%- liquid
+              assign gift_id = 'Gift-' | append: section.id
+              assign gift_wrap_name = 'products.gift_option.wrap_property' | t
+              assign gift_message_name = 'products.gift_option.message_property' | t
+            -%}
+            <fieldset class="fl-product__block fl-product__gift" {{ block.shopify_attributes }}>
+              <legend class="fl-label">{{ 'products.gift_option.legend' | t }}</legend>
+              <div class="fl-product__gift-switch">
+                <input
+                  type="checkbox"
+                  id="{{ gift_id }}-wrap"
+                  name="properties[{{ gift_wrap_name }}]"
+                  value="{{ 'products.gift_option.wrap_value' | t }}"
+                  form="{{ product_form_id }}"
+                >
+                <label for="{{ gift_id }}-wrap">{{ 'products.gift_option.wrap_label' | t }}</label>
+              </div>
+              {%- if block.settings.show_message -%}
+                <div class="fl-field">
+                  <label class="fl-label" for="{{ gift_id }}-message">{{ 'products.gift_option.message_label' | t }}</label>
+                  <textarea
+                    id="{{ gift_id }}-message"
+                    class="fl-textarea"
+                    name="properties[{{ gift_message_name }}]"
+                    rows="3"
+                    maxlength="200"
+                    aria-describedby="{{ gift_id }}-help"
+                    form="{{ product_form_id }}"
+                  ></textarea>
+                  <span class="fl-product__gift-help" id="{{ gift_id }}-help">{{ 'products.gift_option.message_help' | t }}</span>
+                </div>
+              {%- endif -%}
+            </fieldset>
+
+          {%- when 'prop65_warning' -%}
+            {%- comment -%}
+              California Proposition 65 warning, before the purchase and never
+              in a folded row: yellow triangle, "WARNING:" in bold capitals,
+              the merchant's text (or a product metafield connected to it) and,
+              if kept, the link to the official site. Nothing is rendered while
+              the text is empty.
+            {%- endcomment -%}
+            {%- assign warning_text = block.settings.warning_text -%}
+            {%- if warning_text != blank -%}
+              <div class="fl-product__block fl-product__warning" role="note" {{ block.shopify_attributes }}>
+                <svg class="fl-product__warning-icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M12 2 23 21H1Z" fill="#FFD200" stroke="#000000" stroke-width="1.5" stroke-linejoin="round"/>
+                  <path d="M12 9v6" stroke="#000000" stroke-width="2" stroke-linecap="round"/>
+                  <circle cx="12" cy="18" r="1.25" fill="#000000"/>
+                </svg>
+                <p class="fl-product__warning-text">
+                  <strong class="fl-product__warning-label">{{ 'products.warning.warning_prefix' | t }}</strong>
+                  {{ warning_text }}
+                  {%- if block.settings.show_link %}
+                    {{ 'products.warning.more_info_html' | t: url: 'https://www.p65warnings.ca.gov/', site: 'www.P65Warnings.ca.gov' }}
+                  {%- endif -%}
+                </p>
+              </div>
+            {%- elsif request.design_mode -%}
+              <p class="fl-editor-empty" {{ block.shopify_attributes }}>{{ 'general.editor.empty_block' | t }}</p>
+            {%- endif -%}
+
           {%- when 'custom_liquid' -%}
             {%- if block.settings.custom_liquid != blank -%}
               <div class="fl-product__block fl-product__liquid" {{ block.shopify_attributes }}>
@@ -463,7 +724,7 @@
       {%- endfor -%}
     </div>
   </div>
-
+  </fl-view-event>
 </fl-product>
 {% render 'model-xr', product: product %}
 {% render 'media-zoom' %}
@@ -471,6 +732,73 @@
 {% stylesheet %}
   .fl-product {
     display: block;
+  }
+
+  /* The view element (shopify:product:view) wraps the gallery and the form. */
+  .fl-product__view {
+    display: block;
+  }
+
+  /* --- Breadcrumb and back to results --- */
+  .fl-product__trail {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 24px;
+    margin-block-end: 24px;
+    font-size: var(--font-size-xs);
+  }
+
+  .fl-product__back {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    min-height: 24px;
+    color: var(--color-ink);
+    text-underline-offset: 0.2em;
+  }
+
+  /* The gap keeps 8 px between two links; the separator sits after it, at the
+     start of the next item, with its own 8 px before the next link. */
+  .fl-breadcrumbs__list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .fl-breadcrumbs__item {
+    display: inline-flex;
+    align-items: center;
+    min-width: 0;
+  }
+
+  .fl-breadcrumbs__item + .fl-breadcrumbs__item::before {
+    content: '/' / '';
+    margin-inline: 0 8px;
+    color: var(--color-muted);
+  }
+
+  .fl-breadcrumbs__link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
+    color: var(--color-muted);
+    text-underline-offset: 0.2em;
+  }
+
+  .fl-breadcrumbs__current {
+    overflow-wrap: anywhere;
+    color: var(--color-ink);
+  }
+
+  /* An app block keeps a line of room from the first paint, so content an app
+     injects later does not push the form down. */
+  .fl-product__info .shopify-app-block {
+    min-height: 24px;
   }
 
   .fl-product__grid {
@@ -489,6 +817,12 @@
 
   /* Border, radius and shadow come from the theme settings (Media), through
      .fl-media in critical.css. */
+
+  /* Horizontal moves go to the swipe of <fl-product>; vertical ones still
+     scroll the page, and two fingers still zoom it. */
+  .fl-gallery__viewer {
+    touch-action: pan-y pinch-zoom;
+  }
 
   /* Holds the zoom button in its corner. */
   .fl-gallery__media {
@@ -558,8 +892,8 @@
   }
 
   .fl-product__vendor {
-    margin-bottom: 6px;
-    font-size: 0.8125em;
+    margin-bottom: 8px;
+    font-size: var(--font-size-xs);
     color: var(--color-muted);
   }
 
@@ -568,12 +902,12 @@
   }
 
   .fl-product__price {
-    font-size: 1.125em;
+    font-size: var(--font-size-xl);
   }
 
   .fl-product__tax {
     margin-top: 4px;
-    font-size: 0.8125em;
+    font-size: var(--font-size-xs);
     color: var(--color-muted);
   }
 
@@ -589,9 +923,22 @@
     margin-bottom: 0;
   }
 
+  /* Why a choice could not be shown; empty (no height) until then. */
+  .fl-product__option-error {
+    margin: 0;
+    font-size: var(--font-size-sm);
+    color: var(--color-ink);
+  }
+
+  .fl-product__option-error a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
   .fl-product__legend {
-    padding: 0 0 10px;
-    font-size: 0.875em;
+    padding: 0 0 12px;
+    font-size: var(--font-size-sm);
     color: var(--color-muted);
   }
 
@@ -603,6 +950,34 @@
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
+  }
+
+  .fl-product__nojs-option {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    margin-block: 0 8px;
+  }
+
+  /* Kept as is in forced colours, like the swatches of the picker: the
+     colour is what tells two values apart. */
+  .fl-product__nojs-swatch {
+    display: inline-block;
+    overflow: hidden;
+    width: 16px;
+    height: 16px;
+    margin-inline-end: 4px;
+    border: 1px solid var(--color-control-border);
+    border-radius: 50%;
+    vertical-align: -3px;
+    forced-color-adjust: none;
+  }
+
+  .fl-product__nojs-swatch-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
   }
 
   /* Theme settings > Variant pills drive border / radius / shadow. */
@@ -647,8 +1022,7 @@
 
   /* Chosen but sold out: no fill, so a 2px ink ring (not a shade of grey)
      tells it apart from the other sold-out values (WCAG 1.4.1). */
-  .fl-product__radio:checked + .fl-product__value.is-soldout,
-  .fl-product__radio:checked + .fl-product__value.is-unavailable {
+  .fl-product__radio:checked + .fl-product__value:where(.is-soldout, .is-unavailable) {
     border-color: var(--color-ink);
     box-shadow: inset 0 0 0 1px var(--color-ink);
     background: transparent;
@@ -679,7 +1053,7 @@
     border: 0;
     background: var(--color-bg);
     color: var(--color-ink);
-    font-size: 1.125em;
+    font-size: var(--font-size-xl);
     cursor: pointer;
     transition: background 0.15s ease;
   }
@@ -691,20 +1065,132 @@
   }
 
   .fl-product__gift {
-    margin-bottom: 18px;
+    min-width: 0;
+    margin: 0 0 20px;
+    padding: 0;
+    border: 0;
   }
 
   .fl-product__gift-switch {
     display: flex;
     align-items: center;
     gap: 8px;
-    margin-bottom: 14px;
+    min-height: 44px;
+    margin-bottom: 16px;
+  }
+
+  .fl-product__gift-switch input {
+    flex: none;
+    width: 24px;
+    height: 24px;
+    margin: 0;
+  }
+
+  /* --- Volume pricing --- */
+  .fl-product__breaks:empty {
+    display: none;
+  }
+
+  .fl-product__breaks {
+    margin-block-start: 12px;
+    font-size: var(--font-size-xs);
+  }
+
+  .fl-product__breaks-title {
+    margin: 0 0 4px;
+    font-weight: 600;
+  }
+
+  .fl-product__breaks-list {
+    display: grid;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* --- Back order note, delivery and returns --- */
+  .fl-product__backorder:empty {
+    display: none;
+  }
+
+  .fl-product__backorder-note {
+    margin: 12px 0 0;
+    font-size: var(--font-size-xs);
+  }
+
+  .fl-product__delivery {
+    display: grid;
+    gap: 8px;
+    font-size: var(--font-size-xs);
+  }
+
+  .fl-product__delivery-estimate {
+    margin: 0;
+  }
+
+  .fl-product__policies {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 24px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .fl-product__policy-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
+    color: inherit;
+    text-underline-offset: 0.2em;
+  }
+
+  /* Touch screens: 48 px links, 8 px apart when they wrap, as the theme's
+     other action links (assets/critical.css). */
+  @media (any-pointer: coarse) {
+    .fl-product__policies {
+      row-gap: 8px;
+    }
+
+    .fl-product__policy-link {
+      min-height: 48px;
+    }
+  }
+
+  /* --- Proposition 65 warning --- */
+  .fl-product__warning {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: var(--font-size-xs);
+  }
+
+  /* High contrast mode may recolour the triangle: the regulation also allows
+     it in black and white, and the WARNING label carries the meaning. */
+  .fl-product__warning-icon {
+    flex: none;
+  }
+
+  .fl-product__warning-text {
+    margin: 0;
+  }
+
+  .fl-product__warning-label {
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+
+  .fl-product__warning-text a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
   }
 
   .fl-product__gift-help {
     display: block;
     margin-top: 4px;
-    font-size: 0.8125em;
+    font-size: var(--font-size-xs);
     color: var(--color-muted);
   }
 
@@ -717,7 +1203,7 @@
   }
 
   .fl-qty__input {
-    width: 56px;
+    width: 3.5rem;
     min-height: 44px;
     padding: 0;
     border: 0;
@@ -772,7 +1258,7 @@
     color: var(--color-muted);
   }
 
-  .fl-product__details[open] > .fl-product__summary .fl-product__summary-icon::after {
+  .fl-product__details:where([open]) > :where(.fl-product__summary) .fl-product__summary-icon::after {
     content: '−';
   }
 
@@ -782,7 +1268,7 @@
 
   /* --- Text block --- */
   .fl-product__text {
-    font-size: 0.9375em;
+    font-size: var(--font-size-md);
     color: var(--color-muted);
   }
 
@@ -824,7 +1310,7 @@
 
   .fl-rte th,
   .fl-rte td {
-    padding: 8px 10px;
+    padding: 8px 12px;
     border: 1px solid var(--color-line);
     text-align: left;
   }
@@ -870,8 +1356,8 @@
   }
 
   .fl-qty-incart {
-    margin: 6px 0 0;
-    font-size: 0.8125em;
+    margin: 8px 0 0;
+    font-size: var(--font-size-xs);
     color: var(--color-muted);
   }
 {% endstylesheet %}
@@ -904,11 +1390,19 @@
           if (this.picker) {
             this.picker.addEventListener('change', (event) => this.onOptionChange(event), { signal: this.flSignal });
           }
-          this.addEventListener('click', (event) => {
-            if (event.target.closest('[data-pickup-retry]')) this.renderVariant(this.lastFocusId);
-          }, { signal: this.flSignal });
+          this.rememberChoice();
+
+          // The button says "Subscribe" while a plan is picked.
+          if (this.form) {
+            this.form.addEventListener('change', (event) => {
+              if (event.target.name !== 'selling_plan' || this._adding) return;
+              this.restoreButton();
+            }, { signal: this.flSignal });
+          }
 
           this.initGallery();
+          this.initSwipe();
+          this.initBackLink();
           this.initQuantity();
           this.initFormStates();
         }
@@ -953,6 +1447,66 @@
               button.removeAttribute('aria-current');
             }
           });
+        }
+
+        /* Swipe on the main media (phones and tablets): left for the next
+           one, right for the previous one. Vertical moves still scroll the
+           page (touch-action: pan-y in the stylesheet); a 3D model and a
+           video keep their own drag. */
+        initSwipe() {
+          const viewer = this.querySelector('.fl-gallery__viewer');
+          if (!viewer || this.querySelectorAll('[data-media-item][data-media-id]').length < 2) return;
+          let startX = null;
+          let startY = 0;
+          viewer.addEventListener('pointerdown', (event) => {
+            startX = null;
+            if (event.pointerType === 'mouse' || event.target.closest('model-viewer, video')) return;
+            startX = event.clientX;
+            startY = event.clientY;
+          }, { signal: this.flSignal });
+          viewer.addEventListener('pointerup', (event) => {
+            if (startX === null) return;
+            const dx = event.clientX - startX;
+            const dy = event.clientY - startY;
+            startX = null;
+            if (Math.abs(dx) < 40 || Math.abs(dx) <= Math.abs(dy)) return;
+            this.stepMedia(dx < 0 ? 1 : -1);
+          }, { signal: this.flSignal });
+          viewer.addEventListener('pointercancel', () => {
+            startX = null;
+          }, { signal: this.flSignal });
+        }
+
+        stepMedia(delta) {
+          const items = Array.from(this.querySelectorAll('[data-media-item][data-media-id]'));
+          const index = items.findIndex((item) => !item.hidden);
+          const next = items[(index + delta + items.length) % items.length];
+          if (next) this.showMedia(next.dataset.mediaId);
+        }
+
+        /* Back to results: shown when the previous page of this store was a
+           collection or a search (with or without a language prefix), and
+           pointed at that exact address so filters, sorting and the query
+           are kept; going back in history also keeps the scroll position. */
+        initBackLink() {
+          const link = this.querySelector('[data-back-to-results]');
+          if (!link || !document.referrer) return;
+          let previous = null;
+          try {
+            previous = new URL(document.referrer);
+          } catch {
+            return;
+          }
+          if (previous.origin !== window.location.origin) return;
+          const results = /^(?:\/[a-z]{2}(?:-[a-z]{2,4})?)?\/(?:collections\/[^/]+|search)\/?$/i;
+          if (!results.test(previous.pathname)) return;
+          link.href = previous.pathname + previous.search;
+          link.hidden = false;
+          link.addEventListener('click', (event) => {
+            if (window.history.length < 2) return;
+            event.preventDefault();
+            window.history.back();
+          }, { signal: this.flSignal });
         }
 
         /* A hidden media keeps playing (sound included) unless paused:
@@ -1029,7 +1583,15 @@
             ? target.closest('[data-option-fieldset]').querySelector('[data-option-value]')
             : null;
           if (legendValue) legendValue.textContent = target.value;
-          this.lastFocusId = target.id;
+          const errorLine = this.picker.querySelector('[data-option-error]');
+          if (errorLine) errorLine.textContent = '';
+          // Combined listings: this value belongs to another product of the
+          // group, which replaces the whole section.
+          const productUrl = target.dataset.productUrl;
+          if (productUrl && productUrl !== this.dataset.productUrl) {
+            this.loadProduct(productUrl, target.id);
+            return;
+          }
           // shopify:product:select, from the product element, before the
           // section is asked for the variant; resolved with its answer.
           if (this._selectEvent) this._selectEvent.reject(new Error('superseded'));
@@ -1064,7 +1626,44 @@
               this._selectEvent.reject(error);
               this._selectEvent = null;
             }
-            this.showPickupError();
+            this.restoreChoice();
+          }
+        }
+
+        // The other product of a combined listing, rendered by the server
+        // with the values picked so far: it replaces this element, the
+        // address follows and the focus goes back to the same option.
+        async loadProduct(productUrl, focusId) {
+          if (!this.dataset.sectionId) return;
+          if (this._variantController) this._variantController.abort();
+          this._variantController = new AbortController();
+          const url = new URL(productUrl, window.location.origin);
+          url.searchParams.set('option_values', this.selectedValueIds().join(','));
+          url.searchParams.set('section_id', this.dataset.sectionId);
+          try {
+            const response = await fetch(url.toString(), { signal: this._variantController.signal });
+            if (!response.ok) throw new Error('HTTP ' + response.status);
+            const doc = new DOMParser().parseFromString(await response.text(), 'text/html');
+            const fresh = doc.querySelector('fl-product');
+            if (!fresh) throw new Error('No product');
+            if (this._selectEvent) {
+              this._selectEvent.reject(new Error('product changed'));
+              this._selectEvent = null;
+            }
+            const page = new URL(productUrl, window.location.origin);
+            const freshInput = fresh.querySelector('[data-variant-input]');
+            if (freshInput && freshInput.value) page.searchParams.set('variant', freshInput.value);
+            this.replaceWith(fresh);
+            if (window.history && window.history.replaceState) window.history.replaceState({}, '', page.toString());
+            const again = focusId ? document.getElementById(focusId) : null;
+            if (again) again.focus();
+          } catch (error) {
+            if (error && error.name === 'AbortError') return;
+            // The page of that product, with the values picked, is offered
+            // as a link: the section does not reload the page by itself.
+            const page = new URL(url.toString());
+            page.searchParams.delete('section_id');
+            this.restoreChoice(page.toString());
           }
         }
 
@@ -1074,21 +1673,44 @@
           if (current && fresh) current.innerHTML = fresh.innerHTML;
         }
 
-        applyVariant(doc, focusId) {
-          if (this._selectEvent) {
-            let variant = null;
-            try {
-              const node = doc.querySelector('[data-variant-json]');
-              variant = node ? JSON.parse(node.textContent) : null;
-            } catch (error) {
-              variant = null;
-            }
-            this._selectEvent.resolveWith(variant);
-            this._selectEvent = null;
+        // Purchase options of the new variant, keeping the plan the shopper
+        // picked when the new variant offers it too.
+        swapPlans(doc) {
+          const current = this.querySelector('[data-selling-plans]');
+          const fresh = doc.querySelector('[data-selling-plans]');
+          if (!current || !fresh) return;
+          const checked = current.querySelector('input[name="selling_plan"]:checked');
+          current.innerHTML = fresh.innerHTML;
+          if (!checked) return;
+          const again = Array.from(current.querySelectorAll('input[name="selling_plan"]'))
+            .find((input) => input.value === checked.value);
+          if (again) again.checked = true;
+        }
+
+        // shopify:product:select is resolved with the variant the section
+        // rendered, or null when its JSON cannot be read.
+        resolveSelect(doc) {
+          if (!this._selectEvent) return;
+          let variant = null;
+          try {
+            const node = doc.querySelector('[data-variant-json]');
+            variant = node ? JSON.parse(node.textContent) : null;
+          } catch {
+            variant = null;
           }
+          this._selectEvent.resolveWith(variant);
+          this._selectEvent = null;
+        }
+
+        applyVariant(doc, focusId) {
+          this.resolveSelect(doc);
           this.swapInner(doc, '[data-price]');
+          this.swapInner(doc, '[data-price-breaks]');
           this.swapInner(doc, '[data-pickup]');
+          this.swapInner(doc, '[data-backorder]');
+          this.swapPlans(doc);
           this.swapInner(doc, '[data-variant-picker]');
+          this.rememberChoice();
           if (focusId) {
             const again = document.getElementById(focusId);
             if (again) again.focus();
@@ -1107,8 +1729,23 @@
           const freshLabel = doc.querySelector('[data-add-label]');
           if (this.addButton && freshButton) this.addButton.disabled = freshButton.disabled;
           if (this.addLabel && freshLabel) this.addLabel.textContent = freshLabel.textContent.trim();
+          if (this.addButton && !this.addButton.disabled) this.restoreButton();
           if (this.addStatus) this.addStatus.textContent = '';
 
+          this.syncQuantity(doc);
+
+          const media = this.variantInput ? this.variantInput.dataset.featuredMedia : '';
+          if (media) this.showMedia(media);
+
+          if (this.variantInput && this.variantInput.value && window.history && window.history.replaceState) {
+            const page = new URL(window.location.href);
+            page.searchParams.set('variant', this.variantInput.value);
+            window.history.replaceState({}, '', page.toString());
+          }
+        }
+
+        // The quantity field takes the new variant's rule (min, step, max).
+        syncQuantity(doc) {
           const qty = this.querySelector('[data-qty-input]');
           const freshQty = doc.querySelector('[data-qty-input]');
           if (qty && freshQty) {
@@ -1127,41 +1764,56 @@
             const fresh = doc.getElementById(id);
             if (current && fresh && !current.hasAttribute('data-qty-error')) current.replaceWith(fresh);
           });
+        }
 
-          const media = this.variantInput ? this.variantInput.dataset.featuredMedia : '';
-          if (media) this.showMedia(media);
+        // The values shown before a change: a choice that cannot be shown
+        // gives way to them again.
+        rememberChoice() {
+          this._choice = this.picker
+            ? Array.from(this.picker.querySelectorAll('input[type="radio"]:checked')).map((input) => input.id)
+            : [];
+        }
 
-          if (this.variantInput && this.variantInput.value && window.history && window.history.replaceState) {
-            const page = new URL(window.location.href);
-            page.searchParams.set('variant', this.variantInput.value);
-            window.history.replaceState({}, '', page.toString());
+        // The choice could not be shown: the previous values come back (the
+        // price, the pickup line, the button and the hidden id still belong
+        // to them) and the line under the options says why, or links to the
+        // page of the other product when the value belongs to it.
+        // Nothing reloads.
+        restoreChoice(otherPage) {
+          if (!this.picker) return;
+          for (const id of this._choice || []) {
+            const input = document.getElementById(id);
+            if (!input) continue;
+            input.checked = true;
+            const fieldset = input.closest('[data-option-fieldset]');
+            const legendValue = fieldset ? fieldset.querySelector('[data-option-value]') : null;
+            if (legendValue) legendValue.textContent = input.value;
           }
+          const line = this.picker.querySelector('[data-option-error]');
+          if (!line) return;
+          line.textContent = '';
+          if (!otherPage) {
+            line.textContent = this.dataset.textOptionError || '';
+            return;
+          }
+          const link = document.createElement('a');
+          link.href = otherPage;
+          link.textContent = this.dataset.textOptionLink || '';
+          line.append(link);
         }
 
-        // The pickup line could not be reloaded: say so, with a way to retry,
-        // rather than leaving the line of another variant or an empty block.
-        showPickupError() {
-          const target = this.querySelector('[data-pickup]');
-          if (!target) return;
-          target.innerHTML = '';
-          const message = document.createElement('p');
-          message.className = 'fl-pickup__error';
-          message.setAttribute('role', 'alert');
-          message.textContent = this.dataset.textPickupError || '';
-          const retry = document.createElement('button');
-          retry.type = 'button';
-          retry.className = 'fl-btn fl-btn--secondary fl-pickup__retry';
-          retry.setAttribute('data-pickup-retry', '');
-          retry.textContent = this.dataset.textRefresh || '';
-          target.append(message, retry);
-        }
-
-        // Label of the button for the variant the server last rendered.
+        // Label of the button for the variant the server last rendered, and
+        // for the purchase option picked (one-time or a plan).
         restoreButton() {
           if (!this.addButton || !this.addLabel) return;
           if (this.addStatus) this.addStatus.textContent = '';
           if (this.addButton.disabled) return;
-          this.addLabel.textContent = this.dataset.textAdd;
+          this.addLabel.textContent = this.addText();
+        }
+
+        addText() {
+          const plan = this.form ? this.form.querySelector('input[name="selling_plan"]:checked') : null;
+          return plan && plan.value ? this.dataset.textAddSubscription : this.dataset.textAdd;
         }
 
         /* --- Add-to-cart button states (adding / added) --- */
@@ -1208,7 +1860,7 @@
       "min": 0,
       "max": 120,
       "step": 4,
-      "unit": "px",
+      "unit": "t:units.px",
       "label": "t:labels.top_padding",
       "default": 48
     },
@@ -1218,9 +1870,16 @@
       "min": 0,
       "max": 120,
       "step": 4,
-      "unit": "px",
+      "unit": "t:units.px",
       "label": "t:labels.bottom_padding",
       "default": 48
+    },
+    {
+      "type": "checkbox",
+      "id": "show_breadcrumbs",
+      "label": "t:labels.product_page.show_breadcrumbs",
+      "info": "t:info.product_page.show_breadcrumbs",
+      "default": true
     }
   ],
   "blocks": [
@@ -1248,7 +1907,16 @@
     {
       "type": "variant_picker",
       "name": "t:names.variant_picker",
-      "limit": 1
+      "limit": 1,
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "show_swatches",
+          "label": "t:labels.product_page.show_swatches",
+          "info": "t:info.product_page.show_swatches",
+          "default": true
+        }
+      ]
     },
     {
       "type": "quantity",
@@ -1288,7 +1956,7 @@
           "type": "richtext",
           "id": "content",
           "label": "t:labels.content",
-          "default": "<p>Share care instructions, shipping details, or sizing notes.</p>"
+          "default": "t:html_defaults.share_care_instructions_shipping_details"
         }
       ]
     },
@@ -1300,7 +1968,69 @@
           "type": "text",
           "id": "text",
           "label": "t:labels.text",
-          "default": "Share details about your product."
+          "default": "t:text_defaults.share_details_about_your_product"
+        }
+      ]
+    },
+    {
+      "type": "shipping_returns",
+      "name": "t:names.product_page.shipping_returns",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "delivery_estimate",
+          "label": "t:labels.product_page.delivery_estimate",
+          "info": "t:info.product_page.delivery_estimate"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_shipping_policy",
+          "label": "t:labels.product_page.show_shipping_policy",
+          "default": false
+        },
+        {
+          "type": "checkbox",
+          "id": "show_refund_policy",
+          "label": "t:labels.product_page.show_refund_policy",
+          "info": "t:info.product_page.policy_links",
+          "default": true
+        }
+      ]
+    },
+    {
+      "type": "gift_option",
+      "name": "t:names.product_page.gift_option",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "t:info.product_page.gift_option"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_message",
+          "label": "t:labels.product_page.show_gift_message",
+          "default": true
+        }
+      ]
+    },
+    {
+      "type": "prop65_warning",
+      "name": "t:names.product_page.prop65_warning",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "inline_richtext",
+          "id": "warning_text",
+          "label": "t:labels.product_page.warning_text",
+          "info": "t:info.product_page.warning_text"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_link",
+          "label": "t:labels.product_page.show_warning_link",
+          "default": true
         }
       ]
     },

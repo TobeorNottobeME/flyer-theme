@@ -5,7 +5,7 @@
 
   Progressive enhancement, because /cart/add cannot take several lines in a
   single native POST:
-  - Without JavaScript every row is its own small /cart/add form, so a shopper
+  - Without JavaScript every row is its own small product form, so a shopper
     can still add one line at a time (and the cart drawer picks those up
     through [data-quick-add] when it is enabled).
   - With JavaScript the row buttons are swapped for a single bulk button that
@@ -42,15 +42,29 @@
         </a>
       </p>
     {%- else -%}
-      {%- paginate col.products by 20 -%}
+      {%- paginate col.products by 24 -%}
+        {%- liquid
+          # Section setting: Pagination. "Load more" adds the next page's rows
+          # to the table (Section Rendering API); its link still opens that
+          # page without JavaScript.
+          assign load_more = false
+          if section.settings.pagination_style == 'load_more'
+            assign load_more = true
+          endif
+          assign shown_count = paginate.current_offset | plus: col.products.size
+        -%}
         <fl-quick-order
           class="fl-qol__app"
+          data-section-id="{{ section.id }}"
+          data-shown="{{ shown_count }}"
+          data-total="{{ paginate.items }}"
+          data-shown-template="{{ 'collections.general.products_shown' | t: shown: '[shown]', total: '[total]' }}"
           data-add-url="{{ routes.cart_add_url }}"
           data-cart-url="{{ routes.cart_url }}"
           data-adding-text="{{ 'products.product.adding' | t }}"
           data-added-text="{{ 'products.product.added_to_cart' | t }}"
           data-empty-text="{{ 'products.quick_order.empty_selection' | t }}"
-          data-error-text="{{ 'cart.item_error' | t }}"
+          data-error-text="{{ 'cart.item.update_error' | t }}"
         >
           <div class="fl-qol__scroll">
             <table class="fl-qol__table">
@@ -68,8 +82,9 @@
               <tbody>
                 {%- for product in col.products -%}
                   {%- comment -%}
-                    50 is the Liquid for-loop ceiling anyway; spelling it out keeps
-                    a 100 variant product from silently blowing up the page.
+                    One row per variant is what this table is for. It stops at 50 per
+                    product to keep the page light; the row after the loop links to
+                    the product page for the rest.
                   {%- endcomment -%}
                   {%- for variant in product.variants limit: 50 -%}
                     {%- liquid
@@ -84,6 +99,16 @@
                       unless product.has_only_default_variant
                         assign row_name = product.title | append: ' — ' | append: variant.title
                       endunless
+
+                      # Out of stock but still sold (inventory policy "continue"):
+                      # the row stays orderable and says when it ships.
+                      assign row_backorder = false
+                      if variant.available and variant.inventory_management == 'shopify' and variant.inventory_quantity <= 0
+                        if variant.inventory_policy == 'continue'
+                          assign row_backorder = true
+                        endif
+                      endif
+                      assign qol_form_id = 'FlQolForm-' | append: row_id
                     -%}
                     <tr class="fl-qol__row">
                       <td class="fl-qol__cell fl-qol__cell--product">
@@ -125,15 +150,14 @@
 
                       <td class="fl-qol__cell fl-qol__cell--order">
                         {%- if variant.available and product.requires_selling_plan == false -%}
-                          <form
-                            action="{{ routes.cart_add_url }}"
-                            method="post"
-                            enctype="multipart/form-data"
-                            class="fl-qol__form"
-                            data-quick-add
-                            data-qol-row
-                            data-variant-id="{{ variant.id }}"
-                          >
+                          {%- form 'product',
+                            product,
+                            id: qol_form_id,
+                            class: 'fl-qol__form',
+                            data-quick-add: '',
+                            data-qol-row: '',
+                            data-variant-id: variant.id
+                          -%}
                             <input type="hidden" name="id" value="{{ variant.id }}">
                             <label class="visually-hidden" for="FlQol-{{ row_id }}">
                               {{- 'products.product.quantity' | t }} — {{ row_name | escape -}}
@@ -149,7 +173,7 @@
                               {% if variant.quantity_rule.max != nil %}
                                 max="{{ variant.quantity_rule.max }}"
                               {% endif %}
-                              aria-describedby="FlQol-{{ row_id }}-rules FlQolError-{{ section.id }}"
+                              aria-describedby="FlQol-{{ row_id }}-rules{% if row_backorder %} FlQol-{{ row_id }}-backorder{% endif %} FlQolError-{{ section.id }}"
                               inputmode="numeric"
                               autocomplete="off"
                               data-qol-qty
@@ -160,7 +184,21 @@
                             </button>
                             {%- assign qol_rules_id = 'FlQol-' | append: row_id | append: '-rules' -%}
                             {% render 'quantity-rules', variant: variant, id: qol_rules_id %}
-                          </form>
+                            {%- if row_backorder -%}
+                              <p class="fl-qol__backorder" id="FlQol-{{ row_id }}-backorder">
+                                {%- if variant.next_incoming_date -%}
+                                  {%- capture incoming_date -%}
+                                    {%- render 'date-long', date: variant.next_incoming_date -%}
+                                  {%- endcapture -%}
+                                  {{ 'products.quick_order.backorder_date_html' | t: date: incoming_date }}
+                                {%- else -%}
+                                  {{ 'products.quick_order.backorder' | t }}
+                                {%- endif -%}
+                              </p>
+                            {%- endif -%}
+                            {%- comment -%} Shop Pay Installments for this row's variant; empty when it is not eligible. {%- endcomment -%}
+                            <div class="fl-qol__terms">{{ form | payment_terms }}</div>
+                          {%- endform -%}
                         {%- elsif variant.available -%}
                           {%- comment -%} Sold only with a selling plan: the plan is chosen on the product page. {%- endcomment -%}
                           <a class="fl-btn fl-btn--secondary fl-qol__add" href="{{ variant.url }}">
@@ -173,28 +211,53 @@
                       </td>
                     </tr>
                   {%- endfor -%}
+                  {%- comment -%}
+                    The table stops at 50 variants per product; a product with more
+                    sends the buyer to its own page for the rest instead of hiding them.
+                  {%- endcomment -%}
+                  {%- if product.variants_count > 50 -%}
+                    {%- assign more_variants = product.variants_count | minus: 50 -%}
+                    <tr class="fl-qol__row">
+                      <td class="fl-qol__cell" colspan="{% if show_sku %}4{% else %}3{% endif %}">
+                        <a href="{{ product.url }}">
+                          {{- 'products.quick_order.more_variants' | t: count: more_variants, title: product.title -}}
+                        </a>
+                      </td>
+                    </tr>
+                  {%- endif -%}
                 {%- endfor -%}
               </tbody>
             </table>
           </div>
 
+          {%- if load_more and paginate.next -%}
+            <div class="fl-load-more fl-qol__more">
+              <p class="fl-load-more__count" role="status" data-qol-more-status>
+                {{- 'collections.general.products_shown' | t: shown: shown_count, total: paginate.items -}}
+              </p>
+              <a class="fl-btn fl-btn--secondary fl-load-more__btn" href="{{ paginate.next.url }}" data-qol-more>
+                {{- 'collections.general.load_more' | t -}}
+              </a>
+            </div>
+          {%- endif -%}
+
           <div class="fl-qol__foot">
             <button type="button" class="fl-btn fl-qol__addall" data-qol-add-all>
               {{- 'products.quick_order.add_all' | t -}}
             </button>
-            <a class="fl-btn fl-btn--secondary" href="{{ routes.cart_url }}">{{ 'cart.title' | t }}</a>
+            <a class="fl-btn fl-btn--secondary" href="{{ routes.cart_url }}">{{ 'cart.general.cart_title' | t }}</a>
             <p class="fl-qol__status" role="status" aria-live="polite" data-qol-status></p>
             <p class="fl-qol__status fl-qol__status--error" id="FlQolError-{{ section.id }}" role="alert" data-qol-error></p>
           </div>
         </fl-quick-order>
 
-        {%- if paginate.pages > 1 -%}
+        {%- if load_more == false and paginate.pages > 1 -%}
           {%- assign current_page_str = paginate.current_page | append: '' -%}
-          <nav class="fl-pagination" aria-label="{{ 'general.pagination.label' | t }}">
+          <nav class="fl-pagination" aria-label="{{ 'general.pagination.nav_label' | t }}">
             {%- if paginate.previous -%}
               <a class="fl-pagination__item" href="{{ paginate.previous.url }}">
                 <span aria-hidden="true">&larr;</span>
-                <span class="visually-hidden">{{ 'general.pagination.previous' | t }}</span>
+                <span class="visually-hidden">{{ 'general.pagination.previous_page' | t }}</span>
               </a>
             {%- endif -%}
             {%- for part in paginate.parts -%}
@@ -219,7 +282,7 @@
             {%- if paginate.next -%}
               <a class="fl-pagination__item" href="{{ paginate.next.url }}">
                 <span aria-hidden="true">&rarr;</span>
-                <span class="visually-hidden">{{ 'general.pagination.next' | t }}</span>
+                <span class="visually-hidden">{{ 'general.pagination.next_page' | t }}</span>
               </a>
             {%- endif -%}
           </nav>
@@ -261,7 +324,7 @@
 
   .fl-qol__th {
     padding: 0 12px 12px;
-    font-size: 0.75em;
+    font-size: var(--font-size-2xs);
     font-weight: 500;
     letter-spacing: 0.12em;
     text-transform: uppercase;
@@ -276,7 +339,7 @@
   }
 
   .fl-qol__cell {
-    padding: 14px 12px;
+    padding: 16px 12px;
     vertical-align: middle;
     border-bottom: 1px solid var(--color-line);
   }
@@ -323,7 +386,7 @@
   .fl-qol__names {
     display: flex;
     flex-direction: column;
-    gap: 2px;
+    gap: 4px;
     min-width: 0;
   }
 
@@ -339,12 +402,12 @@
   }
 
   .fl-qol__variant {
-    font-size: 0.8125em;
+    font-size: var(--font-size-xs);
     color: var(--color-muted);
   }
 
   .fl-qol__cell--sku {
-    font-size: 0.8125em;
+    font-size: var(--font-size-xs);
     white-space: nowrap;
     color: var(--color-muted);
   }
@@ -355,18 +418,33 @@
 
   .fl-qol__form {
     display: inline-flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: flex-end;
     gap: 8px;
   }
 
+  /* Under the field: when a backordered row ships, and the installments. */
+  .fl-qol__backorder,
+  .fl-qol__terms {
+    flex-basis: 100%;
+    margin: 0;
+    font-size: var(--font-size-xs);
+    text-align: end;
+    color: var(--color-muted);
+  }
+
+  .fl-load-more.fl-qol__more {
+    margin-block-start: 24px;
+  }
+
   .fl-qol__qty {
-    width: 88px;
+    width: 5.5rem;
     text-align: center;
   }
 
   .fl-qol__note {
-    font-size: 0.8125em;
+    font-size: var(--font-size-xs);
     color: var(--color-muted);
   }
 
@@ -391,7 +469,7 @@
 
   .fl-qol__status {
     flex-basis: 100%;
-    font-size: 0.875em;
+    font-size: var(--font-size-sm);
     color: var(--color-muted);
   }
 
@@ -410,7 +488,7 @@
   }
 
   @media (hover: hover) {
-    a.fl-pagination__item:hover {
+    .fl-pagination__item:where(a):hover {
       color: var(--color-ink);
       background: var(--color-surface);
     }
@@ -450,6 +528,59 @@
           if (this.addAllBtn) {
             this.addAllBtn.addEventListener('click', () => this.addAll());
           }
+
+          this.moreLink = this.querySelector('[data-qol-more]');
+          if (this.moreLink) this.moreLink.addEventListener('click', (event) => this.loadMore(event));
+        }
+
+        // "Load more": the next page's rows join the table, with empty
+        // quantities like the first ones, and the keyboard lands on the first
+        // product added. On failure the link opens that page.
+        async loadMore(event) {
+          const body = this.querySelector('.fl-qol__table tbody');
+          if (!body || !this.moreLink || this.isLoading) return;
+          event.preventDefault();
+          this.isLoading = true;
+          this.moreLink.setAttribute('aria-busy', 'true');
+          const pageUrl = new URL(this.moreLink.href, window.location.origin);
+          const fetchUrl = new URL(pageUrl);
+          fetchUrl.searchParams.set('section_id', this.dataset.sectionId);
+          try {
+            const response = await fetch(fetchUrl.toString());
+            if (!response.ok) throw new Error('HTTP ' + response.status);
+            const doc = new DOMParser().parseFromString(await response.text(), 'text/html');
+            const rows = Array.from(doc.querySelectorAll('.fl-qol__table tbody > tr'));
+            for (const row of rows) body.appendChild(document.adoptNode(row));
+            for (const row of rows) {
+              for (const input of row.querySelectorAll('[data-qol-qty]')) {
+                input.min = '0';
+                input.value = '0';
+              }
+            }
+            this.updateShown(doc.querySelector('fl-quick-order'));
+            const first = rows.length ? rows[0].querySelector('a[href]') : null;
+            if (first) first.focus();
+            const next = doc.querySelector('[data-qol-more]');
+            if (next) {
+              this.moreLink.href = next.getAttribute('href');
+            } else {
+              this.moreLink.remove();
+              this.moreLink = null;
+            }
+          } catch {
+            window.location.href = pageUrl.toString();
+          } finally {
+            this.isLoading = false;
+            if (this.moreLink) this.moreLink.removeAttribute('aria-busy');
+          }
+        }
+
+        // "Products shown: x of y", from the page just added.
+        updateShown(fresh) {
+          const status = this.querySelector('[data-qol-more-status]');
+          const shown = fresh ? fresh.getAttribute('data-shown') : null;
+          if (!status || !shown || !this.dataset.shownTemplate) return;
+          status.textContent = this.dataset.shownTemplate.replace('[shown]', shown).replace('[total]', this.dataset.total);
         }
 
         eachQty(callback) {
@@ -517,7 +648,8 @@
             const payload = { items: items };
             if (drawer && drawer.sectionId) {
               payload.sections = drawer.sectionId;
-              payload.sections_url = window.location.pathname;
+              // The drawer renders its lines only from the cart URL.
+              payload.sections_url = drawer.dataset.cartUrl || window.location.pathname;
             }
             const linesEvent = window.flEvents
               ? window.flEvents.linesUpdate(
@@ -547,7 +679,7 @@
                 if (response.status === 422 && data && data.description && data.message !== 'Cart Error') {
                   message = data.description;
                 }
-              } catch (error) {
+              } catch {
                 // keep the generic fallback message
               }
               this.setError(message);
@@ -558,7 +690,7 @@
             });
             this.setStatus(this.dataset.addedText);
             await this.notify(await response.json().catch(() => null));
-          } catch (error) {
+          } catch {
             this.setError(this.dataset.errorText);
           } finally {
             if (this.addAllBtn) {
@@ -580,7 +712,7 @@
             try {
               await drawer.refresh({ answer: answer });
               return;
-            } catch (error) {
+            } catch {
               // fall through: the header count can still be updated on its own
             }
           }
@@ -597,7 +729,7 @@
             document.dispatchEvent(
               new CustomEvent('fl:cart:change', { bubbles: true, detail: { itemCount: cart.item_count } })
             );
-          } catch (error) {
+          } catch {
             // the header simply keeps the count it already had
           }
         }
@@ -614,7 +746,7 @@
       "type": "text",
       "id": "heading",
       "label": "t:labels.heading",
-      "default": "Quick order"
+      "default": "t:text_defaults.quick_order"
     },
     {
       "type": "collection",
@@ -634,6 +766,22 @@
       "default": false
     },
     {
+      "type": "select",
+      "id": "pagination_style",
+      "label": "t:labels.pagination_style",
+      "options": [
+        {
+          "value": "load_more",
+          "label": "t:labels.load_more_button"
+        },
+        {
+          "value": "numbered",
+          "label": "t:labels.page_numbers"
+        }
+      ],
+      "default": "load_more"
+    },
+    {
       "type": "color_scheme",
       "id": "color_scheme",
       "label": "t:labels.color_scheme",
@@ -649,7 +797,7 @@
       "min": 0,
       "max": 120,
       "step": 4,
-      "unit": "px",
+      "unit": "t:units.px",
       "label": "t:labels.top_padding",
       "default": 48
     },
@@ -659,7 +807,7 @@
       "min": 0,
       "max": 120,
       "step": 4,
-      "unit": "px",
+      "unit": "t:units.px",
       "label": "t:labels.bottom_padding",
       "default": 48
     }

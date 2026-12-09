@@ -180,7 +180,7 @@
 
   .fl-banner__content {
     position: relative;
-    z-index: 1;
+    z-index: var(--z-index-raised);
     display: flex;
     flex: 1 1 auto;
     flex-direction: column;
@@ -214,7 +214,7 @@
 
   .fl-banner__text {
     max-width: min(44ch, 100%);
-    font-size: 1.0625em;
+    font-size: var(--font-size-lg);
   }
 
   .fl-banner__btns {
@@ -299,7 +299,7 @@
       "min": 0,
       "max": 80,
       "step": 5,
-      "unit": "%",
+      "unit": "t:units.percent",
       "label": "t:labels.image_overlay_opacity",
       "default": 55,
       "info": "t:info.keeps_text_readable_over_the_image_with"
@@ -358,7 +358,7 @@
           "type": "text",
           "id": "heading",
           "label": "t:labels.heading",
-          "default": "New season essentials"
+          "default": "t:text_defaults.new_season_essentials"
         },
         {
           "type": "select",
@@ -411,7 +411,7 @@
           "type": "text",
           "id": "text",
           "label": "t:labels.text",
-          "default": "Discover the latest pieces from our collection."
+          "default": "t:text_defaults.add_a_short_line_about"
         }
       ]
     },
@@ -424,7 +424,7 @@
           "type": "text",
           "id": "button_label_1",
           "label": "t:labels.first_button_label",
-          "default": "Shop now"
+          "default": "t:text_defaults.shop_now"
         },
         {
           "type": "url",

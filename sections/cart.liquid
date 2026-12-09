@@ -27,8 +27,9 @@
   data-update-url="{{ routes.cart_update_url }}"
   data-change-url="{{ routes.cart_change_url }}"
   data-cart-url="{{ routes.cart_url }}"
-  data-error-text="{{ 'cart.item_error' | t }}"
-  data-note-error-text="{{ 'cart.note_error' | t }}"
+  data-error-text="{{ 'cart.item.update_error' | t }}"
+  data-note-error-text="{{ 'cart.note.save_error' | t }}"
+  data-gift-error-text="{{ 'cart.gift.save_error' | t }}"
 >
   {%- comment -%}
     With JS, a quantity change updates the cart in place: this wrapper is
@@ -38,17 +39,17 @@
   {%- endcomment -%}
   <div class="fl-cart-page__inner" data-cart-page-inner>
   <header class="fl-cart-page__head">
-    <h1 class="fl-cart-page__title" tabindex="-1">{{ 'cart.title' | t }}</h1>
+    <h1 class="fl-cart-page__title" tabindex="-1">{{ 'cart.general.cart_title' | t }}</h1>
     {%- if cart.item_count > 0 -%}
-      <p class="fl-cart-page__count">{{ 'cart.item_count' | t: count: cart.item_count }}</p>
+      <p class="fl-cart-page__count">{{ 'cart.general.item_count' | t: count: cart.item_count }}</p>
     {%- endif -%}
   </header>
 
   {%- if cart.item_count == 0 -%}
     <div class="fl-cart-page__empty">
-      <p class="fl-cart-page__empty-text">{{ 'cart.empty' | t }}</p>
+      <p class="fl-cart-page__empty-text">{{ 'cart.general.empty_cart' | t }}</p>
       <a href="{{ routes.all_products_collection_url }}" class="fl-btn">
-        {{ 'cart.continue_shopping' | t }}
+        {{ 'cart.general.continue_shopping' | t }}
       </a>
     </div>
   {%- else -%}
@@ -75,6 +76,7 @@
             <li
               class="fl-cart-page__item{% if item.parent_relationship.parent %} fl-cart-page__item--nested{% endif %}"
               data-line-key="{{ item.key }}"
+              data-line="{{ forloop.index }}"
               {% if item.parent_relationship.parent %}
                 data-parent-key="{{ item.parent_relationship.parent.key }}"
               {% endif %}
@@ -109,7 +111,7 @@
                 {%- unless item.product.has_only_default_variant -%}
                   <span class="fl-cart-page__item-options">
                     {%- for option in item.options_with_values -%}
-                      {{ 'general.label_value' | t: label: option.name, value: option.value }}
+                      {{ 'general.format.label_value' | t: label: option.name, value: option.value }}
                       {%- unless forloop.last %} · {% endunless -%}
                     {%- endfor -%}
                   </span>
@@ -117,11 +119,11 @@
 
                 {%- comment -%} Bundle (Shopify Bundles, Cart Transform): what the line contains. {%- endcomment -%}
                 {%- if item.item_components.size > 0 -%}
-                  <ul class="fl-cart-page__components" role="list" aria-label="{{ 'cart.components_label' | t }}">
+                  <ul class="fl-cart-page__components" role="list" aria-label="{{ 'cart.item.components_label' | t }}">
                     {%- for component in item.item_components -%}
                       <li>
                         {%- if component.quantity > 1 -%}
-                          {{ 'cart.component_with_quantity' | t: title: component.title, quantity: component.quantity }}
+                          {{ 'cart.item.component_with_quantity' | t: title: component.title, quantity: component.quantity }}
                         {%- else -%}
                           {{ component.title | escape }}
                         {%- endif -%}
@@ -152,7 +154,7 @@
                       {%- assign property_first_char = property.first | slice: 0 -%}
                       {%- if property.last != blank and property_first_char != '_' -%}
                         <li>
-                          {{ 'general.label_colon' | t: label: property.first }}
+                          {{ 'general.format.label_colon' | t: label: property.first }}
                           {% if property.last contains '/uploads/' -%}
                             <a href="{{ property.last | escape }}" rel="nofollow">
                               {{- property.last | split: '/' | last | escape -}}
@@ -204,7 +206,7 @@
                         endif
                       -%}
                       <li class="fl-cart-page__discount">
-                        <span class="visually-hidden">{{ 'cart.discount_named' | t: title: allocation.discount_application.title }}</span>
+                        <span class="visually-hidden">{{ 'cart.summary.discount_named' | t: title: allocation.discount_application.title }}</span>
                         <span aria-hidden="true">{{ allocation.discount_application.title | escape }}</span>
                         (−{{ allocation_amount }})
                       </li>
@@ -244,7 +246,7 @@
                     </svg>
                   </button>
                   <label class="visually-hidden" for="FlCartQty-{{ section.id }}-{{ forloop.index }}">
-                    {{- 'cart.quantity' | t }} — {{ item_title -}}
+                    {{- 'cart.item.quantity' | t }} — {{ item_title -}}
                   </label>
                   <input
                     id="FlCartQty-{{ section.id }}-{{ forloop.index }}"
@@ -285,9 +287,9 @@
                     class="fl-cart-page__remove"
                     href="{{ item.url_to_remove }}"
                     data-qty-remove
-                    aria-label="{{ 'cart.remove_title' | t: title: item_title }}"
+                    aria-label="{{ 'cart.item.remove_named' | t: title: item_title }}"
                   >
-                    {{- 'cart.remove' | t -}}
+                    {{- 'cart.item.remove_button' | t -}}
                   </a>
                 {%- endif -%}
                 {%- liquid
@@ -302,14 +304,36 @@
 
         {%- if settings.cart_show_note -%}
           <div class="fl-cart-page__note">
-            <label class="fl-label" for="FlCartNote-{{ section.id }}">{{ 'cart.note_label' | t }}</label>
+            <label class="fl-label" for="FlCartNote-{{ section.id }}">{{ 'cart.note.note_label' | t }}</label>
             <textarea
               id="FlCartNote-{{ section.id }}"
               class="fl-textarea"
               name="note"
               rows="3"
-              placeholder="{{ 'cart.note_placeholder' | t }}"
+              placeholder="{{ 'cart.note.note_placeholder' | t }}"
             >{{ cart.note | escape }}</textarea>
+          </div>
+        {%- endif -%}
+        {%- comment -%}
+          Section setting: Show gift option. A cart attribute, saved as soon as
+          it changes (saveGift()) and sent again with Check out or Update; the
+          empty hidden field clears it when the box is unticked.
+        {%- endcomment -%}
+        {%- if section.settings.show_gift_option -%}
+          <div class="fl-cart-page__gift">
+            <input type="hidden" name="attributes[Gift]" value="">
+            <input
+              type="checkbox"
+              id="FlCartGift-{{ section.id }}"
+              class="fl-cart-page__gift-input"
+              name="attributes[Gift]"
+              value="{{ 'cart.gift.attribute_value' | t }}"
+              {% if cart.attributes['Gift'] != blank %}
+                checked
+              {% endif %}
+              data-cart-gift
+            >
+            <label class="fl-cart-page__gift-label" for="FlCartGift-{{ section.id }}">{{ 'cart.gift.checkbox_label' | t }}</label>
           </div>
         {%- endif -%}
       </div>
@@ -323,7 +347,7 @@
           endif
         -%}
         <div class="fl-cart-page__subtotal">
-          <span>{{ 'cart.subtotal' | t }}</span>
+          <span>{{ 'cart.summary.subtotal' | t }}</span>
           <span>{{ cart_subtotal }}</span>
         </div>
         {%- if cart.cart_level_discount_applications.size > 0 -%}
@@ -338,7 +362,7 @@
               -%}
               <li class="fl-cart-page__discount-row">
                 <span>
-                  <span class="visually-hidden">{{ 'cart.discount_named' | t: title: application.title }}</span>
+                  <span class="visually-hidden">{{ 'cart.summary.discount_named' | t: title: application.title }}</span>
                   <span aria-hidden="true">{{ application.title | escape }}</span>
                 </span>
                 <span>−{{ discount_amount }}</span>
@@ -349,7 +373,7 @@
 
         {%- if cart.cart_level_discount_applications.size > 0 -%}
           <div class="fl-cart-page__subtotal fl-cart-page__subtotal--total">
-            <span>{{ 'cart.total' | t }}</span>
+            <span>{{ 'cart.summary.total' | t }}</span>
             <span>{{ cart_total }}</span>
           </div>
         {%- endif -%}
@@ -365,14 +389,16 @@
             endif
           -%}
           <div class="fl-cart-page__subtotal fl-cart-page__subtotal--due">
-            <span>{{ 'cart.due_today' | t }}</span>
+            <span>{{ 'cart.summary.due_today' | t }}</span>
             <span>{{ due_today }}</span>
           </div>
           <div class="fl-cart-page__subtotal fl-cart-page__subtotal--due">
-            <span>{{ 'cart.due_later' | t }}</span>
+            <span>{{ 'cart.summary.due_later' | t }}</span>
             <span>{{ due_later }}</span>
           </div>
         {%- endif -%}
+        {%- comment -%} Shop Pay Installments, under the totals; empty when the cart is not eligible. {%- endcomment -%}
+        {{ form | payment_terms }}
         {%- liquid
           assign shipping_policy_url = ''
           if shop.shipping_policy.body != blank
@@ -387,11 +413,11 @@
         %}
 
         <button type="submit" name="update" class="fl-btn fl-btn--secondary fl-cart-page__update">
-          {{ 'cart.update' | t }}
+          {{ 'cart.general.update_button' | t }}
         </button>
 
         <button type="submit" name="checkout" class="fl-btn fl-cart-page__checkout">
-          {{ 'cart.checkout' | t }}
+          {{ 'cart.general.checkout_button' | t }}
         </button>
 
         {%- comment -%}
@@ -407,7 +433,7 @@
         {%- endif -%}
 
         <a class="fl-cart-page__continue" href="{{ routes.all_products_collection_url }}">
-          {{ 'cart.continue_shopping' | t }}
+          {{ 'cart.general.continue_shopping' | t }}
         </a>
 
         <p class="fl-cart-page__status" data-cart-page-status></p>
@@ -496,7 +522,7 @@
     margin: 4px 0 0;
     padding: 0;
     list-style: none;
-    font-size: 0.8125em;
+    font-size: var(--font-size-xs);
     color: var(--color-muted);
   }
 
@@ -537,7 +563,7 @@
   }
 
   .fl-cart-page__item-vendor {
-    font-size: 0.75em;
+    font-size: var(--font-size-2xs);
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--color-muted);
@@ -557,7 +583,7 @@
   .fl-cart-page__item-options,
   .fl-cart-page__item-plan,
   .fl-cart-page__unit-measure {
-    font-size: 0.8125em;
+    font-size: var(--font-size-xs);
     color: var(--color-muted);
   }
 
@@ -566,7 +592,7 @@
     flex-wrap: wrap;
     align-items: baseline;
     gap: 8px;
-    font-size: 0.875em;
+    font-size: var(--font-size-sm);
   }
 
   .fl-cart-page__compare {
@@ -577,11 +603,11 @@
   .fl-cart-page__discounts {
     display: flex;
     flex-direction: column;
-    gap: 2px;
+    gap: 4px;
     margin: 4px 0 0;
     padding: 0;
     list-style: none;
-    font-size: 0.8125em;
+    font-size: var(--font-size-xs);
     color: var(--color-muted);
   }
 
@@ -592,7 +618,7 @@
     margin: 0;
     padding: 0;
     list-style: none;
-    font-size: 0.8125em;
+    font-size: var(--font-size-xs);
     color: var(--color-muted);
     overflow-wrap: anywhere;
   }
@@ -638,13 +664,13 @@
     }
   }
 
-  .js .fl-cart-page:not(.is-static) .fl-cart-page__qty-btn {
+  .js .fl-cart-page:where(:not(.is-static)) .fl-cart-page__qty-btn {
     display: inline-flex;
   }
 
   .fl-cart-page__qty-input {
-    width: 56px;
-    height: 44px;
+    width: 3.5rem;
+    height: 2.75rem;
     padding: 0 8px;
     text-align: center;
     background: transparent;
@@ -653,8 +679,8 @@
     appearance: textfield;
   }
 
-  .js .fl-cart-page:not(.is-static) .fl-cart-page__qty-input {
-    width: 44px;
+  .js .fl-cart-page:where(:not(.is-static)) .fl-cart-page__qty-input {
+    width: 2.75rem;
     padding: 0;
   }
 
@@ -670,7 +696,7 @@
     min-height: 44px;
     padding-block: 0;
     margin-block: -12px;
-    font-size: 0.8125em;
+    font-size: var(--font-size-xs);
     color: var(--color-muted);
     transition: color 0.15s ease;
   }
@@ -686,7 +712,7 @@
     display: flex;
     flex-direction: column;
     align-items: flex-end;
-    gap: 2px;
+    gap: 4px;
     font-weight: 500;
     white-space: nowrap;
   }
@@ -694,6 +720,26 @@
   .fl-cart-page__note {
     max-width: 480px;
     margin-top: 28px;
+  }
+
+  .fl-cart-page__gift {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+    max-width: 480px;
+    margin-top: 16px;
+  }
+
+  .fl-cart-page__gift-input {
+    flex: 0 0 auto;
+    width: 24px;
+    height: 24px;
+    margin: 0;
+  }
+
+  .fl-cart-page__gift-label {
+    cursor: pointer;
   }
 
   .fl-cart-page__summary {
@@ -708,11 +754,11 @@
   .fl-cart-page__discount-rows {
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 8px;
     margin: 0;
     padding: 0;
     list-style: none;
-    font-size: 0.875em;
+    font-size: var(--font-size-sm);
     color: var(--color-muted);
   }
 
@@ -732,7 +778,7 @@
 
   .fl-cart-page__taxes {
     margin: 0;
-    font-size: 0.8125em;
+    font-size: var(--font-size-xs);
     color: var(--color-muted);
   }
 
@@ -741,7 +787,7 @@
     width: 100%;
   }
 
-  .js .fl-cart-page:not(.is-static) .fl-cart-page__update {
+  .js .fl-cart-page:where(:not(.is-static)) .fl-cart-page__update {
     display: none;
   }
 
@@ -756,7 +802,7 @@
     align-items: center;
     align-self: center;
     min-height: 44px;
-    font-size: 0.875em;
+    font-size: var(--font-size-sm);
     color: var(--color-muted);
     transition: color 0.15s ease;
   }
@@ -769,7 +815,7 @@
 
   .fl-cart-page__status {
     margin: 0;
-    font-size: 0.875em;
+    font-size: var(--font-size-sm);
     color: var(--color-muted);
     text-align: center;
   }
@@ -865,6 +911,13 @@
       this.onSubmit = this.handleSubmit.bind(this);
       this.addEventListener('click', this.onClick, { signal: this.flSignal });
       this.addEventListener('change', this.onChange, { signal: this.flSignal });
+      // A typed quantity goes to the cart 250 ms after the last keystroke, focus
+      // kept in the field; a focused quantity is selected, so the digits typed
+      // replace it instead of being added to it.
+      this.onInput = this.handleInput.bind(this);
+      this.onQtyFocus = this.handleQtyFocus.bind(this);
+      this.addEventListener('input', this.onInput, { signal: this.flSignal });
+      this.addEventListener('focusin', this.onQtyFocus, { signal: this.flSignal });
       // submit bubbles: one listener on the element survives every re-render.
       this.addEventListener('submit', this.onSubmit, { signal: this.flSignal });
       // Back/forward from the browser's cache: re-read the cart.
@@ -884,6 +937,7 @@
 
       if (this.flListeners) this.flListeners.abort();
       window.clearTimeout(this.timer);
+      window.clearTimeout(this.typingTimer);
       this.removeEventListener('click', this.onClick);
       this.removeEventListener('change', this.onChange);
       this.removeEventListener('submit', this.onSubmit);
@@ -891,13 +945,18 @@
       window.removeEventListener('online', this.onOnline);
     }
 
-    // Puts each field of the given lines back to its rendered quantity.
+    // Puts each field of the given lines (by position) back to its rendered quantity.
     restore(updates) {
-      Object.keys(updates).forEach((key) => {
-        const line = this.querySelector('[data-line-key="' + CSS.escape(key) + '"]');
-        const input = line && line.querySelector('[data-qty-input]');
+      Object.keys(updates).forEach((line) => {
+        const input = this.qtyInput(line);
         if (input) input.value = input.defaultValue;
       });
+    }
+
+    // The quantity field of the line at this position (1…n).
+    qtyInput(line) {
+      const item = this.querySelector('[data-line="' + CSS.escape(String(line)) + '"]');
+      return item ? item.querySelector('[data-qty-input]') : null;
     }
 
     async resync() {
@@ -907,7 +966,7 @@
           cache: 'no-store'
         });
         if (fresh.ok) this.render(await fresh.text(), null, null);
-      } catch (e) {
+      } catch {
         // the page keeps what it shows
       }
     }
@@ -917,21 +976,29 @@
       return line ? line.getAttribute('data-line-key') : null;
     }
 
+    // The line's position in the cart (1…n), which /cart/change aims at: two
+    // identical add-ons under two parents share a key, and one variant can
+    // fill several lines.
+    lineIndex(el) {
+      const line = el.closest('[data-line]');
+      return line ? line.getAttribute('data-line') : null;
+    }
+
     handleClick(event) {
       const remove = event.target.closest('[data-qty-remove]');
       if (remove) {
-        const key = this.lineKey(remove);
-        if (!key) return;
+        const line = this.lineIndex(remove);
+        if (!line) return;
         event.preventDefault();
-        this.queue(key, 0, true);
+        this.queue(line, 0, true);
         return;
       }
       const button = event.target.closest('[data-qty-minus], [data-qty-plus]');
       if (!button) return;
       const wrap = button.closest('[data-qty-wrap]');
       const input = wrap && wrap.querySelector('[data-qty-input]');
-      const key = this.lineKey(button);
-      if (!input || !key) return;
+      const line = this.lineIndex(button);
+      if (!input || !line) return;
       let value = parseInt(input.value, 10);
       if (Number.isNaN(value)) value = 0;
       // The variant's quantity rule: steps of its increment, nothing between 0
@@ -947,7 +1014,7 @@
         if (!Number.isNaN(max)) value = Math.min(value, max);
       }
       input.value = value;
-      this.queue(key, value, false);
+      this.queue(line, value, false);
     }
 
     handleChange(event) {
@@ -970,11 +1037,71 @@
           });
         return;
       }
+      if (event.target.matches('[data-cart-gift]')) {
+        this.saveGift(event.target);
+        return;
+      }
       const input = event.target.closest('[data-qty-input]');
       if (!input) return;
-      const key = this.lineKey(input);
-      if (!key) return;
-      this.queue(key, Math.max(0, parseInt(input.value, 10) || 0), false);
+      const line = this.lineIndex(input);
+      if (!line) return;
+      // Enter or leaving the field: the typing delay is dropped.
+      window.clearTimeout(this.typingTimer);
+      this.typingTimer = null;
+      this.queue(line, Math.max(0, parseInt(input.value, 10) || 0), false);
+    }
+
+    handleInput(event) {
+      const input = event.target.closest('[data-qty-input]');
+      if (!input) return;
+      const line = this.lineIndex(input);
+      window.clearTimeout(this.typingTimer);
+      this.typingTimer = window.setTimeout(() => this.commitQuantity(line), 250);
+    }
+
+    // The typed quantity of a line, 250 ms after the last keystroke. An empty
+    // field waits for more digits (Enter or leaving it still sends 0); the
+    // field is looked up again, as a re-render may have replaced it.
+    commitQuantity(line) {
+      this.typingTimer = null;
+      const input = line ? this.qtyInput(line) : null;
+      if (!input || input.value.trim() === '') return;
+      const value = Math.max(0, parseInt(input.value, 10) || 0);
+      if (String(value) === input.defaultValue) return;
+      this.queue(line, value, true);
+    }
+
+    handleQtyFocus(event) {
+      const input = event.target.closest ? event.target.closest('[data-qty-input]') : null;
+      // Focus put back after a re-render keeps the caret where it was.
+      if (!input || this.keepCaret) return;
+      input.select();
+      // A click would undo the selection on mouseup: that mouseup is cancelled.
+      input.addEventListener('mouseup', (up) => up.preventDefault(), { once: true });
+    }
+
+    // The gift option, kept as a cart attribute as soon as it changes: the
+    // accelerated checkout buttons leave without submitting the form.
+    async saveGift(input) {
+      // The attribute's name is the one in the field's name, attributes[…]:
+      // a technical key the checkout reads, the same in every language.
+      const match = /^attributes\[(.+)\]$/.exec(input.name || '');
+      if (!match) return;
+      const name = match[1];
+      const attributes = {};
+      attributes[name] = input.checked ? input.value : '';
+      try {
+        const response = await fetch(this.dataset.updateUrl + '.js', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ attributes: attributes })
+        });
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+      } catch {
+        // Back to what the cart holds, and said on screen and aloud.
+        input.checked = !input.checked;
+        this.showError(this.dataset.giftErrorText);
+      }
     }
 
     handleSubmit(event) {
@@ -990,17 +1117,20 @@
       // Update: apply the quantities in place instead of reloading the page.
       event.preventDefault();
       this.querySelectorAll('[data-qty-input]').forEach((input) => {
-        const key = this.lineKey(input);
-        if (key && input.value !== input.defaultValue) {
-          this.pending[key] = Math.max(0, parseInt(input.value, 10) || 0);
+        const line = this.lineIndex(input);
+        if (line && input.value !== input.defaultValue) {
+          this.pending[line] = Math.max(0, parseInt(input.value, 10) || 0);
         }
       });
       window.clearTimeout(this.timer);
+      window.clearTimeout(this.typingTimer);
+      this.typingTimer = null;
       this.flush();
     }
 
-    queue(key, quantity, now) {
-      this.pending[key] = quantity;
+    // line: the line's position (1…n); the quantities wait in this.pending.
+    queue(line, quantity, now) {
+      this.pending[line] = quantity;
       window.clearTimeout(this.timer);
       this.timer = window.setTimeout(() => this.flush(), now ? 0 : 400);
     }
@@ -1031,78 +1161,30 @@
       const focus = this.focusTarget();
       const note = this.querySelector('[name="note"]');
       const noteValue = note ? note.value : null;
-      let html = null;
-      let error = null;
-      let errorKey = null;
-      let cart = null;
+      // What the requests bring back: the section's HTML, the first refusal
+      // and its line, the cart as last answered.
+      const state = { html: null, error: null, errorKey: null, cart: null };
       try {
-        // One /cart/change.js per line, as in the cart drawer: unlike
-        // /cart/update.js, it refuses a quantity over the stock, with
-        // Shopify's reason.
-        for (const [key, quantity] of Object.entries(updates)) {
-          const linesEvent = window.flEvents
-            ? window.flEvents.linesUpdate(this, Number(quantity) > 0 ? 'update' : 'remove', 'cart', [{ id: key, quantity: Number(quantity) }])
-            : null;
-          const response = await fetch(this.dataset.changeUrl + '.js', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-            body: JSON.stringify({ id: key, quantity, sections: this.dataset.sectionId, sections_url: window.location.pathname })
-          });
-          const data = await response.json().catch(() => null);
-          if (response.ok && data) {
-            cart = data;
-            html = data.sections ? data.sections[this.dataset.sectionId] : null;
-            if (linesEvent) linesEvent.resolveWith(data);
-          } else {
-            if (linesEvent) linesEvent.reject(new Error('HTTP ' + response.status));
-            if (!error) {
-              // A 422 refusal (stock) has a customer sentence, which Shopify
-              // repeats in both `message` and `description`. A developer
-              // message comes as "Cart Error" plus a technical description, in
-              // English: keep the translated fallback for that one.
-              error =
-                response.status === 422 && data && data.description && data.message !== 'Cart Error'
-                  ? data.description
-                  : this.dataset.errorText;
-              errorKey = key;
-            }
-            html = null;
-          }
-        }
-        if (!html) {
-          // Error, or no rendered section in the answer: re-read the cart so
-          // the quantities on screen are the real ones.
-          const fresh = await fetch(this.dataset.cartUrl + '?section_id=' + encodeURIComponent(this.dataset.sectionId), {
-            cache: 'no-store'
-          });
-          if (fresh.ok) html = await fresh.text();
-        }
-      } catch (e) {
+        await this.sendLines(updates, state);
+        // Error, or no rendered section in the answer: re-read the cart so
+        // the quantities on screen are the real ones.
+        if (!state.html) state.html = await this.readSection();
+      } catch {
         // No network: nothing reached the cart, so the fields go back to the
         // quantities last rendered, and the cart is re-read once the network
         // is back (see `online`).
-        error = this.dataset.errorText;
-        if (!html) this.restore(updates);
+        state.error = this.dataset.errorText;
+        if (!state.html) this.restore(updates);
       }
-      if (html) this.render(html, focus, noteValue);
-      if (error) {
-        // A refusal can still change the cart (Shopify trims a line to the
-        // stock): read the real count for the header.
-        try {
-          const response = await fetch(this.dataset.cartUrl + '.js', {
-            cache: 'no-store',
-            headers: { Accept: 'application/json' }
-          });
-          if (response.ok) cart = await response.json();
-        } catch (e) {
-          // the header keeps its count
-        }
+      if (state.html) this.render(state.html, focus, noteValue);
+      // A refusal can still change the cart (Shopify trims a line to the
+      // stock): read the real count for the header.
+      if (state.error) await this.readCart(state);
+      if (state.cart && typeof state.cart.item_count === 'number') {
+        document.dispatchEvent(new CustomEvent('fl:cart:change', { bubbles: true, detail: { itemCount: state.cart.item_count } }));
       }
-      if (cart && typeof cart.item_count === 'number') {
-        document.dispatchEvent(new CustomEvent('fl:cart:change', { bubbles: true, detail: { itemCount: cart.item_count } }));
-      }
-      this.showError(error, errorKey);
-      if (error && window.flEvents) window.flEvents.cartError(this, error);
+      this.showError(state.error, state.errorKey);
+      if (state.error && window.flEvents) window.flEvents.cartError(this, state.error);
       this.classList.remove('is-busy');
       this.busy = false;
       if (this.again || Object.keys(this.pending).length) {
@@ -1111,15 +1193,90 @@
       }
     }
 
+    // One /cart/change.js per line, as in the cart drawer: unlike
+    // /cart/update.js, it refuses a quantity over the stock, with Shopify's
+    // reason. Each answer is written into state as it comes, so a network
+    // failure halfway keeps what the earlier lines brought back.
+    // Lines are aimed at by position, from the last one up: removing a line
+    // only moves the ones after it, which have already been sent.
+    async sendLines(updates, state) {
+      const entries = Object.entries(updates).sort((a, b) => Number(b[0]) - Number(a[0]));
+      for (const [line, quantity] of entries) {
+        const item = this.querySelector('[data-line="' + CSS.escape(line) + '"]');
+        const key = item ? item.getAttribute('data-line-key') : null;
+        const linesEvent = window.flEvents
+          ? window.flEvents.linesUpdate(this, Number(quantity) > 0 ? 'update' : 'remove', 'cart', [{ id: key, quantity: Number(quantity) }])
+          : null;
+        const response = await fetch(this.dataset.changeUrl + '.js', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({
+            line: Number(line),
+            quantity,
+            sections: this.dataset.sectionId,
+            sections_url: window.location.pathname
+          })
+        });
+        const data = await response.json().catch(() => null);
+        if (response.ok && data) {
+          state.cart = data;
+          state.html = data.sections ? data.sections[this.dataset.sectionId] : null;
+          if (linesEvent) linesEvent.resolveWith(data);
+        } else {
+          if (linesEvent) linesEvent.reject(new Error('HTTP ' + response.status));
+          if (!state.error) {
+            // A 422 refusal (stock) has a customer sentence, which Shopify
+            // repeats in both `message` and `description`. A developer
+            // message comes as "Cart Error" plus a technical description, in
+            // English: keep the translated fallback for that one.
+            state.error =
+              response.status === 422 && data && data.description && data.message !== 'Cart Error'
+                ? data.description
+                : this.dataset.errorText;
+            state.errorKey = key;
+          }
+          state.html = null;
+        }
+      }
+    }
+
+    // The section rendered from the cart as it is now, or null when the
+    // answer is refused.
+    async readSection() {
+      const fresh = await fetch(this.dataset.cartUrl + '?section_id=' + encodeURIComponent(this.dataset.sectionId), {
+        cache: 'no-store'
+      });
+      return fresh.ok ? await fresh.text() : null;
+    }
+
+    // The cart as the store holds it now, written into state.cart.
+    async readCart(state) {
+      try {
+        const response = await fetch(this.dataset.cartUrl + '.js', {
+          cache: 'no-store',
+          headers: { Accept: 'application/json' }
+        });
+        if (response.ok) state.cart = await response.json();
+      } catch {
+        // the header keeps its count
+      }
+    }
+
     render(html, focus, noteValue) {
       const doc = new DOMParser().parseFromString(html, 'text/html');
       const fresh = doc.querySelector('[data-cart-page-inner]');
       const current = this.querySelector('[data-cart-page-inner]');
       if (!fresh || !current) return;
+      // Digits typed while the previous quantity was on its way stay in the field.
+      const typed = this.typedQuantity();
       current.innerHTML = fresh.innerHTML;
       // A note being typed is not saved by a quantity change: keep it.
       const note = this.querySelector('[name="note"]');
       if (note && noteValue !== null) note.value = noteValue;
+      if (typed) {
+        this.restoreTyped(typed);
+        return;
+      }
       if (!focus) return;
       let target = null;
       const line = this.querySelector('[data-line-key="' + CSS.escape(focus.key) + '"]');
@@ -1131,7 +1288,35 @@
         if (next) target = next.querySelector('[data-qty-input]');
       }
       if (!target) target = this.querySelector('.fl-cart-page__empty a') || this.querySelector('.fl-cart-page__title');
-      if (target) target.focus();
+      if (target) this.focusField(target);
+    }
+
+    // Focus put back by a re-render. A quantity is not selected again: its
+    // caret goes after the digits (re-writing the value is what moves it in a
+    // number field), with the value given.
+    focusField(target, value) {
+      this.keepCaret = true;
+      target.focus();
+      this.keepCaret = false;
+      if (!target.matches('[data-qty-input]')) return;
+      const digits = value === undefined ? target.value : value;
+      target.value = '';
+      target.value = digits;
+    }
+
+    // The quantity field being typed in while a send still waits: its line and value.
+    typedQuantity() {
+      const active = document.activeElement;
+      if (!this.typingTimer || !active || !this.contains(active) || !active.matches('[data-qty-input]')) return null;
+      const line = this.lineIndex(active);
+      return line ? { line: line, value: active.value } : null;
+    }
+
+    // Focus back in the same line's field, with the digits typed meanwhile;
+    // the waiting send then reads this new field.
+    restoreTyped(typed) {
+      const input = this.qtyInput(typed.line);
+      if (input) this.focusField(input, typed.value);
     }
 
     // Errors are shown under the refused line (in the summary when the line
@@ -1174,7 +1359,15 @@
 {% schema %}
 {
   "name": "t:names.cart",
-  "settings": [],
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_gift_option",
+      "label": "t:labels.cart.show_gift_option",
+      "info": "t:info.cart.show_gift_option",
+      "default": true
+    }
+  ],
   "blocks": [
     {
       "type": "custom_liquid",

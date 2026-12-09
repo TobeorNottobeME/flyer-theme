@@ -190,7 +190,7 @@
 
   .fl-size-guide__table th,
   .fl-size-guide__table td {
-    padding: 14px 16px;
+    padding: 16px;
     text-align: start;
     white-space: nowrap;
     border-block-end: 1px solid var(--color-line);
@@ -202,7 +202,7 @@
   }
 
   .fl-size-guide__table thead th {
-    font-size: 0.75em;
+    font-size: var(--font-size-2xs);
     font-weight: 500;
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -220,7 +220,7 @@
 
   .fl-size-guide__note {
     margin: 16px 0 0;
-    font-size: 0.875em;
+    font-size: var(--font-size-sm);
     color: var(--color-muted);
   }
 {% endstylesheet %}
@@ -279,13 +279,13 @@
       "type": "richtext",
       "id": "intro",
       "label": "t:labels.intro",
-      "default": "<p>Measurements are taken flat across the garment. If you sit between two sizes, choose the larger one.</p>"
+      "default": "t:html_defaults.explain_how_to_take_measurements"
     },
     {
       "type": "text",
       "id": "col_headings",
       "label": "t:labels.column_headings",
-      "default": "Chest,Waist,Hips,Length",
+      "default": "t:text_defaults.chest_waist_hips_length",
       "info": "t:info.separate_with_commas"
     },
     {
@@ -303,19 +303,19 @@
       "type": "text",
       "id": "unit_a",
       "label": "t:labels.first_unit",
-      "default": "cm"
+      "default": "t:text_defaults.cm"
     },
     {
       "type": "text",
       "id": "unit_b",
       "label": "t:labels.second_unit",
-      "default": "in"
+      "default": "t:text_defaults.in"
     },
     {
       "type": "text",
       "id": "note",
       "label": "t:labels.note",
-      "default": "Measurements may vary by up to 1 cm."
+      "default": "t:text_defaults.add_a_short_note"
     },
     {
       "type": "header",
@@ -327,7 +327,7 @@
       "min": 0,
       "max": 120,
       "step": 4,
-      "unit": "px",
+      "unit": "t:units.px",
       "label": "t:labels.top_padding",
       "default": 48
     },
@@ -337,7 +337,7 @@
       "min": 0,
       "max": 120,
       "step": 4,
-      "unit": "px",
+      "unit": "t:units.px",
       "label": "t:labels.bottom_padding",
       "default": 48
     }
@@ -351,7 +351,7 @@
           "type": "text",
           "id": "label",
           "label": "t:labels.size",
-          "default": "M"
+          "default": "t:text_defaults.size_m"
         },
         {
           "type": "text",
@@ -370,35 +370,35 @@
         {
           "type": "row",
           "settings": {
-            "label": "XS",
+            "label": "t:text_defaults.size_xs",
             "values": "80 / 31.5,62 / 24.5,86 / 34,60 / 23.5"
           }
         },
         {
           "type": "row",
           "settings": {
-            "label": "S",
+            "label": "t:text_defaults.size_s",
             "values": "84 / 33,66 / 26,90 / 35.5,62 / 24.5"
           }
         },
         {
           "type": "row",
           "settings": {
-            "label": "M",
+            "label": "t:text_defaults.size_m",
             "values": "88 / 34.5,70 / 27.5,94 / 37,64 / 25"
           }
         },
         {
           "type": "row",
           "settings": {
-            "label": "L",
+            "label": "t:text_defaults.size_l",
             "values": "94 / 37,76 / 30,100 / 39.5,66 / 26"
           }
         },
         {
           "type": "row",
           "settings": {
-            "label": "XL",
+            "label": "t:text_defaults.size_xl",
             "values": "100 / 39.5,82 / 32.5,106 / 41.5,68 / 27"
           }
         }

@@ -225,7 +225,7 @@
   /* Played from the first render: a class added by the script hid the title
      (a possible LCP element) until the script ran. */
   .fl-hero__ln > span {
-    animation: fl-hero-monte 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation: fl-hero-monte 0.4s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   }
 
   .fl-hero__ln:nth-child(2) > span {
@@ -333,7 +333,7 @@
     /* The text is never cut (a clamp hid the end of the merchant's text
        with no way to read it): a smaller size keeps the buttons on screen. */
     .fl-hero__text {
-      font-size: 0.9375em;
+      font-size: var(--font-size-md);
       line-height: 1.4;
     }
   }
@@ -351,7 +351,7 @@
 
     .fl-hero__text {
       margin-block: 4px;
-      font-size: 0.875em;
+      font-size: var(--font-size-sm);
       line-height: 1.35;
     }
 
@@ -373,13 +373,13 @@
     .fl-hero__btns {
       flex-direction: row;
       flex-wrap: wrap;
-      margin-top: 14px;
+      margin-top: 12px;
     }
 
     .fl-hero__btns .fl-btn {
       width: auto;
       padding-inline: 16px;
-      font-size: 0.875em;
+      font-size: var(--font-size-sm);
     }
   }
 {% endstylesheet %}
@@ -447,14 +447,14 @@
       "type": "text",
       "id": "eyebrow",
       "label": "t:labels.eyebrow",
-      "default": "New season"
+      "default": "t:text_defaults.new_season"
     },
     {
       "type": "textarea",
       "id": "heading",
       "label": "t:labels.heading",
       "info": "t:info.each_line_of_this_field_becomes_one",
-      "default": "Clean lines,\nmade to last"
+      "default": "t:text_defaults.introduce_your_collection"
     },
     {
       "type": "select",
@@ -477,7 +477,7 @@
       "type": "richtext",
       "id": "text",
       "label": "t:labels.text",
-      "default": "<p>Wardrobe staples cut with care, in fabrics that hold their shape season after season.</p>"
+      "default": "t:html_defaults.use_this_text_to_share"
     },
     {
       "type": "header",
@@ -487,7 +487,7 @@
       "type": "text",
       "id": "button_label",
       "label": "t:labels.first_button_label",
-      "default": "Shop collection"
+      "default": "t:text_defaults.shop_collection"
     },
     {
       "type": "url",
@@ -498,13 +498,13 @@
       "type": "text",
       "id": "button_label_2",
       "label": "t:labels.second_button_label",
-      "default": "Read our story"
+      "default": "t:text_defaults.read_our_story"
     },
     {
       "type": "url",
       "id": "button_link_2",
       "label": "t:labels.second_button_link",
-      "info": "t:info.the_second_button_only_shows_once_it"
+      "info": "t:info.the_second_button_only_shows_when_it"
     }
   ],
   "presets": [

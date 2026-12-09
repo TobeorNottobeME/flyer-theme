@@ -1,0 +1,227 @@
+{
+  "sections": {
+    "featured": {
+      "type": "featured-collection",
+      "settings": {
+        "products_to_show": 8,
+        "cols_desktop": "4",
+        "show_view_all": true,
+        "layout": "grid",
+        "color_scheme": "scheme-1"
+      }
+    },
+    "image_with_text": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "Made with care"
+          }
+        },
+        "text": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Every piece starts as a sketch in our studio and is sewn in small runs by a family workshop that has worked with us from day one. Fewer pieces, better made.</p>"
+          }
+        },
+        "button": {
+          "type": "button",
+          "settings": {
+            "label": "Read our story",
+            "style": "secondary"
+          }
+        }
+      },
+      "block_order": [
+        "heading",
+        "text",
+        "button"
+      ],
+      "settings": {
+        "layout": "image_first",
+        "image_ratio": "adapt",
+        "color_scheme": "scheme-2"
+      }
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "heading": "New arrivals by email",
+        "text": "<p>New arrivals and occasional news. No spam.</p>",
+        "eyebrow": "Newsletter",
+        "color_scheme": "scheme-5"
+      }
+    },
+    "trust": {
+      "type": "trust-badges",
+      "blocks": {
+        "trust_1": {
+          "type": "badge",
+          "settings": {
+            "icon": "truck",
+            "heading": "Shipping",
+            "text": "A tracking link reaches your inbox as soon as your order leaves the studio."
+          }
+        },
+        "trust_2": {
+          "type": "badge",
+          "settings": {
+            "icon": "return",
+            "heading": "Returns",
+            "text": "Not the right fit? Our returns page explains each step."
+          }
+        },
+        "trust_3": {
+          "type": "badge",
+          "settings": {
+            "icon": "lock",
+            "heading": "Secure checkout",
+            "text": "Payments are encrypted at checkout."
+          }
+        },
+        "trust_4": {
+          "type": "badge",
+          "settings": {
+            "icon": "leaf",
+            "heading": "Our story",
+            "text": "Designed in small runs and made to be worn for years."
+          }
+        }
+      },
+      "block_order": [
+        "trust_1",
+        "trust_2",
+        "trust_3",
+        "trust_4"
+      ],
+      "settings": {
+        "color_scheme": "scheme-2"
+      }
+    },
+    "faq": {
+      "type": "faq",
+      "blocks": {
+        "faq_1": {
+          "type": "question",
+          "settings": {
+            "question": "How long does shipping take?",
+            "answer": "<p>Delivery times depend on where you live and the method you pick at checkout. You receive a tracking link by email as soon as your parcel leaves our studio.</p>"
+          }
+        },
+        "faq_2": {
+          "type": "question",
+          "settings": {
+            "question": "How do I return an item?",
+            "answer": "<p>If a piece is the wrong size, you can send it back. The returns page lists the conditions and the steps to follow.</p>"
+          }
+        },
+        "faq_3": {
+          "type": "question",
+          "settings": {
+            "question": "How do I choose the right size?",
+            "answer": "<p>Every product page has a size guide with measurements in centimeters and inches. Our pieces fit true to size; if you are between two sizes, we recommend taking the larger one.</p>"
+          }
+        },
+        "faq_4": {
+          "type": "question",
+          "settings": {
+            "question": "Which payment methods do you accept?",
+            "answer": "<p>The payment methods available in your country are shown at checkout. Every payment is encrypted.</p>"
+          }
+        },
+        "faq_5": {
+          "type": "question",
+          "settings": {
+            "question": "How can I contact you?",
+            "answer": "<p>Write to us from the contact page. We read every message and reply as soon as we can.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "faq_1",
+        "faq_2",
+        "faq_3",
+        "faq_4",
+        "faq_5"
+      ],
+      "settings": {
+        "open_first": true,
+        "eyebrow": "Questions",
+        "heading": "Frequently asked questions",
+        "color_scheme": "scheme-1"
+      }
+    },
+    "hero": {
+      "type": "hero-split",
+      "settings": {
+        "image_position": "left",
+        "height": "viewport",
+        "eyebrow": "New season",
+        "heading": "Clean lines,\nmade to last",
+        "heading_tag": "h1",
+        "text": "<p>Everyday pieces cut from honest fabrics, made in small batches.</p>",
+        "button_label": "Shop collection",
+        "button_link": "shopify://collections/all",
+        "button_label_2": "Read our story",
+        "color_scheme": "scheme-4"
+      }
+    },
+    "lookbook": {
+      "type": "lookbook",
+      "blocks": {
+        "look_1": {
+          "type": "look",
+          "settings": {
+            "ratio": "4/5",
+            "caption": "Overshirt, worn open"
+          }
+        },
+        "look_2": {
+          "type": "look",
+          "settings": {
+            "ratio": "4/5",
+            "caption": "The tote, every day"
+          }
+        },
+        "look_3": {
+          "type": "look",
+          "settings": {
+            "ratio": "4/5",
+            "caption": "Boxy tee, tucked"
+          }
+        },
+        "look_4": {
+          "type": "look",
+          "settings": {
+            "ratio": "4/5",
+            "caption": "Straight jeans, cuffed"
+          }
+        }
+      },
+      "block_order": [
+        "look_1",
+        "look_2",
+        "look_3",
+        "look_4"
+      ],
+      "settings": {
+        "eyebrow": "Lookbook",
+        "heading": "Worn, not staged",
+        "rhythm": "even",
+        "color_scheme": "scheme-4",
+        "padding_top": 64,
+        "padding_bottom": 64
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "featured",
+    "trust",
+    "lookbook",
+    "image_with_text",
+    "faq",
+    "newsletter"
+  ]
+}

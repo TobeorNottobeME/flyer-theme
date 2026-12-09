@@ -23,9 +23,9 @@
   {%- if ps.performed -%}
     <p data-predictive-status hidden>
       {%- if total > 0 -%}
-        {{ 'search.results_for_html' | t: count: total, terms: ps.terms | escape }}
+        {{ 'search.results.results_for_html' | t: count: total, terms: ps.terms | escape }}
       {%- else -%}
-        {{ 'search.no_results_html' | t: terms: ps.terms | escape }}
+        {{ 'search.results.no_results_html' | t: terms: ps.terms | escape }}
       {%- endif -%}
     </p>
 
@@ -33,7 +33,7 @@
       <div data-predictive-results>
         {%- if queries.size > 0 -%}
           <div class="fl-search__group" role="group" aria-labelledby="FlSearchGroup-suggestions">
-            <p class="fl-eyebrow fl-search__group-title" id="FlSearchGroup-suggestions">{{ 'search.suggestions' | t }}</p>
+            <p class="fl-eyebrow fl-search__group-title" id="FlSearchGroup-suggestions">{{ 'search.predictive.suggestions' | t }}</p>
             <ul class="fl-search__list" role="presentation">
               {%- for query in queries -%}
                 <li role="presentation">
@@ -61,7 +61,7 @@
 
         {%- if products.size > 0 -%}
           <div class="fl-search__group fl-search__group--products" role="group" aria-labelledby="FlSearchGroup-products">
-            <p class="fl-eyebrow fl-search__group-title" id="FlSearchGroup-products">{{ 'search.products' | t }}</p>
+            <p class="fl-eyebrow fl-search__group-title" id="FlSearchGroup-products">{{ 'search.types.products' | t }}</p>
             <ul class="fl-search__list fl-search__list--products" role="presentation">
               {%- for product in products -%}
                 <li role="presentation">
@@ -109,7 +109,7 @@
 
         {%- if collections_found.size > 0 -%}
           <div class="fl-search__group" role="group" aria-labelledby="FlSearchGroup-collections">
-            <p class="fl-eyebrow fl-search__group-title" id="FlSearchGroup-collections">{{ 'search.collections' | t }}</p>
+            <p class="fl-eyebrow fl-search__group-title" id="FlSearchGroup-collections">{{ 'search.types.collections' | t }}</p>
             <ul class="fl-search__list" role="presentation">
               {%- for collection in collections_found -%}
                 <li role="presentation">
@@ -132,7 +132,7 @@
 
         {%- if pages_found.size > 0 -%}
           <div class="fl-search__group" role="group" aria-labelledby="FlSearchGroup-pages">
-            <p class="fl-eyebrow fl-search__group-title" id="FlSearchGroup-pages">{{ 'search.pages' | t }}</p>
+            <p class="fl-eyebrow fl-search__group-title" id="FlSearchGroup-pages">{{ 'search.types.pages' | t }}</p>
             <ul class="fl-search__list" role="presentation">
               {%- for page in pages_found -%}
                 <li role="presentation">
@@ -155,7 +155,7 @@
 
         {%- if articles_found.size > 0 -%}
           <div class="fl-search__group" role="group" aria-labelledby="FlSearchGroup-articles">
-            <p class="fl-eyebrow fl-search__group-title" id="FlSearchGroup-articles">{{ 'search.articles' | t }}</p>
+            <p class="fl-eyebrow fl-search__group-title" id="FlSearchGroup-articles">{{ 'search.types.articles' | t }}</p>
             <ul class="fl-search__list" role="presentation">
               {%- for article in articles_found -%}
                 <li role="presentation">
@@ -205,7 +205,7 @@
     display: flex;
     align-items: center;
     min-height: 44px;
-    padding: 2px 0;
+    padding: 4px 0;
     color: var(--color-ink);
     text-decoration: none;
   }
@@ -220,9 +220,9 @@
   .fl-search__product {
     display: grid;
     grid-template-columns: 56px minmax(0, 1fr);
-    gap: 14px;
+    gap: 12px;
     align-items: center;
-    padding: 6px 0;
+    padding: 8px 0;
     color: inherit;
     text-decoration: none;
   }
@@ -239,13 +239,13 @@
   .fl-search__product-info {
     display: flex;
     flex-direction: column;
-    gap: 2px;
+    gap: 4px;
     min-width: 0;
   }
 
   .fl-search__product-title {
     font-weight: 500;
-    font-size: 0.9375em;
+    font-size: var(--font-size-md);
     overflow-wrap: anywhere;
   }
 
@@ -277,12 +277,12 @@
 
   .fl-search__product-price,
   .fl-search__product-vendor {
-    font-size: 0.875em;
+    font-size: var(--font-size-sm);
     color: var(--color-muted);
   }
 
   .fl-search__product-vendor {
-    font-size: 0.75em;
+    font-size: var(--font-size-2xs);
     letter-spacing: 0.08em;
     text-transform: uppercase;
     overflow-wrap: anywhere;

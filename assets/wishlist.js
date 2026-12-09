@@ -11,7 +11,7 @@
     try {
       const list = JSON.parse(localStorage.getItem(KEY) || '[]');
       return Array.isArray(list) ? list.filter((h) => typeof h === 'string') : [];
-    } catch (e) {
+    } catch {
       return [];
     }
   }
@@ -19,7 +19,7 @@
   function write(list) {
     try {
       localStorage.setItem(KEY, JSON.stringify(list));
-    } catch (e) {
+    } catch {
       /* storage unavailable: state stays in memory for this page only */
     }
     sync(list);

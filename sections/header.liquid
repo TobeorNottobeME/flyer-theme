@@ -45,8 +45,8 @@
     with a placeholder count — passing '%COUNT%' always resolves to "other".
   {%- endcomment -%}
   data-cart-url="{{ routes.cart_url }}"
-  data-cart-label-one="{{ 'accessibility.cart_count' | t: count: 1 | replace: '1', '%COUNT%' }}"
-  data-cart-label-other="{{ 'accessibility.cart_count' | t: count: 2 | replace: '2', '%COUNT%' }}"
+  data-cart-label-one="{{ 'accessibility.header.cart_count' | t: count: 1 | replace: '1', '%COUNT%' }}"
+  data-cart-label-other="{{ 'accessibility.header.cart_count' | t: count: 2 | replace: '2', '%COUNT%' }}"
 >
   <div class="fl-header__bar">
     <button
@@ -60,7 +60,7 @@
       <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false">
         <path d="M3 5.5h14M3 10h14M3 14.5h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
       </svg>
-      <span class="visually-hidden">{{ 'accessibility.open_menu' | t }}</span>
+      <span class="visually-hidden">{{ 'accessibility.menu.open_menu' | t }}</span>
     </button>
 
     {%- comment -%}
@@ -75,7 +75,7 @@
       before first paint): a <style> inside <noscript> is invalid in <body>.
     {%- endcomment -%}
 
-    <a class="fl-header__logo" href="{{ routes.root_url }}">
+    <a class="fl-header__logo" href="{{ routes.root_url }}" translate="no">
       {%- if settings.logo != blank -%}
         {%- assign logo_w = settings.logo_width -%}
         {%- assign logo_w2 = logo_w | times: 2 -%}
@@ -99,7 +99,7 @@
     </a>
 
     {%- if menu.links.size > 0 -%}
-      <nav class="fl-header__nav" aria-label="{{ 'accessibility.main_menu' | t }}">
+      <nav class="fl-header__nav" aria-label="{{ 'accessibility.menu.main_menu' | t }}">
         <ul class="fl-header__menu">
           {%- for link in menu.links -%}
             <li class="fl-header__item">
@@ -158,6 +158,40 @@
     <div class="fl-header__icons">
       {%- if section.settings.show_search -%}
         {%- comment -%}
+          Larger screens (750px and up): an open search field in the bar, a
+          real form to the search page that works without JS. With search
+          suggestions on, typing in it opens the search dialog with the
+          letters already typed, where the suggestions appear. The magnifier
+          button beside it submits and labels the field. Phones keep the
+          icon. The editor setting can bring the icon back everywhere.
+        {%- endcomment -%}
+        {%- assign search_field = false -%}
+        {%- if section.settings.search_style != 'icon' -%}
+          {%- assign search_field = true -%}
+          <form class="fl-header__search" action="{{ routes.search_url }}" method="get" role="search">
+            <label class="visually-hidden" for="FlHeaderSearch-{{ section.id }}">{{ 'search.general.field_label' | t }}</label>
+            <input
+              id="FlHeaderSearch-{{ section.id }}"
+              class="fl-header__search-input"
+              type="search"
+              name="q"
+              autocomplete="off"
+              autocorrect="off"
+              autocapitalize="off"
+              spellcheck="false"
+              enterkeyhint="search"
+              data-search-inline
+            >
+            <button type="submit" class="fl-header__search-submit">
+              <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false">
+                <circle cx="9" cy="9" r="5.5" stroke="currentColor" stroke-width="1.5"/>
+                <path d="m13.5 13.5 3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+              <span class="visually-hidden">{{ 'search.general.submit_button' | t }}</span>
+            </button>
+          </form>
+        {%- endif -%}
+        {%- comment -%}
           A button: it opens the search dialog without leaving the page, so it
           is announced as a button, not a link. Without JS the dialog cannot
           open: the button is hidden and a real link to the search page
@@ -165,7 +199,7 @@
         {%- endcomment -%}
         <button
           type="button"
-          class="fl-header__icon-btn fl-header__js-only"
+          class="fl-header__icon-btn fl-header__js-only{% if search_field %} fl-header__search-icon{% endif %}"
           data-search-open
           aria-haspopup="dialog"
           aria-expanded="false"
@@ -175,15 +209,15 @@
             <circle cx="9" cy="9" r="5.5" stroke="currentColor" stroke-width="1.5"/>
             <path d="m13.5 13.5 3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
           </svg>
-          <span class="visually-hidden">{{ 'accessibility.search' | t }}</span>
+          <span class="visually-hidden">{{ 'accessibility.header.search_label' | t }}</span>
         </button>
         <noscript>
-          <a class="fl-header__icon-btn" href="{{ routes.search_url }}">
+          <a class="fl-header__icon-btn{% if search_field %} fl-header__search-icon{% endif %}" href="{{ routes.search_url }}">
             <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false">
               <circle cx="9" cy="9" r="5.5" stroke="currentColor" stroke-width="1.5"/>
               <path d="m13.5 13.5 3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
             </svg>
-            <span class="visually-hidden">{{ 'accessibility.search' | t }}</span>
+            <span class="visually-hidden">{{ 'accessibility.header.search_label' | t }}</span>
           </a>
         </noscript>
       {%- endif -%}
@@ -258,7 +292,7 @@
           <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false">
             <path d="M10 17s-6.5-4.1-6.5-8.6A3.4 3.4 0 0 1 10 6.3a3.4 3.4 0 0 1 6.5 2.1C16.5 12.9 10 17 10 17Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
           </svg>
-          <span class="visually-hidden">{{ 'wishlist.title' | t }}</span>
+          <span class="visually-hidden">{{ 'wishlist.page.wishlist_title' | t }}</span>
           <span class="fl-wishlist-count" data-wishlist-count aria-hidden="true" hidden>0</span>
         </a>
       {%- endif -%}
@@ -281,13 +315,13 @@
         >
           <span slot="signed-out-avatar" class="fl-header__account-icon">
             {{- account_icon -}}
-            <span class="visually-hidden">{{ 'customer.account.title' | t }}</span>
+            <span class="visually-hidden">{{ 'customer.account.account_title' | t }}</span>
           </span>
         </shopify-account>
         <noscript>
           <a class="fl-header__icon-btn" href="{{ routes.account_login_url }}">
             {{- account_icon -}}
-            <span class="visually-hidden">{{ 'customer.account.title' | t }}</span>
+            <span class="visually-hidden">{{ 'customer.account.account_title' | t }}</span>
           </a>
         </noscript>
       {%- endif -%}
@@ -302,7 +336,7 @@
         <button
           type="button"
           class="fl-header__icon-btn fl-header__cart fl-header__js-only"
-          aria-label="{{ 'accessibility.cart_count' | t: count: cart.item_count }}"
+          aria-label="{{ 'accessibility.header.cart_count' | t: count: cart.item_count }}"
           aria-haspopup="dialog"
           data-cart-open
           data-cart-link
@@ -321,7 +355,7 @@
           <a
             class="fl-header__icon-btn fl-header__cart"
             href="{{ routes.cart_url }}"
-            aria-label="{{ 'accessibility.cart_count' | t: count: cart.item_count }}"
+            aria-label="{{ 'accessibility.header.cart_count' | t: count: cart.item_count }}"
           >
             <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false">
               <path d="M4 6.5h12l-.8 9.25a1.5 1.5 0 0 1-1.5 1.37H6.3a1.5 1.5 0 0 1-1.5-1.37Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
@@ -338,7 +372,7 @@
         <a
           class="fl-header__icon-btn fl-header__cart"
           href="{{ routes.cart_url }}"
-          aria-label="{{ 'accessibility.cart_count' | t: count: cart.item_count }}"
+          aria-label="{{ 'accessibility.header.cart_count' | t: count: cart.item_count }}"
           data-cart-link
         >
           <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false">
@@ -361,16 +395,16 @@
     id="FlMenuDrawer"
     data-menu-drawer
     data-scroll-lock
-    aria-label="{{ 'accessibility.main_menu' | t }}"
+    aria-label="{{ 'accessibility.menu.main_menu' | t }}"
   >
     <div class="fl-header__drawer-inner">
       <div class="fl-header__drawer-head">
-        <span class="fl-header__drawer-title">{{ shop.name }}</span>
+        <span class="fl-header__drawer-title" translate="no">{{ shop.name }}</span>
         <button type="button" class="fl-header__icon-btn" data-menu-close>
           <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false">
             <path d="m5 5 10 10M15 5 5 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
           </svg>
-          <span class="visually-hidden">{{ 'accessibility.close_menu' | t }}</span>
+          <span class="visually-hidden">{{ 'accessibility.menu.close_menu' | t }}</span>
         </button>
       </div>
 
@@ -392,7 +426,7 @@
               time the drawer opens. Without JavaScript the drawer never opens,
               and the bar's menu is shown on phones instead.
             {%- endcomment -%}
-            <nav class="fl-header__drawer-nav" aria-label="{{ 'accessibility.main_menu' | t }}">
+            <nav class="fl-header__drawer-nav" aria-label="{{ 'accessibility.menu.main_menu' | t }}">
               <ul class="fl-header__drawer-menu" data-drawer-menu></ul>
             </nav>
           {%- endif -%}
@@ -423,13 +457,13 @@
               <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false">
                 <path d="M10 17s-6.5-4.1-6.5-8.6A3.4 3.4 0 0 1 10 6.3a3.4 3.4 0 0 1 6.5 2.1C16.5 12.9 10 17 10 17Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
               </svg>
-              {{ 'wishlist.title' | t }}
+              {{ 'wishlist.page.wishlist_title' | t }}
             </a>
           {%- endif -%}
           {%- if shop.customer_accounts_enabled -%}
             <a class="fl-header__drawer-account" href="{{ routes.account_login_url }}">
               {{- account_icon }}
-              {{ 'customer.account.title' | t }}
+              {{ 'customer.account.account_title' | t }}
             </a>
           {%- endif -%}
         </div>
@@ -446,7 +480,7 @@
   .fl-header-section:has([data-sticky]) {
     position: sticky;
     top: 0;
-    z-index: 50;
+    z-index: var(--z-index-header);
   }
 
   /* A 65px bar is 36% of a 180px-tall viewport (400% zoom): it stops being a
@@ -486,7 +520,7 @@
     gap: 28px;
     max-width: var(--page-width);
     margin-inline: auto;
-    padding: 10px var(--page-margin);
+    padding: 8px var(--page-margin);
     min-height: 64px;
   }
 
@@ -502,7 +536,7 @@
   .fl-header__wordmark {
     font-family: var(--font-heading-family);
     font-weight: 600;
-    font-size: 1.125em;
+    font-size: var(--font-size-xl);
     letter-spacing: 0.01em;
     white-space: nowrap;
   }
@@ -531,27 +565,28 @@
     position: relative;
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    gap: 8px;
     min-height: 44px;
-    padding: 10px 2px;
+    padding: 8px 4px;
     color: var(--color-ink);
-    font-size: 0.9375em;
+    font-size: var(--font-size-md);
     white-space: nowrap;
     text-decoration: none;
   }
 
-  fl-header.is-collapsed .fl-header__nav {
+  :where(fl-header).is-collapsed .fl-header__nav {
     display: none;
   }
 
-  fl-header.is-collapsed .fl-header__burger {
+  :where(fl-header).is-collapsed .fl-header__burger {
     display: inline-flex;
   }
 
+  /* Inset by the link's inline padding: the rule spans the label only. */
   .fl-header__link::after {
     content: '';
     position: absolute;
-    inset: auto 2px 9px 2px;
+    inset: auto 4px 9px 4px;
     height: 1px;
     background: var(--color-ink);
     transform: scaleX(0);
@@ -560,7 +595,7 @@
   }
 
   .fl-header__link.is-active::after,
-  .fl-header__dropdown[open] > .fl-header__summary::after {
+  .fl-header__dropdown:where([open]) > .fl-header__summary::after {
     transform: scaleX(1);
   }
 
@@ -589,7 +624,7 @@
     transition: transform 0.2s ease;
   }
 
-  .fl-header__dropdown[open] > .fl-header__summary .fl-header__caret {
+  .fl-header__dropdown[open] > .fl-header__summary :where(.fl-header__caret) {
     transform: rotate(180deg);
   }
 
@@ -597,14 +632,14 @@
     position: absolute;
     top: 100%;
     left: -20px;
-    z-index: 5;
+    z-index: var(--z-index-dropdown);
     min-width: 240px;
     /* A single unbreakable submenu word (min-content > 220px) would otherwise
        push the panel past the viewport edge and scroll the whole page. */
     max-width: min(320px, calc(100vw - var(--page-margin) * 2));
     overflow-wrap: anywhere;
     margin: 0;
-    padding: 14px 0;
+    padding: 16px 0;
     list-style: none;
     background: var(--color-bg);
     border: 1px solid var(--color-line);
@@ -636,9 +671,9 @@
     display: flex;
     align-items: center;
     min-height: 44px;
-    padding: 6px 20px;
+    padding: 8px 20px;
     color: var(--color-ink);
-    font-size: 0.9375em;
+    font-size: var(--font-size-md);
     text-decoration: none;
   }
 
@@ -679,7 +714,7 @@
   .fl-header__sublink--nested {
     padding-left: 32px;
     color: var(--color-muted);
-    font-size: 0.875em;
+    font-size: var(--font-size-sm);
   }
 
   .fl-header__icons {
@@ -687,6 +722,74 @@
     align-items: center;
     gap: 8px;
     margin-left: auto;
+  }
+
+  /* Open search field (750px and up): a pill with the magnifier button at its
+     end; under 750px the icon takes its place. 16px text: no zoom on iPad. */
+  .fl-header__search {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: clamp(160px, 16vw, 240px);
+    min-height: 44px;
+    padding-inline-start: 16px;
+    border: 1px solid var(--color-control-border, var(--color-line));
+    border-radius: var(--radius-btn);
+    background: var(--color-bg);
+  }
+
+  .fl-header__search:focus-within {
+    border-color: var(--color-ink);
+  }
+
+  .fl-header__search-input {
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 42px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    font: inherit;
+    font-size: var(--font-size-base);
+    color: var(--color-ink);
+  }
+
+  .fl-header__search-input::-webkit-search-cancel-button {
+    display: none;
+  }
+
+  .fl-header__search-submit {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 42px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--color-ink);
+    cursor: pointer;
+  }
+
+  @media (min-width: 750px) {
+    .fl-header__icon-btn.fl-header__search-icon {
+      display: none;
+    }
+  }
+
+  @media (max-width: 749px) {
+    .fl-header__search {
+      display: none;
+    }
+  }
+
+  /* The theme editor's preview inspector draws its outlines over the page: a
+     sticky bar would sit on top of the blocks it outlines, so it scrolls with
+     the page while the inspector is on (shopify:inspector:activate). */
+  .fl-inspector-active .fl-header-section:has([data-sticky]) {
+    position: relative;
   }
 
   .fl-header__icon-btn {
@@ -729,7 +832,7 @@
     padding: 0 4px;
     background: var(--color-accent);
     color: var(--color-on-accent);
-    font-size: 10px;
+    font-size: var(--font-size-badge);
     font-weight: 600;
     line-height: 1;
     border-radius: 999px;
@@ -846,7 +949,7 @@
     justify-content: space-between;
     gap: 16px;
     min-height: 64px;
-    padding: 10px var(--page-margin);
+    padding: 8px var(--page-margin);
     border-bottom: 1px solid var(--color-line);
   }
 
@@ -896,7 +999,7 @@
     padding: 12px var(--page-margin);
     color: var(--color-ink);
     font-family: var(--font-heading-family);
-    font-size: 1.0625em;
+    font-size: var(--font-size-lg);
     letter-spacing: -0.01em;
     text-decoration: none;
   }
@@ -909,7 +1012,7 @@
   .fl-header__drawer-sub .fl-header__drawer-link {
     min-height: 44px;
     font-family: inherit;
-    font-size: 0.9375em;
+    font-size: var(--font-size-md);
     color: var(--color-muted);
   }
 
@@ -926,7 +1029,7 @@
     content: none;
   }
 
-  .fl-header__drawer-details[open] > .fl-header__drawer-summary .fl-header__caret {
+  .fl-header__drawer-details[open] > .fl-header__drawer-summary :where(.fl-header__caret) {
     transform: rotate(180deg);
   }
 
@@ -969,7 +1072,7 @@
 
   .fl-header__drawer-sublink--nested {
     padding-left: 56px;
-    font-size: 0.875em;
+    font-size: var(--font-size-sm);
   }
 
   .fl-header__drawer-foot {
@@ -988,7 +1091,7 @@
   .fl-header__drawer-account {
     display: inline-flex;
     align-items: center;
-    gap: 10px;
+    gap: 12px;
     min-height: 44px;
     color: var(--color-ink);
     text-decoration: none;
@@ -1025,7 +1128,7 @@
   .fl-header__drawer-loc-title {
     margin: 0;
     color: var(--color-muted);
-    font-size: 0.875em;
+    font-size: var(--font-size-sm);
   }
 
   .fl-header__drawer-loc-form {
@@ -1108,7 +1211,7 @@
     display: none;
   }
   .fl-header__loc-code {
-    font-size: 0.6875em;
+    font-size: var(--font-size-3xs);
     letter-spacing: 0.06em;
     text-transform: uppercase;
   }
@@ -1116,7 +1219,7 @@
     position: absolute;
     top: calc(100% + 8px);
     right: 0;
-    z-index: 30;
+    z-index: var(--z-index-popover);
     display: grid;
     gap: 12px;
     width: min(280px, calc(100vw - var(--page-margin) * 2));
@@ -1154,7 +1257,7 @@
 
   /* No-JS fallback (see the comment in the markup). <html> gets .js only when
      scripts run; html:not(.js) outweighs the rules above. */
-  html:not(.js) shopify-account.fl-header__account,
+  html:not(.js) .fl-header__account:where(shopify-account),
   html:not(.js) .fl-header__js-only {
     display: none;
   }
@@ -1201,6 +1304,15 @@
       this.cartLive = this.querySelector('[data-cart-live]');
       this.dropdowns = Array.from(this.querySelectorAll('[data-dropdown]'));
 
+      // Theme editor: while the preview inspector is on, the sticky bar
+      // scrolls with the page (CSS on :root.fl-inspector-active).
+      document.addEventListener('shopify:inspector:activate', () => {
+        document.documentElement.classList.add('fl-inspector-active');
+      }, { signal: this.flSignal });
+      document.addEventListener('shopify:inspector:deactivate', () => {
+        document.documentElement.classList.remove('fl-inspector-active');
+      }, { signal: this.flSignal });
+
       if (this.burger && this.drawer) {
         this.burger.addEventListener('click', () => this.openDrawer(), { signal: this.flSignal });
         this.drawer.addEventListener('click', (event) => {
@@ -1218,11 +1330,18 @@
             path(link.pathname) === path(window.location.pathname) &&
             link.search === window.location.search
           ) {
+            // The jump adds its own history entry: the menu's entry is left
+            // alone, or going back to take it off would undo the jump.
+            this.keepHistory = true;
             this.drawer.close();
           }
         }, { signal: this.flSignal });
         this.drawer.addEventListener('close', () => {
           this.burger.setAttribute('aria-expanded', 'false');
+          // Closed by its button, Escape or the backdrop: the history entry
+          // added at opening is taken back off (overlay-history snippet).
+          if (window.flHistory && !this.keepHistory) window.flHistory.close('menu');
+          this.keepHistory = false;
         }, { signal: this.flSignal });
         this.querySelectorAll('[data-menu-close]').forEach((btn) => {
           btn.addEventListener('click', () => this.drawer.close(), { signal: this.flSignal });
@@ -1345,21 +1464,7 @@
           const sub = document.createElement('ul');
           sub.className = 'fl-header__drawer-sub';
           for (const childItem of dropdown.querySelectorAll(':scope > .fl-header__panel > li')) {
-            const childLi = document.createElement('li');
-            const childLink = childItem.querySelector(':scope > a');
-            if (childLink) childLi.appendChild(this.drawerLink(childLink, 'fl-header__drawer-sublink'));
-            const group = childItem.querySelector(':scope > .fl-header__subgroup');
-            if (group) {
-              const nested = document.createElement('ul');
-              nested.classList.add('fl-header__drawer-sub', 'fl-header__drawer-sub--nested');
-              for (const grandLink of group.querySelectorAll(':scope > li > a')) {
-                const grandLi = document.createElement('li');
-                grandLi.appendChild(this.drawerLink(grandLink, 'fl-header__drawer-sublink', 'fl-header__drawer-sublink--nested'));
-                nested.appendChild(grandLi);
-              }
-              childLi.appendChild(nested);
-            }
-            sub.appendChild(childLi);
+            sub.appendChild(this.drawerSubItem(childItem));
           }
           details.appendChild(sub);
           li.appendChild(details);
@@ -1369,6 +1474,25 @@
         }
         target.appendChild(li);
       }
+    }
+
+    // One entry of a dropdown, rebuilt for the drawer with its nested group.
+    drawerSubItem(childItem) {
+      const childLi = document.createElement('li');
+      const childLink = childItem.querySelector(':scope > a');
+      if (childLink) childLi.appendChild(this.drawerLink(childLink, 'fl-header__drawer-sublink'));
+      const group = childItem.querySelector(':scope > .fl-header__subgroup');
+      if (group) {
+        const nested = document.createElement('ul');
+        nested.classList.add('fl-header__drawer-sub', 'fl-header__drawer-sub--nested');
+        for (const grandLink of group.querySelectorAll(':scope > li > a')) {
+          const grandLi = document.createElement('li');
+          grandLi.appendChild(this.drawerLink(grandLink, 'fl-header__drawer-sublink', 'fl-header__drawer-sublink--nested'));
+          nested.appendChild(grandLi);
+        }
+        childLi.appendChild(nested);
+      }
+      return childLi;
     }
 
     drawerLink(source, ...classNames) {
@@ -1388,6 +1512,10 @@
         this.drawer.setAttribute('open', '');
       }
       this.burger.setAttribute('aria-expanded', 'true');
+      // Back (button or gesture) closes the menu instead of leaving the page:
+      // the shared overlay-history snippet adds the entry and its popstate
+      // listener calls the close below.
+      if (window.flHistory) window.flHistory.open('menu', () => this.drawer.close());
     }
 
     closeDropdowns(except) {
@@ -1407,7 +1535,7 @@
       let plural = 'other';
       try {
         plural = new Intl.PluralRules(document.documentElement.lang || 'en').select(count);
-      } catch (err) {
+      } catch {
         plural = 'other';
       }
       const template = plural === 'one' ? this.dataset.cartLabelOne : this.dataset.cartLabelOther;
@@ -1436,7 +1564,7 @@
     {
       "type": "checkbox",
       "id": "sticky_header",
-      "label": "t:labels.sticky_header",
+      "label": "t:labels.keep_visible_when_scrolling",
       "default": true
     },
     {
@@ -1444,6 +1572,24 @@
       "id": "show_search",
       "label": "t:labels.show_search",
       "default": true
+    },
+    {
+      "type": "select",
+      "id": "search_style",
+      "label": "t:labels.header.search_style",
+      "info": "t:info.header.search_style",
+      "options": [
+        {
+          "value": "field",
+          "label": "t:labels.header.search_field"
+        },
+        {
+          "value": "icon",
+          "label": "t:labels.header.search_icon"
+        }
+      ],
+      "default": "field",
+      "visible_if": "{{ section.settings.show_search }}"
     },
     {
       "type": "header",
@@ -1472,7 +1618,7 @@
       "id": "show_language_selector",
       "label": "t:labels.show_language_selector",
       "info": "t:info.shown_when_the_store_has_more_than",
-      "default": false
+      "default": true
     }
   ],
   "enabled_on": {

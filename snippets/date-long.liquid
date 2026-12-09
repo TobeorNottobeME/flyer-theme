@@ -1,22 +1,30 @@
 {% doc %}
   Renders a date in full, in the storefront language: "December 21, 2026" in
   English, "21 décembre 2026" in French, with "1er" for the first of the month
-  in French (no strftime pattern can write it). The month name comes from the
-  locale's date_formats.month, so Shopify translates it.
+  in French (no strftime pattern can write it). The day and the month name come
+  from the locale's date_formats.day and date_formats.month, so Shopify
+  translates them.
+
+  The text comes inside its <time datetime="YYYY-MM-DD"> element, so a caller
+  never adds one around it.
 
   @param {string} date - a date or timestamp (article.published_at, order.created_at…)
+  @param {string} [class] - class of the <time> element
 
   @example
   {% render 'date-long', date: article.published_at %}
 {% enddoc %}
 
 {%- liquid
-  assign date_day = date | date: '%-d'
+  assign date_iso = date | date: '%Y-%m-%d'
+  assign date_day = date | date: format: 'day'
   assign date_month = date | date: format: 'month'
   assign date_year = date | date: '%Y'
   if date_day == '1'
-    echo 'general.date.long_first' | t: month: date_month, year: date_year
+    assign date_text = 'general.date.long_first' | t: month: date_month, year: date_year
   else
-    echo 'general.date.long' | t: day: date_day, month: date_month, year: date_year
+    assign date_text = 'general.date.long' | t: day: date_day, month: date_month, year: date_year
   endif
 -%}
+<time{% if class != blank %} class="{{ class }}"{% endif %} datetime="{{ date_iso }}">{{ date_text }}</time>
+{%- comment -%}No trailing space: callers capture the date into a sentence.{%- endcomment -%}

@@ -18,10 +18,10 @@
 <script>
   (function () {
     'use strict';
-    var label = {{ 'accessibility.table_scroll' | t | json }};
+    const label = {{ 'accessibility.table.scroll_hint' | t | json }};
 
     function wrap(table) {
-      var holder = table.parentNode;
+      let holder = table.parentNode;
       if (holder && holder.classList.contains('fl-rte__table-scroll')) return holder;
       holder = document.createElement('div');
       holder.className = 'fl-rte__table-scroll';
@@ -31,16 +31,16 @@
     }
 
     function name(table) {
-      var caption = table.querySelector('caption');
-      var text = caption && caption.textContent.trim();
+      const caption = table.querySelector('caption');
+      const text = caption && caption.textContent.trim();
       return text || label;
     }
 
     function sync() {
-      var tables = document.querySelectorAll('.fl-rte table');
-      for (var i = 0; i < tables.length; i++) {
-        var table = tables[i];
-        var holder = wrap(table);
+      const tables = document.querySelectorAll('.fl-rte table');
+      for (let i = 0; i < tables.length; i++) {
+        const table = tables[i];
+        const holder = wrap(table);
         // 1px of slack: sub-pixel widths must not make a fitting table focusable.
         if (holder.scrollWidth > holder.clientWidth + 1) {
           holder.setAttribute('role', 'region');

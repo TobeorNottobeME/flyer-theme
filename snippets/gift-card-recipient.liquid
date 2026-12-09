@@ -14,10 +14,12 @@
 {% enddoc %}
 
 {%- liquid
+  # The page can be served from cache: the 90-day window is computed by the
+  # browser from today's date (setDateBounds below); this is only the floor
+  # used without JavaScript.
   assign gift_today = 'now' | date: '%Y-%m-%d'
-  assign gift_latest = 'now' | date: '%s' | plus: 7776000 | date: '%Y-%m-%d'
-  assign count_one = 'products.product.gift_card.characters_left' | t: count: 1 | replace: '1', '[count]'
-  assign count_other = 'products.product.gift_card.characters_left' | t: count: 200 | replace: '200', '[count]'
+  assign count_one = 'products.gift_card.characters_left' | t: count: 1 | replace: '1', '[count]'
+  assign count_other = 'products.gift_card.characters_left' | t: count: 200 | replace: '200', '[count]'
 -%}
 <fl-gift-recipient class="fl-gift-recipient">
   <div class="fl-gift-recipient__switch">
@@ -29,17 +31,17 @@
       data-gift-switch
     >
     <label for="{{ id_prefix }}-send">
-      {{- 'products.product.gift_card.send_to_recipient' | t -}}
+      {{- 'products.gift_card.send_to_recipient' | t -}}
     </label>
   </div>
 
   <fieldset class="fl-gift-recipient__fields" data-gift-fields>
-    <legend class="visually-hidden">{{ 'products.product.gift_card.recipient_legend' | t }}</legend>
+    <legend class="visually-hidden">{{ 'products.gift_card.recipient_legend' | t }}</legend>
     <p class="fl-form-note">{{ 'general.forms.required_note' | t }}</p>
 
     <div class="fl-field">
       <label class="fl-label" for="{{ id_prefix }}-email">
-        {{- 'products.product.gift_card.recipient_email' | t -}}
+        {{- 'products.gift_card.recipient_email' | t -}}
         <span class="fl-label__req" aria-hidden="true">*</span>
       </label>
       <input
@@ -50,6 +52,7 @@
         autocomplete="off"
         autocapitalize="off"
         autocorrect="off"
+        spellcheck="false"
         required
         aria-required="true"
       >
@@ -58,7 +61,7 @@
 
     <div class="fl-field">
       <label class="fl-label" for="{{ id_prefix }}-name">
-        {{- 'products.product.gift_card.recipient_name' | t -}}
+        {{- 'products.gift_card.recipient_name' | t -}}
       </label>
       <input
         type="text"
@@ -67,13 +70,14 @@
         name="properties[Recipient name]"
         maxlength="255"
         autocomplete="off"
+        spellcheck="false"
       >
       <p class="fl-field__error" id="{{ id_prefix }}-name-error" data-gift-error="name" hidden></p>
     </div>
 
     <div class="fl-field">
       <label class="fl-label" for="{{ id_prefix }}-message">
-        {{- 'products.product.gift_card.message' | t -}}
+        {{- 'products.gift_card.message_label' | t -}}
       </label>
       <textarea
         id="{{ id_prefix }}-message"
@@ -85,7 +89,7 @@
         data-gift-message
       ></textarea>
       <span class="fl-gift-recipient__help" id="{{ id_prefix }}-message-help">
-        {{- 'products.product.gift_card.message_limit' | t -}}
+        {{- 'products.gift_card.message_limit' | t -}}
       </span>
       <p class="fl-field__error" id="{{ id_prefix }}-message-error" data-gift-error="message" hidden></p>
       <span
@@ -100,7 +104,7 @@
 
     <div class="fl-field">
       <label class="fl-label" for="{{ id_prefix }}-send-on">
-        {{- 'products.product.gift_card.send_on' | t -}}
+        {{- 'products.gift_card.send_on' | t -}}
       </label>
       <input
         type="date"
@@ -108,11 +112,11 @@
         class="fl-input"
         name="properties[Send on]"
         min="{{ gift_today }}"
-        max="{{ gift_latest }}"
+        data-gift-send-on
         aria-describedby="{{ id_prefix }}-send-on-help"
       >
       <span class="fl-gift-recipient__help" id="{{ id_prefix }}-send-on-help">
-        {{- 'products.product.gift_card.send_on_limit' | t -}}
+        {{- 'products.gift_card.send_on_limit' | t -}}
       </span>
       <p class="fl-field__error" id="{{ id_prefix }}-send-on-error" data-gift-error="send_on" hidden></p>
     </div>
@@ -128,7 +132,7 @@
   .fl-gift-recipient__switch {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 12px;
     min-height: 44px;
   }
 
@@ -144,8 +148,8 @@
 
   .fl-gift-recipient__help {
     display: block;
-    margin-block-start: 6px;
-    font-size: 0.8125em;
+    margin-block-start: 8px;
+    font-size: var(--font-size-xs);
     color: var(--color-muted);
   }
 {% endstylesheet %}
@@ -180,7 +184,22 @@
             this.onInput = () => this.scheduleCount();
             this.message.addEventListener('input', this.onInput, { signal: this.flSignal });
           }
+          this.setDateBounds();
           this.sync();
+        }
+
+        // Today and 90 days ahead (Shopify's limit), from the shopper's clock:
+        // a date written by Liquid would come from the cached render.
+        setDateBounds() {
+          const input = this.querySelector('[data-gift-send-on]');
+          if (!input) return;
+          // The local calendar day as YYYY-MM-DD, the value a date field takes
+          // (shifted by the time zone offset so toISOString keeps the local day).
+          const toIso = (date) => new Date(date.getTime() - date.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+          const today = new Date();
+          const latest = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 90);
+          input.min = toIso(today);
+          input.max = toIso(latest);
         }
 
         disconnectedCallback() {

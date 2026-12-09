@@ -53,7 +53,7 @@
     align-items: center;
     min-height: 24px;
     margin-bottom: 20px;
-    font-size: 0.875em;
+    font-size: var(--font-size-sm);
     color: var(--color-muted);
   }
 
@@ -79,7 +79,7 @@
     min-height: 24px;
     padding: 0;
     font: inherit;
-    font-size: 0.9375em;
+    font-size: var(--font-size-md);
     color: var(--color-muted);
     background: none;
     border: 0;
@@ -98,7 +98,7 @@
     margin-top: 28px;
     padding-top: 24px;
     border-top: 1px solid var(--color-line);
-    font-size: 0.9375em;
+    font-size: var(--font-size-md);
     color: var(--color-muted);
   }
 
@@ -120,9 +120,9 @@
 
   .fl-account__checkbox {
     display: flex;
-    gap: 10px;
+    gap: 12px;
     align-items: baseline;
-    margin-bottom: 18px;
+    margin-bottom: 20px;
     cursor: pointer;
   }
 
@@ -145,7 +145,7 @@
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
     gap: 8px 20px;
-    padding: 18px 20px;
+    padding: 20px;
     border: 1px solid var(--color-line);
     border-radius: var(--radius-card);
   }
@@ -163,7 +163,7 @@
   .fl-account__cell-label {
     display: block;
     margin-bottom: 4px;
-    font-size: 0.75em;
+    font-size: var(--font-size-2xs);
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--color-muted);
@@ -190,14 +190,16 @@
     display: none;
   }
 
+  /* Decorative sign: the empty alternative text keeps it out of the summary's
+     accessible name. */
   .fl-account__summary::after {
-    content: '+';
+    content: '+' / '';
     flex: 0 0 auto;
     color: var(--color-muted);
   }
 
-  .fl-account__details[open] > .fl-account__summary::after {
-    content: '–';
+  .fl-account__details:where([open]) > .fl-account__summary::after {
+    content: '–' / '';
   }
 
   .fl-account__details-body {

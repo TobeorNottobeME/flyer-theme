@@ -55,28 +55,30 @@
           A question is what names the row: without it the <summary> would be
           an unnamed control, so an answer alone is not rendered.
         {%- endcomment -%}
-        {%- if block.settings.question != blank -%}
+        {%- assign faq_question = block.settings.question -%}
+        {%- assign faq_answer = block.settings.answer -%}
+        {%- if faq_question != blank -%}
           <details
             class="fl-faq__item"
             name="faq-{{ section.id }}"
             {% if section.settings.open_first and forloop.first %}
               open
+            {% elsif request.visual_preview_mode and forloop.first %}
+              open
             {% endif %}
             {{ block.shopify_attributes }}
           >
             <summary class="fl-faq__summary" id="FaqSummary-{{ section.id }}-{{ block.id }}">
-              {%- if block.settings.question != blank -%}
-                <{{ row_tag }} class="fl-faq__question">{{ block.settings.question | escape }}</{{ row_tag }}>
-              {%- endif -%}
+              <{{ row_tag }} class="fl-faq__question">{{ faq_question | escape }}</{{ row_tag }}>
               <span class="fl-faq__chevron" aria-hidden="true"></span>
             </summary>
-            {%- if block.settings.answer != blank -%}
+            {%- if faq_answer != blank -%}
               <div
                 class="fl-faq__answer fl-rte"
                 role="region"
                 aria-labelledby="FaqSummary-{{ section.id }}-{{ block.id }}"
               >
-                {{ block.settings.answer }}
+                {{ faq_answer }}
               </div>
             {%- endif -%}
           </details>
@@ -94,15 +96,17 @@
       "mainEntity": [
         {%- assign emitted = 0 -%}
         {%- for block in section.blocks -%}
-          {%- if block.settings.question != blank and block.settings.answer != blank -%}
+          {%- assign faq_question = block.settings.question -%}
+          {%- assign faq_answer = block.settings.answer -%}
+          {%- if faq_question != blank and faq_answer != blank -%}
             {%- if emitted > 0 %},{% endif -%}
             {%- assign emitted = emitted | plus: 1 -%}
             {
               "@type": "Question",
-              "name": {{ block.settings.question | strip_html | strip | json }},
+              "name": {{ faq_question | strip_html | strip | json }},
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": {{ block.settings.answer | strip_html | strip | json }}
+                "text": {{ faq_answer | strip_html | strip | json }}
               }
             }
           {%- endif -%}
@@ -140,7 +144,7 @@
     align-items: center;
     justify-content: space-between;
     gap: 16px;
-    padding-block: 18px;
+    padding-block: 20px;
     min-height: 44px;
     cursor: pointer;
     list-style: none;
@@ -156,7 +160,7 @@
 
   .fl-faq__question {
     min-width: 0;
-    font-size: 1.0625em;
+    font-size: var(--font-size-lg);
     font-weight: 500;
   }
 
@@ -177,7 +181,7 @@
   }
 
   .fl-faq__answer {
-    padding-block: 0 22px;
+    padding-block: 0 24px;
     color: var(--color-muted);
   }
 
@@ -221,13 +225,13 @@
       "type": "text",
       "id": "eyebrow",
       "label": "t:labels.eyebrow",
-      "default": "Questions"
+      "default": "t:text_defaults.questions"
     },
     {
       "type": "text",
       "id": "heading",
       "label": "t:labels.heading",
-      "default": "Frequently asked questions"
+      "default": "t:text_defaults.frequently_asked_questions"
     },
     {
       "type": "select",
@@ -261,7 +265,7 @@
       "min": 0,
       "max": 120,
       "step": 4,
-      "unit": "px",
+      "unit": "t:units.px",
       "label": "t:labels.top_padding",
       "default": 48
     },
@@ -271,7 +275,7 @@
       "min": 0,
       "max": 120,
       "step": 4,
-      "unit": "px",
+      "unit": "t:units.px",
       "label": "t:labels.bottom_padding",
       "default": 48
     }
@@ -285,13 +289,13 @@
           "type": "text",
           "id": "question",
           "label": "t:labels.question",
-          "default": "How long does shipping take?"
+          "default": "t:text_defaults.add_a_question_about_shipping"
         },
         {
           "type": "richtext",
           "id": "answer",
           "label": "t:labels.answer",
-          "default": "<p>Explain when orders leave and how long delivery takes, and how customers can track their parcel.</p>"
+          "default": "t:html_defaults.explain_when_orders_leave"
         }
       ]
     }
@@ -303,36 +307,36 @@
         {
           "type": "question",
           "settings": {
-            "question": "How long does shipping take?",
-            "answer": "<p>Explain when orders leave and how long delivery takes, and how customers can track their parcel.</p>"
+            "question": "t:text_defaults.add_a_question_about_shipping",
+            "answer": "t:html_defaults.explain_when_orders_leave"
           }
         },
         {
           "type": "question",
           "settings": {
-            "question": "What is your return policy?",
-            "answer": "<p>Describe your return conditions and how customers can start a return.</p>"
+            "question": "t:text_defaults.add_a_question_about_returns",
+            "answer": "t:html_defaults.describe_your_return_conditions"
           }
         },
         {
           "type": "question",
           "settings": {
-            "question": "How do I choose the right size?",
-            "answer": "<p>Every product page has a size guide with measurements in centimeters and inches. Our pieces fit true to size; if you are between two sizes, we recommend taking the larger one.</p>"
+            "question": "t:text_defaults.add_a_question_about_sizing",
+            "answer": "t:html_defaults.explain_how_customers_can_choose"
           }
         },
         {
           "type": "question",
           "settings": {
-            "question": "Which payment methods do you accept?",
-            "answer": "<p>List the payment methods your store accepts at checkout.</p>"
+            "question": "t:text_defaults.add_a_question_about_payment",
+            "answer": "t:html_defaults.list_the_payment_methods"
           }
         },
         {
           "type": "question",
           "settings": {
-            "question": "How can I contact you?",
-            "answer": "<p>Tell customers how to reach you and when they can expect a reply.</p>"
+            "question": "t:text_defaults.add_a_question_about_getting",
+            "answer": "t:html_defaults.tell_customers_how_to_reach"
           }
         }
       ]

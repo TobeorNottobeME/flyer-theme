@@ -5,22 +5,22 @@
     "footer": {
       "type": "footer",
       "blocks": {
-        "menu-1": {
+        "menu_1": {
           "type": "menu",
           "settings": {
             "menu": "footer"
           }
         },
-        "text-1": {
+        "text_1": {
           "type": "text",
           "settings": {}
         },
-        "newsletter-1": {
+        "newsletter_1": {
           "type": "newsletter",
           "settings": {}
         }
       },
-      "block_order": ["menu-1", "text-1", "newsletter-1"],
+      "block_order": ["menu_1", "text_1", "newsletter_1"],
       "settings": {
         "show_payment_icons": true
       }

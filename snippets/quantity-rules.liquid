@@ -19,13 +19,13 @@
 -%}
 <p class="fl-qty-rules" id="{{ id }}"{% unless rule_shown %} hidden{% endunless %}>
   {%- if variant.quantity_rule.increment > 1 -%}
-    <span>{{ 'products.product.quantity_rules.increment' | t: quantity: variant.quantity_rule.increment }}</span>
+    <span>{{ 'products.quantity_rules.increment' | t: quantity: variant.quantity_rule.increment }}</span>
   {%- endif -%}
   {%- if variant.quantity_rule.min > 1 -%}
-    <span>{{ 'products.product.quantity_rules.min' | t: quantity: variant.quantity_rule.min }}</span>
+    <span>{{ 'products.quantity_rules.min' | t: quantity: variant.quantity_rule.min }}</span>
   {%- endif -%}
   {%- if variant.quantity_rule.max != nil -%}
-    <span>{{ 'products.product.quantity_rules.max' | t: quantity: variant.quantity_rule.max }}</span>
+    <span>{{ 'products.quantity_rules.max' | t: quantity: variant.quantity_rule.max }}</span>
   {%- endif -%}
 </p>
 
@@ -34,8 +34,8 @@
     display: flex;
     flex-wrap: wrap;
     gap: 4px 12px;
-    margin: 6px 0 0;
-    font-size: 0.8125em;
+    margin: 8px 0 0;
+    font-size: var(--font-size-xs);
     color: var(--color-muted);
   }
 {% endstylesheet %}

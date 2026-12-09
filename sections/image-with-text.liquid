@@ -66,10 +66,11 @@
 
       <div class="fl-imgtext__content">
         {%- for block in section.blocks -%}
+          {%- assign block_text = block.settings.text -%}
           {%- case block.type -%}
             {%- when 'eyebrow' -%}
-              {%- if block.settings.text != blank -%}
-                <span class="fl-eyebrow" {{ block.shopify_attributes }}>{{ block.settings.text | escape }}</span>
+              {%- if block_text != blank -%}
+                <span class="fl-eyebrow" {{ block.shopify_attributes }}>{{ block_text | escape }}</span>
               {%- endif -%}
 
             {%- when 'heading' -%}
@@ -80,8 +81,8 @@
               {%- endif -%}
 
             {%- when 'text' -%}
-              {%- if block.settings.text != blank -%}
-                <div class="fl-imgtext__text" {{ block.shopify_attributes }}>{{ block.settings.text }}</div>
+              {%- if block_text != blank -%}
+                <div class="fl-imgtext__text" {{ block.shopify_attributes }}>{{ block_text }}</div>
               {%- endif -%}
 
             {%- when 'button' -%}
@@ -192,7 +193,7 @@
         }
       ],
       "default": "image_first",
-      "info": "t:info.the_layout_order_is_also_the_mobile_order"
+      "info": "t:info.this_order_also_applies_on_mobile"
     },
     {
       "type": "select",
@@ -224,7 +225,7 @@
       "min": 0,
       "max": 120,
       "step": 4,
-      "unit": "px",
+      "unit": "t:units.px",
       "label": "t:labels.top_padding",
       "default": 48
     },
@@ -234,7 +235,7 @@
       "min": 0,
       "max": 120,
       "step": 4,
-      "unit": "px",
+      "unit": "t:units.px",
       "label": "t:labels.bottom_padding",
       "default": 48
     }
@@ -249,7 +250,7 @@
           "type": "text",
           "id": "text",
           "label": "t:labels.eyebrow",
-          "default": "Made to last"
+          "default": "t:text_defaults.made_to_last"
         }
       ]
     },
@@ -261,7 +262,7 @@
           "type": "text",
           "id": "heading",
           "label": "t:labels.heading",
-          "default": "Pair text with an image"
+          "default": "t:text_defaults.pair_text_with_an_image"
         }
       ]
     },
@@ -273,7 +274,7 @@
           "type": "richtext",
           "id": "text",
           "label": "t:labels.text",
-          "default": "<p>Use this section to describe a product, share your process, or tell the story behind your brand.</p>"
+          "default": "t:html_defaults.use_this_section_to_describe"
         }
       ]
     },
@@ -285,7 +286,7 @@
           "type": "text",
           "id": "label",
           "label": "t:labels.button_label",
-          "default": "Shop now"
+          "default": "t:text_defaults.shop_now"
         },
         {
           "type": "url",

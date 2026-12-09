@@ -7,7 +7,8 @@
     "featured_blog": {
       "type": "featured-blog",
       "settings": {
-        "blog": "news"
+        "blog": "news",
+        "heading": "From the journal"
       }
     },
     "page_content": {
@@ -16,7 +17,9 @@
     },
     "quick_order_list": {
       "type": "quick-order-list",
-      "settings": {}
+      "settings": {
+        "heading": "Quick order"
+      }
     },
     "video": {
       "type": "video",
@@ -28,7 +31,11 @@
     "countdown": {
       "type": "countdown",
       "settings": {
-        "end_date": "2027-12-31"
+        "end_date": "2027-12-31",
+        "eyebrow": "Limited time",
+        "heading": "Sale ends soon",
+        "expired_text": "This offer has ended.",
+        "button_label": "Shop sale"
       }
     },
     "custom_liquid": {
@@ -48,31 +55,39 @@
     "testimonials": {
       "type": "testimonials",
       "blocks": {
-        "testimonials-1": {
+        "testimonials_1": {
           "type": "testimonial",
           "settings": {
-            "rating": 5
+            "rating": 5,
+            "quote": "Add a review that a customer shared with you, in their own words.",
+            "author": "Customer name"
           }
         },
-        "testimonials-2": {
+        "testimonials_2": {
           "type": "testimonial",
           "settings": {
-            "rating": 5
+            "rating": 5,
+            "quote": "Add a review that a customer shared with you, in their own words.",
+            "author": "Customer name"
           }
         },
-        "testimonials-3": {
+        "testimonials_3": {
           "type": "testimonial",
           "settings": {
-            "rating": 4
+            "rating": 4,
+            "quote": "Add a review that a customer shared with you, in their own words.",
+            "author": "Customer name"
           }
         }
       },
       "block_order": [
-        "testimonials-1",
-        "testimonials-2",
-        "testimonials-3"
+        "testimonials_1",
+        "testimonials_2",
+        "testimonials_3"
       ],
-      "settings": {}
+      "settings": {
+        "eyebrow": "What customers say"
+      }
     }
   },
   "order": [

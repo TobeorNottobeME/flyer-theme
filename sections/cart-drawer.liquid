@@ -2,13 +2,16 @@
   FLYER — Cart drawer. The global AJAX cart system.
   Rendered statically from theme.liquid when settings.cart_type == 'drawer'.
   - Intercepts submits of [data-quick-add] and [data-product-form] forms.
-  - Re-renders itself through the Section Rendering API (?sections=cart-drawer).
+  - Re-renders itself through the Section Rendering API (?sections=cart-drawer),
+    always from the cart URL; the page itself only carries an empty shell, and
+    the contents are loaded on the first opening (load_content).
   - Dispatches document event 'fl:cart:change' with detail: { itemCount, failed }
     (failed: the cart was re-read after Shopify refused an add or a change).
   - [data-cart-open] elements open it; everything degrades to /cart without JS.
   Theme settings: Cart > Colour scheme, Show vendor, Enable order note,
   Collection shown in an empty cart. Drawer border/shadow come from the
   Drawers settings through the shared .fl-drawer class.
+  Section setting: Show gift option (cart attribute "Gift").
 {% endcomment %}
 
 {%- liquid
@@ -19,6 +22,16 @@
   else
     assign cart_total = cart.total_price | money
   endif
+
+  # The lines, suggestions and totals are rendered when the drawer is first
+  # opened, through the Section Rendering API from the cart URL (refresh(),
+  # addToCart() and changeLine() all ask for /cart). The layout never renders
+  # the drawer on the cart page itself, so the cart template only means such
+  # a render here. The theme editor shows the full drawer at once.
+  assign load_content = false
+  if template.name == 'cart' or request.design_mode
+    assign load_content = true
+  endif
 -%}
 
 <fl-cart-drawer
@@ -28,8 +41,9 @@
   data-update-url="{{ routes.cart_update_url }}"
   data-cart-url="{{ routes.cart_url }}"
   data-root-url="{{ routes.root_url }}"
-  data-error-text="{{ 'cart.item_error' | t }}"
-  data-note-error-text="{{ 'cart.note_error' | t }}"
+  data-error-text="{{ 'cart.item.update_error' | t }}"
+  data-note-error-text="{{ 'cart.note.save_error' | t }}"
+  data-gift-error-text="{{ 'cart.gift.save_error' | t }}"
   data-adding-text="{{ 'products.product.adding' | t }}"
   data-added-text="{{ 'products.product.added_to_cart' | t }}"
 >
@@ -50,7 +64,7 @@
     role="dialog"
     aria-modal="true"
     aria-labelledby="FlCartDrawerHeading"
-    aria-label="{{ 'cart.drawer_title' | t }}"
+    aria-label="{{ 'cart.general.drawer_title' | t }}"
     tabindex="-1"
     data-cart-panel
   >
@@ -62,15 +76,15 @@
       <fl-view-event view-event-trigger="manual" view-event-payload='{{ cart | standard_event_data: 'view', context: 'dialog' | escape }}' data-cart-view></fl-view-event>
       <div class="fl-cart__head">
         <h2 class="fl-cart__title">
-          <span id="FlCartDrawerHeading">{{ 'cart.drawer_title' | t }}</span>
+          <span id="FlCartDrawerHeading">{{ 'cart.general.drawer_title' | t }}</span>
           <span class="fl-cart__count" aria-hidden="true">{{ cart.item_count }}</span>
-          <span class="visually-hidden">{{ 'cart.item_count' | t: count: cart.item_count }}</span>
+          <span class="visually-hidden">{{ 'cart.general.item_count' | t: count: cart.item_count }}</span>
         </h2>
         <button
           type="button"
           class="fl-cart__close"
           data-cart-close
-          aria-label="{{ 'accessibility.close' | t }}"
+          aria-label="{{ 'accessibility.dialog.close_button' | t }}"
         >
           <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true" focusable="false">
             <path d="M3 3l12 12M15 3 3 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
@@ -79,11 +93,14 @@
       </div>
 
       <div class="fl-cart__body">
-        {%- if cart.item_count == 0 -%}
+        {%- if load_content == false -%}
+          {%- comment -%} Replaced by the cart's contents on the first opening (see load()). {%- endcomment -%}
+          <p class="fl-cart__loading" role="status" data-cart-pending>{{ 'accessibility.status.loading' | t }}</p>
+        {%- elsif cart.item_count == 0 -%}
           <div class="fl-cart__empty">
-            <p class="fl-cart__empty-text">{{ 'cart.empty' | t }}</p>
+            <p class="fl-cart__empty-text">{{ 'cart.general.empty_cart' | t }}</p>
             <a href="{{ routes.all_products_collection_url }}" class="fl-btn fl-btn--secondary">
-              {{ 'cart.continue_shopping' | t }}
+              {{ 'cart.general.continue_shopping' | t }}
             </a>
           </div>
 
@@ -99,16 +116,18 @@
           {%- if rec_count > 0 -%}
             <div class="fl-cart__recs">
               <h3 class="fl-eyebrow">{{ empty_collection.title | escape }}</h3>
-              <div class="fl-product-grid fl-cart__recs-grid">
+              <ul class="fl-product-grid fl-cart__recs-grid" role="list">
                 {%- for recommendation in empty_collection.products limit: 4 -%}
-                  {% render 'product-card',
-                    product: recommendation,
-                    show_quick_add: false,
-                    heading_level: 'h4',
-                    sizes: '(max-width: 480px) 45vw, 180px'
-                  %}
+                  <li class="fl-cart__recs-cell">
+                    {% render 'product-card',
+                      product: recommendation,
+                      show_quick_add: false,
+                      heading_level: 'h4',
+                      sizes: '(max-width: 480px) 45vw, 180px'
+                    %}
+                  </li>
                 {%- endfor -%}
-              </div>
+              </ul>
             </div>
           {%- endif -%}
         {%- else -%}
@@ -164,7 +183,7 @@
                   {%- unless item.product.has_only_default_variant -%}
                     <span class="fl-cart__item-options">
                       {%- for option in item.options_with_values -%}
-                        {{ 'general.label_value' | t: label: option.name, value: option.value }}
+                        {{ 'general.format.label_value' | t: label: option.name, value: option.value }}
                         {%- unless forloop.last %} · {% endunless -%}
                       {%- endfor -%}
                     </span>
@@ -172,11 +191,11 @@
 
                   {%- comment -%} Bundle (Shopify Bundles, Cart Transform): what the line contains. {%- endcomment -%}
                   {%- if item.item_components.size > 0 -%}
-                    <ul class="fl-cart__components" role="list" aria-label="{{ 'cart.components_label' | t }}">
+                    <ul class="fl-cart__components" role="list" aria-label="{{ 'cart.item.components_label' | t }}">
                       {%- for component in item.item_components -%}
                         <li>
                           {%- if component.quantity > 1 -%}
-                            {{ 'cart.component_with_quantity' | t: title: component.title, quantity: component.quantity }}
+                            {{ 'cart.item.component_with_quantity' | t: title: component.title, quantity: component.quantity }}
                           {%- else -%}
                             {{ component.title | escape }}
                           {%- endif -%}
@@ -206,7 +225,7 @@
                         {%- assign property_first_char = property.first | slice: 0 -%}
                         {%- if property.last != blank and property_first_char != '_' -%}
                           <li>
-                            {{ 'general.label_colon' | t: label: property.first }}
+                            {{ 'general.format.label_colon' | t: label: property.first }}
                             {% if property.last contains '/uploads/' -%}
                               <a href="{{ property.last | escape }}" rel="nofollow">
                                 {{- property.last | split: '/' | last | escape -}}
@@ -252,7 +271,7 @@
                   {%- endcomment -%}
                   {%- if item.quantity > 1 -%}
                     <span class="fl-cart__item-each">
-                      {{- 'cart.price_each_html' | t: price: each_price -}}
+                      {{- 'cart.item.price_each_html' | t: price: each_price -}}
                     </span>
                   {%- endif -%}
 
@@ -276,7 +295,7 @@
                           endif
                         -%}
                         <li class="fl-cart__discount">
-                          <span class="visually-hidden">{{ 'cart.discount_named' | t: title: allocation.discount_application.title }}</span>
+                          <span class="visually-hidden">{{ 'cart.summary.discount_named' | t: title: allocation.discount_application.title }}</span>
                           <span aria-hidden="true">{{ allocation.discount_application.title | escape }}</span>
                           (−{{ allocation_amount }})
                         </li>
@@ -291,6 +310,7 @@
                         class="fl-cart__qty-btn"
                         data-cart-minus
                         data-key="{{ item.key }}"
+                        data-line="{{ forloop.index }}"
                         data-qty="{{ item.quantity }}"
                         data-step="{{ item.variant.quantity_rule.increment }}"
                         data-min="{{ item.variant.quantity_rule.min }}"
@@ -304,7 +324,7 @@
                         </svg>
                       </button>
                       <label class="visually-hidden" for="FlCartDrawerQty-{{ forloop.index }}">
-                        {{- 'cart.quantity' | t }} — {{ item_title -}}
+                        {{- 'cart.item.quantity' | t }} — {{ item_title -}}
                       </label>
                       <input
                         id="FlCartDrawerQty-{{ forloop.index }}"
@@ -321,6 +341,8 @@
                         aria-describedby="FlCartDrawerQtyRules-{{ forloop.index }} FlCartDrawerQtyError-{{ forloop.index }}"
                         data-cart-qty
                         data-key="{{ item.key }}"
+                        data-line="{{ forloop.index }}"
+                        data-qty="{{ item.quantity }}"
                         {% unless item.instructions.can_update_quantity %}
                           disabled
                         {% endunless %}
@@ -330,6 +352,7 @@
                         class="fl-cart__qty-btn"
                         data-cart-plus
                         data-key="{{ item.key }}"
+                        data-line="{{ forloop.index }}"
                         data-qty="{{ item.quantity }}"
                         data-step="{{ item.variant.quantity_rule.increment }}"
                         {% if item.variant.quantity_rule.max != nil %}
@@ -352,15 +375,16 @@
                         href="{{ item.url_to_remove }}"
                         data-cart-remove
                         data-key="{{ item.key }}"
-                        aria-label="{{ 'cart.remove_title' | t: title: item_title }}"
+                        data-line="{{ forloop.index }}"
+                        aria-label="{{ 'cart.item.remove_named' | t: title: item_title }}"
                       >
-                        {{- 'cart.remove' | t -}}
+                        {{- 'cart.item.remove_button' | t -}}
                       </a>
                     {%- endif -%}
                   </div>
                   {%- assign drawer_rules_id = 'FlCartDrawerQtyRules-' | append: forloop.index -%}
                   {% render 'quantity-rules', variant: item.variant, id: drawer_rules_id %}
-                  <p class="fl-field__error" id="FlCartDrawerQtyError-{{ forloop.index }}" data-qty-error-for="{{ item.key }}" hidden></p>
+                  <p class="fl-field__error" id="FlCartDrawerQtyError-{{ forloop.index }}" data-qty-error-for="{{ item.key }}" data-line="{{ forloop.index }}" hidden></p>
                 </div>
               </li>
             {%- endfor -%}
@@ -368,7 +392,7 @@
         {%- endif -%}
       </div>
 
-      {%- if cart.item_count > 0 -%}
+      {%- if load_content and cart.item_count > 0 -%}
         <div class="fl-cart__foot">
           {%- comment -%}
             Order-level discounts, as on the cart page: without these rows the
@@ -382,7 +406,7 @@
             endif
           -%}
           <div class="fl-cart__subtotal">
-            <span>{{ 'cart.subtotal' | t }}</span>
+            <span>{{ 'cart.summary.subtotal' | t }}</span>
             <span>{{ cart_subtotal }}</span>
           </div>
           {%- if cart.cart_level_discount_applications.size > 0 -%}
@@ -397,7 +421,7 @@
                 -%}
                 <li class="fl-cart__discount-row">
                   <span>
-                    <span class="visually-hidden">{{ 'cart.discount_named' | t: title: application.title }}</span>
+                    <span class="visually-hidden">{{ 'cart.summary.discount_named' | t: title: application.title }}</span>
                     <span aria-hidden="true">{{ application.title | escape }}</span>
                   </span>
                   <span>−{{ discount_amount }}</span>
@@ -408,7 +432,7 @@
 
           {%- if cart.cart_level_discount_applications.size > 0 -%}
             <div class="fl-cart__subtotal fl-cart__subtotal--total">
-              <span>{{ 'cart.total' | t }}</span>
+              <span>{{ 'cart.summary.total' | t }}</span>
               <span>{{ cart_total }}</span>
             </div>
           {%- endif -%}
@@ -424,11 +448,11 @@
               endif
             -%}
             <div class="fl-cart__subtotal fl-cart__subtotal--due">
-              <span>{{ 'cart.due_today' | t }}</span>
+              <span>{{ 'cart.summary.due_today' | t }}</span>
               <span>{{ due_today }}</span>
             </div>
             <div class="fl-cart__subtotal fl-cart__subtotal--due">
-              <span>{{ 'cart.due_later' | t }}</span>
+              <span>{{ 'cart.summary.due_later' | t }}</span>
               <span>{{ due_later }}</span>
             </div>
           {%- endif -%}
@@ -446,6 +470,8 @@
           %}
 
           {% form 'cart', cart, class: 'fl-cart__form' %}
+            {%- comment -%} Shop Pay Installments, under the totals; empty when the cart is not eligible. {%- endcomment -%}
+            {{ form | payment_terms }}
             {%- if settings.cart_show_note -%}
               <details
                 class="fl-cart__note"
@@ -453,22 +479,45 @@
                   open
                 {% endif %}
               >
-                <summary class="fl-cart__note-toggle">{{ 'cart.note_label' | t }}</summary>
+                <summary class="fl-cart__note-toggle">{{ 'cart.note.note_label' | t }}</summary>
                 {%- comment -%} The summary shows the wording, but a summary cannot label a field. {%- endcomment -%}
-                <label class="visually-hidden" for="FlCartDrawerNote">{{ 'cart.note_label' | t }}</label>
+                <label class="visually-hidden" for="FlCartDrawerNote">{{ 'cart.note.note_label' | t }}</label>
                 <textarea
                   id="FlCartDrawerNote"
                   class="fl-textarea fl-cart__note-field"
                   name="note"
                   rows="2"
-                  placeholder="{{ 'cart.note_placeholder' | t }}"
+                  placeholder="{{ 'cart.note.note_placeholder' | t }}"
                   data-cart-note
                 >{{ cart.note | escape }}</textarea>
               </details>
             {%- endif -%}
+            {%- comment -%}
+              Section setting: Show gift option. A cart attribute, saved as soon
+              as it changes (saveGift()) and sent again with Check out; the
+              empty hidden field clears it when the box is unticked.
+            {%- endcomment -%}
+            {%- if section.settings.show_gift_option -%}
+              <div class="fl-cart__gift">
+                <input type="hidden" name="attributes[Gift]" value="">
+                <input
+                  type="checkbox"
+                  id="FlCartDrawerGift"
+                  class="fl-cart__gift-input"
+                  name="attributes[Gift]"
+                  value="{{ 'cart.gift.attribute_value' | t }}"
+                  {% if cart.attributes['Gift'] != blank %}
+                    checked
+                  {% endif %}
+                  data-cart-gift
+                >
+                <label class="fl-cart__gift-label" for="FlCartDrawerGift">{{ 'cart.gift.checkbox_label' | t }}</label>
+              </div>
+            {%- endif -%}
             <button type="submit" name="checkout" class="fl-btn fl-cart__checkout">
-              {{ 'cart.checkout' | t }}
+              {{ 'cart.general.checkout_button' | t }}
             </button>
+            <a class="fl-cart__view" href="{{ routes.cart_url }}">{{ 'cart.general.view_cart' | t }}</a>
           {% endform %}
           {%- comment -%} Accelerated checkouts (Shop Pay, Apple Pay…), as on the cart page. {%- endcomment -%}
           {%- if additional_checkout_buttons -%}
@@ -496,7 +545,7 @@
     display: block;
   }
 
-  html[data-fl-cart-lock] {
+  :root[data-fl-cart-lock] {
     overflow: hidden;
   }
 
@@ -512,7 +561,7 @@
     top: 0;
     bottom: 0;
     right: 0;
-    z-index: 70;
+    z-index: var(--z-index-drawer);
     display: flex;
     flex-direction: column;
     width: min(420px, 100%);
@@ -548,11 +597,11 @@
     display: flex;
     align-items: baseline;
     gap: 8px;
-    font-size: 1.125em;
+    font-size: var(--font-size-xl);
   }
 
   .fl-cart__count {
-    font-size: 0.8125em;
+    font-size: var(--font-size-xs);
     font-weight: 400;
     color: var(--color-muted);
   }
@@ -625,6 +674,21 @@
   .fl-cart__recs-grid.fl-product-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 20px 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .fl-cart__recs-cell {
+    min-width: 0;
+  }
+
+  /* First opening: the cart's lines replace this line within a moment. */
+  .fl-cart__loading {
+    margin: 0;
+    padding: 40px 0;
+    text-align: center;
+    color: var(--color-muted);
   }
 
   .fl-cart__items {
@@ -665,7 +729,7 @@
   }
 
   .fl-cart__item-title {
-    font-size: 0.9375em;
+    font-size: var(--font-size-md);
     font-weight: 500;
     text-decoration: none;
   }
@@ -677,7 +741,7 @@
   }
 
   .fl-cart__item-vendor {
-    font-size: 0.75em;
+    font-size: var(--font-size-2xs);
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--color-muted);
@@ -687,7 +751,7 @@
   .fl-cart__item-plan,
   .fl-cart__item-each,
   .fl-cart__unit-measure {
-    font-size: 0.8125em;
+    font-size: var(--font-size-xs);
     color: var(--color-muted);
   }
 
@@ -701,7 +765,7 @@
     margin: 0;
     padding: 0;
     list-style: none;
-    font-size: 0.8125em;
+    font-size: var(--font-size-xs);
     color: var(--color-muted);
     overflow-wrap: anywhere;
   }
@@ -718,7 +782,7 @@
     flex-wrap: wrap;
     align-items: baseline;
     gap: 8px;
-    font-size: 0.9375em;
+    font-size: var(--font-size-md);
   }
 
   .fl-cart__item-compare {
@@ -763,8 +827,8 @@
   }
 
   .fl-cart__qty-input {
-    width: 44px;
-    height: 44px;
+    width: 2.75rem;
+    height: 2.75rem;
     padding: 0;
     text-align: center;
     background: transparent;
@@ -787,7 +851,7 @@
     min-height: 44px;
     padding-block: 0;
     margin-block: -12px;
-    font-size: 0.8125em;
+    font-size: var(--font-size-xs);
     color: var(--color-muted);
     transition: color 0.15s ease;
   }
@@ -810,11 +874,11 @@
   .fl-cart__discount-rows {
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 8px;
     margin: 0;
     padding: 0;
     list-style: none;
-    font-size: 0.875em;
+    font-size: var(--font-size-sm);
     color: var(--color-muted);
   }
 
@@ -845,7 +909,7 @@
 
   .fl-cart__taxes {
     margin: 0;
-    font-size: 0.8125em;
+    font-size: var(--font-size-xs);
     color: var(--color-muted);
   }
 
@@ -859,9 +923,13 @@
     display: flex;
     align-items: center;
     min-height: 44px;
-    font-size: 0.875em;
+    font-size: var(--font-size-sm);
     color: var(--color-muted);
     cursor: pointer;
+  }
+
+  .fl-cart__note-toggle::-webkit-details-marker {
+    display: none;
   }
 
   .fl-cart__note[open] .fl-cart__note-toggle {
@@ -876,8 +944,39 @@
     width: 100%;
   }
 
+  .fl-cart__gift {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+    font-size: var(--font-size-sm);
+  }
+
+  .fl-cart__gift-input {
+    flex: 0 0 auto;
+    width: 24px;
+    height: 24px;
+    margin: 0;
+  }
+
+  .fl-cart__gift-label {
+    cursor: pointer;
+  }
+
+  /* Next to Check out: the full cart page, for the shopper who wants it. */
+  .fl-cart__view {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    font-size: var(--font-size-sm);
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
   .fl-cart__dynamic-checkout {
-    margin-block-start: 10px;
+    margin-block-start: 12px;
   }
 
   /* A line attached to another (add-on, bundle part) sits under its parent. */
@@ -896,17 +995,17 @@
     margin: 4px 0 0;
     padding: 0;
     list-style: none;
-    font-size: 0.8125em;
+    font-size: var(--font-size-xs);
     color: var(--color-muted);
   }
 
   .fl-cart__status {
     margin: 12px 24px 16px;
-    padding: 12px 14px;
+    padding: 12px 16px;
     border: 1px solid currentcolor;
     border-radius: var(--radius-input);
     background: var(--color-surface);
-    font-size: 0.875em;
+    font-size: var(--font-size-sm);
   }
 
   .fl-cart__status:empty {
@@ -971,6 +1070,13 @@
       // stops propagation on keydown must not be able to disarm the trap.
       document.addEventListener('keydown', this.onKeydown, { capture: true, signal: this.flSignal });
       this.addEventListener('change', this.onFieldChange, { signal: this.flSignal });
+      // A typed quantity goes to the cart 250 ms after the last keystroke, focus
+      // kept in the field; a focused quantity is selected, so the digits typed
+      // replace it instead of being added to it.
+      this.onFieldInput = this.handleFieldInput.bind(this);
+      this.onQtyFocus = this.handleQtyFocus.bind(this);
+      this.addEventListener('input', this.onFieldInput, { signal: this.flSignal });
+      this.addEventListener('focusin', this.onQtyFocus, { signal: this.flSignal });
       // Back/forward: the page can come from the browser's cache, with the
       // cart as it was when it was left. Re-read it so the count and the
       // drawer show the real cart.
@@ -1008,6 +1114,7 @@
       document.documentElement.removeAttribute('data-fl-cart-lock');
       if (this.focusTimer) window.clearTimeout(this.focusTimer);
       if (this.statusTimer) window.clearTimeout(this.statusTimer);
+      if (this.qtyTimer) window.clearTimeout(this.qtyTimer);
     }
 
     handleDocClick(event) {
@@ -1017,8 +1124,9 @@
         this.open(opener);
         // The cart may have changed since the page was rendered (another tab,
         // a discount code, an app): the panel re-reads it as it opens, so it
-        // shows the same lines, note and discounts as the cart page.
-        this.refresh().catch(() => {});
+        // shows the same lines, note and discounts as the cart page. The
+        // first opening is the one that loads it (open() already asked).
+        this.load();
         return;
       }
       if (!this.contains(event.target)) return;
@@ -1029,8 +1137,10 @@
       const control = event.target.closest('[data-cart-minus], [data-cart-plus], [data-cart-remove]');
       if (!control) return;
       event.preventDefault();
-      const key = control.getAttribute('data-key');
-      if (!key) return;
+      // The line is aimed at by its position: two identical add-ons under two
+      // parents share a key, and one variant can fill several lines.
+      const line = control.getAttribute('data-line');
+      if (!line) return;
       if (control.disabled) return;
       const current = parseInt(control.getAttribute('data-qty'), 10) || 0;
       // The variant's quantity rule: steps of its increment, nothing between 0
@@ -1047,7 +1157,7 @@
         quantity = Math.max(current + step, min);
         if (!Number.isNaN(max)) quantity = Math.min(quantity, max);
       }
-      this.changeLine(key, quantity);
+      this.changeLine(line, control.getAttribute('data-key'), quantity);
     }
 
     handleDocSubmit(event) {
@@ -1064,12 +1174,73 @@
     handleFieldChange(event) {
       const qty = event.target.closest('[data-cart-qty]');
       if (qty) {
+        // Enter or leaving the field: sent now, the typing delay is dropped.
+        window.clearTimeout(this.qtyTimer);
+        this.qtyTimer = null;
         const value = Math.max(0, parseInt(qty.value, 10) || 0);
-        this.changeLine(qty.getAttribute('data-key'), value);
+        this.changeLine(qty.getAttribute('data-line'), qty.getAttribute('data-key'), value);
         return;
       }
       const note = event.target.closest('[data-cart-note]');
-      if (note) this.saveNote(note.value);
+      if (note) {
+        this.saveNote(note.value);
+        return;
+      }
+      const gift = event.target.closest('[data-cart-gift]');
+      if (gift) this.saveGift(gift);
+    }
+
+    handleFieldInput(event) {
+      const qty = event.target.closest('[data-cart-qty]');
+      if (!qty) return;
+      const line = qty.getAttribute('data-line');
+      window.clearTimeout(this.qtyTimer);
+      this.qtyTimer = window.setTimeout(() => this.commitQuantity(line), 250);
+    }
+
+    // The typed quantity of a line, 250 ms after the last keystroke. An empty
+    // field waits for more digits (Enter or leaving it still sends 0), and a
+    // request still running sends it once it is back.
+    commitQuantity(line) {
+      this.qtyTimer = null;
+      const input = this.querySelector('[data-cart-qty][data-line="' + line + '"]');
+      if (!input || input.value.trim() === '') return;
+      const value = Math.max(0, parseInt(input.value, 10) || 0);
+      if (value === (parseInt(input.getAttribute('data-qty'), 10) || 0)) return;
+      if (this.isBusy) {
+        this.qtyTimer = window.setTimeout(() => this.commitQuantity(line), 250);
+        return;
+      }
+      this.changeLine(line, input.getAttribute('data-key'), value);
+    }
+
+    handleQtyFocus(event) {
+      const qty = event.target.closest ? event.target.closest('[data-cart-qty]') : null;
+      // Focus put back after a re-render keeps the caret where it was.
+      if (!qty || this.keepCaret) return;
+      qty.select();
+      // A click would undo the selection on mouseup: that mouseup is cancelled.
+      qty.addEventListener('mouseup', (up) => up.preventDefault(), { once: true });
+    }
+
+    // True until the first opening has loaded the cart's contents.
+    isPending() {
+      return Boolean(this.querySelector('[data-cart-pending]'));
+    }
+
+    // One plain re-read at a time (first opening, cart button). When the first
+    // one fails, the panel says so instead of staying on "Loading".
+    load() {
+      if (!this.loadPromise) {
+        this.loadPromise = this.refresh()
+          .catch(() => {
+            if (this.isPending()) this.showError(this.dataset.errorText);
+          })
+          .finally(() => {
+            this.loadPromise = null;
+          });
+      }
+      return this.loadPromise;
     }
 
     handleKeydown(event) {
@@ -1188,7 +1359,7 @@
         const target = focusable[0] || this.panel;
         try {
           target.focus({ preventScroll: true });
-        } catch (error) {
+        } catch {
           target.focus();
         }
         if (landed() || target === this.panel) return;
@@ -1232,6 +1403,9 @@
         if (window.flHistory) window.flHistory.open('cart-drawer', () => this.close());
         const view = this.querySelector('[data-cart-view]');
         if (view && typeof view.dispatchViewEvent === 'function') view.dispatchViewEvent();
+        // Every path that opens it (cart button, Shopify.actions.openCart, the
+        // theme editor) loads the contents the first time.
+        if (this.isPending()) this.load();
       }
       this.focusPanel();
     }
@@ -1342,9 +1516,10 @@
       // the resolved fallback so script-triggered submits and browsers without
       // SubmitEvent.submitter still post the id.
       if (button && button.name) body.append(button.name, button.value);
-      // Rendered from the cart this add just wrote (see changeLine()).
+      // Rendered from the cart this add just wrote (see changeLine()), with
+      // its contents (rendered from the cart URL, see load_content).
       body.append('sections', this.sectionId);
-      body.append('sections_url', window.location.pathname);
+      body.append('sections_url', this.dataset.cartUrl);
       let added = false;
       // shopify:cart:lines-update (add), from the product element that holds
       // the form; context dialog from the quick view, product elsewhere.
@@ -1365,46 +1540,7 @@
           body: body
         });
         if (!response.ok) {
-          let message = this.dataset.errorText;
-          let fieldErrors = null;
-          try {
-            const data = await response.json();
-            // Field-by-field refusal (gift card recipient: email, name…).
-            if (data && data.errors && typeof data.errors === 'object') fieldErrors = data.errors;
-            // A 422 refusal (stock, purchase limit) carries a sentence for
-            // the customer, in the storefront language, and Shopify repeats it
-            // in both `message` and `description`. A developer message comes in
-            // another envelope instead ("Cart Error" plus a technical
-            // description such as "no valid id or line parameter"), in English:
-            // keep the translated fallback for that one.
-            if (response.status === 422 && data) {
-              if (data.description && data.message !== 'Cart Error') message = data.description;
-              else if (typeof data.errors === 'string') message = data.errors;
-            }
-          } catch (error) {
-            // keep the generic fallback message
-          }
-          // The form's own fields show a field-by-field refusal, next to the
-          // field and with the focus on it: the drawer stays closed.
-          if (fieldErrors && form.querySelector('fl-gift-recipient')) {
-            form.dispatchEvent(new CustomEvent('fl:cart:add-error', { bubbles: true, detail: { errors: fieldErrors } }));
-            if (linesEvent) linesEvent.reject(new Error(message));
-            if (window.flEvents) window.flEvents.cartError(this, message);
-            return;
-          }
-          // Over the stock, Shopify adds what it has before refusing the rest:
-          // re-read the cart so the drawer and the count show what is really
-          // in it. The reason is shown after, as refresh() replaces the region.
-          try {
-            await this.refresh({ failed: true });
-          } catch (error) {
-            // the message below still explains the refusal
-          }
-          this.showError(message);
-          this.markQuantityError(form, message);
-          if (linesEvent) linesEvent.reject(new Error(message));
-          if (window.flEvents) window.flEvents.cartError(this, message);
-          this.open(button);
+          await this.addRefused(form, button, response, linesEvent);
           return;
         }
         this.clearError();
@@ -1437,8 +1573,63 @@
       }
     }
 
-    async changeLine(key, quantity) {
-      if (this.isBusy || !key) return;
+    // An add the store refused (stock, purchase limit, gift card recipient):
+    // the reason goes next to the form's fields, or into the drawer.
+    async addRefused(form, button, response, linesEvent) {
+      const data = await this.readRefusal(response);
+      // Field-by-field refusal (gift card recipient: email, name…).
+      const fieldErrors = data && data.errors && typeof data.errors === 'object' ? data.errors : null;
+      const message = this.refusalMessage(response.status, data);
+      // The form's own fields show a field-by-field refusal, next to the
+      // field and with the focus on it: the drawer stays closed.
+      if (fieldErrors && form.querySelector('fl-gift-recipient')) {
+        form.dispatchEvent(new CustomEvent('fl:cart:add-error', { bubbles: true, detail: { errors: fieldErrors } }));
+        if (linesEvent) linesEvent.reject(new Error(message));
+        if (window.flEvents) window.flEvents.cartError(this, message);
+        return;
+      }
+      // Over the stock, Shopify adds what it has before refusing the rest:
+      // re-read the cart so the drawer and the count show what is really
+      // in it. The reason is shown after, as refresh() replaces the region.
+      try {
+        await this.refresh({ failed: true });
+      } catch {
+        // the message below still explains the refusal
+      }
+      this.showError(message);
+      this.markQuantityError(form, message);
+      if (linesEvent) linesEvent.reject(new Error(message));
+      if (window.flEvents) window.flEvents.cartError(this, message);
+      this.open(button);
+    }
+
+    // The body of a refused answer, or null when it is not JSON.
+    async readRefusal(response) {
+      try {
+        return await response.json();
+      } catch {
+        return null;
+      }
+    }
+
+    // A 422 refusal (stock, purchase limit) carries a sentence for the
+    // customer, in the storefront language, and Shopify repeats it in both
+    // `message` and `description`. A developer message comes in another
+    // envelope instead ("Cart Error" plus a technical description such as
+    // "no valid id or line parameter"), in English: the translated fallback
+    // is kept for that one, as for an answer that is not JSON.
+    refusalMessage(status, data) {
+      const fallback = this.dataset.errorText;
+      if (status !== 422 || !data) return fallback;
+      if (data.description && data.message !== 'Cart Error') return data.description;
+      if (typeof data.errors === 'string') return data.errors;
+      return fallback;
+    }
+
+    // line: the line's position (1…n) in the cart, which /cart/change aims at;
+    // key: only for the cart events and the line's error message.
+    async changeLine(line, key, quantity) {
+      if (this.isBusy || !line) return;
       this.isBusy = true;
       this.classList.add('is-busy');
       const linesEvent = window.flEvents
@@ -1454,7 +1645,12 @@
           // the cart this request just wrote: a separate ?sections= read sent
           // right after could still see the cart as it was (subtotal of the
           // old quantity next to a /cart.js already updated).
-          body: JSON.stringify({ id: key, quantity: quantity, sections: this.sectionId, sections_url: window.location.pathname })
+          body: JSON.stringify({
+            line: Number(line),
+            quantity: quantity,
+            sections: this.sectionId,
+            sections_url: this.dataset.cartUrl
+          })
         });
         let message = null;
         let rendered = null;
@@ -1463,33 +1659,18 @@
           rendered = await response.json().catch(() => null);
           if (linesEvent) linesEvent.resolveWith(rendered);
         } else {
-          message = this.dataset.errorText;
-          try {
-            const data = await response.json();
-            // A 422 refusal (stock, purchase limit) carries a sentence for
-            // the customer, in the storefront language, and Shopify repeats it
-            // in both `message` and `description`. A developer message comes in
-            // another envelope instead ("Cart Error" plus a technical
-            // description such as "no valid id or line parameter"), in English:
-            // keep the translated fallback for that one.
-            if (response.status === 422 && data) {
-              if (data.description && data.message !== 'Cart Error') message = data.description;
-              else if (typeof data.errors === 'string') message = data.errors;
-            }
-          } catch (error) {
-            // keep the generic fallback message
-          }
+          message = this.refusalMessage(response.status, await this.readRefusal(response));
         }
         await this.refresh({ failed: Boolean(message), answer: rendered });
         // After refresh(): renderContents() replaces the status region, and a
         // message written before it was lost.
         if (message) {
           this.showError(message);
-          this.markLineError(key, message);
+          this.markLineError(line, message);
           if (linesEvent) linesEvent.reject(new Error(message));
           if (window.flEvents) window.flEvents.cartError(this, message);
         }
-      } catch (error) {
+      } catch {
         this.showError(this.dataset.errorText);
       } finally {
         this.classList.remove('is-busy');
@@ -1499,9 +1680,9 @@
 
     // A refused quantity: the message goes under the line's field, which is
     // marked invalid and keeps the focus (its value is back to the cart's).
-    markLineError(key, message) {
-      const error = this.querySelector('[data-qty-error-for="' + CSS.escape(key) + '"]');
-      const input = this.querySelector('[data-cart-qty][data-key="' + CSS.escape(key) + '"]');
+    markLineError(line, message) {
+      const error = this.querySelector('[data-qty-error-for][data-line="' + CSS.escape(String(line)) + '"]');
+      const input = this.querySelector('[data-cart-qty][data-line="' + CSS.escape(String(line)) + '"]');
       if (error) {
         error.textContent = message;
         error.hidden = false;
@@ -1557,13 +1738,38 @@
       }
     }
 
+    // The gift option, kept as a cart attribute as soon as it changes: the
+    // accelerated checkout buttons leave without submitting the form.
+    async saveGift(input) {
+      // The attribute's name is the one in the field's name, attributes[…]:
+      // a technical key the checkout reads, the same in every language.
+      const match = /^attributes\[(.+)\]$/.exec(input.name || '');
+      if (!match) return;
+      const name = match[1];
+      const attributes = {};
+      attributes[name] = input.checked ? input.value : '';
+      try {
+        const response = await fetch(this.dataset.updateUrl + '.js', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ attributes: attributes })
+        });
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+      } catch {
+        // Back to what the cart holds, and said on screen and aloud.
+        input.checked = !input.checked;
+        this.showError(this.dataset.giftErrorText);
+      }
+    }
+
     async refresh(options) {
       const failed = Boolean(options && options.failed);
       // answer: the JSON of /cart/add.js or /cart/change.js, which carries the
       // drawer already rendered (sections) when the request asked for it.
       const answer = options && options.answer;
       const given = answer && answer.sections && answer.sections[this.sectionId] ? answer.sections : null;
-      const sectionUrl = this.dataset.rootUrl + '?sections=' + this.sectionId;
+      // From the cart URL: the only page where the drawer renders its contents.
+      const sectionUrl = this.dataset.cartUrl + '?sections=' + this.sectionId;
       const cartUrl = this.dataset.cartUrl + '.js';
       const results = await Promise.all([
         // no-store: after Back, Chrome would otherwise answer both from its
@@ -1601,22 +1807,15 @@
       // that line goes away.
       const lineBefore = hadFocus && active.closest ? active.closest('.fl-cart__item') : null;
       const lineIndex = lineBefore ? Array.from(current.querySelectorAll('.fl-cart__item')).indexOf(lineBefore) : -1;
-      let focusSelector = null;
-      if (hadFocus && active.hasAttribute('data-key')) {
-        const kinds = ['data-cart-minus', 'data-cart-plus', 'data-cart-qty', 'data-cart-remove'];
-        for (const kind of kinds) {
-          if (active.hasAttribute(kind)) {
-            focusSelector = '[' + kind + '][data-key="' + active.getAttribute('data-key') + '"]';
-            break;
-          }
-        }
-      }
+      const focusSelector = hadFocus ? this.focusSelectorFor(active) : null;
+      // Digits typed while the previous quantity was on its way stay in the field.
+      const typed = hadFocus && this.qtyTimer && active.hasAttribute('data-cart-qty') ? active.value : null;
       current.innerHTML = fresh.innerHTML;
       if (!hadFocus || !this.classList.contains('is-open')) return;
       let target = null;
       if (focusSelector) target = this.querySelector(focusSelector);
       if (target) {
-        target.focus();
+        this.restoreFocus(target, typed);
         return;
       }
       // The line that had focus is gone: focus goes to the line that took its
@@ -1635,6 +1834,29 @@
         }
       }
       this.focusPanel();
+    }
+
+    // The same control of the same line (its position), after a re-render.
+    focusSelectorFor(active) {
+      if (!active.hasAttribute('data-line')) return null;
+      const kinds = ['data-cart-minus', 'data-cart-plus', 'data-cart-qty', 'data-cart-remove'];
+      for (const kind of kinds) {
+        if (active.hasAttribute(kind)) return '[' + kind + '][data-line="' + active.getAttribute('data-line') + '"]';
+      }
+      return null;
+    }
+
+    // Focus back on the control the shopper was using. A quantity keeps its
+    // caret after the digits (no selection), with the digits typed meanwhile;
+    // re-writing the value is what moves the caret in a number field.
+    restoreFocus(target, typed) {
+      this.keepCaret = true;
+      target.focus();
+      this.keepCaret = false;
+      if (!target.hasAttribute('data-cart-qty')) return;
+      const value = typed === null ? target.value : typed;
+      target.value = '';
+      target.value = value;
     }
 
     // The live region is re-read on every use instead of being trusted from
@@ -1729,7 +1951,15 @@
 
 {% schema %}
 {
-  "name": "t:names.cart_drawer",
-  "settings": []
+  "name": "t:names.static_sections.cart_drawer",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_gift_option",
+      "label": "t:labels.cart.show_gift_option",
+      "info": "t:info.cart.show_gift_option",
+      "default": true
+    }
+  ]
 }
 {% endschema %}

@@ -22,11 +22,11 @@
     if (window.flRevealLoaded) return;
     window.flRevealLoaded = true;
 
-    var SELECTOR = '[data-fl-reveal]';
-    var HIDDEN_CLASS = 'fl-reveal';
-    var SHOWN_CLASS = 'is-revealed';
-    var BOUND_KEY = 'flRevealBound';
-    var observer = null;
+    const SELECTOR = '[data-fl-reveal]';
+    const HIDDEN_CLASS = 'fl-reveal';
+    const SHOWN_CLASS = 'is-revealed';
+    const BOUND_KEY = 'flRevealBound';
+    let observer = null;
 
     function motionAllowed() {
       if (!window.matchMedia) return true;
@@ -49,8 +49,8 @@
     }
 
     function collect(root) {
-      var scope = root && root.querySelectorAll ? root : document;
-      var found = Array.prototype.slice.call(scope.querySelectorAll(SELECTOR));
+      const scope = root && root.querySelectorAll ? root : document;
+      const found = Array.prototype.slice.call(scope.querySelectorAll(SELECTOR));
       if (scope.matches && scope.matches(SELECTOR)) found.unshift(scope);
       return found;
     }
@@ -58,7 +58,7 @@
     function init(root) {
       // No observer, or motion turned down: leave every element untouched so it
       // simply stays visible.
-      var skip = !('IntersectionObserver' in window) || !motionAllowed();
+      const skip = !('IntersectionObserver' in window) || !motionAllowed();
       collect(root).forEach(function (el) {
         if (el.dataset[BOUND_KEY] === 'true') return;
         el.dataset[BOUND_KEY] = 'true';

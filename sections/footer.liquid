@@ -37,7 +37,7 @@
               {%- if block.settings.menu.links.size > 0 -%}
                 {%- liquid
                   assign menu_heading = block.settings.heading | escape
-                  if block.settings.heading == blank
+                  if menu_heading == blank
                     assign menu_heading = 'general.footer.quick_links' | t
                   endif
                 -%}
@@ -63,14 +63,15 @@
               {%- endcomment -%}
               {%- liquid
                 assign text_heading = block.settings.heading | escape
-                if block.settings.heading == blank
+                if text_heading == blank
                   assign text_heading = 'general.footer.about_heading' | t
                 endif
+                assign text_body = block.settings.text
               -%}
               <div class="fl-footer__col" {{ block.shopify_attributes }}>
                 <h2 class="fl-footer__heading">{{ text_heading }}</h2>
-                {%- if block.settings.text != blank -%}
-                  <div class="fl-footer__text">{{ block.settings.text }}</div>
+                {%- if text_body != blank -%}
+                  <div class="fl-footer__text">{{ text_body }}</div>
                 {%- elsif request.design_mode -%}
                   {%- comment -%}
                     A hint for the merchant, never shown to customers: outside
@@ -120,14 +121,15 @@
               {%- endcomment -%}
               {%- liquid
                 assign news_heading = block.settings.heading | escape
-                if block.settings.heading == blank
+                if news_heading == blank
                   assign news_heading = 'general.footer.newsletter_heading' | t
                 endif
+                assign news_text = block.settings.text
               -%}
               <div class="fl-footer__col fl-footer__col--news" {{ block.shopify_attributes }}>
                 <h2 class="fl-footer__heading">{{ news_heading }}</h2>
-                {%- if block.settings.text != blank -%}
-                  <div class="fl-footer__text">{{ block.settings.text }}</div>
+                {%- if news_text != blank -%}
+                  <div class="fl-footer__text">{{ news_text }}</div>
                 {%- else -%}
                   <div class="fl-footer__text"><p>{{ 'general.footer.newsletter_text' | t }}</p></div>
                 {%- endif -%}
@@ -163,17 +165,17 @@
                         {%- endunless -%}
                       {%- endfor -%}
                       {%- if form.errors contains 'email' -%}
-                        <p class="fl-form-status__line"><a href="#{{ news_id }}-email">{{ 'general.newsletter.error' | t }}</a></p>
+                        <p class="fl-form-status__line"><a href="#{{ news_id }}-email">{{ 'general.newsletter.email_error' | t }}</a></p>
                       {%- endif -%}
                       </div>
                     </div>
                   {%- endif -%}
                   <p class="fl-form-note fl-footer__news__note">{{ 'general.forms.required_note' | t }}</p>
                   <label class="fl-label fl-footer__news__label" for="{{ news_id }}-email">
-                    {{- 'general.newsletter.label' | t -}}
+                    {{- 'general.newsletter.email_label' | t -}}
                     <span class="fl-label__req" aria-hidden="true">*</span>
                   </label>
-                  <div class="fl-footer__news-row">
+                  <div class="fl-footer__news-row" data-fl-email-row>
                     <input
                       id="{{ news_id }}-email"
                       class="fl-input"
@@ -181,12 +183,14 @@
                       name="contact[email]"
                       value="{{ form.email }}"
                       data-form-echo
-                      placeholder="{{ 'general.newsletter.placeholder' | t }}"
+                      data-fl-email-check="{{ 'general.forms.email_format' | t }}"
+                      placeholder="{{ 'general.newsletter.email_placeholder' | t }}"
                       required
                       aria-required="true"
                       autocomplete="email"
                       autocapitalize="off"
                       autocorrect="off"
+                      spellcheck="false"
                       {% if form.errors %}
                         data-autofocus
                         aria-invalid="true"
@@ -201,6 +205,24 @@
                       <a href="{{ shop.privacy_policy.url }}">{{ 'general.forms.privacy_policy' | t }}</a>
                     {%- endif -%}
                   </p>
+                  {%- comment -%}
+                    Who sends the emails, from the store details: name, postal
+                    address and a contact address (Canada's anti-spam rules,
+                    SOR/2012-36 s. 4). Each part is left out when the store has
+                    not filled it in.
+                  {%- endcomment -%}
+                  {%- if block.settings.show_sender -%}
+                    <p class="fl-form-consent fl-footer__news__consent">
+                      {{ 'general.newsletter.sender_label' | t }}
+                      <span translate="no">{{ shop.name }}</span>
+                      {%- if shop.address.address1 != blank -%}
+                        , {{ shop.address | format_address | replace: '<br>', ', ' | strip_html | strip }}
+                      {%- endif -%}
+                      {%- if shop.email != blank -%}
+                        , <a href="mailto:{{ shop.email }}">{{ shop.email }}</a>
+                      {%- endif -%}
+                    </p>
+                  {%- endif -%}
                 {%- endform -%}
               </div>
           {%- endcase -%}
@@ -256,7 +278,7 @@
 
       <div class="fl-footer__meta">
         <div class="fl-footer__copyright">
-          <span>&copy; {{ 'now' | date: '%Y' }}, {{ shop.name }}</span>
+          <span>&copy; {{ 'now' | date: '%Y' }}, <span translate="no">{{ shop.name }}</span></span>
           {%- if show_legal -%}
             <nav aria-label="{{ 'general.footer.policies' | t }}">
               <ul class="fl-footer__legal-menu" role="list">
@@ -343,8 +365,8 @@
   }
 
   .fl-footer__heading {
-    margin-bottom: 14px;
-    font-size: 1em;
+    margin-bottom: 16px;
+    font-size: inherit;
     font-weight: 500;
   }
 
@@ -486,7 +508,7 @@
     flex-wrap: wrap;
     align-items: center;
     gap: 0 20px;
-    font-size: 0.8125em;
+    font-size: var(--font-size-xs);
     color: var(--color-muted);
   }
 
@@ -500,7 +522,7 @@
   }
 
   .fl-footer__link--legal {
-    font-size: 1em;
+    font-size: inherit;
   }
 
   .fl-footer__link.fl-footer__cookie-btn {
@@ -515,7 +537,7 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 6px;
+    gap: 8px;
     margin: 0;
     padding: 0;
     list-style: none;
@@ -541,12 +563,12 @@
     // window.privacyBanner.showPreferences(); the link is revealed only when it
     // exists, so a store without the banner never shows a dead button.
     function setUp() {
-      var banner = window.privacyBanner;
+      const banner = window.privacyBanner;
       if (!banner || typeof banner.showPreferences !== 'function') return false;
-      var items = document.querySelectorAll('[data-cookie-preferences-item]');
-      for (var i = 0; i < items.length; i++) {
+      const items = document.querySelectorAll('[data-cookie-preferences-item]');
+      for (let i = 0; i < items.length; i++) {
         items[i].hidden = false;
-        var button = items[i].querySelector('[data-cookie-preferences]');
+        const button = items[i].querySelector('[data-cookie-preferences]');
         if (button && !button.dataset.ready) {
           button.dataset.ready = 'true';
           button.addEventListener('click', function () {
@@ -564,6 +586,68 @@
     }
     if (document.readyState === 'complete') tryLater(0);
     else window.addEventListener('load', function () { tryLater(0); }, { once: true });
+  })();
+
+  // Inline e-mail check, shared by every form section that holds an e-mail
+  // field (each file carries the same copy; the first one loaded installs it).
+  // The format is checked when the visitor leaves a field marked
+  // data-fl-email-check, the message is written under the field with an icon
+  // and named by aria-describedby, and it is taken off as soon as the address
+  // is valid. An empty field is left to the required check on submit.
+  (() => {
+    if (window.flEmailCheck) return;
+    window.flEmailCheck = true;
+
+    const ICON = '<svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 16 16" style="vertical-align:-2px;margin-inline-end:6px"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 4.5v4.5M8 11.2v.3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
+
+    const clearEmailMessage = (field, message, others) => {
+      message.remove();
+      if (others.length) field.setAttribute('aria-describedby', others.join(' '));
+      else field.removeAttribute('aria-describedby');
+      if (field.hasAttribute('data-fl-live-invalid')) {
+        field.removeAttribute('aria-invalid');
+        field.removeAttribute('data-fl-live-invalid');
+      }
+    };
+
+    const showEmailState = (field) => {
+      const id = `${field.id}-live`;
+      const invalid = field.value.trim() !== '' && field.validity.typeMismatch;
+      const others = (field.getAttribute('aria-describedby') || '').split(' ').filter((x) => x && x !== id);
+      let message = document.getElementById(id);
+      if (!invalid) {
+        if (message) clearEmailMessage(field, message, others);
+        return;
+      }
+      if (!message) {
+        message = document.createElement('p');
+        message.id = id;
+        message.className = 'fl-field__error';
+        message.setAttribute('aria-live', 'polite');
+        message.innerHTML = ICON;
+        const text = document.createElement('span');
+        message.append(text);
+        // Under the field, or under the row it shares with its button.
+        (field.closest('[data-fl-email-row]') || field).after(message);
+        requestAnimationFrame(() => {
+          text.textContent = field.dataset.flEmailCheck || '';
+        });
+      }
+      field.setAttribute('aria-describedby', [...others, id].join(' '));
+      if (field.getAttribute('aria-invalid') !== 'true') {
+        field.setAttribute('aria-invalid', 'true');
+        field.setAttribute('data-fl-live-invalid', '');
+      }
+    };
+
+    document.addEventListener('focusout', (event) => {
+      const field = event.target.closest ? event.target.closest('[data-fl-email-check]') : null;
+      if (field) showEmailState(field);
+    });
+    document.addEventListener('input', (event) => {
+      const field = event.target.closest ? event.target.closest('[data-fl-email-check]') : null;
+      if (field && document.getElementById(`${field.id}-live`)) showEmailState(field);
+    });
   })();
 {% endjavascript %}
 
@@ -654,7 +738,7 @@
       "min": 0,
       "max": 120,
       "step": 4,
-      "unit": "px",
+      "unit": "t:units.px",
       "label": "t:labels.top_padding",
       "default": 48
     },
@@ -664,7 +748,7 @@
       "min": 0,
       "max": 120,
       "step": 4,
-      "unit": "px",
+      "unit": "t:units.px",
       "label": "t:labels.bottom_padding",
       "default": 48
     }
@@ -734,6 +818,13 @@
           "id": "text",
           "label": "t:labels.text",
           "info": "t:info.leave_empty_to_show_the_translated_placeholder"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_sender",
+          "label": "t:labels.consent.show_sender",
+          "info": "t:info.consent.show_sender",
+          "default": true
         }
       ]
     }

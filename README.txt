@@ -1,4 +1,4 @@
-FLYER 1.12.1 - free Shopify theme by KIOSK
+FLYER 1.12.0 - free Shopify theme by KIOSK
 https://kioskthemes.com
 
 Languages: English and French (switches with your store language).
@@ -9,9 +9,10 @@ WHAT IS IN THIS DOWNLOAD
   LICENSE.md         What you may and may not do with FLYER.
   CHANGELOG.md       What is in this release.
 
-QUICK START
-  Shopify admin -> Online Store -> Themes
-  Add theme -> Upload zip file -> pick flyer-theme.zip
-  Your live theme is not touched. Preview first, publish when ready.
+HOW TO INSTALL
+  1. In your Shopify admin, go to Online Store -> Themes.
+  2. Click Add theme, then Upload zip file, and pick flyer-theme.zip.
+  3. Preview FLYER. Your live theme is not touched.
+  4. Publish FLYER when you are ready.
 
 Support: https://kioskthemes.com/support/

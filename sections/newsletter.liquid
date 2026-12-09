@@ -49,17 +49,17 @@
             {%- endunless -%}
           {%- endfor -%}
           {%- if form.errors contains 'email' -%}
-            <p class="fl-form-status__line"><a href="#{{ form_id }}-email">{{ 'general.newsletter.error' | t }}</a></p>
+            <p class="fl-form-status__line"><a href="#{{ form_id }}-email">{{ 'general.newsletter.email_error' | t }}</a></p>
           {%- endif -%}
           </div>
         </div>
       {%- endif -%}
       <p class="fl-form-note fl-newsletter__note">{{ 'general.forms.required_note' | t }}</p>
       <label class="fl-label fl-newsletter__label" for="{{ form_id }}-email">
-        {{- 'general.newsletter.label' | t -}}
+        {{- 'general.newsletter.email_label' | t -}}
         <span class="fl-label__req" aria-hidden="true">*</span>
       </label>
-      <div class="fl-newsletter__row">
+      <div class="fl-newsletter__row" data-fl-email-row>
         <input
           id="{{ form_id }}-email"
           class="fl-input"
@@ -67,12 +67,14 @@
           name="contact[email]"
           value="{{ form.email }}"
           data-form-echo
-          placeholder="{{ 'general.newsletter.placeholder' | t }}"
+          data-fl-email-check="{{ 'general.forms.email_format' | t }}"
+          placeholder="{{ 'general.newsletter.email_placeholder' | t }}"
           required
           aria-required="true"
           autocomplete="email"
           autocapitalize="off"
           autocorrect="off"
+          spellcheck="false"
           {% if form.errors %}
             data-autofocus
             aria-invalid="true"
@@ -87,9 +89,90 @@
           <a href="{{ shop.privacy_policy.url }}">{{ 'general.forms.privacy_policy' | t }}</a>
         {%- endif -%}
       </p>
+      {%- comment -%}
+        Who sends the emails, from the store details: name, postal address and
+        a contact address (Canada's anti-spam rules, SOR/2012-36 s. 4). Each
+        part is left out when the store has not filled it in.
+      {%- endcomment -%}
+      {%- if section.settings.show_sender -%}
+        <p class="fl-form-consent fl-newsletter__consent">
+          {{ 'general.newsletter.sender_label' | t }}
+          <span translate="no">{{ shop.name }}</span>
+          {%- if shop.address.address1 != blank -%}
+            , {{ shop.address | format_address | replace: '<br>', ', ' | strip_html | strip }}
+          {%- endif -%}
+          {%- if shop.email != blank -%}
+            , <a href="mailto:{{ shop.email }}">{{ shop.email }}</a>
+          {%- endif -%}
+        </p>
+      {%- endif -%}
     {%- endform -%}
   </div>
 </section>
+
+{% javascript %}
+  // Inline e-mail check, shared by every form section that holds an e-mail
+  // field (each file carries the same copy; the first one loaded installs it).
+  // The format is checked when the visitor leaves a field marked
+  // data-fl-email-check, the message is written under the field with an icon
+  // and named by aria-describedby, and it is taken off as soon as the address
+  // is valid. An empty field is left to the required check on submit.
+  (() => {
+    if (window.flEmailCheck) return;
+    window.flEmailCheck = true;
+
+    const ICON = '<svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 16 16" style="vertical-align:-2px;margin-inline-end:6px"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 4.5v4.5M8 11.2v.3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
+
+    const clearEmailMessage = (field, message, others) => {
+      message.remove();
+      if (others.length) field.setAttribute('aria-describedby', others.join(' '));
+      else field.removeAttribute('aria-describedby');
+      if (field.hasAttribute('data-fl-live-invalid')) {
+        field.removeAttribute('aria-invalid');
+        field.removeAttribute('data-fl-live-invalid');
+      }
+    };
+
+    const showEmailState = (field) => {
+      const id = `${field.id}-live`;
+      const invalid = field.value.trim() !== '' && field.validity.typeMismatch;
+      const others = (field.getAttribute('aria-describedby') || '').split(' ').filter((x) => x && x !== id);
+      let message = document.getElementById(id);
+      if (!invalid) {
+        if (message) clearEmailMessage(field, message, others);
+        return;
+      }
+      if (!message) {
+        message = document.createElement('p');
+        message.id = id;
+        message.className = 'fl-field__error';
+        message.setAttribute('aria-live', 'polite');
+        message.innerHTML = ICON;
+        const text = document.createElement('span');
+        message.append(text);
+        // Under the field, or under the row it shares with its button.
+        (field.closest('[data-fl-email-row]') || field).after(message);
+        requestAnimationFrame(() => {
+          text.textContent = field.dataset.flEmailCheck || '';
+        });
+      }
+      field.setAttribute('aria-describedby', [...others, id].join(' '));
+      if (field.getAttribute('aria-invalid') !== 'true') {
+        field.setAttribute('aria-invalid', 'true');
+        field.setAttribute('data-fl-live-invalid', '');
+      }
+    };
+
+    document.addEventListener('focusout', (event) => {
+      const field = event.target.closest ? event.target.closest('[data-fl-email-check]') : null;
+      if (field) showEmailState(field);
+    });
+    document.addEventListener('input', (event) => {
+      const field = event.target.closest ? event.target.closest('[data-fl-email-check]') : null;
+      if (field && document.getElementById(`${field.id}-live`)) showEmailState(field);
+    });
+  })();
+{% endjavascript %}
 
 {% stylesheet %}
   .fl-newsletter__inner {
@@ -132,7 +215,7 @@
   @media (max-width: 479px) {
     .fl-newsletter__row {
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
     }
 
     .fl-newsletter__row .fl-input {
@@ -160,19 +243,26 @@
       "type": "text",
       "id": "eyebrow",
       "label": "t:labels.eyebrow",
-      "default": "Newsletter"
+      "default": "t:text_defaults.newsletter"
     },
     {
       "type": "text",
       "id": "heading",
       "label": "t:labels.heading",
-      "default": "Subscribe to our emails"
+      "default": "t:text_defaults.subscribe_to_our_emails"
     },
     {
       "type": "richtext",
       "id": "text",
       "label": "t:labels.text",
-      "default": "<p>Be the first to know about new arrivals and exclusive offers.</p>"
+      "default": "t:html_defaults.tell_customers_what_they_get"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_sender",
+      "label": "t:labels.consent.show_sender",
+      "info": "t:info.consent.show_sender",
+      "default": true
     },
     {
       "type": "header",
@@ -184,7 +274,7 @@
       "min": 0,
       "max": 120,
       "step": 4,
-      "unit": "px",
+      "unit": "t:units.px",
       "label": "t:labels.top_padding",
       "default": 48
     },
@@ -194,7 +284,7 @@
       "min": 0,
       "max": 120,
       "step": 4,
-      "unit": "px",
+      "unit": "t:units.px",
       "label": "t:labels.bottom_padding",
       "default": 48
     }

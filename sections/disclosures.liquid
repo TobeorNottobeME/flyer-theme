@@ -78,7 +78,7 @@
               {%- endfor -%}
             </select>
             <button type="submit" class="fl-btn fl-btn--secondary fl-disclosures__submit">
-              {{ 'general.localization.update' | t }}
+              {{ 'general.localization.update_button' | t }}
             </button>
           </div>
         {%- endform -%}
@@ -108,7 +108,7 @@
               {%- endfor -%}
             </select>
             <button type="submit" class="fl-btn fl-btn--secondary fl-disclosures__submit">
-              {{ 'general.localization.update' | t }}
+              {{ 'general.localization.update_button' | t }}
             </button>
           </div>
         {%- endform -%}
@@ -142,7 +142,7 @@
   }
 
   .fl-disclosures__submit {
-    margin-block-start: 10px;
+    margin-block-start: 12px;
   }
 
   .fl-disclosures__empty {
@@ -173,7 +173,7 @@
     {
       "type": "checkbox",
       "id": "enable_country_selector",
-      "label": "t:labels.show_country_region_picker",
+      "label": "t:labels.show_country_region_selector",
       "default": true
     },
     {
@@ -198,7 +198,7 @@
       "min": 0,
       "max": 120,
       "step": 4,
-      "unit": "px",
+      "unit": "t:units.px",
       "label": "t:labels.top_padding",
       "default": 48
     },
@@ -208,7 +208,7 @@
       "min": 0,
       "max": 120,
       "step": 4,
-      "unit": "px",
+      "unit": "t:units.px",
       "label": "t:labels.bottom_padding",
       "default": 48
     }

@@ -10,7 +10,7 @@
 <div class="fl-account">
   <div class="fl-account__inner fl-account__inner--wide">
     <div class="fl-account__head fl-account__head--row">
-      <h1 class="fl-account__title">{{ 'customer.account.title' | t }}</h1>
+      <h1 class="fl-account__title">{{ 'customer.account.account_title' | t }}</h1>
       <a class="fl-account__link" href="{{ routes.account_logout_url }}">
         {{- 'customer.account.log_out' | t -}}
       </a>
@@ -67,18 +67,18 @@
             </table>
 
             {%- if paginate.pages > 1 -%}
-              <nav class="fl-account__pagination" aria-label="{{ 'general.pagination.label' | t }}">
+              <nav class="fl-account__pagination" aria-label="{{ 'general.pagination.nav_label' | t }}">
                 {%- if paginate.previous -%}
-                  <a href="{{ paginate.previous.url }}">{{ 'general.pagination.previous' | t }}</a>
+                  <a href="{{ paginate.previous.url }}">{{ 'general.pagination.previous_page' | t }}</a>
                 {%- endif -%}
                 {%- if paginate.next -%}
-                  <a href="{{ paginate.next.url }}">{{ 'general.pagination.next' | t }}</a>
+                  <a href="{{ paginate.next.url }}">{{ 'general.pagination.next_page' | t }}</a>
                 {%- endif -%}
               </nav>
             {%- endif -%}
           {%- else -%}
             <p class="fl-account__empty">{{ 'customer.account.no_orders' | t }}</p>
-            <a class="fl-btn" href="{{ routes.all_products_collection_url }}">{{ 'cart.continue_shopping' | t }}</a>
+            <a class="fl-btn" href="{{ routes.all_products_collection_url }}">{{ 'cart.general.continue_shopping' | t }}</a>
           {%- endif -%}
         {%- endpaginate -%}
       </section>
@@ -124,7 +124,7 @@
 
   .fl-account__subtitle {
     margin-bottom: 20px;
-    font-size: 1em;
+    font-size: inherit;
     letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--color-muted);
@@ -151,11 +151,10 @@
 
   .fl-account__th {
     padding: 12px 12px 12px 0;
-    font-size: 0.75em;
+    font-size: var(--font-size-2xs);
     font-weight: 500;
     letter-spacing: 0.08em;
     text-align: start;
-    text-transform: uppercase;
     color: var(--color-muted);
     border-bottom: 1px solid var(--color-line);
   }
@@ -173,7 +172,7 @@
   }
 
   .fl-account__table .fl-account__cell {
-    padding: 14px 12px 14px 0;
+    padding: 16px 12px 16px 0;
     font-weight: inherit;
     text-align: start;
     vertical-align: top;

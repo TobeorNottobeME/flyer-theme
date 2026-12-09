@@ -22,24 +22,34 @@
   (function () {
     'use strict';
 
+    // True when the rectangle reaches past the frame whose top left corner is
+    // at (left, top) and whose size is width x height.
+    function outside(rect, left, top, width, height) {
+      return rect.left < left || rect.right > left + width || rect.top < top || rect.bottom > top + height;
+    }
+
+    // True when the element can scroll its content (overflow set, and more
+    // content than room in one direction at least).
+    function scrolls(node) {
+      const style = getComputedStyle(node);
+      if (style.overflowX === 'visible' && style.overflowY === 'visible') return false;
+      return node.scrollWidth > node.clientWidth || node.scrollHeight > node.clientHeight;
+    }
+
     function clipped(el) {
-      var rect = el.getBoundingClientRect();
+      const rect = el.getBoundingClientRect();
       if (!rect.width && !rect.height) return false;
-      var root = document.documentElement;
-      var top = parseFloat(getComputedStyle(root).scrollPaddingTop) || 0;
-      var viewH = root.clientHeight;
-      var viewW = root.clientWidth;
+      const root = document.documentElement;
+      const top = parseFloat(getComputedStyle(root).scrollPaddingTop) || 0;
+      const viewH = root.clientHeight;
+      const viewW = root.clientWidth;
       if (rect.height > viewH - top || rect.width > viewW) return false;
-      if (rect.top < top || rect.bottom > viewH || rect.left < 0 || rect.right > viewW) return true;
-      for (var node = el.parentElement; node && node !== document.body; node = node.parentElement) {
-        var style = getComputedStyle(node);
-        if (style.overflowX === 'visible' && style.overflowY === 'visible') continue;
-        if (node.scrollWidth <= node.clientWidth && node.scrollHeight <= node.clientHeight) continue;
-        var box = node.getBoundingClientRect();
-        var left = box.left + node.clientLeft;
-        var boxTop = box.top + node.clientTop;
+      if (outside(rect, 0, top, viewW, viewH - top)) return true;
+      for (let node = el.parentElement; node && node !== document.body; node = node.parentElement) {
+        if (!scrolls(node)) continue;
+        const box = node.getBoundingClientRect();
         if (rect.width > node.clientWidth || rect.height > node.clientHeight) return false;
-        if (rect.left < left || rect.right > left + node.clientWidth || rect.top < boxTop || rect.bottom > boxTop + node.clientHeight) return true;
+        if (outside(rect, box.left + node.clientLeft, box.top + node.clientTop, node.clientWidth, node.clientHeight)) return true;
       }
       return false;
     }
@@ -51,15 +61,15 @@
     // Runs during the focus event, before the browser's own scrolling: once
     // the element is in view, the browser has nothing left to move.
     document.addEventListener('focusin', function (event) {
-      var el = event.target;
+      const el = event.target;
       if (!el || el === document.body || !el.getBoundingClientRect) return;
       try {
         if (!el.matches(':focus-visible')) return;
-      } catch (e) {
+      } catch {
         return;
       }
-      var shown = el;
-      var box = el.getBoundingClientRect();
+      let shown = el;
+      const box = el.getBoundingClientRect();
       if (box.width <= 2 && box.height <= 2 && el.labels && el.labels.length) shown = el.labels[0];
       reveal(shown);
       // The browser may still scroll after this event (to the hidden input

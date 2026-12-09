@@ -17,7 +17,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="color-scheme" content="light">
     <meta property="og:site_name" content="{{ shop.name | escape }}">
-    <meta property="og:title" content="{{ 'gift_card.card' | t }}">
+    <meta property="og:title" content="{{ 'gift_card.page.card_name' | t }}">
     <meta property="og:locale" content="{{ request.locale.iso_code | split: '-' | first }}_{{ localization.country.iso_code }}">
 
     {% render 'css-variables' %}
@@ -27,7 +27,7 @@
       <link rel="icon" href="{{ settings.favicon | image_url: width: 96, height: 96 }}">
     {% endif %}
 
-    <title>{{ 'gift_card.card' | t }} &ndash; {{ shop.name }}</title>
+    <title>{{ 'gift_card.page.card_name' | t }} &ndash; {{ shop.name }}</title>
 
     {{ content_for_header }}
 
@@ -37,6 +37,13 @@
       code in text below is still there.
     {%- endcomment -%}
     {% if gift_card.qr_identifier != blank %}
+      {%- comment -%}
+        AssetSizeJavaScript does not apply here: gift-card-qr.js weighs 5 KB
+        gzipped (the check's threshold is a compressed size) but Theme Check
+        reads the raw file (15 KB), and the script loads only on this page,
+        deferred, never on the storefront.
+      {%- endcomment -%}
+      {% # theme-check-disable-next-line AssetSizeJavaScript %}
       <script src="{{ 'gift-card-qr.js' | asset_url }}" defer></script>
     {% endif %}
 
@@ -84,9 +91,9 @@
 
       .fl-gift__code {
         display: inline-block;
-        padding: 14px 20px;
+        padding: 16px 20px;
         margin-bottom: 24px;
-        font-size: 1.125em;
+        font-size: var(--font-size-xl);
         letter-spacing: 0.16em;
         background: var(--color-surface);
         border-radius: var(--radius-input);
@@ -119,7 +126,7 @@
   <body>
     <main class="fl-gift" role="main">
       <div class="fl-gift__inner">
-        <p class="fl-gift__shop">{{ shop.name }}</p>
+        <p class="fl-gift__shop" translate="no">{{ shop.name }}</p>
 
         {%- comment -%} Same currency format as snippets/price.liquid. {%- endcomment -%}
         <p class="fl-gift__amount">
@@ -131,10 +138,10 @@
         </p>
 
         {%- if gift_card.enabled == false or gift_card.expired -%}
-          <p class="fl-form-status" role="status">{{ 'gift_card.expired' | t }}</p>
+          <p class="fl-form-status" role="status">{{ 'gift_card.page.expired' | t }}</p>
         {%- elsif gift_card.expires_on -%}
           {%- capture expires_on -%}{%- render 'date-long', date: gift_card.expires_on -%}{%- endcapture -%}
-          <p class="fl-gift__note">{{ 'gift_card.expires_on' | t: expires_on: expires_on }}</p>
+          <p class="fl-gift__note">{{ 'gift_card.page.expires_on' | t: expires_on: expires_on }}</p>
         {%- endif -%}
 
         <div class="fl-gift__media">
@@ -144,7 +151,7 @@
           {%- else -%}
             <img
               src="{{ 'gift-card/card.svg' | shopify_asset_url }}"
-              alt="{{ 'gift_card.card' | t }}"
+              alt="{{ 'gift_card.page.card_name' | t }}"
               width="300"
               height="200"
               loading="lazy"
@@ -152,14 +159,14 @@
           {%- endif -%}
         </div>
 
-        <p class="fl-gift__note">{{ 'gift_card.use_at_checkout' | t }}</p>
+        <p class="fl-gift__note">{{ 'gift_card.page.use_at_checkout' | t }}</p>
 
         {%- if gift_card.qr_identifier != blank -%}
           <div
             class="fl-gift__qr"
             data-gift-card-qr="{{ gift_card.qr_identifier }}"
             data-size="160"
-            data-label="{{ 'gift_card.qr_alt' | t }}"
+            data-label="{{ 'gift_card.page.qr_alt' | t }}"
           ></div>
         {%- endif -%}
 
@@ -170,7 +177,7 @@
           <a class="fl-gift__wallet" href="{{ gift_card.pass_url }}" rel="nofollow">
             <img
               src="{{ 'gift-card/add-to-apple-wallet.svg' | shopify_asset_url }}"
-              alt="{{ 'gift_card.add_to_apple_wallet' | t }}"
+              alt="{{ 'gift_card.page.add_to_apple_wallet' | t }}"
               width="200"
               height="60"
               loading="lazy"

@@ -1,9 +1,23 @@
 {% doc %}
   Product card used in every product listing (collection, featured, search, related).
-  Styles live in assets/critical.css (.fl-card).
+  Styles live in assets/critical.css (.fl-card); the small gallery, the
+  rating, the swatch links and the quick add note have theirs below.
+  The card renders no other snippet: it is itself rendered inside listing
+  loops, where one level of render is the limit, so the price (as
+  snippets/price.liquid writes it), the wishlist heart (as
+  snippets/wishlist-button.liquid writes it) and the quick add are written
+  here. Keep them in step with those snippets.
+  Shows the variant's own photo, up to three more photos behind dots (theme
+  setting card_media_gallery), the saving on the sale badge, the average
+  rating and review count from the reviews.rating and reviews.rating_count
+  metafields (theme setting card_show_rating), and swatches that lead to
+  their variant or, in a combined listing, to their own product.
 
   @param {object} product - product object
   @param {boolean} [show_quick_add] - override theme setting
+  @param {string} [section_id] - id that tells this card's quick add form apart
+    (default: the id of the section that renders the card), so a product shown
+    in two sections of a page has two form ids
   @param {string} [sizes] - sizes attribute for the image (default grid sizing)
   @param {string} [heading_level] - h2 or h3 (default h3); use h2 when the grid
     sits directly under the page h1, so the outline has no gap
@@ -68,6 +82,61 @@
     assign on_sale = true
   endif
 
+  # The picture of the variant the card stands for: in a collection filtered
+  # by colour, Shopify selects the matching variant, whose photo is shown.
+  assign card_variant = product.selected_or_first_available_variant
+  assign card_image = card_variant.featured_media | default: product.featured_media
+
+  # Small gallery (theme setting Product cards > Show more images, on unless
+  # turned off): up to three more photos of the product behind the first,
+  # reached with the dots on the picture.
+  assign card_gallery = false
+  assign card_extra_count = 0
+  if settings.card_media_gallery != false and card_image
+    for card_extra in product.media limit: 8
+      if card_extra.media_type == 'image' and card_extra.id != card_image.id
+        assign card_extra_count = card_extra_count | plus: 1
+      endif
+    endfor
+    assign card_extra_count = card_extra_count | at_most: 3
+    if card_extra_count > 0
+      assign card_gallery = true
+    endif
+  endif
+
+  # The saving on the sale badge, from the variant the card stands for: the
+  # amount or the percentage, whichever is the larger number (20 → 15 says
+  # "25%", 1,000 → 900 says the amount).
+  assign saving_amount = 0
+  assign saving_percent = 0
+  if card_variant.compare_at_price > card_variant.price
+    assign saving_amount = card_variant.compare_at_price | minus: card_variant.price
+    # Rounded down, never up: 33.9 % says 33 %, so the badge never promises
+    # more than the real saving.
+    assign saving_percent = saving_amount | times: 100.0 | divided_by: card_variant.compare_at_price | floor
+  endif
+  assign saving_units = saving_amount | divided_by: 100
+  if settings.currency_code_enabled
+    assign saving_display = saving_amount | money_with_currency
+  else
+    assign saving_display = saving_amount | money
+  endif
+
+  # Average rating and number of reviews, from the reviews.rating and
+  # reviews.rating_count metafields a reviews app writes (theme setting
+  # Product cards > Show rating, on unless turned off). Nothing is shown
+  # without them.
+  assign card_rating = nil
+  assign card_rating_count = 0
+  if settings.card_show_rating != false
+    assign card_rating = product.metafields.reviews.rating.value
+    assign card_rating_count = product.metafields.reviews.rating_count.value | default: 0
+  endif
+  if card_rating
+    assign card_decimal = 'products.card_rating.decimal_separator' | t
+    assign card_rating_max = card_rating.scale_max | round
+  endif
+
   # Theme setting: Product cards > Style. "Card" wraps the tile in its own
   # colour scheme and padding; "standard" leaves it bare.
   assign card_classes = 'fl-card'
@@ -83,26 +152,34 @@
     when 'second-image'
       # The second view is the next PHOTO: a video or 3D thumbnail (16:9,
       # cropped into the card ratio) came out blurred at the card's size.
-      for card_media in product.media
-        if card_media.media_type == 'image' and card_media.id != product.featured_media.id
-          assign alt_image = card_media.preview_image
-          break
-        endif
-      endfor
+      # The small gallery, when shown, already reaches that photo.
+      unless card_gallery
+        for card_media in product.media
+          if card_media.media_type == 'image' and card_media.id != card_image.id
+            assign alt_image = card_media.preview_image
+            break
+          endif
+        endfor
+      endunless
       if alt_image
         assign card_classes = card_classes | append: ' fl-card--flip'
       endif
   endcase
 
   # Theme setting: Badges > Position on cards. "top left" is the base rule.
+  # The gallery dots sit at the bottom of the picture, in the corner the
+  # badges leave free (the heart holds the top right).
   assign badge_classes = 'fl-card__badges'
+  assign dots_classes = 'fl-card__dots'
   case settings.badge_position
     when 'top right'
       assign badge_classes = badge_classes | append: ' fl-card__badges--top-right'
     when 'bottom left'
       assign badge_classes = badge_classes | append: ' fl-card__badges--bottom-left'
+      assign dots_classes = dots_classes | append: ' fl-card__dots--end'
     when 'bottom right'
       assign badge_classes = badge_classes | append: ' fl-card__badges--bottom-right'
+      assign dots_classes = dots_classes | append: ' fl-card__dots--start'
   endcase
 -%}
 
@@ -124,28 +201,59 @@
     {%- if view_payload != blank -%}
       <fl-view-event class="fl-card__view" view-event-trigger="intersect" view-event-payload='{{ view_payload | escape }}'></fl-view-event>
     {%- endif -%}
-    {%- if product.featured_media -%}
-      {%- if img_priority -%}
-        {{
-          product.featured_media
-          | image_url: width: 1200
-          | image_tag: widths: img_widths, sizes: img_sizes, alt: product.featured_media.alt, loading: 'eager', fetchpriority: 'high'
-        }}
-      {%- elsif img_loading == 'eager' -%}
-        {{
-          product.featured_media
-          | image_url: width: 1200
-          | image_tag: widths: img_widths, sizes: img_sizes, alt: product.featured_media.alt, loading: 'eager'
-        }}
+    {%- capture card_main_image -%}
+      {%- if card_image -%}
+        {%- if img_priority -%}
+          {{
+            card_image
+            | image_url: width: 1200
+            | image_tag: widths: img_widths, sizes: img_sizes, alt: card_image.alt, loading: 'eager', fetchpriority: 'high'
+          }}
+        {%- elsif img_loading == 'eager' -%}
+          {{
+            card_image
+            | image_url: width: 1200
+            | image_tag: widths: img_widths, sizes: img_sizes, alt: card_image.alt, loading: 'eager'
+          }}
+        {%- else -%}
+          {{
+            card_image
+            | image_url: width: 1200
+            | image_tag: widths: img_widths, sizes: img_sizes, alt: card_image.alt, loading: 'lazy'
+          }}
+        {%- endif -%}
       {%- else -%}
-        {{
-          product.featured_media
-          | image_url: width: 1200
-          | image_tag: widths: img_widths, sizes: img_sizes, alt: product.featured_media.alt, loading: 'lazy'
-        }}
+        {{ 'product-1' | placeholder_svg_tag: 'fl-card__placeholder' | replace: '<svg ', '<svg aria-hidden="true" focusable="false" ' }}
       {%- endif -%}
+    {%- endcapture -%}
+    {%- if card_gallery -%}
+      {%- comment -%}
+        The other photos wait hidden (and are not downloaded) until a dot
+        shows them. The dots are for pointer and touch: the card keeps its
+        single keyboard stop, the link, and the product page has every photo.
+      {%- endcomment -%}
+      <fl-card-gallery class="fl-card__gallery">
+        <div class="fl-card__slide" data-card-slide>{{ card_main_image }}</div>
+        {%- assign card_extras_shown = 0 -%}
+        {%- for card_extra in product.media limit: 8 -%}
+          {%- if card_extra.media_type != 'image' or card_extra.id == card_image.id or card_extras_shown >= card_extra_count -%}
+            {%- continue -%}
+          {%- endif -%}
+          {%- assign card_extras_shown = card_extras_shown | plus: 1 -%}
+          <div class="fl-card__slide" data-card-slide hidden>
+            {{ card_extra.preview_image | image_url: width: 1200 | image_tag: widths: img_widths, sizes: img_sizes, loading: 'lazy' }}
+          </div>
+        {%- endfor -%}
+        <div class="{{ dots_classes }}" aria-hidden="true">
+          {%- for card_dot in (0..card_extra_count) -%}
+            <button type="button" class="fl-card__dot{% if forloop.first %} is-active{% endif %}" tabindex="-1" data-card-dot="{{ forloop.index0 }}">
+              <span class="fl-card__dot-mark"></span>
+            </button>
+          {%- endfor -%}
+        </div>
+      </fl-card-gallery>
     {%- else -%}
-      {{ 'product-1' | placeholder_svg_tag: 'fl-card__placeholder' | replace: '<svg ', '<svg aria-hidden="true" focusable="false" ' }}
+      {{ card_main_image }}
     {%- endif -%}
     {%- if alt_image -%}
       {%- comment -%}
@@ -170,14 +278,50 @@
             {%- if settings.badge_soldout_label != blank -%}{{ settings.badge_soldout_label | escape }}{%- else -%}{{ 'products.card.sold_out' | t }}{%- endif -%}
           </span>
         {%- elsif on_sale -%}
+          {%- comment -%}
+            The saving in figures, after the merchant's label if there is one
+            (instead of the plain "Sale" otherwise).
+          {%- endcomment -%}
           <span class="fl-badge color-{{ settings.sale_badge_color_scheme }}">
-            {%- if settings.badge_sale_label != blank -%}{{ settings.badge_sale_label | escape }}{%- else -%}{{ 'products.card.sale' | t }}{%- endif -%}
+            {%- if settings.badge_sale_label != blank -%}
+              {{ settings.badge_sale_label | escape }}
+              {%- if saving_amount > 0 -%}{{ ' ' }}{%- endif -%}
+            {%- elsif saving_amount == 0 -%}
+              {{ 'products.card.sale' | t }}
+            {%- endif -%}
+            {%- if saving_amount > 0 -%}
+              {%- if saving_units > saving_percent or saving_percent == 0 -%}
+                {{ 'products.card_badge.save_amount_html' | t: amount: saving_display }}
+              {%- else -%}
+                {{ 'products.card_badge.save_percent' | t: percent: saving_percent }}
+              {%- endif -%}
+            {%- endif -%}
           </span>
         {%- endif -%}
       </div>
     {%- endif -%}
     {%- if settings.wishlist_enabled -%}
-      {% render 'wishlist-button', product: product, class: 'fl-wishlist-btn--card' %}
+      {%- comment -%}
+        The heart of snippets/wishlist-button.liquid (same markup, keep both
+        in step), written here for the same reason as the price: one level of
+        render inside listing loops. Its name names the product, so every
+        heart of a grid is told apart; aria-pressed says whether the product
+        is in the wishlist (assets/wishlist.js).
+      {%- endcomment -%}
+      {%- assign wishlist_title = product.title | escape -%}
+      <button
+        type="button"
+        class="fl-wishlist-btn fl-wishlist-btn--card"
+        data-wishlist-toggle
+        data-handle="{{ product.handle }}"
+        data-product-id="{{ product.id }}"
+        aria-pressed="false"
+        aria-label="{{ 'wishlist.button.add_named' | t: title: wishlist_title }}"
+      >
+        <svg class="fl-wishlist-btn__icon" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false">
+          <path d="M10 17s-6.5-4.1-6.5-8.6A3.4 3.4 0 0 1 10 6.3a3.4 3.4 0 0 1 6.5 2.1C16.5 12.9 10 17 10 17Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+        </svg>
+      </button>
     {%- endif -%}
   </div>
 
@@ -189,30 +333,120 @@
     <{{ card_heading }} class="fl-card__title">
       <a class="fl-card__link" href="{{ product.url }}">{{ product.title | escape }}</a>
     </{{ card_heading }}>
-    {% render 'price', product: product %}
+    {%- liquid
+      # The price, written here rather than rendered from snippets/price (the
+      # same markup and sentences as its product-level branch, keep both in
+      # step): the card is rendered inside listing loops, where one level of
+      # render is the limit. Every amount honours the theme setting Currency
+      # format > Show currency codes.
+      if settings.currency_code_enabled
+        assign price_amount = product.price | money_with_currency
+        assign price_compare_amount = product.compare_at_price | money_with_currency
+        assign price_unit_amount = card_variant.unit_price | money_with_currency
+      else
+        assign price_amount = product.price | money
+        assign price_compare_amount = product.compare_at_price | money
+        assign price_unit_amount = card_variant.unit_price | money
+      endif
+
+      # Omnibus (EU): the lowest price of the 30 days before the reduction,
+      # from the flyer.prior_price metafield of the variant, or of the product.
+      assign price_prior_amount = blank
+      if on_sale
+        assign price_prior = card_variant.metafields.flyer.prior_price.value
+        if price_prior == blank
+          assign price_prior = product.metafields.flyer.prior_price.value
+        endif
+        if price_prior != blank
+          if settings.currency_code_enabled
+            assign price_prior_amount = price_prior | money_with_currency
+          else
+            assign price_prior_amount = price_prior | money
+          endif
+        endif
+      endif
+    -%}
+    <span class="fl-price{% if on_sale %} fl-price--sale{% endif %}{% unless product.available %} fl-price--soldout{% endunless %}">
+      {%- unless product.available -%}
+        <span class="visually-hidden">{{ 'products.card.sold_out' | t }}</span>
+      {%- endunless -%}
+      {%- if on_sale -%}
+        <span class="visually-hidden">{{ 'products.card.sale_price' | t }}</span>
+      {%- endif -%}
+      {%- if product.price_varies -%}
+        <span class="fl-price__current">{{ 'products.card.from_price_html' | t: price: price_amount }}</span>
+      {%- else -%}
+        <span class="fl-price__current">{{ price_amount }}</span>
+      {%- endif -%}
+      {%- if on_sale -%}
+        <s class="fl-price__compare">
+          <span class="visually-hidden">{{ 'products.card.regular_price' | t }}</span>
+          {{- price_compare_amount -}}
+        </s>
+      {%- endif -%}
+      {%- if price_prior_amount != blank -%}
+        <span class="fl-price__prior">{{ 'products.card.prior_price_html' | t: price: price_prior_amount }}</span>
+      {%- endif -%}
+      {%- if card_variant.unit_price_measurement -%}
+        {%- liquid
+          assign unit_ref = card_variant.unit_price_measurement.reference_unit
+          if card_variant.unit_price_measurement.reference_value != 1
+            assign unit_ref = card_variant.unit_price_measurement.reference_value | append: card_variant.unit_price_measurement.reference_unit
+          endif
+        -%}
+        <span class="fl-price__unit">
+          <span class="visually-hidden">{{ 'products.product.unit_price_label_html' | t: price: price_unit_amount, unit: unit_ref }}</span>
+          <span aria-hidden="true">{{ 'products.product.unit_price_value_html' | t: price: price_unit_amount, unit: unit_ref }}</span>
+        </span>
+      {%- endif -%}
+    </span>
+    {%- if card_rating -%}
+      {%- comment -%}
+        Average rating and number of reviews from the reviews app. The star
+        and the figures are drawn for the eye; the sentence beside them is
+        the one read aloud.
+      {%- endcomment -%}
+      {%- assign card_rating_value = card_rating.rating | round: 1 | append: '' | replace: '.', card_decimal -%}
+      <p class="fl-card__rating">
+        <svg class="fl-card__rating-star" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="16" height="16">
+          <path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" fill="currentColor"/>
+        </svg>
+        <span aria-hidden="true">
+          {{- card_rating_value -}}
+          {%- if card_rating_count > 0 %} <span class="fl-card__rating-count">({{ card_rating_count }})</span>{% endif -%}
+        </span>
+        <span class="visually-hidden">
+          {{- 'products.card_rating.rating' | t: rating: card_rating_value, max: card_rating_max -}}
+          {%- if card_rating_count > 0 %}, {{ 'products.card_rating.review_count' | t: count: card_rating_count }}{% endif -%}
+        </span>
+      </p>
+    {%- endif -%}
     {%- comment -%}
       Swatches: the values of the first option that has Shopify swatches
-      (colour or pattern), one card per product. Not links: the card keeps a
-      single stop for the keyboard; the names are read with the list.
+      (colour or pattern), one card per product. Each one leads to its own
+      variant, or to its own product in a combined listing (product_url); the
+      links stay out of the tab order and hidden from screen readers, so the
+      card keeps a single keyboard stop and the names are read with the list.
+      An 18px swatch with 8px between them keeps a 24px circle of its own
+      (WCAG 2.5.8, spacing).
     {%- endcomment -%}
-    {%- liquid
-      assign swatch_option = nil
-      for option in product.options_with_values
-        if option.values.first.swatch
-          assign swatch_option = option
-          break
-        endif
-      endfor
-    -%}
-    {%- if swatch_option -%}
-      <ul class="fl-card__swatches" role="list" aria-label="{{ swatch_option.name | escape }}">
+    {%- unless product.has_only_default_variant -%}
+    {%- for swatch_option in product.options_with_values -%}
+      {%- unless swatch_option.values.first.swatch -%}
+        {%- continue -%}
+      {%- endunless -%}
+      <div class="fl-card__swatch-group" role="group" aria-label="{{ swatch_option.name | escape }}">
+      <ul class="fl-card__swatches" role="list">
         {%- for value in swatch_option.values -%}
+          {%- assign swatch_url = value.product_url | default: value.variant.url | default: product.url -%}
           <li class="fl-card__swatch{% unless value.available %} is-unavailable{% endunless %}">
-            {%- if value.swatch.image -%}
-              {{ value.swatch.image | image_url: width: 48 | image_tag: alt: '', loading: 'lazy', width: 18, height: 18, widths: '24, 48', sizes: '18px', class: 'fl-card__swatch-img' }}
-            {%- elsif value.swatch.color -%}
-              <span class="fl-card__swatch-color" style="background-color: {{ value.swatch.color }}"></span>
-            {%- endif -%}
+            <a class="fl-card__swatch-link" href="{{ swatch_url }}" tabindex="-1" aria-hidden="true">
+              {%- if value.swatch.image -%}
+                {{ value.swatch.image | image_url: width: 48 | image_tag: alt: '', loading: 'lazy', width: 18, height: 18, widths: '24, 48', sizes: '18px', class: 'fl-card__swatch-img' }}
+              {%- elsif value.swatch.color -%}
+                <span class="fl-card__swatch-color" style="background-color: {{ value.swatch.color }}"></span>
+              {%- endif -%}
+            </a>
             <span class="visually-hidden">
               {{- value | escape -}}
               {%- unless value.available %}, {{ 'products.product.sold_out' | t }}{% endunless -%}
@@ -220,10 +454,78 @@
           </li>
         {%- endfor -%}
       </ul>
-    {%- endif -%}
+      </div>
+      {%- break -%}
+    {%- endfor -%}
+    {%- endunless -%}
     {%- if quick and product.available -%}
       <div class="fl-card__quick">
-        {% render 'quick-add', product: product %}
+        {%- comment -%}
+          Quick add, written here (one level of render inside listing loops).
+          Works without JS: the form posts to /cart/add and the cart drawer
+          intercepts [data-quick-add] forms for AJAX adds. A single variant
+          sold without selling plans is added at once (the product form of
+          Shopify, with the Shop Pay Installments banner); out of stock but
+          still sold, a line says when it ships. Several variants or selling
+          plans: a link to the product page, where they are chosen.
+        {%- endcomment -%}
+        {%- if product.variants.size == 1 and product.selling_plan_groups.size == 0 -%}
+          {%- liquid
+            # One id per card form: with the calling section's id (the
+            # section_id parameter, or the section that renders the card), a
+            # product shown in two sections of the page keeps two distinct forms.
+            assign quick_form_section = section_id | default: section.id
+            assign quick_form_id = 'QuickAdd-' | append: quick_form_section | append: '-' | append: product.id
+            assign quick_backorder = false
+            if card_variant.inventory_management == 'shopify' and card_variant.inventory_quantity <= 0
+              if card_variant.inventory_policy == 'continue'
+                assign quick_backorder = true
+              endif
+            endif
+          -%}
+          {% form 'product', product, id: quick_form_id, class: 'fl-quick', data-quick-add: '' %}
+            <input type="hidden" name="quantity" value="{{ card_variant.quantity_rule.min }}">
+            <button
+              type="submit"
+              name="id"
+              value="{{ card_variant.id }}"
+              class="fl-btn fl-btn--secondary"
+            >
+              {{ 'products.card.quick_add' | t }}
+              <span class="visually-hidden">— {{ product.title | escape }}</span>
+            </button>
+            {%- if quick_backorder -%}
+              <p class="fl-quick__note">
+                {%- if card_variant.next_incoming_date -%}
+                  {%- liquid
+                    # The date in full, as snippets/date-long writes it.
+                    assign incoming = card_variant.next_incoming_date
+                    assign incoming_day = incoming | date: format: 'day'
+                    assign incoming_month = incoming | date: format: 'month'
+                    assign incoming_year = incoming | date: '%Y'
+                    if incoming_day == '1'
+                      assign incoming_text = 'general.date.long_first' | t: month: incoming_month, year: incoming_year
+                    else
+                      assign incoming_text = 'general.date.long' | t: day: incoming_day, month: incoming_month, year: incoming_year
+                    endif
+                  -%}
+                  {%- capture incoming_date -%}
+                    <time datetime="{{ incoming | date: '%Y-%m-%d' }}">{{ incoming_text }}</time>
+                  {%- endcapture -%}
+                  {{ 'products.backorder.ships_on_date_html' | t: date: incoming_date }}
+                {%- else -%}
+                  {{ 'products.backorder.ships_later' | t }}
+                {%- endif -%}
+              </p>
+            {%- endif -%}
+            {{ form | payment_terms }}
+          {% endform %}
+        {%- else -%}
+          <a href="{{ product.url }}" class="fl-btn fl-btn--secondary fl-quick">
+            {{ 'products.card.choose_options' | t }}
+            <span class="visually-hidden">— {{ product.title | escape }}</span>
+          </a>
+        {%- endif -%}
         {%- if settings.quick_view_enabled -%}
           <button type="button" class="fl-card__qv" data-quick-view-open data-handle="{{ product.handle }}">
             {{ 'products.card.quick_view' | t }}
@@ -241,3 +543,158 @@
     {%- endif -%}
   </div>
 </article>
+
+{% stylesheet %}
+  /* Small gallery: the other photos behind the first, one dot each. The dots
+     sit above the card's stretched link, like the heart. */
+  fl-card-gallery {
+    display: block;
+  }
+
+  .fl-card__dots {
+    position: absolute;
+    inset-block-end: 8px;
+    inset-inline: 8px;
+    z-index: var(--z-index-raised);
+    display: flex;
+    justify-content: center;
+  }
+
+  .fl-card__dots--start {
+    justify-content: flex-start;
+  }
+
+  .fl-card__dots--end {
+    justify-content: flex-end;
+  }
+
+  .fl-card__dot {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  /* Touch: 48 px targets along the bottom of the photo. On a narrow card
+     they share its width, never under 24 px each. */
+  @media (any-pointer: coarse) {
+    .fl-card__dots {
+      inset-block-end: 0;
+      inset-inline: 0;
+    }
+
+    .fl-card__dot {
+      flex: 0 1 48px;
+      width: 48px;
+      min-width: 24px;
+      height: 48px;
+    }
+  }
+
+  /* Two-tone, so one band always stands out on a light or a dark photo. */
+  .fl-card__dot-mark {
+    display: block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--color-bg);
+    box-shadow: 0 0 0 1px var(--color-ink);
+  }
+
+  .fl-card__dot.is-active .fl-card__dot-mark {
+    background: var(--color-ink);
+    box-shadow: 0 0 0 1px var(--color-bg);
+  }
+
+  @media (forced-colors: active) {
+    .fl-card__dot-mark {
+      border: 1px solid CanvasText;
+    }
+
+    /* The background gives way to the system colour: a border as thick as
+       half the mark fills the active one with the text colour instead. */
+    .fl-card__dot.is-active .fl-card__dot-mark {
+      border-width: 4px;
+    }
+  }
+
+  /* A swatch leads to its variant; it stays above the stretched link because
+     it comes after it in the card. */
+  .fl-card__swatch-link {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .fl-card__rating {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin: 0;
+    font-size: var(--font-size-xs);
+  }
+
+  .fl-card__rating-star {
+    flex: none;
+  }
+
+  .fl-card__rating-count {
+    color: var(--color-muted);
+  }
+
+  /* Quick add, out of stock but still sold: when it ships, under the button. */
+  .fl-quick__note {
+    margin: 4px 0 0;
+    font-size: var(--font-size-xs);
+    color: var(--color-muted);
+  }
+{% endstylesheet %}
+
+{% javascript %}
+  if (!customElements.get('fl-card-gallery')) {
+    customElements.define(
+      'fl-card-gallery',
+      class extends HTMLElement {
+        connectedCallback() {
+          // Removed together on disconnect, so a card re-rendered by a filter
+          // or a recommendation never stacks a second listener.
+          if (this.flListeners) this.flListeners.abort();
+          this.flListeners = new AbortController();
+          this.addEventListener('click', (event) => this.onClick(event), { signal: this.flListeners.signal });
+        }
+
+        disconnectedCallback() {
+          if (this.flListeners) this.flListeners.abort();
+        }
+
+        onClick(event) {
+          const dot = event.target.closest('[data-card-dot]');
+          if (!dot || !this.contains(dot)) return;
+          event.preventDefault();
+          this.show(Number(dot.dataset.cardDot));
+        }
+
+        // Only the chosen photo is shown; the hidden ones are not downloaded
+        // until their turn comes.
+        show(index) {
+          const slides = this.querySelectorAll('[data-card-slide]');
+          const dots = this.querySelectorAll('[data-card-dot]');
+          if (index < 0 || index >= slides.length) return;
+          for (const [position, slide] of slides.entries()) {
+            slide.hidden = position !== index;
+          }
+          for (const [position, dot] of dots.entries()) {
+            dot.classList.toggle('is-active', position === index);
+          }
+        }
+      }
+    );
+  }
+{% endjavascript %}

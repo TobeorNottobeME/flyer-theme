@@ -17,9 +17,9 @@
   <div class="fl-pickup__inner">
     <p class="fl-pickup__status">
       {%- if first.available -%}
-        {{ 'products.product.pickup.available_at' | t: location: first.location.name }}
+        {{ 'products.pickup.available_at' | t: location: first.location.name }}
       {%- else -%}
-        {{ 'products.product.pickup.unavailable_at' | t: location: first.location.name }}
+        {{ 'products.pickup.unavailable_at' | t: location: first.location.name }}
       {%- endif -%}
     </p>
     {%- if first.available and first.pick_up_time != blank -%}
@@ -27,16 +27,16 @@
     {%- endif -%}
     {%- if pickups.size > 1 -%}
       <details class="fl-pickup__more">
-        <summary class="fl-pickup__summary">{{ 'products.product.pickup.other_locations' | t }}</summary>
+        <summary class="fl-pickup__summary">{{ 'products.pickup.other_locations' | t }}</summary>
         <ul class="fl-pickup__list" role="list">
           {%- for availability in pickups -%}
             <li class="fl-pickup__location">
               <span class="fl-pickup__name">{{ availability.location.name }}</span>
               <span class="fl-pickup__state">
                 {%- if availability.available -%}
-                  {{ 'products.product.pickup.available' | t }}
+                  {{ 'products.pickup.available' | t }}
                 {%- else -%}
-                  {{ 'products.product.pickup.unavailable' | t }}
+                  {{ 'products.pickup.unavailable' | t }}
                 {%- endif -%}
               </span>
               {%- if availability.available and availability.pick_up_time != blank -%}
@@ -59,7 +59,7 @@
     display: grid;
     gap: 4px;
     margin-block-start: 16px;
-    font-size: 0.875rem;
+    font-size: var(--font-size-root-sm);
   }
 
   .fl-pickup__status,

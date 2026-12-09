@@ -1,18 +1,134 @@
 # Changelog
 
-## 1.12.1 - 2026-11-29
+## [Unreleased]
+
+### Added
+- **Languages**: the theme now ships in Italian, German and Spanish, for the
+  storefront and the theme editor, next to English and French.
+- **Theme styles**: two new styles, "Ink" (square corners, uppercase headings)
+  and "Sand" (rounded corners, warm colors), each with its own home page.
+- **Product breadcrumbs**: the product page shows where the product sits. A
+  "Return to results" link keeps the filters, the sort and the search. The
+  "Show breadcrumbs" setting is on by default.
+- **Delivery and returns block**: a delivery estimate, with links to the
+  shipping policy (off by default) and the refund policy (on by default).
+- **Gift option block**: a "Gift wrap this item" checkbox and an optional gift
+  message, sent with the item.
+- **Proposition 65 warning block**: shows your warning text, with a link to
+  the Proposition 65 website. Nothing shows while the text is empty.
+- **Volume pricing**: B2B quantity price breaks show under the price and
+  follow the chosen variant.
+- **Combined listings**: picking a value that belongs to another product loads
+  that product in place, on the product page, the featured product and the
+  quick view.
+- **Back orders**: a variant that is out of stock but can still be ordered
+  says when it ships.
+- **Subscriptions**: the button reads "Subscribe" while a plan is chosen.
+  Plans show their saving, their prepaid total and their unit price.
+- **Product images**: swipe left or right on touch screens. The zoom has
+  Previous and Next buttons, arrow keys and pinch zoom up to 4 times.
+- **Important: two new theme settings.** Theme settings › Product cards ›
+  "Show more images" (up to three more photos) and "Show rating" (from the
+  reviews metafields), both on by default. Turn them off there if you do not
+  want them.
+- **Product cards**: the sale badge shows the saving, and a color filter shows
+  the matching photo.
+- **Shop Pay Installments**: the banner shows in the cart, the cart drawer,
+  the quick view, the quick order list and the quick add.
+- **Gift option in the cart**: "Mark this order as a gift" in the cart and the
+  cart drawer, saved with the order. The "Show gift option" setting is on by
+  default.
+- **Cart drawer**: a "View cart" link next to the checkout button.
+- **Header search**: "Search on larger screens" shows an open search field
+  (default) or an icon. Typing in the field opens suggestions.
+- **Slideshow**: each slide can have its own image for phones.
+- **Filters**: "Open filter groups" chooses which groups start open. Long
+  lists show ten values and a "Show more" button.
+- **Pagination**: search and the quick order list offer a "Load more" button
+  (default) or page numbers.
+- **Blog**: "Show author" and "Show comment count", both on by default.
+- **Newsletter forms**: "Show sender identity" shows the store name, address
+  and email under the form. It is on by default.
+- **Comparison**: each column can read its price from a product, with the
+  compare-at price and the unit price.
+- **Related products**: a color scheme setting.
+- **Email fields**: the format is checked when the shopper leaves the field.
 
 ### Changed
-- No change to the theme's files: this release only updates the demo store,
-  which now also shows the testimonials section.
+- **Show language selector**: the header setting is now on by default. It
+  shows only when the store has more than one language.
+- **Products per page**: the collection page shows 50 products by default,
+  from 10 to 50. A saved value is kept.
+- **Testimonials rating**: the default rating is now 0, which hides the stars.
+  Choose 1 to 5 to show them.
+- **Important: comparison prices.** A price typed in a column no longer
+  shows. Choose a product for each column's price, then clear the typed price.
+- **Default texts**: several sections start with short instructions again
+  instead of sample text. A text you typed yourself is kept.
+- **Theme style name**: the first theme style is now called "Flyer".
+- **Variant errors**: when a variant fails to load, the previous choice comes
+  back with a message. The page no longer reloads.
+- **Search suggestions**: two results per type, ten at most.
+- **Text sizes**: they follow the visitor's browser text size.
+- **Store data for search engines**: the store is described as an online
+  store.
+- **Custom CSS**: product grids are now lists, with each card in its own
+  list item. Many theme rules carry less weight, so your own CSS can win
+  where it did not before.
+- **Default texts, updating from 1.10.11 or earlier**: 1.11.0 and 1.12.0
+  changed the default text of some sections. A text you never edited shows
+  the new default; a text you typed yourself is kept. Countdown: the button
+  reads "Shop sale" instead of "Shop the sale". Hero split: the buttons read
+  "Shop collection" and "Read our story" instead of "Shop the collection"
+  and "Our story", and the heading ends without a period. Rich text: the
+  heading reads "Made in small runs" instead of "Talk about your brand", the
+  text describes the brand instead of explaining the section, and the button
+  reads "Read our story" instead of "Learn more". Slideshow: the slide
+  subheading reads "Everyday pieces cut from honest fabrics" instead of
+  "Tell your brand’s story in a sentence or two." Collapsible content,
+  Multicolumn and Multirow: sample text about delivery, returns and the
+  products takes the place of the instructions. Product: the collapsible tab
+  text gains a comma ("shipping details, or sizing notes"). Testimonials:
+  the heading has no default text.
+- **Custom CSS, updating from 1.10.11 or earlier**: 1.11.0 dropped two
+  classes. The order page lists its lines in a table (`fl-order__table`)
+  instead of the `fl-order__lines` block, and the split hero title plays its
+  animation without the `is-vue` class. CSS you added for either class no
+  longer applies.
+
+### Fixed
+- **Cart lines**: the cart changes the right line when two lines share a key.
+- **Large products**: products with more than 250 variants work on the product
+  page, the featured product and the quick view, with or without JavaScript.
+- **Quick view**: the Add button follows the chosen variant, so a sold-out
+  size cannot be added.
+- **Search**: "Clear all" keeps a search that contains quotes. Counts past
+  1,000 results read "1,000+".
+- **Gift card date**: the date limits use the shopper's clock.
+- **Screen readers**: product grids are lists, the video play button says what
+  it does, and decorative signs are no longer read aloud.
+- **Postal code**: the label says it is optional in some countries.
+- **Comparison values**: "yes" and "no" also work in Italian, German and
+  Spanish ("sì", "ja", "sí", "nein").
+- **Layout shift**: fallback fonts match the theme font, and app blocks and
+  the announcement bar keep their room while they load.
+- **Theme editor**: the sticky header and the comparison's first column scroll
+  with the page while the inspector is on.
+
+### Removed
+- **Important: the pickup refresh button.** The classes `fl-pickup__error`
+  and `fl-pickup__retry` are gone. CSS you added for them no longer applies.
+- **Three theme files**: the `facets-toolbar.js` script, the `quick-view.js`
+  script and the `quick-add.liquid` snippet are gone. Their code now ships
+  with the snippets that use it.
 
 ## 1.12.0 - 2026-11-28
 
 ### Added
 - **Storefront events**: the theme reports page views, product views and
   option changes, collection and search updates, cart views, cart changes,
-  note changes and cart errors in Shopify's standard event format, for apps
-  and analytics. Shopify's cart actions open and refresh the theme's cart
+  note changes and cart errors in the Shopify standard event format, for apps
+  and analytics. The Shopify cart actions open and refresh the theme's cart
   drawer instead of reloading the page.
 - **Product zoom**: each product image opens full screen in a larger size.
   Double tap or double click zooms in where you touch, pinch works as usual,
@@ -45,9 +161,9 @@
   and the buttons, and does not split a card or a cart line across two pages.
 
 ### Changed
-- **Home page**: the default home page no longer includes the Testimonials
-  section, because its sample reviews could pass for real customer reviews.
-  The section can still be added. The announcement bar, the home page and the
+- **Home page**: the Testimonials section is no longer in the default home
+  page template, because its sample reviews could pass for real customer
+  reviews. The section can still be added. The announcement bar, the home page and the
   showcase page start with ready-to-use text instead of instructions.
 - **Footer selectors**: since 1.11.0 the footer's country and language
   selectors are on by default. They appear once the store has more than one
@@ -92,7 +208,7 @@
 
 ### Changed
 - Important: 1.11.0 removed the footer's theme credit setting, a link to the
-  theme's developer. After updating there is nothing to set again: the link is
+  theme's developer. After updating there is nothing to do: the link is
   gone and your other footer settings are kept.
 
 ### Fixed
@@ -154,7 +270,7 @@
   longer promises delivery times, free returns or payment methods.
 
 ### Fixed
-- **Forms**: Shopify's own error messages are shown, required fields carry an
+- **Forms**: the Shopify error messages are shown, required fields carry an
   asterisk and are announced as required, optional address fields say so,
   and deleting an address asks for confirmation in the theme's own dialog.
 - **Keyboard and screen readers**: focus moves to the message after a form is
@@ -201,8 +317,8 @@
 
 ### Fixed
 - **Collage tiles ask for their own width**: a tile is now sized on the grid
-  it sits in — three columns, or four in the centered layout, inside the page
-  margins — and the large tile on the two columns it really spans. The
+  it sits in (three columns, or four in the centered layout, inside the page
+  margins) and the large tile on the two columns it really spans. The
   centered layout used to ask for a third more than it shows.
 - **The split hero on a short screen**: in landscape on a laptop the picture
   takes half the screen, and it now says so instead of asking for a file
@@ -212,8 +328,8 @@
 
 ### Fixed
 - **Every section asks for the image width it really shows**: the size each
-  section announces is now its own slot — the page width less its margins,
-  the gaps of its grid and its column count — in all twelve sections that
+  section announces is now its own slot (the page width less its margins,
+  the gaps of its grid and its column count) in all twelve sections that
   show merchant images, not only at the widest screens. A phone, a tablet
   and a laptop each get a file cut for their own layout.
 - **Wishlist cards are sized by the wishlist**: the cards arrive one by one,
@@ -228,8 +344,8 @@
   image a browser falls back to inside a video it cannot play is held back,
   like the poster already was, until the gallery shows that slide.
 - **Images match the width they are shown at**: every section now sizes them
-  on the page content — the page width less its margins, the grid gaps and
-  the column count — instead of a plain fraction of the screen, and a product
+  on the page content (the page width less its margins, the grid gaps and
+  the column count) instead of a plain fraction of the screen, and a product
   card can be served a file as small as 180px wide. A phone no longer
   downloads a 360px file for a 176px card, and a wide screen stops fetching
   the margins it never shows.
@@ -320,8 +436,8 @@
 - **No technical message in the cart**: when the store refuses a cart change
   for a reason that is not meant for customers (a line that no longer
   exists), the cart drawer, the cart page and the quick order list show their
-  translated "Something went wrong" message instead of Shopify's English
-  developer text. Stock refusals still explain how many items are available.
+  translated "Something went wrong" message instead of the English
+  developer text from Shopify. Stock refusals still explain how many items are available.
 - **Lighter product pages with a video**: a video that is not the first media
   no longer downloads its poster image until it is shown.
 - **Phones fetch only the cards they show first** on collection pages and in
@@ -370,7 +486,7 @@
   pickup, the product page says whether the selected variant can be picked up
   there and when it is usually ready, with the other stores in a list. It
   follows the variant the customer picks.
-- **Follow on Shop in the footer.** A footer setting shows Shopify's Follow on
+- **Follow on Shop in the footer.** A footer setting shows the Shopify Follow on
   Shop button (stores using Shop Pay). Off by default.
 - **Custom Liquid block on the product page**, for an app snippet or a few
   lines of code between the other product blocks.
@@ -419,7 +535,7 @@
   editor.** One French editor label still separated a number from its euro
   sign with an ordinary space, where French needs a non-breaking one. It now
   follows the same rule as the units and percent signs fixed in 1.9.2, which
-  closes the whole family: a number is never parted from what qualifies it —
+  closes the whole family. A number is never parted from what qualifies it:
   unit, percent, currency, multiplication sign or thousands separator.
 
 ## 1.9.2 - 2026-10-17
@@ -444,7 +560,7 @@
 ### Added
 - **The theme editor speaks French too.** Every section name, setting label,
   option and help text now comes from `locales/en.default.schema.json` and
-  `locales/fr.schema.json` — 482 entries, 962 places — so a merchant working in
+  `locales/fr.schema.json` (482 entries, 962 places), so a merchant working in
   French sees the theme in French while customizing it. The English wording is
   unchanged, and the example content of the presets stays in the theme's
   default language, as Shopify expects.
@@ -488,8 +604,8 @@
 - **The main image of a page loads first again.** On a page that opens with a
   full-height image, the first four product cards further down were being
   fetched at the same high priority as that image, delaying it by about half a
-  second. Cards are now hurried only when the grid itself opens the page — on a
-  collection or a search page, where a card really is the largest image — and
+  second. Cards are now hurried only when the grid itself opens the page (on a
+  collection or a search page, where a card really is the largest image), and
   the high-priority hint is reserved for it.
 
 ## 1.8.19 - 2026-10-16
@@ -504,8 +620,8 @@
   wherever it appears.
 - **Less movement when the recommendations arrive.** The space held for "You may
   also like" was shorter than the cards that replace it, so the footer still
-  moved when they landed. The placeholder now holds the height of a real card —
-  vendor line, title, price and buttons — measured on a live page. A product
+  moved when they landed. The placeholder now holds the height of a real card
+  (vendor line, title, price and buttons), measured on a live page. A product
   title that wraps onto a second line still moves it slightly: the theme cannot
   know your product names in advance.
 
@@ -599,7 +715,7 @@
 
 ### Fixed
 - **A subscription is confirmed only where you subscribed.** A page can hold
-  two signup forms — the Newsletter section and the one in the footer — and
+  two signup forms (the Newsletter section and the one in the footer), and
   Shopify renders the reply in both. Subscribing from the footer also thanked
   the visitor at the top of the page, for a subscription they never made. The
   message now stays with the form that was sent, as the error already did.
@@ -622,8 +738,8 @@
 
 ### Fixed
 - **An error on one form no longer appears on another.** Several forms of a
-  page can post to the same address — the contact form and the footer
-  newsletter both post to `/contact` — and Shopify then renders the same error,
+  page can post to the same address (the contact form and the footer
+  newsletter both post to `/contact`), and Shopify then renders the same error,
   and the same submitted values, inside each of them. Sending the newsletter
   with a bad address showed an error on the contact form too, copied the
   address into its email field and marked it invalid. Only the form you sent
@@ -637,7 +753,7 @@
 
 ### Fixed
 - **Focus goes to the form you actually sent.** A page can hold several forms
-  that post to the same address — the contact form and the footer newsletter
+  that post to the same address: the contact form and the footer newsletter
   both post to `/contact`. When one came back with an error, the focus could
   land on the other one's message. The theme now follows the anchor Shopify
   adds to the address, which names the form it received.
@@ -665,7 +781,7 @@
 ### Changed
 - **Disclosures section visible in the editor on a single-market store.** The
   section shows a country and a language selector, so it rendered nothing at
-  all when a store has only one of each — the merchant added it and saw an
+  all when a store has only one of each: the merchant added it and saw an
   empty page. The editor now shows a line explaining why it is hidden. Nothing
   changes on the live storefront.
 - **Clearer help text for the image banner overlay.** The overlay setting now
@@ -867,10 +983,10 @@
 - **One page header for screen readers.** The cart drawer's title bar was read
   as a second page banner while the drawer was open. It is now a plain block.
 - **Lookbook product links in the storefront language.** The prefix before a
-  look's product ("Shop — Overshirt") read "Shop" on a French storefront too.
-  Left empty, it now follows the storefront language ("Acheter — Surchemise");
-  a prefix you typed yourself is kept.
-- **Sale and sold out badges in the storefront language.** The badges read
+  look's product name read "Shop" on a French storefront too. Left empty, it
+  now follows the storefront language ("Acheter" in French); a prefix you
+  typed yourself is kept.
+- **Sale and sold-out badges in the storefront language.** The badges read
   "Sale" and "Sold out" even on a French storefront. Left empty, the two badge
   settings now show the theme's translated label ("Promo" and "Épuisé" in
   French); a label you typed yourself still wins.
@@ -888,7 +1004,7 @@
 - **Asking for more than the stock.** When a product page asked for more than
   the stock, Shopify added what it had and said so, but the cart drawer showed
   the cart as it was before (empty, count 0). It now shows the real cart with
-  Shopify's message. The cart page, which accepted any quantity until
+  the Shopify message. The cart page, which accepted any quantity until
   checkout, now checks each change with the store like the drawer: the line
   keeps what is available and the reason is announced. In the drawer too,
   that reason replaces the generic "Something went wrong" message.
@@ -951,7 +1067,7 @@
 ## 1.8.2 - 2026-09-23
 
 ### Fixed
-- **"Buy it now" button readable in every color scheme.** Shopify's dynamic
+- **"Buy it now" button readable in every color scheme.** The Shopify dynamic
   checkout button, when it shows as a plain button rather than a wallet (Shop
   Pay, PayPal...), was white on Shopify blue: 3.6:1, under the WCAG AA contrast
   threshold. It now looks like the theme's secondary button and follows your
@@ -973,7 +1089,7 @@
 
 ### Fixed
 - **Placeholder drawings are hidden from screen readers.** Until you pick an
-  image, sections show Shopify's placeholder drawing. Screen readers could
+  image, sections show the Shopify placeholder drawing. Screen readers could
   announce each one as an unnamed "image" - ten times on the home page of a
   fresh install. The drawings are now hidden from assistive technology in the
   20 sections that can show one and in product cards without a photo. Your
@@ -983,12 +1099,12 @@
 
 ### Added
 - **Shopify account button in the header, on desktop and mobile.** The account
-  icon is now Shopify's own account component. Shoppers sign in without a
+  icon is now the Shopify account component. Shoppers sign in without a
   password, with Shop or with a social account, and reach their orders and
   profile in a panel that opens under the header, without leaving the page.
   Stores still on legacy customer accounts send them to the sign-in page, as
   before. The panel follows the theme's colors, fonts and corner radius; its
-  links come from Header > Customer account > Account menu (default: Shopify's
+  links come from Header > Customer account > Account menu (default: the Shopify
   customer account menu, `customer-account-main-menu`). The Shopify Theme Store
   has required this component in theme headers since July 30, 2026. Without
   JavaScript, a plain account link takes its place.
@@ -1066,6 +1182,9 @@
 
 ## 1.7.1 - 2026-09-13
 
+Known limit: on a 320 x 568 screen (first-generation iPhone SE) the hero
+buttons stay below the fold.
+
 ### Fixed
 - **Hero split with a longer heading.** The title was sized for short lines and
   capped at 12 characters wide. A heading with longer lines - in French, or any
@@ -1079,11 +1198,12 @@
 - Hero on a small phone held short (320 x 700): a little less picture, so the
   buttons clear the fold.
 
-### Known limits
-- On a 320 x 568 screen (first-generation iPhone SE) the hero buttons stay below
-  the fold.
-
 ## 1.7.0 - 2026-09-13
+
+Not translated in this release: the theme editor labels (section and setting
+names in the Shopify admin) are still English, and the default section copy
+(hero heading, FAQ questions, testimonials, trust badge text) is merchant
+content, written in English and meant to be replaced.
 
 ### Added
 - **French.** Every word a shopper sees now ships in French as well as English:
@@ -1095,17 +1215,14 @@
   French typography throughout: non-breaking spaces before : ? ! and inside
   guillemets, typographic apostrophes, day-month-year dates.
 
-### Not translated
-- Theme editor labels (section and setting names in the Shopify admin) are
-  still English.
-- Default section copy (hero heading, FAQ questions, testimonials, trust badge
-  text) is merchant content: it is written in English and meant to be replaced.
-
 ## 1.6.2 - 2026-09-13
 
 Exotic screens: landscape phones, foldables, browser zoom to 400%, text-only
 zoom to 200%, tablets in both orientations, 21:9 and 4K. 173 viewport x page
 pairs measured, every finding put to three independent skeptics.
+
+Known limits: no right-to-left support (drawers are anchored with physical
+properties), and no print stylesheet.
 
 ### Fixed
 - **Checkout was unreachable in the cart drawer at 300-400% browser zoom.** The
@@ -1132,10 +1249,6 @@ pairs measured, every finding put to three independent skeptics.
 - The editorial layout's large card was asking for a 540px file to fill a 606px
   slot; it now gets 900px.
 
-### Known limits
-- No right-to-left support: drawers are anchored with physical properties.
-- No print stylesheet.
-
 ## 1.6.1 - 2026-09-12
 
 ### Fixed
@@ -1161,10 +1274,10 @@ pairs measured, every finding put to three independent skeptics.
 Checked at 320, 360, 390, 414, 768, 834, 1024, 1180, 1280, 1440, 1680, 1920 and
 2560 px on home, collection and product: no horizontal overflow anywhere.
 
-## 1.6.0 — 2026-09-12
+## 1.6.0 - 2026-09-12
 
 The editorial layer: FLYER stops looking like a default and starts looking
-designed — still white, still airy, now composed.
+designed, still white, still airy, now composed.
 
 ### Added
 - **Hero split** section: image 3/5, text 2/5, full-height option, a title
@@ -1177,8 +1290,8 @@ designed — still white, still airy, now composed.
   01, 02, 03… in page order, in front of every section heading.
 - **Editorial layout** for Featured collection: the first product spans two
   columns and two rows.
-- Footer credit "Theme by KIOSK", a small link next to the copyright line —
-  one checkbox to remove it.
+- Footer credit "Theme by KIOSK", a small link next to the copyright line,
+  with one checkbox to remove it.
 
 ### Changed
 - Headings: scale 135 %, tighter tracking and line-height.
@@ -1189,9 +1302,9 @@ designed — still white, still airy, now composed.
 - New default home page: hero split, editorial collection, trust badges,
   lookbook, image with text, testimonials, FAQ (first open), newsletter.
 
-## 1.5.0 — 2026-09-12
+## 1.5.0 - 2026-09-12
 
-Merchant features, structured data and finishing — no apps required.
+Merchant features, structured data and finishing, with no apps required.
 
 ### Added
 - **Wishlist**: heart on product cards and the product title, header icon with
@@ -1214,7 +1327,7 @@ Merchant features, structured data and finishing — no apps required.
 
 ### Changed
 - Product card hover: the "Image zoom" option is replaced by **"Show second
-  image"** (default) — the next product photo appears flat on hover, no fade.
+  image"** (default): the next product photo appears flat on hover, no fade.
   Cards with one image do not move.
 - Solid buttons sink one pixel on press.
 - Default home template: trust badges, testimonials and FAQ replace the
@@ -1222,7 +1335,7 @@ Merchant features, structured data and finishing — no apps required.
 - The heading font is preloaded (the h1 is usually the largest paint); stores
   without a favicon no longer trigger a `/favicon.ico` 404 on every page.
 
-## 1.4.2 — 2026-08-25
+## 1.4.2 - 2026-08-25
 
 27 fixes from a full audit of 1.4.1 (52 reviewing agents, every finding
 adversarially verified, every fix re-tested on a live store).
@@ -1230,7 +1343,7 @@ adversarially verified, every fix re-tested on a live store).
 ### Fixed
 - **Add to cart failed without JavaScript on single-variant products.** The
   1.2.0 no-JS fallback disabled the hidden variant-id field on the assumption
-  that a `noscript` select would replace it — but that select only renders for
+  that a `noscript` select would replace it, but that select only renders for
   multi-variant products. Single-variant products posted without an id and
   Shopify answered 400. The field is now disabled only when the fallback
   actually renders. Same fix on the Featured product section.
@@ -1265,18 +1378,18 @@ checked against the code. Three features listed there as new had in fact
 shipped in 1.2.0, and one explanation was wrong. They are corrected below and
 credited to the release they actually came from.
 
-## 1.4.1 — 2026-08-20
+## 1.4.1 - 2026-08-20
 
 ### Removed
-- The `policy` template and its section — dead code. Shopify accepts the file
+- The `policy` template and its section: dead code. Shopify accepts the file
   on upload, but it never renders it: store policies at `/policies/…` are drawn
   by Shopify itself, inside your theme's header and footer. Verified by putting
-  the template back with a marker in it — the marker never reached the page,
-  which used Shopify's own `shopify-policy__container`. Nothing changes for
+  the template back with a marker in it: the marker never reached the page,
+  which used the Shopify container `shopify-policy__container`. Nothing changes for
   stores. For a legal page you want in your menu, a regular Page gives the same
   centered reading column.
 
-## 1.4.0 — 2026-08-20
+## 1.4.0 - 2026-08-20
 
 ### Added
 - Complementary product recommendations. The **Related products** section now
@@ -1284,25 +1397,26 @@ credited to the release they actually came from.
   automatically, *Complementary* shows the ones you pair by hand in the free
   Shopify Search & Discovery app.
 - The Related products section can now be added from the editor, and only on
-  the product template. It shipped without a preset, so the second instance —
-  the one you need to show complementary products alongside related ones —
+  the product template. It shipped without a preset, so the second instance
+  (the one you need to show complementary products alongside related ones)
   could not be added at all.
 
-## 1.3.0 — 2026-08-20
+## 1.3.0 - 2026-08-20
 
 ### Added
 - Shop Pay Installments banner on the product page and the featured product
   section, shown automatically when your store is eligible.
 
-## 1.2.0 — 2026-08-11
+## 1.2.0 - 2026-08-11
 
-First public release.
+First public release. It has no external dependencies, no tracking and no
+CDN calls, and every purchase path works without JavaScript.
 
 ### Added
 - Color schemes: five editable schemes, selectable per section.
-- 130 theme settings across 21 groups — typography, layout, animations,
+- 130 theme settings across 21 groups: typography, layout, animations,
   buttons, inputs, variant pills, product/collection/blog cards, content
-  containers, media, popups, drawers, badges, brand information, search,
+  containers, media, pop-ups, drawers, badges, brand information, search,
   currency format, cart.
 - 22 addable sections, including slideshow, video, collage, multirow,
   collapsible content, collection list, featured blog, featured product,
@@ -1310,7 +1424,7 @@ First public release.
 - Express payment buttons (Apple Pay, Google Pay, Shop Pay) on the product and
   featured product sections, with a **Show dynamic checkout buttons** switch on
   the Buy buttons block.
-- Unit price on the product page and on product cards — required in the EU
+- Unit price on the product page and on product cards, required in the EU
   (Directive 98/6/EC) for anything sold by weight, volume or length. It appears
   once you set a unit of measure on the variant, and follows the selected one.
 - Payment method logos in the footer, taken from the methods your store
@@ -1331,7 +1445,3 @@ First public release.
 - Cart drawer refreshes after a bulk add, and the "Added to cart" confirmation
   stays visible.
 - Product card buttons align across a row regardless of title length.
-
-### Notes
-- No external dependencies, no tracking, no CDN calls.
-- Every purchase path works without JavaScript.

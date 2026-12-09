@@ -2,9 +2,11 @@
   Featured product.
   A complete product card as a content section: simplified gallery (main media
   + thumbnails) beside a block-based info column. <fl-featured-product> mirrors
-  the product page mechanics (gallery swap, variant selection, price and
-  availability updates, add-to-cart states) with its own element name and
-  fl-featprod__* classes so it never collides with sections/product.liquid.
+  the product page mechanics (gallery swap, variant selection rendered by the
+  server through the Section Rendering API with option_values, combined
+  listings, price and availability updates, purchase options, add-to-cart
+  states) with its own element name and fl-featprod__* classes so it never
+  collides with sections/product.liquid.
   Works without JS (native form post). Shows a placeholder when no product is
   selected.
 {% endcomment %}
@@ -21,18 +23,6 @@
     assign media_right = true
   endif
 
-  # Same rule as the product section: the hidden id field may only be disabled
-  # when the <noscript> select actually renders (multi-variant product AND
-  # variant_picker block present), otherwise the no-JS POST loses its id.
-  assign has_noscript_variant_select = false
-  unless feat_product.has_only_default_variant
-    for block in section.blocks
-      if block.type == 'variant_picker'
-        assign has_noscript_variant_select = true
-        break
-      endif
-    endfor
-  endunless
   # Wider than the page width, the slot stops growing: cap the size so a
   # wide screen does not fetch images for a width it never gets.
   # The page content stops at the page width minus its two margins
@@ -54,21 +44,20 @@
 {%- endcomment -%}
 {%- if feat_product != blank or request.design_mode -%}
 <fl-featured-product
+  data-section-id="{{ section.id }}"
   data-product-id="{{ feat_product.id }}"
   data-product-handle="{{ feat_product.handle }}"
   data-product-title="{{ feat_product.title | escape }}"
+  data-product-url="{{ feat_product.url }}"
   class="fl-featprod full-width color-{{ section.settings.color_scheme }}"
   {% render 'reveal' %}
   style="padding-block: {{ section.settings.padding_top }}px {{ section.settings.padding_bottom }}px"
   data-text-add="{{ 'products.product.add_to_cart' | t }}"
+  data-text-add-subscription="{{ 'products.subscription.subscribe_button' | t }}"
   data-text-adding="{{ 'products.product.adding' | t }}"
   data-text-added="{{ 'products.product.added_to_cart' | t }}"
-  data-text-soldout="{{ 'products.product.sold_out' | t }}"
-  data-text-unavailable="{{ 'products.product.unavailable' | t }}"
-  data-text-regular="{{ 'products.card.regular_price' | t }}"
-  data-text-sale="{{ 'products.card.sale_price' | t }}"
-  data-text-unit-label="{{ 'products.product.unit_price_label_html' | t: price: '[price]', unit: '[unit]' | escape }}"
-  data-text-unit-value="{{ 'products.product.unit_price_value_html' | t: price: '[price]', unit: '[unit]' | escape }}"
+  data-text-option-error="{{ 'products.product.variant_load_error' | t }}"
+  data-text-option-link="{{ 'products.product.open_option_page' | t }}"
 >
   <div class="fl-featprod__inner">
     {%- if feat_product == blank -%}
@@ -166,11 +155,11 @@
                 {%- liquid
                   case media.media_type
                     when 'video', 'external_video'
-                      assign media_item_key = 'products.product.media_item_video'
+                      assign media_item_key = 'products.product.media_position_video'
                     when 'model'
-                      assign media_item_key = 'products.product.media_item_model'
+                      assign media_item_key = 'products.product.media_position_model'
                     else
-                      assign media_item_key = 'products.product.media_item'
+                      assign media_item_key = 'products.product.media_position'
                   endcase
                 -%}
                 <button
@@ -178,7 +167,7 @@
                   class="fl-featprod__thumb"
                   data-thumb
                   data-media-id="{{ media.id }}"
-                  aria-label="{{ media_item_key | t: index: forloop.index, count: feat_product.media.size }}"
+                  aria-label="{{ media_item_key | t: index: forloop.index, total: feat_product.media.size }}"
                   {% if forloop.first %}
                     aria-current="true"
                   {% endif %}
@@ -242,12 +231,12 @@
 
               {%- when 'variant_picker' -%}
                 {%- unless feat_product.has_only_default_variant -%}
-                  <div class="fl-featprod__block" {{ block.shopify_attributes }}>
+                  <div class="fl-featprod__block" data-variant-picker {{ block.shopify_attributes }}>
                     {%- for option in feat_product.options_with_values -%}
                       {%- assign option_loop_index = forloop.index -%}
                       <fieldset class="fl-featprod__option" data-option-fieldset data-option-name="{{ option.name | escape }}">
                         <legend class="fl-featprod__legend">
-                          {{ 'general.label_colon' | t: label: option.name }}
+                          {{ 'general.format.label_colon' | t: label: option.name }}
                           <span class="fl-featprod__legend-value" data-option-value>
                             {{- option.selected_value | escape -}}
                           </span>
@@ -255,67 +244,69 @@
                         <div class="fl-featprod__values">
                           {%- for value in option.values -%}
                             {%- assign input_id = 'FeaturedOption-' | append: section.id | append: '-' | append: option_loop_index | append: '-' | append: forloop.index -%}
+                            {%- comment -%}
+                              Combined listings: a value that belongs to another
+                              product of the group carries that product's address.
+                            {%- endcomment -%}
                             <input
                               type="radio"
                               id="{{ input_id }}"
                               class="visually-hidden fl-featprod__radio"
                               name="FeaturedOption-{{ section.id }}-{{ option_loop_index }}"
                               value="{{ value | escape }}"
-                              {% if option.selected_value == value %}
+                              data-option-value-id="{{ value.id }}"
+                              data-product-url="{{ value.product_url }}"
+                              {% if value.selected %}
                                 checked
                               {% endif %}
                             >
-                            <label class="fl-featprod__value" for="{{ input_id }}">
+                            {%- comment -%}
+                              Availability comes from the server (product_option_value),
+                              rendered again through the Section Rendering API on
+                              every change: no list of every variant in the page.
+                            {%- endcomment -%}
+                            <label
+                              class="fl-featprod__value{% unless value.exists %} is-unavailable{% else %}{% unless value.available %} is-soldout{% endunless %}{% endunless %}"
+                              for="{{ input_id }}"
+                            >
                               {%- if value.swatch.image -%}
                                 <span class="fl-featprod__swatch" aria-hidden="true">{{ value.swatch.image | image_url: width: 64 | image_tag: alt: '', loading: 'lazy', width: 22, height: 22, widths: '32, 64', sizes: '22px', class: 'fl-featprod__swatch-img' }}</span>
                               {%- elsif value.swatch.color -%}
                                 <span class="fl-featprod__swatch" style="background-color: {{ value.swatch.color }}" aria-hidden="true"></span>
                               {%- endif -%}
                               {{ value | escape }}
-                              <span class="visually-hidden" data-value-status></span>
+                              {%- unless value.exists -%}
+                                <span class="visually-hidden">{{ 'products.product.unavailable' | t }}</span>
+                              {%- else -%}
+                                {%- unless value.available -%}
+                                  <span class="visually-hidden">{{ 'products.product.sold_out' | t }}</span>
+                                {%- endunless -%}
+                              {%- endunless -%}
                             </label>
                           {%- endfor -%}
                         </div>
                       </fieldset>
                     {%- endfor -%}
+                    {%- comment -%}
+                      Filled by <fl-featured-product> when a choice cannot be
+                      shown: the previous choice comes back and this line says
+                      why. Present and empty from the start so the alert is
+                      announced.
+                    {%- endcomment -%}
+                    <p class="fl-featprod__option-error" data-option-error role="alert"></p>
 
                     {%- comment -%}
-                      Real variant control when scripting is off: the radios
-                      carry no name="id" and the hidden field is JS-driven.
+                      When scripting is off the radios cannot change the
+                      variant (they carry no name="id"): they are hidden, the
+                      variant shown with its price is the one added, and the
+                      other choices are on the product page, whose own
+                      fallback lists every variant. No loop over the variants
+                      here: a featured section must not paginate them.
                     {%- endcomment -%}
                     <noscript>
-                      <div class="fl-featprod__nojs">
-                        <label class="fl-label" for="NoJsFeatVariant-{{ section.id }}">
-                          {{ 'products.product.choose_variant' | t }}
-                        </label>
-                        <select
-                          id="NoJsFeatVariant-{{ section.id }}"
-                          class="fl-select"
-                          name="id"
-                          form="{{ form_id }}"
-                        >
-                          {%- for variant in feat_product.variants -%}
-                            <option
-                              value="{{ variant.id }}"
-                              {% if variant == current_variant %}
-                                selected
-                              {% endif %}
-                              {% unless variant.available %}
-                                disabled
-                              {% endunless %}
-                            >
-                              {{ variant.title }}
-                              {%- unless variant.available %} — {{ 'products.card.sold_out' | t }}{% endunless -%}
-                              —
-                              {%- if settings.currency_code_enabled -%}
-                                {{ variant.price | money_with_currency }}
-                              {%- else -%}
-                                {{ variant.price | money }}
-                              {%- endif -%}
-                            </option>
-                          {%- endfor -%}
-                        </select>
-                      </div>
+                      <p class="fl-featprod__nojs">
+                        <a href="{{ feat_product.url }}">{{ 'products.card.choose_options' | t }}</a>
+                      </p>
                     </noscript>
                   </div>
                 {%- endunless -%}
@@ -369,40 +360,85 @@
                 <div class="fl-featprod__block fl-featprod__buy" {{ block.shopify_attributes }}>
                   {% form 'product', feat_product, id: form_id, data-product-form: '' %}
                     {%- comment -%}
-                      Disabled only when the noscript select really replaces it;
-                      re-enabled on upgrade. Otherwise the no-JS POST keeps the id.
+                      Always sent: without scripting it adds the variant shown.
                     {%- endcomment -%}
                     <input
                       type="hidden"
                       name="id"
                       value="{{ current_variant.id }}"
                       data-variant-input
-                      {% if has_noscript_variant_select %}disabled{% endif %}
+                      data-featured-media="{{ current_variant.featured_media.id }}"
                     >
 
-                    {% render 'selling-plan-picker', product: feat_product, variant: current_variant, section: section %}
+                    {%- comment -%}
+                      Purchase options of the selected variant, rendered again
+                      with the price on every change.
+                    {%- endcomment -%}
+                    <div data-selling-plans>
+                      {% render 'selling-plan-picker', product: feat_product, variant: current_variant, section: section %}
+                    </div>
 
                     {%- if feat_product.gift_card? -%}
                       {% render 'gift-card-recipient', id_prefix: form_id %}
                     {%- endif -%}
 
+                    {%- liquid
+                      # Same rules as the product section: a required plan with
+                      # none allocated keeps the button off; out of stock but
+                      # still sold (inventory policy "continue") keeps it on
+                      # with a note on when it ships.
+                      assign plan_blocked = false
+                      if feat_product.requires_selling_plan and current_variant.selling_plan_allocations.size == 0
+                        assign plan_blocked = true
+                      endif
+                      assign add_disabled = true
+                      if current_variant.available and plan_blocked == false
+                        assign add_disabled = false
+                      endif
+                      assign backorder = false
+                      if current_variant.available and current_variant.inventory_management == 'shopify' and current_variant.inventory_quantity <= 0
+                        if current_variant.inventory_policy == 'continue'
+                          assign backorder = true
+                        endif
+                      endif
+                    -%}
                     <button
                       type="submit"
                       name="add"
                       class="fl-btn fl-featprod__add"
                       data-add-button
-                      {% unless current_variant.available %}
+                      {% if add_disabled %}
                         disabled
-                      {% endunless %}
+                      {% endif %}
                     >
                       <span data-add-label>
-                        {%- if current_variant.available -%}
-                          {{ 'products.product.add_to_cart' | t }}
+                        {%- if current_variant == blank or plan_blocked -%}
+                          {{ 'products.product.unavailable' | t }}
+                        {%- elsif current_variant.available -%}
+                          {%- if feat_product.requires_selling_plan -%}
+                            {{ 'products.subscription.subscribe_button' | t }}
+                          {%- else -%}
+                            {{ 'products.product.add_to_cart' | t }}
+                          {%- endif -%}
                         {%- else -%}
                           {{ 'products.product.sold_out' | t }}
                         {%- endif -%}
                       </span>
                     </button>
+                    <div class="fl-featprod__backorder" data-backorder aria-live="polite">
+                      {%- if backorder -%}
+                        <p class="fl-featprod__backorder-note">
+                          {%- if current_variant.next_incoming_date -%}
+                            {%- capture incoming_date -%}
+                              {%- render 'date-long', date: current_variant.next_incoming_date -%}
+                            {%- endcapture -%}
+                            {{ 'products.backorder.ships_on_date_html' | t: date: incoming_date }}
+                          {%- else -%}
+                            {{ 'products.backorder.ships_later' | t }}
+                          {%- endif -%}
+                        </p>
+                      {%- endif -%}
+                    </div>
                     <span class="visually-hidden" role="status" data-add-status></span>
                     {%- if block.settings.show_dynamic_checkout -%}
                       {%- unless feat_product.gift_card? -%}{{ form | payment_button }}{%- endunless -%}
@@ -435,42 +471,11 @@
         {%- if media_right -%}{{ gallery_html }}{%- endif -%}
       </div>
 
-      <script type="application/json" data-variants-json>
-        {{ feat_product.variants | json }}
-      </script>
       {%- comment -%}
-        Pre-rendered amounts injected by <fl-featured-product> on variant
-        change. They must use the SAME format as snippets/price.liquid,
-        otherwise the currency code vanishes as soon as a variant is picked.
-        Liquid has no dynamic filter name, so the format is resolved per
-        variant up front. Same pattern as sections/product.liquid.
+        The selected variant only, read from each Section Rendering answer
+        for shopify:product:select: no list of every variant in the page.
       {%- endcomment -%}
-      <script type="application/json" data-money-json>
-        {
-          {%- for v in feat_product.variants -%}
-            {%- liquid
-              if settings.currency_code_enabled
-                assign v_amount = v.price | money_with_currency
-                assign v_compare_amount = v.compare_at_price | money_with_currency
-                assign v_unit_amount = v.unit_price | money_with_currency
-              else
-                assign v_amount = v.price | money
-                assign v_compare_amount = v.compare_at_price | money
-                assign v_unit_amount = v.unit_price | money
-              endif
-            -%}
-            "{{ v.id }}": {
-              "price": {{ v_amount | json }},
-              "compare": {% if v.compare_at_price > v.price %}{{ v_compare_amount | json }}{% else %}null{% endif %},
-              "available": {{ v.available | json }},
-              "unit": {% if v.unit_price_measurement %}{{ v_unit_amount | json }}{% else %}null{% endif %},
-              "unitRef": {% if v.unit_price_measurement %}{{ v.unit_price_measurement.reference_value | json }}{% else %}null{% endif %},
-              "unitUnit": {% if v.unit_price_measurement %}{{ v.unit_price_measurement.reference_unit | json }}{% else %}null{% endif %}
-            }
-            {%- unless forloop.last -%},{%- endunless -%}
-          {%- endfor -%}
-        }
-      </script>
+      <script type="application/json" data-variant-json>{{ feat_product.selected_variant | json }}</script>
     {%- endif -%}
   </div>
 </fl-featured-product>
@@ -566,9 +571,15 @@
     margin-block-start: 20px;
   }
 
+  /* An app block keeps a line of room from the first paint, so content an app
+     injects later does not push the form down. */
+  .fl-featprod__info .shopify-app-block {
+    min-height: 24px;
+  }
+
   .fl-featprod__vendor {
-    margin-bottom: 6px;
-    font-size: 0.8125em;
+    margin-bottom: 8px;
+    font-size: var(--font-size-xs);
     color: var(--color-muted);
   }
 
@@ -577,12 +588,12 @@
   }
 
   .fl-featprod__price {
-    font-size: 1.125em;
+    font-size: var(--font-size-xl);
   }
 
   .fl-featprod__tax {
     margin-top: 4px;
-    font-size: 0.8125em;
+    font-size: var(--font-size-xs);
     color: var(--color-muted);
   }
 
@@ -598,9 +609,32 @@
     margin-bottom: 0;
   }
 
+  /* Why a choice could not be shown; empty (no height) until then. */
+  .fl-featprod__option-error {
+    margin: 0;
+    font-size: var(--font-size-sm);
+    color: var(--color-ink);
+  }
+
+  .fl-featprod__option-error a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  /* Without scripting the radios cannot change the variant: the link to the
+     product page stands in for them. */
+  .no-js .fl-featprod__option {
+    display: none;
+  }
+
+  .fl-featprod__nojs {
+    margin: 0;
+  }
+
   .fl-featprod__legend {
-    padding: 0 0 10px;
-    font-size: 0.875em;
+    padding: 0 0 12px;
+    font-size: var(--font-size-sm);
     color: var(--color-muted);
   }
 
@@ -655,8 +689,7 @@
 
   /* Chosen but sold out: no fill, so a 2px ink ring (not a shade of grey)
      tells it apart from the other sold-out values (WCAG 1.4.1). */
-  .fl-featprod__radio:checked + .fl-featprod__value.is-soldout,
-  .fl-featprod__radio:checked + .fl-featprod__value.is-unavailable {
+  .fl-featprod__radio:checked + .fl-featprod__value:where(.is-soldout, .is-unavailable) {
     border-color: var(--color-ink);
     box-shadow: inset 0 0 0 1px var(--color-ink);
     background: transparent;
@@ -687,7 +720,7 @@
     border: 0;
     background: var(--color-bg);
     color: var(--color-ink);
-    font-size: 1.125em;
+    font-size: var(--font-size-xl);
     cursor: pointer;
     transition: background 0.15s ease;
   }
@@ -699,20 +732,20 @@
   }
 
   .fl-featprod__gift {
-    margin-bottom: 18px;
+    margin-bottom: 20px;
   }
 
   .fl-featprod__gift-switch {
     display: flex;
     align-items: center;
     gap: 8px;
-    margin-bottom: 14px;
+    margin-bottom: 16px;
   }
 
   .fl-featprod__gift-help {
     display: block;
     margin-top: 4px;
-    font-size: 0.8125em;
+    font-size: var(--font-size-xs);
     color: var(--color-muted);
   }
 
@@ -725,7 +758,7 @@
   }
 
   .fl-featprod__qty-input {
-    width: 56px;
+    width: 3.5rem;
     min-height: 44px;
     padding: 0;
     border: 0;
@@ -750,9 +783,19 @@
     margin-top: 12px;
   }
 
+  /* Out of stock but still sold: when it ships, under the button. */
+  .fl-featprod__backorder:empty {
+    display: none;
+  }
+
+  .fl-featprod__backorder-note {
+    margin: 12px 0 0;
+    font-size: var(--font-size-xs);
+  }
+
   /* --- Text block and details link --- */
   .fl-featprod__text {
-    font-size: 0.9375em;
+    font-size: var(--font-size-md);
     color: var(--color-muted);
   }
 
@@ -760,7 +803,7 @@
     display: inline-flex;
     align-items: center;
     min-height: 44px;
-    font-size: 0.875em;
+    font-size: var(--font-size-sm);
     color: var(--color-muted);
     transition: color 0.15s ease;
   }
@@ -814,29 +857,25 @@
           this.flSignal = this.flListeners.signal;
           this.form = this.querySelector('[data-product-form]');
           this.variantInput = this.querySelector('[data-variant-input]');
-          if (this.variantInput) this.variantInput.disabled = false;
           this.addButton = this.querySelector('[data-add-button]');
           this.addLabel = this.querySelector('[data-add-label]');
           this.addStatus = this.querySelector('[data-add-status]');
-          this.priceTarget = this.querySelector('[data-price]');
-
-          this.variants = [];
-          this.money = {};
-          try {
-            const variantsEl = this.querySelector('[data-variants-json]');
-            const moneyEl = this.querySelector('[data-money-json]');
-            if (variantsEl) this.variants = JSON.parse(variantsEl.textContent);
-            if (moneyEl) this.money = JSON.parse(moneyEl.textContent);
-          } catch (error) {
-            this.variants = [];
-            this.money = {};
+          // Variant changes are rendered by the server: the picked option
+          // values go to the Section Rendering API (option_values), which
+          // answers with the price, the availability of every value, the
+          // button, the purchase options and the quantity rule.
+          this.picker = this.querySelector('[data-variant-picker]');
+          if (this.picker) {
+            this.picker.addEventListener('change', (event) => this.onOptionChange(event), { signal: this.flSignal });
           }
-
-          this.fieldsets = Array.from(this.querySelectorAll('[data-option-fieldset]'));
-          this.fieldsets.forEach((fieldset) => {
-            fieldset.addEventListener('change', () => this.onOptionChange(), { signal: this.flSignal });
-          });
-          if (this.fieldsets.length) this.refreshCombos();
+          this.rememberChoice();
+          // The button says "Subscribe" while a plan is picked.
+          if (this.form) {
+            this.form.addEventListener('change', (event) => {
+              if (event.target.name !== 'selling_plan' || this._adding) return;
+              this.restoreButton();
+            }, { signal: this.flSignal });
+          }
 
           this.initGallery();
           this.initQuantity();
@@ -941,133 +980,242 @@
           });
         }
 
-        /* --- Variants --- */
-        selectedOptions() {
-          return this.fieldsets.map((fieldset) => {
-            const checked = fieldset.querySelector('input:checked');
-            return checked ? checked.value : null;
-          });
+        /* --- Variants (Section Rendering API, option_values) --- */
+        selectedValueIds() {
+          if (!this.picker) return [];
+          return Array.from(this.picker.querySelectorAll('[data-option-fieldset]'))
+            .map((fieldset) => {
+              const checked = fieldset.querySelector('input:checked');
+              return checked ? checked.dataset.optionValueId : null;
+            })
+            .filter(Boolean);
         }
 
-        currentVariant() {
-          if (!this.variants.length) return null;
-          if (!this.fieldsets.length) {
-            const id = this.variantInput ? this.variantInput.value : null;
-            return this.variants.find((v) => String(v.id) === String(id)) || null;
-          }
-          const selected = this.selectedOptions();
-          return this.variants.find((v) => v.options.every((value, i) => value === selected[i])) || null;
+        // The address the section is rendered from: the product page, with
+        // the picked values and this section's id.
+        sectionUrl(productUrl) {
+          const url = new URL(productUrl, window.location.origin);
+          url.searchParams.set('option_values', this.selectedValueIds().join(','));
+          url.searchParams.set('section_id', this.dataset.sectionId);
+          return url;
         }
 
-        onOptionChange() {
-          const variant = this.currentVariant();
-          // shopify:product:select from the product element.
-          if (window.flEvents) {
-            const values = this.selectedOptions();
-            window.flEvents
-              .productSelect(
+        onOptionChange(event) {
+          const target = event && event.target;
+          if (!target || !target.matches('input[type="radio"]')) return;
+          const fieldset = target.closest('[data-option-fieldset]');
+          const legendValue = fieldset ? fieldset.querySelector('[data-option-value]') : null;
+          if (legendValue) legendValue.textContent = target.value;
+          const errorLine = this.picker.querySelector('[data-option-error]');
+          if (errorLine) errorLine.textContent = '';
+          // shopify:product:select from the product element, resolved with
+          // the variant the server renders.
+          if (this._selectEvent) this._selectEvent.reject(new Error('superseded'));
+          this._selectEvent = window.flEvents
+            ? window.flEvents.productSelect(
                 this,
                 { id: this.dataset.productId, title: this.dataset.productTitle, handle: this.dataset.productHandle },
-                this.fieldsets.map((fieldset, i) => ({ name: fieldset.dataset.optionName || '', value: values[i] || '' }))
+                Array.from(this.picker.querySelectorAll('[data-option-fieldset]')).map((set) => {
+                  const checked = set.querySelector('input:checked');
+                  return { name: set.dataset.optionName || '', value: checked ? checked.value : '' };
+                })
               )
-              .resolveWith(variant);
+            : null;
+          // Combined listings: this value belongs to another product of the
+          // group, whose section replaces this one.
+          const productUrl = target.dataset.productUrl;
+          if (productUrl && productUrl !== this.dataset.productUrl) {
+            this.loadProduct(productUrl, target.id);
+            return;
           }
-          this.refreshCombos();
-          this.updatePrice(variant);
-          this.updateButton(variant);
-          if (!variant) return;
-          if (this.variantInput && this.variantInput.value !== String(variant.id)) {
-            this.variantInput.value = variant.id;
-            // Shop Pay Installments (payment_terms) listens to this field.
-            this.variantInput.dispatchEvent(new Event('change', { bubbles: true }));
-          }
-          if (variant.featured_media && variant.featured_media.id) this.showMedia(variant.featured_media.id);
+          this.renderVariant(target.id);
         }
 
-        refreshCombos() {
-          const selected = this.selectedOptions();
-          this.fieldsets.forEach((fieldset, i) => {
-            const checked = fieldset.querySelector('input:checked');
-            const legendValue = fieldset.querySelector('[data-option-value]');
-            if (legendValue && checked) legendValue.textContent = checked.value;
-            fieldset.querySelectorAll('input[type="radio"]').forEach((radio) => {
-              const hypothetical = selected.slice();
-              hypothetical[i] = radio.value;
-              const matches = this.variants.filter((v) => v.options.every((value, j) => value === hypothetical[j]));
-              const label = radio.nextElementSibling;
-              if (!label) return;
-              const status = label.querySelector('[data-value-status]');
-              label.classList.remove('is-soldout', 'is-unavailable');
-              if (status) status.textContent = '';
-              if (!matches.length) {
-                label.classList.add('is-unavailable');
-                if (status) status.textContent = ', ' + this.dataset.textUnavailable;
-              } else if (!matches.some((v) => v.available)) {
-                label.classList.add('is-soldout');
-                if (status) status.textContent = ', ' + this.dataset.textSoldout;
-              }
-            });
+        async fetchSection(productUrl) {
+          if (this._variantController) this._variantController.abort();
+          this._variantController = new AbortController();
+          const response = await fetch(this.sectionUrl(productUrl).toString(), { signal: this._variantController.signal });
+          if (!response.ok) throw new Error('HTTP ' + response.status);
+          return new DOMParser().parseFromString(await response.text(), 'text/html');
+        }
+
+        // The values shown before a change: a choice that cannot be shown
+        // gives way to them again.
+        rememberChoice() {
+          this._choice = this.picker
+            ? Array.from(this.picker.querySelectorAll('input[type="radio"]:checked')).map((input) => input.id)
+            : [];
+        }
+
+        // The choice could not be shown: the previous values come back (the
+        // price, the button and the hidden id still belong to them) and the
+        // line under the options says why, or links to the page of the
+        // other product when the value belongs to it. Nothing reloads.
+        restoreChoice(otherPage) {
+          if (!this.picker) return;
+          for (const id of this._choice || []) {
+            const input = document.getElementById(id);
+            if (!input) continue;
+            input.checked = true;
+            const fieldset = input.closest('[data-option-fieldset]');
+            const legendValue = fieldset ? fieldset.querySelector('[data-option-value]') : null;
+            if (legendValue) legendValue.textContent = input.value;
+          }
+          const line = this.picker.querySelector('[data-option-error]');
+          if (!line) return;
+          line.textContent = '';
+          if (!otherPage) {
+            line.textContent = this.dataset.textOptionError || '';
+            return;
+          }
+          const link = document.createElement('a');
+          link.href = otherPage;
+          link.textContent = this.dataset.textOptionLink || '';
+          line.append(link);
+        }
+
+        async renderVariant(focusId) {
+          if (!this.dataset.sectionId || !this.dataset.productUrl) return;
+          try {
+            const doc = await this.fetchSection(this.dataset.productUrl);
+            this.applyVariant(doc, focusId);
+          } catch (error) {
+            if (error && error.name === 'AbortError') return;
+            this.rejectSelect(error);
+            this.restoreChoice();
+          }
+        }
+
+        async loadProduct(productUrl, focusId) {
+          if (!this.dataset.sectionId) return;
+          try {
+            const doc = await this.fetchSection(productUrl);
+            const fresh = doc.querySelector('fl-featured-product');
+            // The section answers for the product it is set to: when that is
+            // not the product asked for, a link to its page is offered.
+            if (!fresh || fresh.dataset.productUrl !== new URL(productUrl, window.location.origin).pathname) {
+              throw new Error('Other product');
+            }
+            this.rejectSelect(new Error('product changed'));
+            this.replaceWith(fresh);
+            const again = focusId ? document.getElementById(focusId) : null;
+            if (again) again.focus();
+          } catch (error) {
+            if (error && error.name === 'AbortError') return;
+            this.rejectSelect(error);
+            // The page of that product, with the values picked.
+            const page = this.sectionUrl(productUrl);
+            page.searchParams.delete('section_id');
+            this.restoreChoice(page.toString());
+          }
+        }
+
+        rejectSelect(error) {
+          if (!this._selectEvent) return;
+          this._selectEvent.reject(error);
+          this._selectEvent = null;
+        }
+
+        // shopify:product:select is resolved with the variant the section
+        // rendered, or null when its JSON cannot be read.
+        resolveSelect(doc) {
+          if (!this._selectEvent) return;
+          let variant = null;
+          try {
+            const node = doc.querySelector('[data-variant-json]');
+            variant = node ? JSON.parse(node.textContent) : null;
+          } catch {
+            variant = null;
+          }
+          this._selectEvent.resolveWith(variant);
+          this._selectEvent = null;
+        }
+
+        swapInner(doc, selector) {
+          const current = this.querySelector(selector);
+          const fresh = doc.querySelector(selector);
+          if (current && fresh) current.innerHTML = fresh.innerHTML;
+        }
+
+        // Purchase options of the new variant, keeping the plan the shopper
+        // picked when the new variant offers it too.
+        swapPlans(doc) {
+          const current = this.querySelector('[data-selling-plans]');
+          const fresh = doc.querySelector('[data-selling-plans]');
+          if (!current || !fresh) return;
+          const checked = current.querySelector('input[name="selling_plan"]:checked');
+          current.innerHTML = fresh.innerHTML;
+          if (!checked) return;
+          const again = Array.from(current.querySelectorAll('input[name="selling_plan"]'))
+            .find((input) => input.value === checked.value);
+          if (again) again.checked = true;
+        }
+
+        applyVariant(doc, focusId) {
+          this.resolveSelect(doc);
+          this.swapInner(doc, '[data-price]');
+          this.swapInner(doc, '[data-backorder]');
+          this.swapPlans(doc);
+          this.swapInner(doc, '[data-variant-picker]');
+          this.rememberChoice();
+          if (focusId) {
+            const again = document.getElementById(focusId);
+            if (again) again.focus();
+          }
+
+          const freshInput = doc.querySelector('[data-variant-input]');
+          if (freshInput && this.variantInput) {
+            const changed = this.variantInput.value !== freshInput.value;
+            this.variantInput.value = freshInput.value;
+            this.variantInput.dataset.featuredMedia = freshInput.dataset.featuredMedia || '';
+            // Shop Pay Installments (payment_terms) listens to this field.
+            if (changed) this.variantInput.dispatchEvent(new Event('change', { bubbles: true }));
+          }
+
+          const freshButton = doc.querySelector('[data-add-button]');
+          const freshLabel = doc.querySelector('[data-add-label]');
+          if (this.addButton && freshButton) this.addButton.disabled = freshButton.disabled;
+          if (this.addLabel && freshLabel) this.addLabel.textContent = freshLabel.textContent.trim();
+          if (this.addButton && !this.addButton.disabled) this.restoreButton();
+          if (this.addStatus) this.addStatus.textContent = '';
+
+          this.syncQuantity(doc);
+
+          const media = this.variantInput ? this.variantInput.dataset.featuredMedia : '';
+          if (media) this.showMedia(media);
+        }
+
+        // The quantity field takes the new variant's rule (min, step, max),
+        // and the rule paragraph under it follows.
+        syncQuantity(doc) {
+          const qty = this.querySelector('[data-qty-input]');
+          const freshQty = doc.querySelector('[data-qty-input]');
+          if (!qty || !freshQty) return;
+          ['min', 'step', 'max'].forEach((name) => {
+            if (freshQty.hasAttribute(name)) qty.setAttribute(name, freshQty.getAttribute(name));
+            else qty.removeAttribute(name);
+          });
+          const min = parseInt(qty.getAttribute('min'), 10) || 1;
+          if ((parseInt(qty.value, 10) || 0) < min) qty.value = min;
+          (qty.getAttribute('aria-describedby') || '').split(' ').filter(Boolean).forEach((id) => {
+            const current = document.getElementById(id);
+            const fresh = doc.getElementById(id);
+            if (current && fresh && !current.hasAttribute('data-qty-error')) current.replaceWith(fresh);
           });
         }
 
-        updatePrice(variant) {
-          if (!this.priceTarget || !variant) return;
-          const money = this.money[String(variant.id)];
-          if (!money) return;
-          const classes =
-            'fl-price' +
-            (money.compare ? ' fl-price--sale' : '') +
-            (money.available === false ? ' fl-price--soldout' : '');
-          let html = '<span class="' + classes + '">';
-          if (money.available === false) {
-            html += '<span class="visually-hidden">' + this.dataset.textSoldout + '</span>';
-          }
-          // Same hidden label as snippets/price.liquid, so a sale price is
-          // still announced as such after a variant change.
-          if (money.compare) {
-            html += '<span class="visually-hidden">' + this.dataset.textSale + '</span>';
-          }
-          html += '<span class="fl-price__current">' + money.price + '</span>';
-          if (money.compare) {
-            html +=
-              '<s class="fl-price__compare"><span class="visually-hidden">' +
-              this.dataset.textRegular +
-              '</span>' +
-              money.compare +
-              '</s>';
-          }
-          if (money.unit) {
-            // Same sentences as snippets/unit-price.liquid, from the locale:
-            // the separator is translated, never written here.
-            const unit = (money.unitRef && money.unitRef !== 1 ? money.unitRef : '') + money.unitUnit;
-            const fill = (template) => (template || '').replace('[price]', money.unit).replace('[unit]', unit);
-            html +=
-              '<span class="fl-price__unit"><span class="visually-hidden">' +
-              fill(this.dataset.textUnitLabel) +
-              '</span><span aria-hidden="true">' +
-              fill(this.dataset.textUnitValue) +
-              '</span></span>';
-          }
-          html += '</span>';
-          this.priceTarget.innerHTML = html;
-        }
-
-        updateButton(variant) {
+        // Label of the button for the variant the server last rendered, and
+        // for the purchase option picked (one-time or a plan).
+        restoreButton() {
           if (!this.addButton || !this.addLabel) return;
           if (this.addStatus) this.addStatus.textContent = '';
-          if (!variant) {
-            if (!this.variants.length) return;
-            this.addButton.setAttribute('disabled', '');
-            this.addLabel.textContent = this.dataset.textUnavailable;
-            return;
-          }
-          if (!variant.available) {
-            this.addButton.setAttribute('disabled', '');
-            this.addLabel.textContent = this.dataset.textSoldout;
-            return;
-          }
-          this.addButton.removeAttribute('disabled');
-          this.addLabel.textContent = this.dataset.textAdd;
+          if (this.addButton.disabled) return;
+          this.addLabel.textContent = this.addText();
+        }
+
+        addText() {
+          const plan = this.form ? this.form.querySelector('input[name="selling_plan"]:checked') : null;
+          return plan && plan.value ? this.dataset.textAddSubscription : this.dataset.textAdd;
         }
 
         /* --- Add-to-cart button states (adding / added) --- */
@@ -1080,12 +1228,12 @@
             // A refused add also re-reads the cart: the drawer shows why, so
             // the button goes back to its label instead of saying "Added".
             if (event && event.detail && event.detail.failed) {
-              this.updateButton(this.currentVariant());
+              this.restoreButton();
               return;
             }
             if (this.addLabel) this.addLabel.textContent = this.dataset.textAdded;
             if (this.addStatus) this.addStatus.textContent = this.dataset.textAdded;
-            this._revertTimer = window.setTimeout(() => this.updateButton(this.currentVariant()), 2000);
+            this._revertTimer = window.setTimeout(() => this.restoreButton(), 2000);
           };
           document.addEventListener('fl:cart:change', this._onCartChange);
           this.form.addEventListener('submit', () => {
@@ -1095,7 +1243,7 @@
             window.clearTimeout(this._revertTimer);
             this._revertTimer = window.setTimeout(() => {
               this._adding = false;
-              this.updateButton(this.currentVariant());
+              this.restoreButton();
             }, 8000);
           });
         }
@@ -1151,7 +1299,7 @@
       "min": 0,
       "max": 120,
       "step": 4,
-      "unit": "px",
+      "unit": "t:units.px",
       "label": "t:labels.top_padding",
       "default": 48
     },
@@ -1161,7 +1309,7 @@
       "min": 0,
       "max": 120,
       "step": 4,
-      "unit": "px",
+      "unit": "t:units.px",
       "label": "t:labels.bottom_padding",
       "default": 48
     }
@@ -1236,7 +1384,7 @@
           "type": "text",
           "id": "text",
           "label": "t:labels.text",
-          "default": "Share details about your product."
+          "default": "t:text_defaults.share_details_about_your_product"
         }
       ]
     }

@@ -1,1 +1,14 @@
 extends: theme-check:recommended
+
+AssetSizeJavaScript:
+  enabled: true
+  severity: error
+  threshold_in_bytes: 10000
+
+AssetSizeCSS:
+  enabled: true
+  severity: error
+  threshold_in_bytes: 100000
+
+ValidHTMLTranslation:
+  enabled: true

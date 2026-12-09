@@ -16,7 +16,7 @@
   carrying autofocus.
 
   Shopify anchors its redirect to the form it received (#contact_form,
-  #Footer-news-newsletter-1), so the fragment names the submitted form. The
+  #Footer-news-newsletter_1), so the fragment names the submitted form. The
   reply state of the other forms — error and success alike — is cleared as soon
   as the page is parsed, and the focus is placed once it has loaded: the
   browser re-applies the fragment between parsing and load, which would
@@ -37,10 +37,10 @@
   (function () {
     function submittedForm() {
       if (!location.hash) return null;
-      var target;
+      let target;
       try {
         target = document.querySelector(decodeURIComponent(location.hash));
-      } catch (e) {
+      } catch {
         return null;
       }
       if (!target) return null;
@@ -48,48 +48,48 @@
     }
 
     function clearForeignReplies(sent) {
-      var forms = document.querySelectorAll('form');
-      for (var i = 0; i < forms.length; i++) {
-        var form = forms[i];
+      const forms = document.querySelectorAll('form');
+      for (let i = 0; i < forms.length; i++) {
+        const form = forms[i];
         if (form === sent) continue;
 
         // .fl-form-status covers both the error summary and the success
         // message: Shopify renders form.posted_successfully? in every form of
         // the page too, so a success leaks the same way an error does.
-        var messages = form.querySelectorAll('.fl-form-status, .fl-form-status__line, .fl-field__error');
+        const messages = form.querySelectorAll('.fl-form-status, .fl-form-status__line, .fl-field__error');
         if (!messages.length) continue;
 
-        var cleared = [];
-        for (var m = 0; m < messages.length; m++) {
+        const cleared = [];
+        for (let m = 0; m < messages.length; m++) {
           if (messages[m].id) cleared.push(messages[m].id);
           messages[m].remove();
         }
 
-        var marked = form.querySelectorAll('[aria-invalid="true"]');
-        for (var k = 0; k < marked.length; k++) {
+        const marked = form.querySelectorAll('[aria-invalid="true"]');
+        for (let k = 0; k < marked.length; k++) {
           marked[k].removeAttribute('aria-invalid');
           marked[k].removeAttribute('data-autofocus');
-          var describedby = marked[k].getAttribute('aria-describedby');
+          const describedby = marked[k].getAttribute('aria-describedby');
           if (describedby && cleared.indexOf(describedby) !== -1) {
             marked[k].removeAttribute('aria-describedby');
           }
         }
 
-        var echoes = form.querySelectorAll('[data-form-echo]');
-        for (var e = 0; e < echoes.length; e++) echoes[e].value = '';
+        const echoes = form.querySelectorAll('[data-form-echo]');
+        for (let e = 0; e < echoes.length; e++) echoes[e].value = '';
       }
     }
 
     function focusSummary(sent) {
-      var active = document.activeElement;
+      const active = document.activeElement;
       if (active && active !== document.body) return;
       // Prefer the form Shopify anchored to; fall back to the first marked
       // element so a page with a single form keeps its previous behaviour.
-      var el = (sent && sent.querySelector('[data-autofocus]')) || document.querySelector('[data-autofocus]');
+      const el = (sent && sent.querySelector('[data-autofocus]')) || document.querySelector('[data-autofocus]');
       if (el) el.focus();
     }
 
-    var sent = submittedForm();
+    const sent = submittedForm();
     // The snippet is rendered at the end of <body>, so the forms are parsed:
     // clearing now keeps a foreign error from ever being shown.
     if (sent) clearForeignReplies(sent);
@@ -97,8 +97,8 @@
     // A page that comes back with errors says so first in its title, the
     // first thing a screen reader announces on load. Replayed when the theme
     // editor reloads a section that holds a form.
-    var errorTitle = {{ 'general.forms.error_title' | t: title: '[title]' | json }};
-    var errorStart = errorTitle.split('[title]')[0];
+    const errorTitle = {{ 'general.forms.error_title' | t: title: '[title]' | json }};
+    const errorStart = errorTitle.split('[title]')[0];
     function markErrorTitle() {
       if (!document.querySelector('.fl-form-status--error')) return;
       if (errorStart && document.title.indexOf(errorStart) === 0) return;

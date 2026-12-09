@@ -70,11 +70,12 @@
       {%- for block in section.blocks -%}
         {%- liquid
           assign product = block.settings.product
+          assign look_link = block.settings.link
           assign href = blank
           if product != blank
             assign href = product.url
-          elsif block.settings.link != blank
-            assign href = block.settings.link
+          elsif look_link != blank
+            assign href = look_link
           endif
           assign ph = 'collection-1'
           if forloop.index0 == 0 or forloop.index0 == 2 or forloop.index0 == 4
@@ -138,8 +139,8 @@
               {{ 'sections.lookbook.shop_product' | t: label: shop_label, title: product.title }}
             </a>
             <div class="fl-lookbook__price">{% render 'price', product: product %}</div>
-          {%- elsif block.settings.link != blank and block.settings.link_label != blank -%}
-            <a class="fl-lookbook__link" href="{{ block.settings.link }}">
+          {%- elsif look_link != blank and block.settings.link_label != blank -%}
+            <a class="fl-lookbook__link" href="{{ look_link }}">
               {{- block.settings.link_label | escape -}}
             </a>
           {%- endif -%}
@@ -175,7 +176,7 @@
   .fl-lookbook__item {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 12px;
     min-width: 0;
   }
 
@@ -225,14 +226,14 @@
 
   .fl-lookbook__caption {
     margin: 0;
-    font-size: 0.8125em;
+    font-size: var(--font-size-xs);
     letter-spacing: 0.02em;
     color: var(--color-muted);
   }
 
   .fl-lookbook__link {
     align-self: flex-start;
-    font-size: 0.9375em;
+    font-size: var(--font-size-md);
     color: var(--color-ink);
     text-decoration: underline;
     text-decoration-thickness: 1px;
@@ -240,7 +241,7 @@
   }
 
   .fl-lookbook__price {
-    font-size: 0.9375em;
+    font-size: var(--font-size-md);
   }
 
   /* Phones: the looks sit in two columns. A sideways row moved under the
@@ -285,13 +286,13 @@
       "type": "text",
       "id": "eyebrow",
       "label": "t:labels.eyebrow",
-      "default": "Lookbook"
+      "default": "t:text_defaults.lookbook"
     },
     {
       "type": "text",
       "id": "heading",
       "label": "t:labels.heading",
-      "default": "Worn, not staged"
+      "default": "t:text_defaults.worn_not_staged"
     },
     {
       "type": "richtext",
@@ -320,7 +321,7 @@
       "type": "text",
       "id": "shop_label",
       "label": "t:labels.product_link_prefix",
-      "info": "t:info.shown_as_shop_product_title_under_a"
+      "info": "t:info.shown_before_the_product_title_under_a"
     },
     {
       "type": "header",
@@ -332,7 +333,7 @@
       "min": 0,
       "max": 120,
       "step": 4,
-      "unit": "px",
+      "unit": "t:units.px",
       "label": "t:labels.top_padding",
       "default": 64
     },
@@ -342,7 +343,7 @@
       "min": 0,
       "max": 120,
       "step": 4,
-      "unit": "px",
+      "unit": "t:units.px",
       "label": "t:labels.bottom_padding",
       "default": 64
     }
@@ -381,13 +382,13 @@
           "type": "text",
           "id": "caption",
           "label": "t:labels.caption",
-          "default": "Overshirt, worn open"
+          "default": "t:text_defaults.describe_the_look"
         },
         {
           "type": "product",
           "id": "product",
           "label": "t:labels.product",
-          "info": "t:info.adds_a_shop_title_link_with_the"
+          "info": "t:info.adds_a_link_with_the_product_title"
         },
         {
           "type": "url",
@@ -410,28 +411,28 @@
           "type": "look",
           "settings": {
             "ratio": "4/5",
-            "caption": "Overshirt, worn open"
+            "caption": "t:text_defaults.describe_the_look"
           }
         },
         {
           "type": "look",
           "settings": {
             "ratio": "4/5",
-            "caption": "The tote, every day"
+            "caption": "t:text_defaults.describe_the_look"
           }
         },
         {
           "type": "look",
           "settings": {
             "ratio": "4/5",
-            "caption": "Boxy tee, tucked"
+            "caption": "t:text_defaults.describe_the_look"
           }
         },
         {
           "type": "look",
           "settings": {
             "ratio": "4/5",
-            "caption": "Straight jeans, cuffed"
+            "caption": "t:text_defaults.describe_the_look"
           }
         }
       ]

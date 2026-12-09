@@ -1,11 +1,14 @@
 {% doc %}
   Purchase options of a product with selling plans (subscriptions, pre-orders),
   rendered inside the product form so the chosen plan is sent with the
-  variant. Each plan says its name, the amount charged at each delivery and
-  that it runs until the customer cancels, with a link to the subscription
-  policy. "One-time purchase" is only offered when the product can be bought
-  without a plan; when a plan is required, the first plan is checked. Renders
-  nothing for a product without selling plans.
+  variant. Each plan allocated to the variant says its name, the amount
+  charged at each delivery and that it runs until the customer cancels, then,
+  when they apply, the saving in percent, the total of a prepaid plan and the
+  unit price; a link to the subscription policy follows. "One-time purchase"
+  is only offered when the product can be bought without a plan; when a plan
+  is required, the first allocated plan is checked, and a variant without any
+  says it cannot be bought. Renders nothing for a product without selling
+  plans.
 
   @param {object} product - the product of the form
   @param {object} variant - the selected variant (its plan prices)
@@ -15,15 +18,31 @@
   {% render 'selling-plan-picker', product: product, variant: current_variant, section: section %}
 {% enddoc %}
 
-{%- if product.selling_plan_groups.size > 0 -%}
-  {%- assign plan_prefix = 'SellingPlan-' | append: section.id | append: '-' | append: product.id -%}
+{%- comment -%}
+  Only the plans allocated to the selected variant are offered: a plan of the
+  product that this variant cannot be sold with would be refused at checkout.
+  When a plan is required and none is allocated, the picker says so (the
+  product section keeps its button off).
+{%- endcomment -%}
+{%- if product.selling_plan_groups.size > 0 and variant.selling_plan_allocations.size > 0 -%}
+  {%- liquid
+    assign plan_prefix = 'SellingPlan-' | append: section.id | append: '-' | append: product.id
+    assign plan_checked = false
+    assign unit_ref = blank
+    if variant.unit_price_measurement
+      assign unit_ref = variant.unit_price_measurement.reference_unit
+      if variant.unit_price_measurement.reference_value != 1
+        assign unit_ref = variant.unit_price_measurement.reference_value | append: variant.unit_price_measurement.reference_unit
+      endif
+    endif
+  -%}
   <fieldset class="fl-plans">
     <legend class="fl-label">{{ 'products.product.purchase_options' | t }}</legend>
     {%- unless product.requires_selling_plan -%}
       <label class="fl-plans__option" for="{{ plan_prefix }}-none">
         <input
           type="radio"
-          id="SellingPlan-{{ section.id }}-{{ product.id }}-none"
+          id="{{ plan_prefix }}-none"
           name="selling_plan"
           value=""
           checked
@@ -32,19 +51,28 @@
       </label>
     {%- endunless -%}
     {%- for group in product.selling_plan_groups -%}
-      {%- assign group_index = forloop.index -%}
       {%- for plan in group.selling_plans -%}
+        {%- comment -%} A plan without an allocation for this variant is skipped. {%- endcomment -%}
+        {%- for allocation in variant.selling_plan_allocations -%}
+        {%- if allocation.selling_plan.id != plan.id -%}
+          {%- continue -%}
+        {%- endif -%}
         {%- liquid
-          assign plan_amount = ''
-          for allocation in variant.selling_plan_allocations
-            if allocation.selling_plan.id == plan.id
-              if settings.currency_code_enabled
-                assign plan_amount = allocation.per_delivery_price | money_with_currency
-              else
-                assign plan_amount = allocation.per_delivery_price | money
-              endif
-            endif
-          endfor
+          if settings.currency_code_enabled
+            assign plan_amount = allocation.per_delivery_price | money_with_currency
+            assign plan_price = allocation.price | money_with_currency
+            assign plan_unit = allocation.unit_price | money_with_currency
+          else
+            assign plan_amount = allocation.per_delivery_price | money
+            assign plan_price = allocation.price | money
+            assign plan_unit = allocation.unit_price | money
+          endif
+          # Saving of the plan against the price without it, rounded down to
+          # the whole percent (33.9 says 33): never more than the real saving.
+          assign plan_saving = 0
+          if allocation.compare_at_price > allocation.price
+            assign plan_saving = allocation.compare_at_price | minus: allocation.price | times: 100.0 | divided_by: allocation.compare_at_price | floor
+          endif
           assign plan_name = plan.name | escape
           if product.selling_plan_groups.size > 1
             assign plan_name = group.name | escape | append: ', ' | append: plan_name
@@ -53,21 +81,30 @@
         <label class="fl-plans__option" for="{{ plan_prefix }}-{{ plan.id }}">
           <input
             type="radio"
-            id="SellingPlan-{{ section.id }}-{{ product.id }}-{{ plan.id }}"
+            id="{{ plan_prefix }}-{{ plan.id }}"
             name="selling_plan"
             value="{{ plan.id }}"
-            {% if product.requires_selling_plan and group_index == 1 and forloop.first %}
+            {% if product.requires_selling_plan and plan_checked == false %}
               checked
             {% endif %}
           >
-          <span>
-            {%- if plan_amount != blank -%}
-              {{ 'products.product.plan_price_html' | t: plan: plan_name, price: plan_amount }}
-            {%- else -%}
-              {{ 'products.product.plan_until_cancel_html' | t: plan: plan_name }}
+          {%- assign plan_checked = true -%}
+          <span class="fl-plans__text">
+            <span>{{ 'products.product.plan_price_html' | t: plan: plan_name, price: plan_amount }}</span>
+            {%- if plan_saving > 0 -%}
+              <span class="fl-plans__saving">{{ 'products.subscription.savings_html' | t: percent: plan_saving }}</span>
+            {%- endif -%}
+            {%- comment -%} Prepaid plan: the total charged at checkout. {%- endcomment -%}
+            {%- if allocation.price != allocation.per_delivery_price -%}
+              <span class="fl-plans__detail">{{ 'products.subscription.prepaid_html' | t: price: plan_price }}</span>
+            {%- endif -%}
+            {%- if allocation.unit_price and unit_ref != blank -%}
+              <span class="fl-plans__detail">{{ 'products.product.unit_price_label_html' | t: price: plan_unit, unit: unit_ref }}</span>
             {%- endif -%}
           </span>
         </label>
+        {%- break -%}
+        {%- endfor -%}
       {%- endfor -%}
     {%- endfor -%}
     <p class="fl-plans__note">
@@ -77,6 +114,8 @@
       {%- endif -%}
     </p>
   </fieldset>
+{%- elsif product.requires_selling_plan -%}
+  <p class="fl-plans__blocked">{{ 'products.subscription.not_available' | t }}</p>
 {%- endif -%}
 
 {% stylesheet %}
@@ -91,14 +130,34 @@
   .fl-plans__option {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 12px;
     min-height: 44px;
     cursor: pointer;
   }
 
+  .fl-plans__text {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .fl-plans__saving {
+    font-weight: 600;
+  }
+
+  .fl-plans__detail {
+    font-size: var(--font-size-xs);
+    color: var(--color-muted);
+  }
+
+  .fl-plans__blocked {
+    margin: 0 0 16px;
+    font-size: var(--font-size-xs);
+  }
+
   .fl-plans__note {
     margin: 0;
-    font-size: 0.8125em;
+    font-size: var(--font-size-xs);
     color: var(--color-muted);
   }
 

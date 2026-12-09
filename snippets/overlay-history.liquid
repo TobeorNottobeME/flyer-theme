@@ -17,12 +17,12 @@
 <script>
   (function () {
     if (window.flHistory) return;
-    var owner = null;
-    var handlers = {};
-    var pendingBack = null;
-    var skipPop = false;
+    let owner = null;
+    const handlers = {};
+    let pendingBack = null;
+    let skipPop = false;
 
-    var keepFocus = null;
+    let keepFocus = null;
 
     // Going back to an address with a fragment (#MainContent, after the skip
     // link) moves the focus to the fragment's target. The element that held
@@ -30,11 +30,11 @@
     // visitor has moved on to something else.
     function guardFocus(el) {
       if (!el || el === document.body) return;
-      var restore = function () {
+      const restore = function () {
         if (!document.contains(el)) return;
-        var active = document.activeElement;
+        const active = document.activeElement;
         if (active === el) return;
-        var hashTarget = location.hash && active && active.id && location.hash === '#' + active.id;
+        const hashTarget = location.hash && active && active.id && location.hash === '#' + active.id;
         if (active && active !== document.body && active !== document.documentElement && !hashTarget) return;
         el.focus({ preventScroll: true });
       };
@@ -47,13 +47,13 @@
     window.addEventListener('popstate', function () {
       if (skipPop) {
         skipPop = false;
-        var kept = keepFocus;
+        const kept = keepFocus;
         keepFocus = null;
         guardFocus(kept);
         return;
       }
       if (!owner) return;
-      var name = owner;
+      const name = owner;
       owner = null;
       if (handlers[name]) handlers[name]();
       guardFocus(document.activeElement);

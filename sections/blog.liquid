@@ -36,9 +36,9 @@
   {%- paginate blog.articles by 12 -%}
     {%- if blog.articles.size == 0 -%}
       <div class="fl-blog__empty">
-        <p class="fl-blog__empty-text">{{ 'blog.no_articles' | t }}</p>
+        <p class="fl-blog__empty-text">{{ 'blog.general.no_articles' | t }}</p>
         <a class="fl-btn fl-btn--secondary" href="{{ routes.all_products_collection_url }}">
-          {{- 'cart.continue_shopping' | t -}}
+          {{- 'cart.general.continue_shopping' | t -}}
         </a>
       </div>
     {%- else -%}
@@ -68,10 +68,33 @@
               {%- endif -%}
             </div>
 
-            {%- if section.settings.show_date -%}
-              <time class="fl-blog__date" datetime="{{ article.published_at | date: '%Y-%m-%d' }}">
-                {%- render 'date-long', date: article.published_at -%}
-              </time>
+            {%- comment -%}
+              Date, author and number of comments, each one a setting; the
+              count only where the blog takes comments, the author only when
+              the post has one.
+            {%- endcomment -%}
+            {%- liquid
+              assign show_author = false
+              if section.settings.show_author and article.author != blank
+                assign show_author = true
+              endif
+              assign show_comments = false
+              if section.settings.show_comment_count and blog.comments_enabled?
+                assign show_comments = true
+              endif
+            -%}
+            {%- if section.settings.show_date or show_author or show_comments -%}
+              <p class="fl-blog__meta">
+                {%- if section.settings.show_date -%}
+                  {%- render 'date-long', date: article.published_at, class: 'fl-blog__date' -%}
+                {%- endif -%}
+                {%- if show_author -%}
+                  <span class="fl-blog__author">{{ article.author | escape }}</span>
+                {%- endif -%}
+                {%- if show_comments -%}
+                  <span class="fl-blog__comments">{{ 'blog.article.comment_count' | t: count: article.comments_count }}</span>
+                {%- endif -%}
+              </p>
             {%- endif -%}
 
             <h2 class="fl-blog__post-title">
@@ -82,18 +105,18 @@
               <p class="fl-blog__excerpt">{{ excerpt }}</p>
             {%- endif -%}
 
-            <span class="fl-blog__more" aria-hidden="true">{{ 'blog.read_more' | t }}</span>
+            <span class="fl-blog__more" aria-hidden="true">{{ 'blog.article.read_more' | t }}</span>
           </li>
         {%- endfor -%}
       </ul>
 
       {%- if paginate.pages > 1 -%}
         {%- assign current_page_str = paginate.current_page | append: '' -%}
-        <nav class="fl-pagination" aria-label="{{ 'general.pagination.label' | t }}">
+        <nav class="fl-pagination" aria-label="{{ 'general.pagination.nav_label' | t }}">
           {%- if paginate.previous -%}
             <a class="fl-pagination__item" href="{{ paginate.previous.url }}">
               <span aria-hidden="true">&larr;</span>
-              <span class="visually-hidden">{{ 'general.pagination.previous' | t }}</span>
+              <span class="visually-hidden">{{ 'general.pagination.previous_page' | t }}</span>
             </a>
           {%- endif -%}
           {%- for part in paginate.parts -%}
@@ -118,7 +141,7 @@
           {%- if paginate.next -%}
             <a class="fl-pagination__item" href="{{ paginate.next.url }}">
               <span aria-hidden="true">&rarr;</span>
-              <span class="visually-hidden">{{ 'general.pagination.next' | t }}</span>
+              <span class="visually-hidden">{{ 'general.pagination.next_page' | t }}</span>
             </a>
           {%- endif -%}
         </nav>
@@ -181,15 +204,31 @@
   }
 
   @media (hover: hover) {
-    .fl-blog__item:hover .fl-blog__media img {
+    .fl-blog__item:hover .fl-blog__media :where(img) {
       transform: scale(1.03);
     }
   }
 
   .fl-blog__date {
-    font-size: 0.8125em;
+    font-size: var(--font-size-xs);
     letter-spacing: 0.02em;
     color: var(--color-muted);
+  }
+
+  /* Date, author and comment count on one line, a dot between them (the dot
+     is decoration: its alternative text is empty). */
+  .fl-blog__meta {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0;
+    font-size: var(--font-size-xs);
+    letter-spacing: 0.02em;
+    color: var(--color-muted);
+  }
+
+  .fl-blog__meta > * + *::before {
+    content: '·' / '';
+    margin-inline: 8px;
   }
 
   .fl-blog__post-title {
@@ -214,14 +253,14 @@
   }
 
   .fl-blog__excerpt {
-    font-size: 0.9375em;
+    font-size: var(--font-size-md);
     color: var(--color-muted);
   }
 
   .fl-blog__more {
     align-self: flex-start;
-    margin-top: 2px;
-    font-size: 0.875em;
+    margin-top: 4px;
+    font-size: var(--font-size-sm);
     color: var(--color-muted);
     text-decoration: underline;
     text-underline-offset: 0.2em;
@@ -243,7 +282,7 @@
   }
 
   @media (hover: hover) {
-    a.fl-pagination__item:hover {
+    .fl-pagination__item:where(a):hover {
       color: var(--color-ink);
       background: var(--color-surface);
     }
@@ -277,6 +316,19 @@
       "type": "checkbox",
       "id": "show_date",
       "label": "t:labels.show_publication_date",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_author",
+      "label": "t:labels.show_author",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_comment_count",
+      "label": "t:labels.blog_list.show_comment_count",
+      "info": "t:info.blog_list.show_comment_count",
       "default": true
     },
     {

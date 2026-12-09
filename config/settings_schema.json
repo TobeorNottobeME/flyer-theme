@@ -2,7 +2,7 @@
   {
     "name": "theme_info",
     "theme_name": "FLYER",
-    "theme_version": "1.12.1",
+    "theme_version": "1.12.0",
     "theme_author": "KIOSK",
     "theme_documentation_url": "https://kioskthemes.com/docs/flyer/",
     "theme_support_url": "https://kioskthemes.com/support/"
@@ -21,7 +21,7 @@
         "min": 50,
         "max": 300,
         "step": 10,
-        "unit": "px",
+        "unit": "t:units.px",
         "label": "t:labels.logo_width",
         "default": 120
       },
@@ -29,7 +29,7 @@
         "type": "image_picker",
         "id": "favicon",
         "label": "t:labels.favicon",
-        "info": "t:info.displayed_at_32_32_px"
+        "info": "t:info.32_x_32px_recommended"
       }
     ]
   },
@@ -120,7 +120,7 @@
         "min": 100,
         "max": 160,
         "step": 5,
-        "unit": "%",
+        "unit": "t:units.percent",
         "label": "t:labels.heading_scale",
         "default": 135
       },
@@ -156,7 +156,7 @@
         "min": 14,
         "max": 18,
         "step": 1,
-        "unit": "px",
+        "unit": "t:units.px",
         "label": "t:labels.base_font_size",
         "default": 16
       },
@@ -166,7 +166,7 @@
         "min": 100,
         "max": 130,
         "step": 5,
-        "unit": "%",
+        "unit": "t:units.percent",
         "label": "t:labels.body_scale",
         "default": 100
       }
@@ -181,7 +181,7 @@
         "min": 1000,
         "max": 1800,
         "step": 20,
-        "unit": "px",
+        "unit": "t:units.px",
         "label": "t:labels.page_width",
         "default": 1280,
         "info": "t:info.up_to_1800px_for_very_large_screens"
@@ -192,7 +192,7 @@
         "min": 12,
         "max": 60,
         "step": 2,
-        "unit": "px",
+        "unit": "t:units.px",
         "label": "t:labels.page_margin",
         "default": 24
       },
@@ -202,7 +202,7 @@
         "min": 0,
         "max": 100,
         "step": 4,
-        "unit": "px",
+        "unit": "t:units.px",
         "label": "t:labels.space_between_sections",
         "default": 0
       },
@@ -212,7 +212,7 @@
         "min": 4,
         "max": 40,
         "step": 4,
-        "unit": "px",
+        "unit": "t:units.px",
         "label": "t:labels.horizontal_grid_spacing",
         "default": 20
       },
@@ -222,7 +222,7 @@
         "min": 4,
         "max": 40,
         "step": 4,
-        "unit": "px",
+        "unit": "t:units.px",
         "label": "t:labels.vertical_grid_spacing",
         "default": 28
       },
@@ -276,7 +276,7 @@
         "min": 0,
         "max": 12,
         "step": 1,
-        "unit": "px",
+        "unit": "t:units.px",
         "label": "t:labels.border_thickness",
         "default": 1
       },
@@ -286,7 +286,7 @@
         "min": 0,
         "max": 100,
         "step": 5,
-        "unit": "%",
+        "unit": "t:units.percent",
         "label": "t:labels.border_opacity",
         "default": 100
       },
@@ -296,7 +296,7 @@
         "min": 0,
         "max": 40,
         "step": 2,
-        "unit": "px",
+        "unit": "t:units.px",
         "label": "t:labels.corner_radius",
         "default": 4
       },
@@ -306,7 +306,7 @@
         "min": 0,
         "max": 100,
         "step": 5,
-        "unit": "%",
+        "unit": "t:units.percent",
         "label": "t:labels.shadow_opacity",
         "default": 0
       },
@@ -316,7 +316,7 @@
         "min": -12,
         "max": 12,
         "step": 2,
-        "unit": "px",
+        "unit": "t:units.px",
         "label": "t:labels.shadow_horizontal_offset",
         "default": 0
       },
@@ -326,7 +326,7 @@
         "min": -12,
         "max": 12,
         "step": 2,
-        "unit": "px",
+        "unit": "t:units.px",
         "label": "t:labels.shadow_vertical_offset",
         "default": 0
       },
@@ -336,7 +336,7 @@
         "min": 0,
         "max": 20,
         "step": 5,
-        "unit": "px",
+        "unit": "t:units.px",
         "label": "t:labels.shadow_blur",
         "default": 0
       }
@@ -351,7 +351,7 @@
         "min": 0,
         "max": 12,
         "step": 1,
-        "unit": "px",
+        "unit": "t:units.px",
         "label": "t:labels.border_thickness",
         "default": 1
       },
@@ -361,7 +361,7 @@
         "min": 0,
         "max": 100,
         "step": 5,
-        "unit": "%",
+        "unit": "t:units.percent",
         "label": "t:labels.border_opacity",
         "default": 55
       },
@@ -371,7 +371,7 @@
         "min": 0,
         "max": 40,
         "step": 2,
-        "unit": "px",
+        "unit": "t:units.px",
         "label": "t:labels.corner_radius",
         "default": 4
       },
@@ -381,7 +381,7 @@
         "min": 0,
         "max": 100,
         "step": 5,
-        "unit": "%",
+        "unit": "t:units.percent",
         "label": "t:labels.shadow_opacity",
         "default": 0
       },
@@ -391,7 +391,7 @@
         "min": -12,
         "max": 12,
         "step": 2,
-        "unit": "px",
+        "unit": "t:units.px",
         "label": "t:labels.shadow_horizontal_offset",
         "default": 0
       },
@@ -401,7 +401,7 @@
         "min": -12,
         "max": 12,
         "step": 2,
-        "unit": "px",
+        "unit": "t:units.px",
         "label": "t:labels.shadow_vertical_offset",
         "default": 0
       },
@@ -411,7 +411,7 @@
         "min": 0,
         "max": 20,
         "step": 5,
-        "unit": "px",
+        "unit": "t:units.px",
         "label": "t:labels.shadow_blur",
         "default": 0
       }
@@ -426,7 +426,7 @@
         "min": 0,
         "max": 12,
         "step": 1,
-        "unit": "px",
+        "unit": "t:units.px",
         "label": "t:labels.border_thickness",
         "default": 1
       },
@@ -436,7 +436,7 @@
         "min": 0,
         "max": 100,
         "step": 5,
-        "unit": "%",
+        "unit": "t:units.percent",
         "label": "t:labels.border_opacity",
         "default": 55
       },
@@ -446,7 +446,7 @@
         "min": 0,
         "max": 40,
         "step": 2,
-        "unit": "px",
+        "unit": "t:units.px",
         "label": "t:labels.corner_radius",
         "default": 4
       },
@@ -456,7 +456,7 @@
         "min": 0,
         "max": 100,
         "step": 5,
-        "unit": "%",
+        "unit": "t:units.percent",
         "label": "t:labels.shadow_opacity",
         "default": 0
       },
@@ -466,7 +466,7 @@
         "min": -12,
         "max": 12,
         "step": 2,
-        "unit": "px",
+        "unit": "t:units.px",
         "label": "t:labels.shadow_horizontal_offset",
         "default": 0
       },
@@ -476,7 +476,7 @@
         "min": -12,
         "max": 12,
         "step": 2,
-        "unit": "px",
+        "unit": "t:units.px",
         "label": "t:labels.shadow_vertical_offset",
         "default": 0
       },
@@ -486,7 +486,7 @@
         "min": 0,
         "max": 20,
         "step": 5,
-        "unit": "px",
+        "unit": "t:units.px",
         "label": "t:labels.shadow_blur",
         "default": 0
       }
@@ -537,7 +537,7 @@
         "min": 0,
         "max": 20,
         "step": 2,
-        "unit": "px",
+        "unit": "t:units.px",
         "label": "t:labels.image_padding",
         "default": 0
       },
@@ -573,7 +573,7 @@
         "min": 0,
         "max": 24,
         "step": 1,
-        "unit": "px",
+        "unit": "t:units.px",
         "label": "t:labels.border_thickness",
         "default": 0
       },
@@ -583,7 +583,7 @@
         "min": 0,
         "max": 100,
         "step": 5,
-        "unit": "%",
+        "unit": "t:units.percent",
         "label": "t:labels.border_opacity",
         "default": 10
       },
@@ -593,7 +593,7 @@
         "min": 0,
         "max": 40,
         "step": 2,
-        "unit": "px",
+        "unit": "t:units.px",
         "label": "t:labels.corner_radius",
         "default": 8
       },
@@ -603,7 +603,7 @@
         "min": 0,
         "max": 100,
         "step": 5,
-        "unit": "%",
+        "unit": "t:units.percent",
         "label": "t:labels.shadow_opacity",
         "default": 0
       },
@@ -613,7 +613,7 @@
         "min": -40,
         "max": 40,
         "step": 2,
-        "unit": "px",
+        "unit": "t:units.px",
         "label": "t:labels.shadow_horizontal_offset",
         "default": 0
       },
@@ -623,7 +623,7 @@
         "min": -40,
         "max": 40,
         "step": 2,
-        "unit": "px",
+        "unit": "t:units.px",
         "label": "t:labels.shadow_vertical_offset",
         "default": 0
       },
@@ -633,7 +633,7 @@
         "min": 0,
         "max": 40,
         "step": 5,
-        "unit": "px",
+        "unit": "t:units.px",
         "label": "t:labels.shadow_blur",
         "default": 0
       },
@@ -651,6 +651,20 @@
         "type": "checkbox",
         "id": "card_quick_add",
         "label": "t:labels.show_quick_add_button",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "card_media_gallery",
+        "label": "t:labels.product_cards.show_media_gallery",
+        "info": "t:info.product_cards.show_media_gallery",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "card_show_rating",
+        "label": "t:labels.product_cards.show_rating",
+        "info": "t:info.product_cards.show_rating",
         "default": true
       }
     ]
@@ -684,7 +698,7 @@
         "min": 0,
         "max": 20,
         "step": 2,
-        "unit": "px",
+        "unit": "t:units.px",
         "label": "t:labels.image_padding",
         "default": 0
       },
@@ -724,7 +738,7 @@
         "min": 0,
         "max": 24,
         "step": 1,
-        "unit": "px",
+        "unit": "t:units.px",
         "label": "t:labels.border_thickness",
         "default": 0
       },
@@ -734,7 +748,7 @@
         "min": 0,
         "max": 100,
         "step": 5,
-        "unit": "%",
+        "unit": "t:units.percent",
         "label": "t:labels.border_opacity",
         "default": 10
       },
@@ -744,7 +758,7 @@
         "min": 0,
         "max": 40,
         "step": 2,
-        "unit": "px",
+        "unit": "t:units.px",
         "label": "t:labels.corner_radius",
         "default": 8
       },
@@ -758,7 +772,7 @@
         "min": 0,
         "max": 100,
         "step": 5,
-        "unit": "%",
+        "unit": "t:units.percent",
         "label": "t:labels.shadow_opacity",
         "default": 0
       },
@@ -768,7 +782,7 @@
         "min": -40,
         "max": 40,
         "step": 2,
-        "unit": "px",
+        "unit": "t:units.px",
         "label": "t:labels.shadow_horizontal_offset",
         "default": 0
       },
@@ -778,7 +792,7 @@
         "min": -40,
         "max": 40,
         "step": 2,
-        "unit": "px",
+        "unit": "t:units.px",
         "label": "t:labels.shadow_vertical_offset",
         "default": 0
       },
@@ -788,7 +802,7 @@
         "min": 0,
         "max": 40,
         "step": 5,
-        "unit": "px",
+        "unit": "t:units.px",
         "label": "t:labels.shadow_blur",
         "default": 0
       }
@@ -823,7 +837,7 @@
         "min": 0,
         "max": 20,
         "step": 2,
-        "unit": "px",
+        "unit": "t:units.px",
         "label": "t:labels.image_padding",
         "default": 0
       },
@@ -863,7 +877,7 @@
         "min": 0,
         "max": 24,
         "step": 1,
-        "unit": "px",
+        "unit": "t:units.px",
         "label": "t:labels.border_thickness",
         "default": 0
       },
@@ -873,7 +887,7 @@
         "min": 0,
         "max": 100,
         "step": 5,
-        "unit": "%",
+        "unit": "t:units.percent",
         "label": "t:labels.border_opacity",
         "default": 10
       },
@@ -883,7 +897,7 @@
         "min": 0,
         "max": 40,
         "step": 2,
-        "unit": "px",
+        "unit": "t:units.px",
         "label": "t:labels.corner_radius",
         "default": 8
       },
@@ -897,7 +911,7 @@
         "min": 0,
         "max": 100,
         "step": 5,
-        "unit": "%",
+        "unit": "t:units.percent",
         "label": "t:labels.shadow_opacity",
         "default": 0
       },
@@ -907,7 +921,7 @@
         "min": -40,
         "max": 40,
         "step": 2,
-        "unit": "px",
+        "unit": "t:units.px",
         "label": "t:labels.shadow_horizontal_offset",
         "default": 0
       },
@@ -917,7 +931,7 @@
         "min": -40,
         "max": 40,
         "step": 2,
-        "unit": "px",
+        "unit": "t:units.px",
         "label": "t:labels.shadow_vertical_offset",
         "default": 0
       },
@@ -927,7 +941,7 @@
         "min": 0,
         "max": 40,
         "step": 5,
-        "unit": "px",
+        "unit": "t:units.px",
         "label": "t:labels.shadow_blur",
         "default": 0
       }
@@ -942,7 +956,7 @@
         "min": 0,
         "max": 24,
         "step": 1,
-        "unit": "px",
+        "unit": "t:units.px",
         "label": "t:labels.border_thickness",
         "default": 0
       },
@@ -952,7 +966,7 @@
         "min": 0,
         "max": 100,
         "step": 5,
-        "unit": "%",
+        "unit": "t:units.percent",
         "label": "t:labels.border_opacity",
         "default": 0
       },
@@ -962,7 +976,7 @@
         "min": 0,
         "max": 40,
         "step": 2,
-        "unit": "px",
+        "unit": "t:units.px",
         "label": "t:labels.corner_radius",
         "default": 8
       },
@@ -972,7 +986,7 @@
         "min": 0,
         "max": 100,
         "step": 5,
-        "unit": "%",
+        "unit": "t:units.percent",
         "label": "t:labels.shadow_opacity",
         "default": 0
       },
@@ -982,7 +996,7 @@
         "min": -40,
         "max": 40,
         "step": 2,
-        "unit": "px",
+        "unit": "t:units.px",
         "label": "t:labels.shadow_horizontal_offset",
         "default": 0
       },
@@ -992,7 +1006,7 @@
         "min": -40,
         "max": 40,
         "step": 2,
-        "unit": "px",
+        "unit": "t:units.px",
         "label": "t:labels.shadow_vertical_offset",
         "default": 0
       },
@@ -1002,7 +1016,7 @@
         "min": 0,
         "max": 40,
         "step": 5,
-        "unit": "px",
+        "unit": "t:units.px",
         "label": "t:labels.shadow_blur",
         "default": 0
       }
@@ -1017,7 +1031,7 @@
         "min": 0,
         "max": 24,
         "step": 1,
-        "unit": "px",
+        "unit": "t:units.px",
         "label": "t:labels.border_thickness",
         "default": 0
       },
@@ -1027,7 +1041,7 @@
         "min": 0,
         "max": 100,
         "step": 5,
-        "unit": "%",
+        "unit": "t:units.percent",
         "label": "t:labels.border_opacity",
         "default": 10
       },
@@ -1037,7 +1051,7 @@
         "min": 0,
         "max": 40,
         "step": 2,
-        "unit": "px",
+        "unit": "t:units.px",
         "label": "t:labels.corner_radius",
         "default": 8
       },
@@ -1047,7 +1061,7 @@
         "min": 0,
         "max": 100,
         "step": 5,
-        "unit": "%",
+        "unit": "t:units.percent",
         "label": "t:labels.shadow_opacity",
         "default": 0
       },
@@ -1057,7 +1071,7 @@
         "min": -40,
         "max": 40,
         "step": 2,
-        "unit": "px",
+        "unit": "t:units.px",
         "label": "t:labels.shadow_horizontal_offset",
         "default": 0
       },
@@ -1067,7 +1081,7 @@
         "min": -40,
         "max": 40,
         "step": 2,
-        "unit": "px",
+        "unit": "t:units.px",
         "label": "t:labels.shadow_vertical_offset",
         "default": 0
       },
@@ -1077,14 +1091,14 @@
         "min": 0,
         "max": 40,
         "step": 5,
-        "unit": "px",
+        "unit": "t:units.px",
         "label": "t:labels.shadow_blur",
         "default": 0
       }
     ]
   },
   {
-    "name": "t:names.popups",
+    "name": "t:names.pop_up_windows",
     "settings": [
       {
         "type": "range",
@@ -1092,7 +1106,7 @@
         "min": 0,
         "max": 24,
         "step": 1,
-        "unit": "px",
+        "unit": "t:units.px",
         "label": "t:labels.border_thickness",
         "default": 1
       },
@@ -1102,7 +1116,7 @@
         "min": 0,
         "max": 100,
         "step": 5,
-        "unit": "%",
+        "unit": "t:units.percent",
         "label": "t:labels.border_opacity",
         "default": 10
       },
@@ -1112,7 +1126,7 @@
         "min": 0,
         "max": 40,
         "step": 2,
-        "unit": "px",
+        "unit": "t:units.px",
         "label": "t:labels.corner_radius",
         "default": 8
       },
@@ -1122,7 +1136,7 @@
         "min": 0,
         "max": 100,
         "step": 5,
-        "unit": "%",
+        "unit": "t:units.percent",
         "label": "t:labels.shadow_opacity",
         "default": 10
       },
@@ -1132,7 +1146,7 @@
         "min": -40,
         "max": 40,
         "step": 2,
-        "unit": "px",
+        "unit": "t:units.px",
         "label": "t:labels.shadow_horizontal_offset",
         "default": 0
       },
@@ -1142,7 +1156,7 @@
         "min": -40,
         "max": 40,
         "step": 2,
-        "unit": "px",
+        "unit": "t:units.px",
         "label": "t:labels.shadow_vertical_offset",
         "default": 8
       },
@@ -1152,7 +1166,7 @@
         "min": 0,
         "max": 40,
         "step": 5,
-        "unit": "px",
+        "unit": "t:units.px",
         "label": "t:labels.shadow_blur",
         "default": 40
       }
@@ -1167,7 +1181,7 @@
         "min": 0,
         "max": 24,
         "step": 1,
-        "unit": "px",
+        "unit": "t:units.px",
         "label": "t:labels.border_thickness",
         "default": 1
       },
@@ -1177,7 +1191,7 @@
         "min": 0,
         "max": 100,
         "step": 5,
-        "unit": "%",
+        "unit": "t:units.percent",
         "label": "t:labels.border_opacity",
         "default": 10
       },
@@ -1187,7 +1201,7 @@
         "min": 0,
         "max": 100,
         "step": 5,
-        "unit": "%",
+        "unit": "t:units.percent",
         "label": "t:labels.shadow_opacity",
         "default": 10
       },
@@ -1197,7 +1211,7 @@
         "min": -40,
         "max": 40,
         "step": 2,
-        "unit": "px",
+        "unit": "t:units.px",
         "label": "t:labels.shadow_horizontal_offset",
         "default": 0
       },
@@ -1207,7 +1221,7 @@
         "min": -40,
         "max": 40,
         "step": 2,
-        "unit": "px",
+        "unit": "t:units.px",
         "label": "t:labels.shadow_vertical_offset",
         "default": 8
       },
@@ -1217,7 +1231,7 @@
         "min": 0,
         "max": 40,
         "step": 5,
-        "unit": "px",
+        "unit": "t:units.px",
         "label": "t:labels.shadow_blur",
         "default": 40
       }
@@ -1256,7 +1270,7 @@
         "min": 0,
         "max": 40,
         "step": 2,
-        "unit": "px",
+        "unit": "t:units.px",
         "label": "t:labels.corner_radius",
         "default": 40
       },
@@ -1310,7 +1324,7 @@
         "min": 50,
         "max": 550,
         "step": 5,
-        "unit": "px",
+        "unit": "t:units.px",
         "label": "t:labels.image_width",
         "default": 100
       }
@@ -1409,7 +1423,7 @@
         "type": "checkbox",
         "id": "currency_code_enabled",
         "label": "t:labels.show_currency_codes",
-        "info": "t:info.displays_prices_as_1_00_usd_instead",
+        "info": "t:info.adds_the_currency_code_after_each_price",
         "default": false
       }
     ]

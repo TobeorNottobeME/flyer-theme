@@ -6,17 +6,6 @@
   margin: 0;
 }
 
-body {
-  display: flex;
-  flex-direction: column;
-  margin: 0;
-  min-height: 100svh;
-  /* `anywhere` rather than `break-word`: it also lowers the minimum width of
-     flex and grid items, so a 60-character word or a long e-mail address
-     breaks instead of widening the page. */
-  overflow-wrap: anywhere;
-}
-
 /* Completes the sticky-footer pattern: without this the footer floats up on
    short pages instead of sitting at the bottom of the viewport. */
 main {
@@ -24,10 +13,47 @@ main {
   min-width: 0;
 }
 
-/* The theme draws its own light and dark schemes: the browser must not darken
-   it again (Chrome Android auto dark, Samsung Internet night mode). */
+/* --- Global tokens (the setting-driven ones are in snippets/css-variables.liquid) --- */
 :root {
+  /* The theme draws its own light and dark schemes: the browser must not
+     darken it again (Chrome Android auto dark, Samsung Internet night mode). */
   color-scheme: only light;
+
+  /* Offset used by sticky columns so they clear the sticky header.
+     Overridden by the header section when sticky mode is on. */
+  --sticky-offset: 24px;
+
+  /* Type scale of secondary text, relative to the parent's size (em): each
+     step follows Typography > Body scale and the visitor's own text size.
+     11, 12, 13, 14, 15, 17, 18 and 20 px on a 16 px parent. */
+  --font-size-3xs: 0.6875em;
+  --font-size-2xs: 0.75em;
+  --font-size-xs: 0.8125em;
+  --font-size-sm: 0.875em;
+  --font-size-md: 0.9375em;
+  --font-size-lg: 1.0625em;
+  --font-size-xl: 1.125em;
+  --font-size-2xl: 1.25em;
+
+  /* Relative to the root (rem), not to the element they sit in: count
+     badges on icon buttons (10 px), and small text that keeps the same size
+     wherever it is placed (14 px: controls inside a field, filter counts,
+     the pickup note). */
+  --font-size-badge: 0.625rem;
+  --font-size-root-sm: 0.875rem;
+
+  /* Stacking order, from a control raised over its neighbours to the
+     full-screen filter sheet on phones. */
+  --z-index-raised: 1;
+  --z-index-controls: 2;
+  --z-index-dropdown: 5;
+  --z-index-popover: 30;
+  --z-index-facets: 40;
+  --z-index-header: 50;
+  --z-index-overlay: 60;
+  --z-index-drawer: 70;
+  --z-index-skip-link: 100;
+  --z-index-sheet: 1000;
 }
 
 /* Locking the page under a drawer or a dialog keeps the scrollbar's place, so
@@ -63,7 +89,7 @@ select {
 }
 /* Phones: never under 16px in a field, whatever the base font size setting
    (it goes down to 14px): below that, Safari on iOS zooms the page on focus. */
-@media (max-width: 749px) {
+@media (width <= 749px) {
   input,
   textarea,
   select {
@@ -91,6 +117,14 @@ p:empty {
 
 /* --- Base --- */
 body {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  min-height: 100svh;
+  /* Long words (a product name, an e-mail address) break only when they
+     would overflow their line. `anywhere`, which also lets a word break to
+     shrink its box, is kept for sized containers such as the rich text. */
+  overflow-wrap: break-word;
   font-family: var(--font-body-family);
   font-style: var(--font-body-style);
   font-weight: var(--font-body-weight);
@@ -115,6 +149,8 @@ h6 {
   font-weight: var(--font-heading-weight);
   line-height: 1.15;
   letter-spacing: -0.02em;
+  /* Typography > Heading capitalisation */
+  text-transform: var(--heading-case, none);
 }
 
 h1 {
@@ -133,11 +169,8 @@ a {
   text-underline-offset: 0.2em;
 }
 
-/* The hidden attribute always wins: a component class that sets display
-   (.fl-btn is inline-flex) must never bring a hidden element back. */
-[hidden] {
-  display: none !important;
-}
+/* The hidden attribute always wins: see the utilities layer at the end of
+   this file. */
 
 :focus-visible {
   outline: 2px solid var(--color-ink);
@@ -149,15 +182,9 @@ a {
   color: var(--color-bg);
 }
 
-/* Offset used by sticky columns so they clear the sticky header.
-   Overridden by the header section when sticky mode is on. */
-:root {
-  --sticky-offset: 24px;
-}
-
 /* --- Accessibility utilities --- */
+/* position: absolute is set in the utilities layer at the end of this file. */
 .visually-hidden {
-  position: absolute !important;
   width: 1px;
   height: 1px;
   padding: 0;
@@ -172,8 +199,8 @@ a {
   position: absolute;
   top: 8px;
   left: 8px;
-  z-index: 100;
-  padding: 10px 16px;
+  z-index: var(--z-index-skip-link);
+  padding: 12px 16px;
   background: var(--color-ink);
   color: var(--color-bg);
   border-radius: var(--radius-btn);
@@ -190,16 +217,8 @@ a {
   box-shadow: 0 0 0 2px var(--color-bg), 0 0 0 5px var(--color-ink);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
-}
+/* Reduced motion for every element: in the utilities layer at the end of
+   this file. */
 
 /* Hover states that move or zoom: none on a touch screen, where a tap would
    leave the card lifted or zoomed, and none under reduced motion, where the
@@ -207,8 +226,8 @@ a {
 @media (hover: none), (prefers-reduced-motion: reduce) {
   @media (hover: hover) {
     .fl-card--lift:hover,
-    .fl-collections__link:hover .fl-collections__media img,
-    .fl-blog__item:hover .fl-blog__media img,
+    .fl-collections__link:hover .fl-collections__media :where(img),
+    .fl-blog__item:hover .fl-blog__media :where(img),
     .fl-collage__tile--link:hover .fl-collage__img,
     .fl-collage__play:hover .fl-collage__play-icon,
     .fl-collist__card:hover .fl-collist__img,
@@ -324,7 +343,7 @@ a {
   padding: 0;
   color: var(--color-ink);
   font: inherit;
-  font-size: 0.875em;
+  font-size: var(--font-size-sm);
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }
@@ -334,7 +353,7 @@ a {
 .fl-select,
 .fl-textarea {
   width: 100%;
-  padding: 12px 14px;
+  padding: 12px 16px;
   min-height: 44px;
   color: var(--color-ink);
   background: var(--color-bg);
@@ -359,19 +378,19 @@ a {
 .fl-select:focus-visible,
 .fl-textarea:focus-visible {
   position: relative;
-  z-index: 1;
+  z-index: var(--z-index-raised);
   border-color: var(--color-ink);
 }
 .fl-label {
   display: block;
   /* A label is a click target for its field: 24px tall at least (WCAG 2.5.8). */
   min-height: 24px;
-  margin-bottom: 6px;
-  font-size: 0.875em;
+  margin-bottom: 8px;
+  font-size: var(--font-size-sm);
   color: var(--color-muted);
 }
 .fl-field {
-  margin-bottom: 18px;
+  margin-bottom: 20px;
 }
 /* Country / language form (snippets/localization-form.liquid): the select and
    its Update button lay out as direct children of the form's flex or grid. */
@@ -379,8 +398,8 @@ a {
   display: contents;
 }
 .fl-form-status {
-  padding: 12px 14px;
-  margin-bottom: 18px;
+  padding: 12px 16px;
+  margin-bottom: 20px;
   border: 1px solid var(--color-line);
   border-radius: var(--radius-input);
   background: var(--color-surface);
@@ -402,29 +421,29 @@ a {
   margin-top: 0;
 }
 .fl-form-status__list li + li {
-  margin-top: 6px;
+  margin-top: 8px;
 }
 /* Each link is the shortest way back to the field in error, so it gets a
    target of its own height instead of leaning on the "inline" exception of
-   WCAG 2.5.8: 19px of text plus 3px above and below. The 6px between two list
+   WCAG 2.5.8: 19px of text plus 4px above and below. The 8px between two list
    items keeps the two targets apart. */
 .fl-form-status__list a {
   display: inline-block;
   min-height: 24px;
-  padding-block: 3px;
+  padding-block: 4px;
   color: inherit;
 }
 .fl-field__error {
-  margin: 6px 0 0;
-  font-size: 0.875em;
+  margin: 8px 0 0;
+  font-size: var(--font-size-sm);
   color: var(--color-ink);
 }
 .fl-label__req {
-  margin-left: 2px;
+  margin-left: 4px;
 }
 .fl-form-note {
-  margin: 0 0 18px;
-  font-size: 0.875em;
+  margin: 0 0 20px;
+  font-size: var(--font-size-sm);
   color: var(--color-muted);
 }
 /* Shopify returns field names in lower case ("email is invalid"): the first
@@ -439,25 +458,25 @@ a {
   margin: 0;
 }
 .fl-form-status__line + .fl-form-status__line {
-  margin-top: 6px;
+  margin-top: 8px;
 }
 /* Short notice under a form: who uses the data and why, with the privacy
    policy link (newsletter, contact, account, comments). */
 .fl-form-consent {
   margin: 12px 0 0;
-  font-size: 0.8125em;
+  font-size: var(--font-size-xs);
   color: var(--color-muted);
 }
 .fl-form-consent--before {
   margin: 0 0 16px;
 }
 /* On its own line: an inline link inside the notice had its focus ring drawn
-   over the words beside it. 25px tall, a target of 24px at the least. */
+   over the words beside it. 27px tall, a target of 24px at the least. */
 .fl-form-consent a {
   display: block;
   width: fit-content;
   margin-top: 4px;
-  padding-block: 3px;
+  padding-block: 4px;
   color: inherit;
   text-decoration: underline;
   text-underline-offset: 0.15em;
@@ -466,8 +485,8 @@ a {
 /* --- Type utilities --- */
 .fl-eyebrow {
   display: block;
-  margin-bottom: 10px;
-  font-size: 0.75em;
+  margin-bottom: 12px;
+  font-size: var(--font-size-2xs);
   font-weight: 500;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -525,16 +544,6 @@ a {
   box-shadow: var(--drawer-shadow);
 }
 
-/* Typography > Heading capitalisation */
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  text-transform: var(--heading-case, none);
-}
-
 /* Animations > Reveal sections on scroll. The section is only hidden once JS
    has confirmed it can reveal it again, so no-JS visitors always see content. */
 .fl-reveal {
@@ -571,7 +580,7 @@ h6 {
   justify-content: center;
   min-width: 44px;
   min-height: 44px;
-  padding: 0 10px;
+  padding: 0 12px;
   color: var(--color-muted);
   text-decoration: none;
   border-radius: var(--radius-btn);
@@ -588,7 +597,7 @@ h6 {
   border: 1px solid var(--color-ink);
 }
 .fl-pagination__item--label {
-  padding: 0 14px;
+  padding: 0 16px;
 }
 .fl-pagination__gap {
   display: inline-flex;
@@ -680,7 +689,7 @@ h6 {
 }
 
 .fl-rte :is(th, td) {
-  padding: 10px 12px;
+  padding: 12px;
   border: 1px solid var(--color-line);
   text-align: left;
 }
@@ -688,8 +697,8 @@ h6 {
 /* --- Badges --- */
 .fl-badge {
   display: inline-block;
-  padding: 4px 10px;
-  font-size: 0.75em;
+  padding: 4px 12px;
+  font-size: var(--font-size-2xs);
   font-weight: 500;
   letter-spacing: 0.04em;
   border-radius: var(--badge-radius, 40px);
@@ -773,10 +782,13 @@ h6 {
   opacity: 1;
 }
 
-/* A tap is not a hover: the second view only follows a real pointer. */
+/* A tap is not a hover: the second view only follows a real pointer. It
+   turns after 150 ms, so a pointer crossing the grid does not flip every card
+   on its way; leaving the card (and keyboard focus) turns it back at once. */
 @media (hover: hover) {
   .fl-card--flip:hover .fl-card__img--alt {
     opacity: 1;
+    transition: opacity 0s 150ms;
   }
 }
 /* Corner comes from the Badges theme setting; the four rules below are toggled
@@ -786,7 +798,7 @@ h6 {
   top: 10px;
   left: 10px;
   display: flex;
-  gap: 6px;
+  gap: 8px;
 }
 .fl-card__badges--top-right {
   top: 10px;
@@ -818,11 +830,11 @@ h6 {
   inset: 0;
 }
 .fl-card__title {
-  font-size: 1em;
+  font-size: inherit;
   font-weight: 500;
 }
 .fl-card__vendor {
-  font-size: 0.8125em;
+  font-size: var(--font-size-xs);
   color: var(--color-muted);
 }
 /* Swatches under the price: every one is shown, on as many lines as it
@@ -830,7 +842,7 @@ h6 {
 .fl-card__swatches {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 8px;
   margin: 8px 0 0;
   padding: 0;
   list-style: none;
@@ -876,10 +888,10 @@ h6 {
 }
 .fl-card__quick {
   position: relative;
-  z-index: 1;
+  z-index: var(--z-index-raised);
   /* Pushed to the bottom of the card so buttons line up across a row. */
   margin-top: auto;
-  padding-top: 10px;
+  padding-top: 12px;
   /* One column, full width: the quick-add markup is a <form> for single-variant
      products and an <a> for multi-variant ones. Left inline, the first stacked
      and the second sat beside Quick view, so two cards in the same row ended
@@ -887,7 +899,8 @@ h6 {
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  gap: 4px;
+  /* 8 px between Quick add and Quick view: two actions, two targets. */
+  gap: 8px;
   align-self: stretch;
 }
 .fl-card__quick > .fl-quick,
@@ -896,7 +909,7 @@ h6 {
 }
 .fl-card__quick .fl-btn {
   padding-inline: 12px;
-  font-size: 0.9375em;
+  font-size: var(--font-size-md);
 }
 
 /* Quick view is a secondary affordance: a text control under the buy button,
@@ -906,9 +919,9 @@ h6 {
   align-items: center;
   align-self: center;
   min-height: 44px;
-  padding: 4px 6px;
+  padding: 4px 8px;
   font: inherit;
-  font-size: 0.8125em;
+  font-size: var(--font-size-xs);
   color: var(--color-muted);
   background: none;
   border: 0;
@@ -939,7 +952,7 @@ h6 {
   font-weight: 600;
 }
 .fl-price__unit {
-  font-size: 0.8125em;
+  font-size: var(--font-size-xs);
   color: var(--color-muted);
 }
 
@@ -949,12 +962,12 @@ h6 {
   grid-template-columns: repeat(var(--grid-cols, 4), minmax(0, 1fr));
   gap: var(--grid-gap-y, 28px) var(--grid-gap-x, 20px);
 }
-@media (max-width: 989px) {
+@media (width <= 989px) {
   .fl-product-grid {
     grid-template-columns: repeat(var(--grid-cols-tablet, 3), minmax(0, 1fr));
   }
 }
-@media (max-width: 749px) {
+@media (width <= 749px) {
   .fl-product-grid {
     grid-template-columns: repeat(var(--grid-cols-mobile, 2), minmax(0, 1fr));
     gap: 24px 12px;
@@ -1002,7 +1015,7 @@ dialog {
 .fl-overlay {
   position: fixed;
   inset: 0;
-  z-index: 60;
+  z-index: var(--z-index-overlay);
   background: rgb(0 0 0 / 40%);
   opacity: 0;
   pointer-events: none;
@@ -1016,7 +1029,7 @@ dialog {
 /* --- Wishlist (markup in snippets/wishlist-button.liquid, JS in assets/wishlist.js) --- */
 .fl-wishlist-btn {
   position: relative;
-  z-index: 1;
+  z-index: var(--z-index-raised);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1039,8 +1052,8 @@ dialog {
   fill: none;
   transition: fill 0.15s ease;
 }
-.fl-wishlist-btn[aria-pressed='true'] .fl-wishlist-btn__icon path {
-  fill: currentColor;
+.fl-wishlist-btn[aria-pressed='true'] .fl-wishlist-btn__icon :where(path) {
+  fill: currentcolor;
 }
 /* On cards: top-right corner of the image, above the card's stretched link.
    10px in, so the whole 5px focus ring below stays inside the picture (at
@@ -1092,7 +1105,7 @@ dialog {
   padding: 0 4px;
   background: var(--color-accent);
   color: var(--color-on-accent);
-  font-size: 10px;
+  font-size: var(--font-size-badge);
   font-weight: 600;
   line-height: 1;
   border-radius: 999px;
@@ -1126,7 +1139,7 @@ dialog {
 }
 .fl-qv-dialog__body {
   flex: 1 1 auto;
-  min-height: 0;
+  min-height: 160px;
   overflow-y: auto;
   overscroll-behavior: contain;
 }
@@ -1137,7 +1150,7 @@ dialog {
   position: absolute;
   top: 8px;
   right: 8px;
-  z-index: 1;
+  z-index: var(--z-index-raised);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1154,9 +1167,6 @@ dialog {
   .fl-qv-dialog__close:hover {
     background: var(--color-surface);
   }
-}
-.fl-qv-dialog__body {
-  min-height: 160px;
 }
 .fl-qv-dialog__loading {
   padding: 48px 24px;
@@ -1207,7 +1217,7 @@ dialog {
 }
 .fl-qv__option {
   min-width: 0;
-  margin: 0 0 14px;
+  margin: 0 0 16px;
   padding: 0;
   border: 0;
 }
@@ -1222,7 +1232,7 @@ dialog {
   gap: 8px;
   min-width: 44px;
   min-height: 44px;
-  padding: 8px 14px;
+  padding: 8px 16px;
   border: 1px solid var(--color-control-border);
   border-radius: var(--radius-btn);
   cursor: pointer;
@@ -1274,7 +1284,7 @@ dialog {
   padding-right: 40px;
 }
 .fl-qv__vendor {
-  font-size: 0.8125em;
+  font-size: var(--font-size-xs);
   color: var(--color-muted);
 }
 .fl-qv__title {
@@ -1296,13 +1306,21 @@ dialog {
   border-top: 1px solid var(--color-line);
 }
 .fl-qv__form .fl-field {
-  margin-bottom: 14px;
+  margin-bottom: 16px;
 }
 .fl-qv__qty {
-  width: 96px;
+  width: 6rem;
 }
 .fl-qv__submit {
   width: 100%;
+}
+/* Why a choice could not be checked; empty (no height) until then. */
+.fl-qv__status {
+  margin: 0;
+  font-size: var(--font-size-sm);
+}
+.fl-qv__status:not(:empty) {
+  margin-block-start: 8px;
 }
 .fl-qv__details {
   align-self: flex-start;
@@ -1310,7 +1328,7 @@ dialog {
   align-items: center;
   min-height: 44px;
 }
-@media (max-width: 749px) {
+@media (width <= 749px) {
   .fl-qv {
     grid-template-columns: minmax(0, 1fr);
     gap: 20px;
@@ -1330,43 +1348,44 @@ dialog {
 .fl-numbered main .fl-featured__head {
   counter-increment: fl-section;
 }
-.fl-numbered main .fl-section-head:not(:has(.fl-eyebrow))::before,
-.fl-numbered main .fl-featured__head::before,
-.fl-numbered main .fl-section-head .fl-eyebrow::before {
+/* The numbers below are scoped with :where(.fl-numbered main), which adds no
+   specificity: a short selector, and the same order of precedence between
+   these rules as before. */
+:where(.fl-numbered main) .fl-section-head:not(:has(.fl-eyebrow))::before,
+:where(.fl-numbered main) .fl-featured__head::before,
+:where(.fl-numbered main) .fl-section-head .fl-eyebrow::before {
   content: counter(fl-section, decimal-leading-zero);
   display: block;
-  margin-bottom: 10px;
-  font-size: 0.75em;
+  margin-bottom: 12px;
+  font-size: var(--font-size-2xs);
   font-weight: 500;
   letter-spacing: 0.12em;
   font-variant-numeric: tabular-nums;
   color: var(--color-muted);
   animation: fl-stamp 0.26s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
-.fl-numbered main .fl-section-head:not(:has(.fl-eyebrow))::before {
+:where(.fl-numbered main) .fl-section-head:not(:has(.fl-eyebrow))::before {
   /* On a line of its own (the head's children are blocks) but only as wide as
      the number: a full-width block grew by 18% with the stamp below and
      pushed the page 7px wider while it played. text-align still places it. */
   display: inline-block;
   vertical-align: top;
 }
-.fl-numbered main .fl-section-head .fl-eyebrow::before {
+:where(.fl-numbered main) .fl-section-head .fl-eyebrow::before {
+  content: counter(fl-section, decimal-leading-zero) " \2014";
   display: inline;
   margin: 0 0.75em 0 0;
-  font-size: 1em;
+  font-size: inherit;
 }
-.fl-numbered main .fl-section-head .fl-eyebrow::before {
-  content: counter(fl-section, decimal-leading-zero) " \2014";
-}
-.fl-numbered main .fl-featured__head::before {
+:where(.fl-numbered main) .fl-featured__head::before {
   /* The head is a wrapping flex row (title | View all). The number goes first
      and the empty ::after below fills the rest of its line, so the title
      starts the next one. A full-width number would grow past the page with
      its stamp; this one stays as wide as its digits. */
   order: -2;
-  margin-bottom: 2px;
+  margin-bottom: 4px;
 }
-.fl-numbered main .fl-featured__head::after {
+:where(.fl-numbered main) .fl-featured__head::after {
   content: '';
   order: -1;
   flex-basis: 100%;
@@ -1382,15 +1401,15 @@ dialog {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .fl-numbered main .fl-section-head::before,
-  .fl-numbered main .fl-featured__head::before,
-  .fl-numbered main .fl-section-head .fl-eyebrow::before {
+  :where(.fl-numbered main) .fl-section-head::before,
+  :where(.fl-numbered main) .fl-featured__head::before,
+  :where(.fl-numbered main) .fl-section-head .fl-eyebrow::before {
     animation: none;
   }
 }
 
 /* --- Editorial product grid: first card spans 2 x 2 (desktop only) --- */
-@media (min-width: 750px) {
+@media (width >= 750px) {
   .fl-product-grid--editorial > :first-child {
     grid-column: span 2;
     grid-row: span 2;
@@ -1402,8 +1421,7 @@ dialog {
     aspect-ratio: auto;
     min-height: 0;
   }
-  .fl-product-grid--editorial > :first-child .fl-card__media img,
-  .fl-product-grid--editorial > :first-child .fl-card__media svg {
+  .fl-product-grid--editorial > :first-child :where(.fl-card__media img, .fl-card__media svg) {
     height: 100%;
     object-fit: cover;
   }
@@ -1414,7 +1432,7 @@ dialog {
 .fl-editor-empty {
   margin: 0;
   padding: 24px;
-  border: 1px dashed currentColor;
+  border: 1px dashed currentcolor;
   text-align: center;
 }
 
@@ -1430,7 +1448,7 @@ dialog {
   min-height: 44px;
   padding: 0;
   font: inherit;
-  font-size: 0.875rem;
+  font-size: var(--font-size-root-sm);
   color: var(--color-ink);
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -1470,6 +1488,7 @@ dialog {
   .fl-collage__transcript > summary,
   .fl-toolbar__drawer-toggle,
   .fl-facet__toggle,
+  .fl-facet__more,
   .fl-toolbar__sort-apply,
   .fl-active-filters__pill,
   .fl-active-filters__clear,
@@ -1493,6 +1512,8 @@ dialog {
   .fl-product__value,
   .fl-qty__btn,
   .fl-qty__input,
+  .fl-product__back,
+  .fl-breadcrumbs__link,
   .fl-slideshow__arrow,
   .fl-slideshow__dot,
   .fl-slideshow__toggle,
@@ -1523,11 +1544,6 @@ dialog {
   .fl-btn {
     min-width: 90px;
   }
-
-  .fl-facet__checkbox {
-    width: 24px;
-    height: 24px;
-  }
 }
 
 /* Forced colours (Windows contrast themes): backgrounds and shadows are
@@ -1538,10 +1554,13 @@ dialog {
   [role='button'],
   select,
   textarea,
-  input:not([type='checkbox']):not([type='radio']):not([type='hidden']) {
-    /* Any colour is replaced by the system's here: the border only has to
-       exist, at least 1 px even when the theme draws none. */
-    border: max(1px, var(--btn-border-width, 1px)) solid rgba(var(--color-accent-rgb), var(--btn-border-opacity, 1));
+  :where(input):not([type='checkbox']):not([type='radio']):not([type='hidden']) {
+    /* The border only has to exist, at least 1 px even when the theme draws
+       none, in a system colour: the thickness setting still applies, its
+       opacity does not (system colours are drawn as they are). */
+    border-block: solid CanvasText;
+    border-inline: solid CanvasText;
+    border-width: max(1px, var(--btn-border-width, 1px));
   }
 
   .fl-product__radio:checked + .fl-product__value,
@@ -1558,36 +1577,10 @@ dialog {
 }
 
 /* Print: the page's content only, without the header, menus, drawers, footer,
-   videos or action buttons; content waiting for its reveal animation is shown,
-   and cards, figures and cart lines are not cut between two pages. */
+   videos or action buttons (utilities layer at the end of this file); content
+   waiting for its reveal animation is shown (same place), and cards, figures
+   and cart lines are not cut between two pages. */
 @media print {
-  .shopify-section-group-header-group,
-  .shopify-section-group-footer-group,
-  .skip-link,
-  dialog,
-  fl-cart-drawer,
-  fl-search,
-  .fl-search__overlay,
-  .fl-load-more,
-  .fl-pagination,
-  video,
-  iframe,
-  .fl-consent-video,
-  .fl-product__buy,
-  .fl-card__quick,
-  .fl-toolbar,
-  .fl-active-filters,
-  .fl-cart-page__checkout,
-  .fl-gallery__zoom,
-  .fl-xr-button {
-    display: none !important;
-  }
-
-  .fl-reveal {
-    opacity: 1 !important;
-    transform: none !important;
-  }
-
   .fl-card,
   figure,
   .fl-cart__item,
@@ -1605,4 +1598,92 @@ dialog {
 [dir='rtl'] .fl-pagination__item--label svg,
 [dir='rtl'] .fl-icon-arrow {
   transform: scaleX(-1);
+}
+
+/* --- Utilities (cascade layer) ---
+   The theme's only !important declarations, each with its reason. In a layer,
+   an !important declaration also wins over an unlayered one, so these keep
+   the last word whatever a component or an app sets. */
+@layer utilities {
+  [hidden] {
+    /* stylelint-disable-next-line declaration-no-important -- the hidden attribute must win over any component class that sets display (.fl-btn is inline-flex) */
+    display: none !important;
+  }
+
+  .visually-hidden {
+    /* stylelint-disable-next-line declaration-no-important -- a positioned component must not bring text meant for screen readers back into the layout */
+    position: absolute !important;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      /* stylelint-disable-next-line declaration-no-important -- reduced motion stops every animation, the theme's and the apps' */
+      animation-duration: 0.01ms !important;
+      /* stylelint-disable-next-line declaration-no-important -- reduced motion stops every animation, the theme's and the apps' */
+      animation-iteration-count: 1 !important;
+      /* stylelint-disable-next-line declaration-no-important -- reduced motion stops every transition, the theme's and the apps' */
+      transition-duration: 0.01ms !important;
+      /* stylelint-disable-next-line declaration-no-important -- reduced motion turns smooth scrolling off everywhere */
+      scroll-behavior: auto !important;
+    }
+  }
+
+  @media print {
+    .shopify-section-group-header-group,
+    .shopify-section-group-footer-group,
+    .skip-link,
+    dialog,
+    fl-cart-drawer,
+    fl-search,
+    .fl-search__overlay,
+    .fl-load-more,
+    .fl-pagination,
+    video,
+    iframe,
+    .fl-consent-video,
+    .fl-product__buy,
+    .fl-card__quick,
+    .fl-toolbar,
+    .fl-active-filters,
+    .fl-cart-page__checkout,
+    .fl-gallery__zoom,
+    .fl-xr-button {
+      /* stylelint-disable-next-line declaration-no-important -- on paper the page chrome is hidden whatever display a component sets */
+      display: none !important;
+    }
+
+    .fl-reveal {
+      /* stylelint-disable-next-line declaration-no-important -- content still waiting for its reveal animation is printed */
+      opacity: 1 !important;
+      /* stylelint-disable-next-line declaration-no-important -- content still waiting for its reveal animation is printed in place */
+      transform: none !important;
+    }
+  }
+}
+
+/* "Load more" of the collection, search and quick order list sections:
+   shared, so it lives here rather than in one of their stylesheets. */
+.fl-load-more {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-block-start: 40px;
+}
+.fl-load-more__count {
+  margin: 0;
+  font-size: var(--font-size-root-sm);
+  color: var(--color-muted);
+}
+.fl-load-more__btn[aria-busy='true'] {
+  cursor: progress;
+  opacity: 0.6;
+}
+
+/* Without scripting (the layouts start with html.no-js) the filter's
+   "Show more" button cannot open its list: every value is already shown. */
+.no-js .fl-facet__more {
+  display: none;
 }

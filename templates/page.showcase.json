@@ -9,15 +9,21 @@
       "blocks": {
         "heading_1": {
           "type": "heading",
-          "settings": {}
+          "settings": {
+            "heading": "New season essentials"
+          }
         },
         "text_2": {
           "type": "text",
-          "settings": {}
+          "settings": {
+            "text": "Discover the latest pieces from our collection."
+          }
         },
         "buttons_3": {
           "type": "buttons",
-          "settings": {}
+          "settings": {
+            "button_label_1": "Shop now"
+          }
         }
       },
       "block_order": [
@@ -32,13 +38,19 @@
       "blocks": {
         "slide_1": {
           "type": "slide",
-          "settings": {}
+          "settings": {
+            "heading": "New season essentials",
+            "subheading": "Everyday pieces cut from honest fabrics",
+            "button_label": "Shop now"
+          }
         },
         "slide_2": {
           "type": "slide",
           "settings": {
             "heading": "Made to be worn often",
-            "box_align": "middle-right"
+            "box_align": "middle-right",
+            "subheading": "Everyday pieces cut from honest fabrics",
+            "button_label": "Shop now"
           }
         }
       },
@@ -56,15 +68,21 @@
       "blocks": {
         "heading_1": {
           "type": "heading",
-          "settings": {}
+          "settings": {
+            "heading": "Made in small runs"
+          }
         },
         "text_2": {
           "type": "text",
-          "settings": {}
+          "settings": {
+            "text": "<p>We design a few pieces each season and make them well: honest fabrics, clean seams, and shapes that last beyond one summer.</p>"
+          }
         },
         "button_3": {
           "type": "button",
-          "settings": {}
+          "settings": {
+            "label": "Read our story"
+          }
         }
       },
       "block_order": [
@@ -104,7 +122,9 @@
         "column_2",
         "column_3"
       ],
-      "settings": {}
+      "settings": {
+        "heading": "Why shop with us"
+      }
     },
     "multirow": {
       "type": "multirow",
@@ -162,7 +182,9 @@
         "product_2",
         "collection_3"
       ],
-      "settings": {}
+      "settings": {
+        "heading": "Multimedia collage"
+      }
     },
     "collection_list": {
       "type": "collection-list",
@@ -185,7 +207,9 @@
         "featured_collection_2",
         "featured_collection_3"
       ],
-      "settings": {}
+      "settings": {
+        "heading": "Shop by category"
+      }
     },
     "featured_product": {
       "type": "featured-product",
@@ -264,7 +288,11 @@
         "column_2",
         "column_3"
       ],
-      "settings": {}
+      "settings": {
+        "eyebrow": "Plans",
+        "feature_labels": "Shipping\nReturns window\nGift wrapping\nPriority support\nEarly access",
+        "highlight_label": "Most popular"
+      }
     },
     "size_guide": {
       "type": "size-guide",
@@ -312,7 +340,13 @@
         "row_4",
         "row_5"
       ],
-      "settings": {}
+      "settings": {
+        "intro": "<p>Measurements are taken flat across the garment. If you sit between two sizes, choose the larger one.</p>",
+        "col_headings": "Chest,Waist,Hips,Length",
+        "unit_a": "cm",
+        "unit_b": "in",
+        "note": "Measurements may vary by up to 1 cm."
+      }
     },
     "collapsible_content": {
       "type": "collapsible-content",
@@ -348,18 +382,24 @@
         "collapsible_row_3",
         "collapsible_row_4"
       ],
-      "settings": {}
+      "settings": {
+        "heading": "Frequently asked questions"
+      }
     },
     "email_signup_banner": {
       "type": "email-signup-banner",
       "blocks": {
         "heading_1": {
           "type": "heading",
-          "settings": {}
+          "settings": {
+            "heading": "Sign up for our emails"
+          }
         },
         "paragraph_2": {
           "type": "paragraph",
-          "settings": {}
+          "settings": {
+            "text": "<p>Be the first to know about new arrivals and exclusive offers.</p>"
+          }
         },
         "email_form_3": {
           "type": "email_form",

@@ -85,15 +85,16 @@
 {%- comment -%}
   Site-level and navigational structured data. Product and article bodies come
   from Shopify's structured_data filter above; this adds what it does not
-  emit: the organisation, the site search action and the list of products
-  shown on a collection page. No BreadcrumbList: FLYER shows no breadcrumb
-  trail, and only visible content is marked up.
+  emit: the store (OnlineStore), the site search action and the list of products
+  shown on a collection page. No BreadcrumbList: the product page's trail is
+  a section setting the merchant can turn off, which this layout snippet
+  cannot read, and only content sure to be visible is marked up.
 {%- endcomment -%}
 {%- if request.page_type == 'index' -%}
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "Organization",
+      "@type": "OnlineStore",
       "name": {{ shop.name | json }},
       "url": {{ request.origin | json }}
       {%- if settings.logo -%}

@@ -18,13 +18,13 @@ until you click Publish, so take your time here.
 
 ## 3. Set up your menus
 
-FLYER uses Shopify's two default menus. If your store already has them, there is
+FLYER uses the two default Shopify menus. If your store already has them, there is
 nothing to do.
 
 - **Header navigation** → the menu with the handle `main-menu`
 - **Footer links** → the menu with the handle `footer`
 
-You can point the header at a different menu in **Customize → Header → Menu**.
+You can use another menu in the header. Pick it in **Customize → Header → Menu**.
 
 ## 4. Make it yours
 
@@ -51,15 +51,16 @@ chooses a scheme. Change a scheme and everything using it updates at once.
 
 ## 5. Build your pages
 
-Click **Add section** on any template. FLYER ships 32 sections. Layout and
-media: slideshow, hero split, image banner, image with text, multicolumn,
-collage, multirow, rich text, lookbook. Products and blog: featured collection,
-collection list, featured product, related products, featured blog. Content:
-collapsible content, FAQ, comparison table, testimonials, trust badges,
-countdown, video. Forms: email signup banner, newsletter, contact form. Pages
-and tools: page content, quick order list, size guide, wishlist. Store-wide and
-advanced: announcement bar, country and language selectors, custom Liquid, and
-an app container.
+Click **Add section** on any template. FLYER ships 32 sections, in six groups.
+
+| Group | Sections |
+| --- | --- |
+| Layout and media | Slideshow, hero split, image banner, image with text, multicolumn, collage, multirow, rich text, lookbook |
+| Products and blog | Featured collection, collection list, featured product, related products, featured blog |
+| Content | Collapsible content, FAQ, comparison table, testimonials, trust badges, countdown, video |
+| Forms | Email signup banner, newsletter, contact form |
+| Pages and tools | Page content, quick order list, size guide, wishlist |
+| Store-wide and advanced | Announcement bar, country and language selectors, custom Liquid, app container |
 
 ## 6. Sell in the European Union
 
@@ -68,17 +69,18 @@ an app container.
   a rule. Enter as compare-at price the lowest price you charged in the 30 days
   before the reduction. The rule comes from the Omnibus Directive 2019/2161
   (article 6a of Directive 98/6/EC).
-- **Lowest prior price, shown next to the struck price.** Create a product and
-  a variant metafield definition with namespace and key `flyer.prior_price`.
-  Use type *Money* and turn on storefront access (Settings → Custom data). Fill
-  it on a product or a variant on sale. FLYER then shows "Lowest price in the
-  30 days before the reduction" with that amount.
-- **Right of withdrawal.** The footer shows a "Withdraw from contract here"
+- **Lowest prior price, shown next to the struck price.** In Settings →
+  Custom data, add a product metafield definition and a variant one. Use
+  namespace and key `flyer.prior_price`, type *Money*, and turn on storefront
+  access. Fill it on a product or a variant on sale. FLYER then shows “Lowest
+  price in the 30 days before the reduction” with that amount.
+- **Right of withdrawal.** The footer shows a “Withdraw from contract here”
   link. Set the page or form in the footer section (it links your refund
   policy until you do). The same link appears in the customer account page.
-- **Accessibility statement and cookies.** The footer can link your
-  accessibility statement. It also opens the cookie banner preferences when the
-  banner is turned on (Settings → Customer privacy).
+- **Accessibility statement link.** It is in the footer. Pick the page where
+  you wrote it.
+- **Cookies.** Turn on the cookie banner in Settings → Customer privacy. A
+  footer link then opens its preferences.
 
 ## 7. Publish
 
@@ -88,10 +90,11 @@ When you are happy: **⋯ → Publish** on the FLYER card.
 
 ## Good to know
 
-- **Works without JavaScript.** Add to cart, variant selection, filters, search
-  and the cart all work if scripts fail to load.
-- **Accessible by default.** Color schemes derive their secondary text and
-  border colors so contrast stays above WCAG AA whatever palette you pick.
+- **Works without JavaScript.** If scripts do not load, the store still works.
+  Buyers can pick a variant, add to cart, filter, search and use the cart.
+- **Accessible by default.** Each color scheme works out its own muted text and
+  border colors. Text contrast then stays at WCAG AA or above, whatever colors
+  you pick.
 - **No external dependencies.** No jQuery, no CDN, no tracking.
 
 ## Support

@@ -6,7 +6,7 @@
 
 <div class="fl-searchpage">
   <header class="fl-searchpage__head">
-    <h1 class="fl-searchpage__title">{{ 'search.title' | t }}</h1>
+    <h1 class="fl-searchpage__title">{{ 'search.general.search_title' | t }}</h1>
 
     <form
       action="{{ routes.search_url }}"
@@ -17,8 +17,8 @@
       data-section-id="{{ section.id }}"
       data-results-count="{{ search.results_count }}"
     >
-      <label class="visually-hidden" for="FlSearchInput-{{ section.id }}">
-        {{ 'search.title' | t }}
+      <label class="fl-label fl-searchpage__label" for="FlSearchInput-{{ section.id }}">
+        {{- 'search.general.field_label' | t -}}
       </label>
       <input
         type="search"
@@ -26,9 +26,9 @@
         class="fl-input fl-searchpage__input"
         name="q"
         value="{{ search.terms | escape }}"
-        placeholder="{{ 'search.placeholder' | t }}"
+        placeholder="{{ 'search.general.input_placeholder' | t }}"
       >
-      <button type="submit" class="fl-btn fl-searchpage__submit">{{ 'search.submit_button' | t }}</button>
+      <button type="submit" class="fl-btn fl-searchpage__submit">{{ 'search.general.submit_button' | t }}</button>
     </form>
   </header>
 
@@ -40,7 +40,9 @@
       capture search_clear_url
         echo routes.search_url
         echo '?q='
-        echo search.terms | url_encode
+        # search.terms comes HTML-escaped (l&#39;huile): the entities are
+        # turned back into characters first, then the query is encoded once.
+        echo search.terms | replace: '&#39;', "'" | replace: '&quot;', '"' | replace: '&lt;', '<' | replace: '&gt;', '>' | replace: '&amp;', '&' | url_encode
         echo '&options%5Bprefix%5D=last&sort_by='
         echo search_sort_by
       endcapture
@@ -76,7 +78,15 @@
     <div class="fl-searchpage__results">
       {%- if search.results_count > 0 -%}
         <p class="fl-searchpage__count">
-          {{ 'search.results_for_html' | t: terms: terms_escaped, count: search.results_count }}
+          {%- comment -%}
+            Shopify stops counting at 1,000 results: past that, the count says
+            "1,000+" rather than a total that is not the real one.
+          {%- endcomment -%}
+          {%- if search.results_count >= 1000 -%}
+            {{ 'search.results.over_limit_html' | t: terms: terms_escaped, limit: 1000 }}
+          {%- else -%}
+            {{ 'search.results.results_for_html' | t: terms: terms_escaped, count: search.results_count }}
+          {%- endif -%}
         </p>
       {%- endif -%}
 
@@ -94,7 +104,8 @@
           clear_url: search_clear_url,
           wrapper_class: 'fl-searchpage__toolbar',
           terms: search.terms,
-          section_id: section.id
+          section_id: section.id,
+          open_filters: section.settings.filters_open
         %}
       {%- endif -%}
 
@@ -110,27 +121,27 @@
               sort order, exactly like "Clear all" on a collection.
             {%- endcomment -%}
             <p class="fl-searchpage__empty-text">
-              {{ 'search.no_results_filters_html' | t: terms: terms_escaped }}
+              {{ 'search.results.no_results_filters_html' | t: terms: terms_escaped }}
             </p>
             <div class="fl-searchpage__empty-actions">
               <a class="fl-btn" href="{{ search_clear_url }}">{{ 'collections.filters.clear_all' | t }}</a>
               <a class="fl-btn fl-btn--secondary" href="{{ routes.all_products_collection_url }}">
-                {{- 'cart.continue_shopping' | t -}}
+                {{- 'cart.general.continue_shopping' | t -}}
               </a>
               {%- if help_page.url != blank -%}
-                <a class="fl-btn fl-btn--secondary" href="{{ help_page.url }}">{{ 'search.help_link' | t }}</a>
+                <a class="fl-btn fl-btn--secondary" href="{{ help_page.url }}">{{ 'search.results.help_link' | t }}</a>
               {%- endif -%}
             </div>
           {%- else -%}
-            <p class="fl-searchpage__empty-text">{{ 'search.no_results_html' | t: terms: terms_escaped }}</p>
-            <span class="fl-eyebrow">{{ 'search.suggestions' | t }}</span>
+            <p class="fl-searchpage__empty-text">{{ 'search.results.no_results_html' | t: terms: terms_escaped }}</p>
+            <span class="fl-eyebrow">{{ 'search.predictive.suggestions' | t }}</span>
             <div class="fl-searchpage__empty-actions">
-              <a class="fl-btn" href="{{ routes.all_products_collection_url }}">{{ 'cart.continue_shopping' | t }}</a>
+              <a class="fl-btn" href="{{ routes.all_products_collection_url }}">{{ 'cart.general.continue_shopping' | t }}</a>
               <a class="fl-btn fl-btn--secondary" href="{{ routes.collections_url }}">
-                {{- 'collections.general.title' | t -}}
+                {{- 'collections.general.collections_title' | t -}}
               </a>
               {%- if help_page.url != blank -%}
-                <a class="fl-btn fl-btn--secondary" href="{{ help_page.url }}">{{ 'search.help_link' | t }}</a>
+                <a class="fl-btn fl-btn--secondary" href="{{ help_page.url }}">{{ 'search.results.help_link' | t }}</a>
               {%- endif -%}
             </div>
           {%- endif -%}
@@ -142,7 +153,7 @@
         {%- endcomment -%}
         {%- if empty_collection.products_count > 0 -%}
           <div class="fl-searchpage__suggest">
-            <h2 class="fl-eyebrow fl-searchpage__suggest-title">{{ 'search.empty_products' | t }}</h2>
+            <h2 class="fl-eyebrow fl-searchpage__suggest-title">{{ 'search.results.empty_products' | t }}</h2>
             <ul class="fl-product-grid fl-searchpage__grid" role="list">
               {%- comment -%}
                 These cards open the page under a short message: the first row
@@ -167,48 +178,47 @@
       {%- else -%}
         {%- paginate search.results by 24 -%}
           {%- liquid
+            # The products of this page are picked out once, before any loop.
+            assign product_results = search.results | where: 'object_type', 'product'
             assign has_products = false
             assign has_other = false
-            for result in search.results
-              if result.object_type == 'product'
-                assign has_products = true
-              else
-                assign has_other = true
-              endif
-            endfor
+            if product_results.size > 0
+              assign has_products = true
+            endif
+            if product_results.size < search.results.size
+              assign has_other = true
+            endif
           -%}
 
           {%- liquid
             # Many results: the collections they come from are offered as a way
             # to narrow down (up to four, in the order of the results). Under
-            # ten results the list is short enough to read whole.
+            # ten results the list is short enough to read whole. Each product
+            # gives its handles through a filter (no loop inside a loop); the
+            # duplicates and the catch-all collections are taken out before
+            # the list is cut.
             assign related_handles = ''
             assign related_count = 0
             if search.results_count >= 10
-              for result in search.results
-                if result.object_type == 'product'
-                  for result_collection in result.collections
-                    if related_count >= 4
-                      break
-                    endif
-                    if result_collection.handle == 'all' or result_collection.handle == 'frontpage'
-                      continue
-                    endif
-                    assign related_key = ',' | append: result_collection.handle | append: ','
-                    if related_handles contains related_key
-                      continue
-                    endif
-                    assign related_handles = related_handles | append: related_key
-                    assign related_count = related_count | plus: 1
-                  endfor
-                endif
+              assign related_all = ''
+              for result in product_results
+                assign result_handles = result.collections | map: 'handle' | join: ','
+                assign related_all = related_all | append: ',' | append: result_handles
+              endfor
+              assign related_all = related_all | split: ',' | uniq | join: ','
+              assign related_all = ',' | append: related_all | append: ','
+              assign related_all = related_all | replace: ',,', ',' | replace: ',all,', ',' | replace: ',frontpage,', ','
+              assign related_first = related_all | remove_first: ',' | split: ','
+              for related_handle in related_first limit: 4
+                assign related_handles = related_handles | append: ',' | append: related_handle | append: ','
+                assign related_count = related_count | plus: 1
               endfor
             endif
           -%}
           {%- if related_count > 0 -%}
             <nav class="fl-searchpage__related" aria-labelledby="FlSearchRelated-{{ section.id }}">
               <h2 class="fl-eyebrow fl-searchpage__related-title" id="FlSearchRelated-{{ section.id }}">
-                {{- 'search.related_collections' | t -}}
+                {{- 'search.results.related_collections' | t -}}
               </h2>
               <ul class="fl-searchpage__related-list" role="list">
                 {%- assign related_list = related_handles | split: ',' -%}
@@ -227,12 +237,13 @@
             </nav>
           {%- endif -%}
 
+          <div class="fl-searchpage__lists" data-search-lists>
           {%- if has_products -%}
-            <div class="fl-searchpage__group">
+            <div class="fl-searchpage__group" data-search-group="products">
               {%- if has_other -%}
-                <span class="fl-eyebrow">{{ 'search.products' | t }}</span>
+                <span class="fl-eyebrow">{{ 'search.types.products' | t }}</span>
               {%- endif -%}
-              <ul class="fl-product-grid fl-searchpage__grid" role="list">
+              <ul class="fl-product-grid fl-searchpage__grid" role="list" data-search-list>
                 {%- comment -%}
                   First row eager: it holds the LCP image on the results page.
                   Liquid cannot know the screen width, so the first row is the
@@ -241,28 +252,24 @@
                   desktop, which a phone would fetch eagerly below its first
                   screen. Only the first card loads at high priority.
                 {%- endcomment -%}
-                {%- assign product_rank = 0 -%}
-                {%- for result in search.results -%}
-                  {%- if result.object_type == 'product' -%}
-                    {%- assign product_rank = product_rank | plus: 1 -%}
-                    <li class="fl-searchpage__cell">
-                      {%- if product_rank == 1 -%}
-                        {% render 'product-card', product: result, heading_level: 'h2', loading: 'eager', priority: true, view_context: 'search' %}
-                      {%- elsif product_rank <= 2 -%}
-                        {% render 'product-card', product: result, heading_level: 'h2', loading: 'eager', view_context: 'search' %}
-                      {%- else -%}
-                        {% render 'product-card', product: result, heading_level: 'h2', view_context: 'search' %}
-                      {%- endif -%}
-                    </li>
-                  {%- endif -%}
+                {%- for result in product_results -%}
+                  <li class="fl-searchpage__cell">
+                    {%- if forloop.first -%}
+                      {% render 'product-card', product: result, heading_level: 'h2', loading: 'eager', priority: true, view_context: 'search' %}
+                    {%- elsif forloop.index <= 2 -%}
+                      {% render 'product-card', product: result, heading_level: 'h2', loading: 'eager', view_context: 'search' %}
+                    {%- else -%}
+                      {% render 'product-card', product: result, heading_level: 'h2', view_context: 'search' %}
+                    {%- endif -%}
+                  </li>
                 {%- endfor -%}
               </ul>
             </div>
           {%- endif -%}
 
           {%- if has_other -%}
-            <div class="fl-searchpage__group">
-              <ul class="fl-searchpage__rows" role="list">
+            <div class="fl-searchpage__group" data-search-group="other">
+              <ul class="fl-searchpage__rows" role="list" data-search-list>
                 {%- for result in search.results -%}
                   {%- unless result.object_type == 'product' -%}
                     {%- liquid
@@ -274,9 +281,9 @@
                     -%}
                     <li class="fl-searchpage__row">
                       {%- if result.object_type == 'article' -%}
-                        <span class="fl-eyebrow fl-searchpage__row-type">{{ 'search.articles' | t }}</span>
+                        <span class="fl-eyebrow fl-searchpage__row-type">{{ 'search.types.articles' | t }}</span>
                       {%- else -%}
-                        <span class="fl-eyebrow fl-searchpage__row-type">{{ 'search.pages' | t }}</span>
+                        <span class="fl-eyebrow fl-searchpage__row-type">{{ 'search.types.pages' | t }}</span>
                       {%- endif -%}
                       <h2 class="fl-searchpage__row-title">
                         <a class="fl-searchpage__row-link" href="{{ result.url }}">{{ result.title | escape }}</a>
@@ -290,14 +297,46 @@
               </ul>
             </div>
           {%- endif -%}
+          </div>
 
-          {%- if paginate.pages > 1 -%}
+          {%- comment -%}
+            Load more (the default): a real link to the next page, so it still
+            works without JavaScript; with it, the next results are added under
+            the lists, the address follows (Back returns to it) and the count is
+            announced. Page numbers stay a choice in the editor.
+          {%- endcomment -%}
+          {%- if section.settings.pagination_style == 'load_more' -%}
+            {%- if paginate.next -%}
+              {%- liquid
+                assign shown_count = paginate.current_offset | plus: search.results.size
+                if search.results_count >= 1000
+                  assign shown_template = 'search.results.shown_over_limit' | t: shown: '[shown]', limit: 1000
+                  assign shown_text = 'search.results.shown_over_limit' | t: shown: shown_count, limit: 1000
+                else
+                  assign shown_template = 'search.results.shown_count' | t: shown: '[shown]', total: '[total]'
+                  assign shown_text = 'search.results.shown_count' | t: shown: shown_count, total: paginate.items
+                endif
+              -%}
+              <fl-search-more
+                class="fl-load-more"
+                data-section-id="{{ section.id }}"
+                data-shown="{{ shown_count }}"
+                data-total="{{ paginate.items }}"
+                data-shown-template="{{ shown_template }}"
+              >
+                <p class="fl-load-more__count" role="status" data-load-more-status>{{ shown_text }}</p>
+                <a class="fl-btn fl-btn--secondary fl-load-more__btn" href="{{ paginate.next.url }}" data-load-more>
+                  {{- 'collections.general.load_more' | t -}}
+                </a>
+              </fl-search-more>
+            {%- endif -%}
+          {%- elsif paginate.pages > 1 -%}
             {%- assign current_page_str = paginate.current_page | append: '' -%}
-            <nav class="fl-pagination" aria-label="{{ 'general.pagination.label' | t }}">
+            <nav class="fl-pagination" aria-label="{{ 'general.pagination.nav_label' | t }}">
               {%- if paginate.previous -%}
                 <a class="fl-pagination__item" href="{{ paginate.previous.url }}">
                   <span aria-hidden="true">&larr;</span>
-                  <span class="visually-hidden">{{ 'general.pagination.previous' | t }}</span>
+                  <span class="visually-hidden">{{ 'general.pagination.previous_page' | t }}</span>
                 </a>
               {%- endif -%}
               {%- for part in paginate.parts -%}
@@ -322,7 +361,7 @@
               {%- if paginate.next -%}
                 <a class="fl-pagination__item" href="{{ paginate.next.url }}">
                   <span aria-hidden="true">&rarr;</span>
-                  <span class="visually-hidden">{{ 'general.pagination.next' | t }}</span>
+                  <span class="visually-hidden">{{ 'general.pagination.next_page' | t }}</span>
                 </a>
               {%- endif -%}
             </nav>
@@ -359,8 +398,16 @@
 
   .fl-searchpage__form {
     display: flex;
+    flex-wrap: wrap;
     gap: 12px;
     margin-top: 32px;
+  }
+
+  /* The visible label takes its own line above the field and its button; the
+     global .fl-label margin is replaced by the form gap. */
+  .fl-label.fl-searchpage__label {
+    flex: 0 0 100%;
+    margin-bottom: 0;
   }
 
   .fl-searchpage__input {
@@ -395,8 +442,8 @@
 
   /* The toolbar itself is styled by the collection section, whose stylesheet
      Shopify does load on every page (measured); only the spacing is ours. Its
-     behaviour, on the other hand, is not global: it comes from
-     assets/facets-toolbar.js, loaded by the snippet. */
+     behaviour, on the other hand, is not global: it comes from the
+     snippet's own javascript tag, run where the snippet is rendered. */
   .fl-searchpage__toolbar {
     margin-bottom: 28px;
   }
@@ -438,11 +485,11 @@
   }
 
   .fl-searchpage__row-type {
-    margin-bottom: 6px;
+    margin-bottom: 8px;
   }
 
   .fl-searchpage__row-title {
-    font-size: 1em;
+    font-size: inherit;
     font-weight: 500;
   }
 
@@ -471,8 +518,8 @@
 
   .fl-searchpage__row-excerpt {
     max-width: 65ch;
-    margin-top: 6px;
-    font-size: 0.9375em;
+    margin-top: 8px;
+    font-size: var(--font-size-md);
     color: var(--color-muted);
   }
 
@@ -505,7 +552,7 @@
   }
 
   @media (hover: hover) {
-    a.fl-pagination__item:hover {
+    .fl-pagination__item:where(a):hover {
       color: var(--color-ink);
       background: var(--color-surface);
     }
@@ -516,8 +563,91 @@
     .fl-searchpage__form {
       flex-direction: column;
     }
+
+    .fl-label.fl-searchpage__label {
+      flex-basis: auto;
+    }
   }
 {% endstylesheet %}
+
+{% javascript %}
+  // Load more on the search page: the next page of results is fetched with
+  // the Section Rendering API and its products and rows are added to the
+  // lists already shown (a list the page did not have yet is added whole).
+  class FlSearchMore extends HTMLElement {
+    connectedCallback() {
+      if (this.ready) return;
+      this.ready = true;
+      this.link = this.querySelector('[data-load-more]');
+      this.status = this.querySelector('[data-load-more-status]');
+      this.shown = Number(this.dataset.shown) || 0;
+      if (this.link) this.link.addEventListener('click', (event) => this.load(event));
+    }
+
+    merge(lists, doc) {
+      const added = [];
+      for (const type of ['products', 'other']) {
+        const fresh = doc.querySelector(`[data-search-group="${type}"]`);
+        if (!fresh) continue;
+        const list = lists.querySelector(`[data-search-group="${type}"] [data-search-list]`);
+        if (list) {
+          const items = Array.from(fresh.querySelector('[data-search-list]').children);
+          for (const item of items) {
+            list.appendChild(document.adoptNode(item));
+            added.push(item);
+          }
+        } else {
+          const group = document.adoptNode(fresh);
+          if (type === 'products') lists.prepend(group);
+          else lists.append(group);
+          added.push(...group.querySelectorAll('[data-search-list] > li'));
+        }
+      }
+      return added;
+    }
+
+    async load(event) {
+      const lists = this.closest('.fl-searchpage__results')?.querySelector('[data-search-lists]');
+      if (!lists || !this.link || this.busy) return;
+      event.preventDefault();
+      this.busy = true;
+      this.link.setAttribute('aria-busy', 'true');
+      const pageUrl = new URL(this.link.href, window.location.origin);
+      const fetchUrl = new URL(pageUrl);
+      fetchUrl.searchParams.set('section_id', this.dataset.sectionId);
+      try {
+        const response = await fetch(fetchUrl.toString());
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const doc = new DOMParser().parseFromString(await response.text(), 'text/html');
+        const added = this.merge(lists, doc);
+        // One history entry per page added: Back returns here.
+        history.pushState({ flLoadMore: true }, '', pageUrl.pathname + pageUrl.search);
+        this.shown += added.length;
+        if (this.status && this.dataset.shownTemplate) {
+          this.status.textContent = this.dataset.shownTemplate.replace('[shown]', this.shown).replace('[total]', this.dataset.total);
+        }
+        // The keyboard lands on the first result just added.
+        const firstLink = added.length ? added[0].querySelector('a[href]') : null;
+        if (firstLink) firstLink.focus({ preventScroll: false });
+        const nextLink = doc.querySelector('[data-load-more]');
+        if (nextLink) {
+          this.link.href = nextLink.getAttribute('href');
+        } else {
+          this.link.remove();
+          this.link = null;
+        }
+      } catch {
+        // The link still leads to the next page.
+        window.location.href = pageUrl.toString();
+      } finally {
+        this.busy = false;
+        if (this.link) this.link.removeAttribute('aria-busy');
+      }
+    }
+  }
+
+  if (!customElements.get('fl-search-more')) customElements.define('fl-search-more', FlSearchMore);
+{% endjavascript %}
 
 {% schema %}
 {
@@ -534,6 +664,43 @@
       "id": "help_page",
       "label": "t:labels.help_page",
       "info": "t:info.linked_under_the_no_results_message"
+    },
+    {
+      "type": "select",
+      "id": "pagination_style",
+      "label": "t:labels.pagination_style",
+      "options": [
+        {
+          "value": "load_more",
+          "label": "t:labels.load_more_button"
+        },
+        {
+          "value": "numbered",
+          "label": "t:labels.page_numbers"
+        }
+      ],
+      "default": "load_more"
+    },
+    {
+      "type": "select",
+      "id": "filters_open",
+      "label": "t:labels.filters.open_groups",
+      "info": "t:info.filters.open_groups",
+      "options": [
+        {
+          "value": "key",
+          "label": "t:labels.filters.open_key_groups"
+        },
+        {
+          "value": "all",
+          "label": "t:labels.filters.open_all_groups"
+        },
+        {
+          "value": "none",
+          "label": "t:labels.filters.open_no_groups"
+        }
+      ],
+      "default": "key"
     }
   ]
 }
