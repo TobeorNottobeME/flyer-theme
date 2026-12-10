@@ -1546,6 +1546,27 @@ dialog {
   }
 }
 
+/* Phone widths, whatever the pointer: the main controls of an open panel
+   (close, quantity, remove, add, checkout, search) are 48 x 48 px too, like
+   the header icons. A phone-sized window that reports a fine pointer
+   (desktop browser, emulator, stylus) would otherwise get 44 px. */
+@media (max-width: 749px) {
+  .fl-header__drawer .fl-header__icon-btn,
+  .fl-search__close,
+  .fl-search__submit,
+  .fl-cart__close,
+  .fl-cart__qty-btn,
+  .fl-cart__qty-input,
+  .fl-cart__remove,
+  .fl-cart__checkout,
+  .fl-qv-dialog__close,
+  .fl-qv__qty,
+  .fl-qv__submit {
+    min-width: 48px;
+    min-height: 48px;
+  }
+}
+
 /* Forced colours (Windows contrast themes): backgrounds and shadows are
    dropped, so every control keeps a border, and a chosen option keeps a
    ring of its own. */

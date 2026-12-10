@@ -1231,7 +1231,9 @@
               this.restoreButton();
               return;
             }
-            if (this.addLabel) this.addLabel.textContent = this.dataset.textAdded;
+            // The button keeps its "Add to cart" wording, so a second add is
+            // always on offer; the confirmation goes to the live region only.
+            if (this.addLabel && !this.addButton.disabled) this.addLabel.textContent = this.addText();
             if (this.addStatus) this.addStatus.textContent = this.dataset.textAdded;
             this._revertTimer = window.setTimeout(() => this.restoreButton(), 2000);
           };

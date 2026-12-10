@@ -1495,13 +1495,14 @@
           button.flOriginalLabel = null;
           return;
         }
-        label.textContent = addedText;
-        button.flRevertTimer = window.setTimeout(function () {
-          // <fl-product> relabels the same button on fl:cart:change and on
-          // variant changes, so only take back a label that is still ours.
-          if (label.textContent === addedText) label.textContent = original;
-          button.flOriginalLabel = null;
-        }, 2000);
+        // The button keeps offering to add another one: its own wording comes
+        // straight back, and "Added to cart" is announced by the live region
+        // (see announce below) and shown by the drawer that opens. A button
+        // that said "Added to cart" for 2 s read as done, not as "add again".
+        // <fl-product> relabels the same button on fl:cart:change and on
+        // variant changes, so only take back a label that is still ours.
+        if (label.textContent === addingText || label.textContent === addedText) label.textContent = original;
+        button.flOriginalLabel = null;
       };
     }
 

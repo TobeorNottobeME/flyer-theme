@@ -12,6 +12,9 @@
   Password fields: the show / hide button rendered by password-toggle is
   revealed and switches the field between password and text.
 
+  Number fields: a mouse wheel over a focused quantity field scrolls the page
+  instead of changing the quantity.
+
   @example
   {% render 'form-helpers' %}
 {% enddoc %}
@@ -121,5 +124,20 @@
       field.type = show ? 'text' : 'password';
       button.setAttribute('aria-pressed', show ? 'true' : 'false');
     });
+
+    // Number fields (quantities): a mouse wheel turned over a focused field
+    // stepped its value, and in the cart that silently changed the order
+    // while the visitor only meant to scroll. The field gives up its focus
+    // first, so the wheel scrolls the page and the value stays as typed.
+    document.addEventListener(
+      'wheel',
+      function (event) {
+        const field = event.target;
+        if (field instanceof HTMLInputElement && field.type === 'number' && field === document.activeElement) {
+          field.blur();
+        }
+      },
+      { passive: true }
+    );
   })();
 </script>
