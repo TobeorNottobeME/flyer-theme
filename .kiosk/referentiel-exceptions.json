@@ -1,3 +1,424 @@
 {
-  "exceptions": []
+  "exceptions": [
+    {
+      "id": "L0481",
+      "fichier": "snippets/date-long.liquid",
+      "ligne": 19,
+      "extrait": "assign date_iso = date | date: '%Y-%m-%d'",
+      "raison": "date_iso (AAAA-MM-JJ) ne s'affiche pas : il remplit l'attribut datetime de <time> (ligne 29), qui exige le format ISO 8601 ; la date affichée est date_text, en lettres, au format 'date' de la locale."
+    },
+    {
+      "id": "L0481",
+      "fichier": "snippets/gift-card-recipient.liquid",
+      "ligne": 20,
+      "extrait": "assign gift_today = 'now' | date: '%Y-%m-%d'",
+      "raison": "gift_today (AAAA-MM-JJ) ne s'affiche pas : il remplit l'attribut min du champ date (ligne 114), qui n'accepte que ce format ; le navigateur affiche la date dans la langue du client."
+    },
+    {
+      "id": "T0217",
+      "fichier": "sections/collage.liquid",
+      "ligne": 768,
+      "extrait": "\"type\": \"video\",",
+      "raison": "Le réglage principal du bloc s'appelle « description » dans la version vendue (1.10.11) ; le renommer en heading, title ou text ferait perdre à la mise à jour le texte que chaque marchand y a saisi (le JSON du marchand garde l'ancienne clé, le schéma ne la lit plus) : changement non rétrocompatible (T1270, T1156) qui exigerait une 2.0.0, interdite au thème (V26). Contradiction entre T0217/T1174 et T1270/T1156, signalée à la session des outils."
+    },
+    {
+      "id": "T0217",
+      "fichier": "sections/faq.liquid",
+      "ligne": 287,
+      "extrait": "\"type\": \"question\",",
+      "raison": "Le réglage principal du bloc s'appelle « question » dans la version vendue (1.10.11) ; le renommer en heading, title ou text ferait perdre à la mise à jour le texte que chaque marchand y a saisi (le JSON du marchand garde l'ancienne clé, le schéma ne la lit plus) : changement non rétrocompatible (T1270, T1156) qui exigerait une 2.0.0, interdite au thème (V26). Contradiction entre T0217/T1174 et T1270/T1156, signalée à la session des outils."
+    },
+    {
+      "id": "T0217",
+      "fichier": "sections/image-with-text.liquid",
+      "ligne": 282,
+      "extrait": "\"type\": \"button\",",
+      "raison": "Le réglage principal du bloc s'appelle « label » dans la version vendue (1.10.11) ; le renommer en heading, title ou text ferait perdre à la mise à jour le texte que chaque marchand y a saisi (le JSON du marchand garde l'ancienne clé, le schéma ne la lit plus) : changement non rétrocompatible (T1270, T1156) qui exigerait une 2.0.0, interdite au thème (V26). Contradiction entre T0217/T1174 et T1270/T1156, signalée à la session des outils."
+    },
+    {
+      "id": "T0217",
+      "fichier": "sections/rich-text.liquid",
+      "ligne": 143,
+      "extrait": "\"type\": \"button\",",
+      "raison": "Le réglage principal du bloc s'appelle « label » dans la version vendue (1.10.11) ; le renommer en heading, title ou text ferait perdre à la mise à jour le texte que chaque marchand y a saisi (le JSON du marchand garde l'ancienne clé, le schéma ne la lit plus) : changement non rétrocompatible (T1270, T1156) qui exigerait une 2.0.0, interdite au thème (V26). Contradiction entre T0217/T1174 et T1270/T1156, signalée à la session des outils."
+    },
+    {
+      "id": "T0217",
+      "fichier": "sections/lookbook.liquid",
+      "ligne": 365,
+      "extrait": "\"type\": \"look\",",
+      "raison": "Le réglage principal du bloc s'appelle « caption » dans la version vendue (1.10.11) ; le renommer en heading, title ou text ferait perdre à la mise à jour le texte que chaque marchand y a saisi (le JSON du marchand garde l'ancienne clé, le schéma ne la lit plus) : changement non rétrocompatible (T1270, T1156) qui exigerait une 2.0.0, interdite au thème (V26). Contradiction entre T0217/T1174 et T1270/T1156, signalée à la session des outils."
+    },
+    {
+      "id": "T0217",
+      "fichier": "sections/size-guide.liquid",
+      "ligne": 362,
+      "extrait": "\"type\": \"row\",",
+      "raison": "Le réglage principal du bloc s'appelle « label » dans la version vendue (1.10.11) ; le renommer en heading, title ou text ferait perdre à la mise à jour le texte que chaque marchand y a saisi (le JSON du marchand garde l'ancienne clé, le schéma ne la lit plus) : changement non rétrocompatible (T1270, T1156) qui exigerait une 2.0.0, interdite au thème (V26). Contradiction entre T0217/T1174 et T1270/T1156, signalée à la session des outils."
+    },
+    {
+      "id": "T0217",
+      "fichier": "sections/testimonials.liquid",
+      "ligne": 497,
+      "extrait": "\"type\": \"testimonial\",",
+      "raison": "Le réglage principal du bloc s'appelle « quote » dans la version vendue (1.10.11) ; le renommer en heading, title ou text ferait perdre à la mise à jour le texte que chaque marchand y a saisi (le JSON du marchand garde l'ancienne clé, le schéma ne la lit plus) : changement non rétrocompatible (T1270, T1156) qui exigerait une 2.0.0, interdite au thème (V26). Contradiction entre T0217/T1174 et T1270/T1156, signalée à la session des outils."
+    },
+    {
+      "id": "T1174",
+      "fichier": "sections/collage.liquid",
+      "ligne": 789,
+      "extrait": "\"id\": \"description\",",
+      "raison": "Le réglage principal du bloc s'appelle « description » dans la version vendue (1.10.11) ; le renommer en heading, title ou text ferait perdre à la mise à jour le texte que chaque marchand y a saisi (le JSON du marchand garde l'ancienne clé, le schéma ne la lit plus) : changement non rétrocompatible (T1270, T1156) qui exigerait une 2.0.0, interdite au thème (V26). Contradiction entre T0217/T1174 et T1270/T1156, signalée à la session des outils."
+    },
+    {
+      "id": "T1174",
+      "fichier": "sections/faq.liquid",
+      "ligne": 292,
+      "extrait": "\"id\": \"question\",",
+      "raison": "Le réglage principal du bloc s'appelle « question » dans la version vendue (1.10.11) ; le renommer en heading, title ou text ferait perdre à la mise à jour le texte que chaque marchand y a saisi (le JSON du marchand garde l'ancienne clé, le schéma ne la lit plus) : changement non rétrocompatible (T1270, T1156) qui exigerait une 2.0.0, interdite au thème (V26). Contradiction entre T0217/T1174 et T1270/T1156, signalée à la session des outils."
+    },
+    {
+      "id": "T1174",
+      "fichier": "sections/image-with-text.liquid",
+      "ligne": 287,
+      "extrait": "\"id\": \"label\",",
+      "raison": "Le réglage principal du bloc s'appelle « label » dans la version vendue (1.10.11) ; le renommer en heading, title ou text ferait perdre à la mise à jour le texte que chaque marchand y a saisi (le JSON du marchand garde l'ancienne clé, le schéma ne la lit plus) : changement non rétrocompatible (T1270, T1156) qui exigerait une 2.0.0, interdite au thème (V26). Contradiction entre T0217/T1174 et T1270/T1156, signalée à la session des outils."
+    },
+    {
+      "id": "T1174",
+      "fichier": "sections/lookbook.liquid",
+      "ligne": 395,
+      "extrait": "\"id\": \"caption\",",
+      "raison": "Le réglage principal du bloc s'appelle « caption » dans la version vendue (1.10.11) ; le renommer en heading, title ou text ferait perdre à la mise à jour le texte que chaque marchand y a saisi (le JSON du marchand garde l'ancienne clé, le schéma ne la lit plus) : changement non rétrocompatible (T1270, T1156) qui exigerait une 2.0.0, interdite au thème (V26). Contradiction entre T0217/T1174 et T1270/T1156, signalée à la session des outils."
+    },
+    {
+      "id": "T1174",
+      "fichier": "sections/rich-text.liquid",
+      "ligne": 148,
+      "extrait": "\"id\": \"label\",",
+      "raison": "Le réglage principal du bloc s'appelle « label » dans la version vendue (1.10.11) ; le renommer en heading, title ou text ferait perdre à la mise à jour le texte que chaque marchand y a saisi (le JSON du marchand garde l'ancienne clé, le schéma ne la lit plus) : changement non rétrocompatible (T1270, T1156) qui exigerait une 2.0.0, interdite au thème (V26). Contradiction entre T0217/T1174 et T1270/T1156, signalée à la session des outils."
+    },
+    {
+      "id": "T1174",
+      "fichier": "sections/size-guide.liquid",
+      "ligne": 367,
+      "extrait": "\"id\": \"label\",",
+      "raison": "Le réglage principal du bloc s'appelle « label » dans la version vendue (1.10.11) ; le renommer en heading, title ou text ferait perdre à la mise à jour le texte que chaque marchand y a saisi (le JSON du marchand garde l'ancienne clé, le schéma ne la lit plus) : changement non rétrocompatible (T1270, T1156) qui exigerait une 2.0.0, interdite au thème (V26). Contradiction entre T0217/T1174 et T1270/T1156, signalée à la session des outils."
+    },
+    {
+      "id": "T1174",
+      "fichier": "sections/testimonials.liquid",
+      "ligne": 502,
+      "extrait": "\"id\": \"quote\",",
+      "raison": "Le réglage principal du bloc s'appelle « quote » dans la version vendue (1.10.11) ; le renommer en heading, title ou text ferait perdre à la mise à jour le texte que chaque marchand y a saisi (le JSON du marchand garde l'ancienne clé, le schéma ne la lit plus) : changement non rétrocompatible (T1270, T1156) qui exigerait une 2.0.0, interdite au thème (V26). Contradiction entre T0217/T1174 et T1270/T1156, signalée à la session des outils."
+    },
+    {
+      "id": "T1429",
+      "fichier": "CHANGELOG.md",
+      "ligne": 210,
+      "extrait": "- Important: 1.11.0 removed the footer's theme credit setting, a link to the",
+      "raison": "Note « Important: » de la 1.11.1 qui rappelle aux marchands la suppression faite en 1.11.0 (crédit du thème dans le pied de page) : versions vendues, numéros figés ; le contrôle lit ce rappel comme une suppression nouvelle de la 1.11.1."
+    },
+    {
+      "id": "T1429",
+      "fichier": "CHANGELOG.md",
+      "ligne": 644,
+      "extrait": "- **A QR code on the gift card page.** The card showed its code in text only,",
+      "raison": "Entrée publiée du CHANGELOG pour la 1.8.17, version déjà vendue et livrée aux acheteurs : on ne renumérote pas une version livrée et on ne réécrit pas son journal. Le contrôle juge le numéro d'une version passée, que le thème ne peut plus changer."
+    },
+    {
+      "id": "T1429",
+      "fichier": "CHANGELOG.md",
+      "ligne": 648,
+      "extrait": "- **Recipient details on a gift card product.** A gift card can now be sent",
+      "raison": "Entrée publiée du CHANGELOG pour la 1.8.17, version déjà vendue et livrée aux acheteurs : on ne renumérote pas une version livrée et on ne réécrit pas son journal. Le contrôle juge le numéro d'une version passée, que le thème ne peut plus changer."
+    },
+    {
+      "id": "T1429",
+      "fichier": "CHANGELOG.md",
+      "ligne": 653,
+      "extrait": "- **Filters and sorting on the search results page.** Search results had",
+      "raison": "Entrée publiée du CHANGELOG pour la 1.8.17, version déjà vendue et livrée aux acheteurs : on ne renumérote pas une version livrée et on ne réécrit pas son journal. Le contrôle juge le numéro d'une version passée, que le thème ne peut plus changer."
+    },
+    {
+      "id": "T1429",
+      "fichier": "CHANGELOG.md",
+      "ligne": 656,
+      "extrait": "- **Accelerated checkout buttons on the cart page.** Shop Pay, Apple Pay and",
+      "raison": "Entrée publiée du CHANGELOG pour la 1.8.17, version déjà vendue et livrée aux acheteurs : on ne renumérote pas une version livrée et on ne réécrit pas son journal. Le contrôle juge le numéro d'une version passée, que le thème ne peut plus changer."
+    },
+    {
+      "id": "T1429",
+      "fichier": "CHANGELOG.md",
+      "ligne": 697,
+      "extrait": "- **The default texts no longer promise anything on your behalf.** Free",
+      "raison": "Entrée publiée du CHANGELOG pour la 1.8.17, version déjà vendue et livrée aux acheteurs : on ne renumérote pas une version livrée et on ne réécrit pas son journal. Le contrôle juge le numéro d'une version passée, que le thème ne peut plus changer."
+    },
+    {
+      "id": "T1429",
+      "fichier": "CHANGELOG.md",
+      "ligne": 794,
+      "extrait": "- **A page template that shows every section.** Eight sections could be added",
+      "raison": "Entrée publiée du CHANGELOG pour la 1.8.11, version déjà vendue et livrée aux acheteurs : on ne renumérote pas une version livrée et on ne réécrit pas son journal. Le contrôle juge le numéro d'une version passée, que le thème ne peut plus changer."
+    },
+    {
+      "id": "T1429",
+      "fichier": "CHANGELOG.md",
+      "ligne": 908,
+      "extrait": "- **A \"showcase\" page template.** Twelve sections had no place in any",
+      "raison": "Entrée publiée du CHANGELOG pour la 1.8.5, version déjà vendue et livrée aux acheteurs : on ne renumérote pas une version livrée et on ne réécrit pas son journal. Le contrôle juge le numéro d'une version passée, que le thème ne peut plus changer."
+    },
+    {
+      "id": "T1429",
+      "fichier": "CHANGELOG.md",
+      "ligne": 1048,
+      "extrait": "quick view\" settings are now \"Wishlist and quick view\". Only the labels",
+      "raison": "Entrée publiée du CHANGELOG pour la 1.8.4, version déjà vendue et livrée aux acheteurs : on ne renumérote pas une version livrée et on ne réécrit pas son journal. Le contrôle juge le numéro d'une version passée, que le thème ne peut plus changer."
+    },
+    {
+      "id": "T1429",
+      "fichier": "CHANGELOG.md",
+      "ligne": 1055,
+      "extrait": "copyright now defaults to the store's footer menu (handle `footer`), as the",
+      "raison": "Entrée publiée du CHANGELOG pour la 1.8.3, version déjà vendue et livrée aux acheteurs : on ne renumérote pas une version livrée et on ne réécrit pas son journal. Le contrôle juge le numéro d'une version passée, que le thème ne peut plus changer."
+    },
+    {
+      "id": "T1429",
+      "fichier": "CHANGELOG.md",
+      "ligne": 1165,
+      "extrait": "- **Even blocks by default.** The home page's featured collection is back to a",
+      "raison": "Entrée publiée du CHANGELOG pour la 1.7.3, version déjà vendue et livrée aux acheteurs : on ne renumérote pas une version livrée et on ne réécrit pas son journal. Le contrôle juge le numéro d'une version passée, que le thème ne peut plus changer."
+    },
+    {
+      "id": "T1429",
+      "fichier": "CHANGELOG.md",
+      "ligne": 1329,
+      "extrait": "- Product card hover: the \"Image zoom\" option is replaced by **\"Show second",
+      "raison": "Entrée publiée du CHANGELOG pour la 1.5.0, version déjà vendue et livrée aux acheteurs : on ne renumérote pas une version livrée et on ne réécrit pas son journal. Le contrôle juge le numéro d'une version passée, que le thème ne peut plus changer."
+    },
+    {
+      "id": "T1429",
+      "fichier": "CHANGELOG.md",
+      "ligne": 1384,
+      "extrait": "- The `policy` template and its section: dead code. Shopify accepts the file",
+      "raison": "Entrée publiée du CHANGELOG pour la 1.4.1, version déjà vendue et livrée aux acheteurs : on ne renumérote pas une version livrée et on ne réécrit pas son journal. Le contrôle juge le numéro d'une version passée, que le thème ne peut plus changer."
+    },
+    {
+      "id": "T1973",
+      "fichier": "CHANGELOG.md",
+      "ligne": 210,
+      "extrait": "- Important: 1.11.0 removed the footer's theme credit setting, a link to the",
+      "raison": "Note « Important: » de la 1.11.1 qui rappelle aux marchands la suppression faite en 1.11.0 (crédit du thème dans le pied de page) : versions vendues, numéros figés ; le contrôle lit ce rappel comme une suppression nouvelle de la 1.11.1."
+    },
+    {
+      "id": "T1973",
+      "fichier": "CHANGELOG.md",
+      "ligne": 1329,
+      "extrait": "- Product card hover: the \"Image zoom\" option is replaced by **\"Show second",
+      "raison": "Entrée publiée du CHANGELOG pour la 1.5.0, version déjà vendue et livrée aux acheteurs : on ne renumérote pas une version livrée et on ne réécrit pas son journal. Le contrôle juge le numéro d'une version passée, que le thème ne peut plus changer."
+    },
+    {
+      "id": "T1704",
+      "fichier": "CHANGELOG.md",
+      "ligne": 210,
+      "extrait": "- Important: 1.11.0 removed the footer's theme credit setting, a link to the",
+      "raison": "Note « Important: » de la 1.11.1 qui rappelle aux marchands la suppression faite en 1.11.0 (crédit du thème dans le pied de page) : versions vendues, numéros figés ; le contrôle lit ce rappel comme une suppression nouvelle de la 1.11.1."
+    },
+    {
+      "id": "T1704",
+      "fichier": "CHANGELOG.md",
+      "ligne": 1313,
+      "extrait": "needed. Theme settings › Wishlist & quick view.",
+      "raison": "Entrée publiée du CHANGELOG pour la 1.5.0, version déjà vendue et livrée aux acheteurs : on ne renumérote pas une version livrée et on ne réécrit pas son journal. Le contrôle juge le numéro d'une version passée, que le thème ne peut plus changer."
+    },
+    {
+      "id": "T1704",
+      "fichier": "CHANGELOG.md",
+      "ligne": 1329,
+      "extrait": "- Product card hover: the \"Image zoom\" option is replaced by **\"Show second",
+      "raison": "Entrée publiée du CHANGELOG pour la 1.5.0, version déjà vendue et livrée aux acheteurs : on ne renumérote pas une version livrée et on ne réécrit pas son journal. Le contrôle juge le numéro d'une version passée, que le thème ne peut plus changer."
+    },
+    {
+      "id": "T0672",
+      "fichier": "sections/quick-order-list.liquid",
+      "ligne": 83,
+      "extrait": "{%- for product in col.products -%}",
+      "raison": "Commande rapide : un tableau, une ligne par variante (image, nom, options de la variante, prix, quantité), et non une carte produit ; la note, le nombre d'avis et les pastilles de couleur sont dans snippets/product-card.liquid (cartes des grilles). Les variantes sont déjà listées une à une, une pastille n'y choisirait rien."
+    },
+    {
+      "id": "T0672",
+      "fichier": "sections/quick-order-list.liquid",
+      "ligne": 148,
+      "extrait": "{% render 'price', product: product, variant: variant, show_from: false %}",
+      "raison": "Commande rapide : un tableau, une ligne par variante (image, nom, options de la variante, prix, quantité), et non une carte produit ; la note, le nombre d'avis et les pastilles de couleur sont dans snippets/product-card.liquid (cartes des grilles). Les variantes sont déjà listées une à une, une pastille n'y choisirait rien."
+    },
+    {
+      "id": "T0673",
+      "fichier": "sections/quick-order-list.liquid",
+      "ligne": 83,
+      "extrait": "{%- for product in col.products -%}",
+      "raison": "Commande rapide : un tableau, une ligne par variante (image, nom, options de la variante, prix, quantité), et non une carte produit ; la note, le nombre d'avis et les pastilles de couleur sont dans snippets/product-card.liquid (cartes des grilles). Les variantes sont déjà listées une à une, une pastille n'y choisirait rien."
+    },
+    {
+      "id": "T0673",
+      "fichier": "sections/quick-order-list.liquid",
+      "ligne": 135,
+      "extrait": "<a class=\"fl-qol__title\" href=\"{{ variant.url }}\">{{ product.title | escape }}</a>",
+      "raison": "Commande rapide : un tableau, une ligne par variante (image, nom, options de la variante, prix, quantité), et non une carte produit ; la note, le nombre d'avis et les pastilles de couleur sont dans snippets/product-card.liquid (cartes des grilles). Les variantes sont déjà listées une à une, une pastille n'y choisirait rien."
+    },
+    {
+      "id": "T0673",
+      "fichier": "sections/quick-order-list.liquid",
+      "ligne": 148,
+      "extrait": "{% render 'price', product: product, variant: variant, show_from: false %}",
+      "raison": "Commande rapide : un tableau, une ligne par variante (image, nom, options de la variante, prix, quantité), et non une carte produit ; la note, le nombre d'avis et les pastilles de couleur sont dans snippets/product-card.liquid (cartes des grilles). Les variantes sont déjà listées une à une, une pastille n'y choisirait rien."
+    },
+    {
+      "id": "T0806",
+      "fichier": "sections/quick-order-list.liquid",
+      "ligne": 89,
+      "extrait": "{%- for variant in product.variants limit: 50 -%}",
+      "raison": "La commande rapide affiche une ligne par variante : parcourir product.variants est la fonction même de la section. La collection est paginée (paginate), la boucle intérieure est bornée à 50 variantes (limit: 50) et ne fait que rendre la ligne."
+    },
+    {
+      "id": "T0808",
+      "fichier": "sections/quick-order-list.liquid",
+      "ligne": 89,
+      "extrait": "{%- for variant in product.variants limit: 50 -%}",
+      "raison": "Une ligne par variante est voulue (commander plusieurs tailles d'un coup) : un sélecteur options_with_values remplacerait le tableau par une fiche produit. La liste est paginée par produits et la boucle est bornée à 50 variantes par produit (limit: 50, même ligne)."
+    },
+    {
+      "id": "T0704",
+      "fichier": "sections/cart-drawer.liquid",
+      "ligne": 1582,
+      "extrait": "this.announcePage(this.dataset.errorText);",
+      "raison": "L'erreur est écrite sous le champ de quantité du formulaire par markQuantityError (ligne 1715) et y reste jusqu'au prochain essai ; announcePage n'est que l'annonce de la région aria-live, dont l'aide vide puis réécrit le texte (setTimeout) comme announce(). Rien n'est retiré de la page : défaut d'outil."
+    },
+    {
+      "id": "T0707",
+      "fichier": "sections/cart-drawer.liquid",
+      "ligne": 1395,
+      "extrait": "open(trigger) {",
+      "raison": "Ce calque passe par window.flHistory (snippets/overlay-history.liquid, rendu par le layout) : pushState à l'ouverture, fermeture au popstate, entrée retirée à la fermeture ; flHistory est appelé 2 fois dans ce fichier (ouverture et fermeture). Le contrôle ne cherche pas history.pushState dans l'aide commune : défaut d'outil."
+    },
+    {
+      "id": "T0707",
+      "fichier": "sections/customer-addresses.liquid",
+      "ligne": 267,
+      "extrait": "this._dialog.showModal();",
+      "raison": "Ce calque passe par window.flHistory (snippets/overlay-history.liquid, rendu par le layout) : pushState à l'ouverture, fermeture au popstate, entrée retirée à la fermeture ; flHistory est appelé 2 fois dans ce fichier (ouverture et fermeture). Le contrôle ne cherche pas history.pushState dans l'aide commune : défaut d'outil."
+    },
+    {
+      "id": "T0707",
+      "fichier": "sections/header.liquid",
+      "ligne": 1558,
+      "extrait": "this.drawer.showModal();",
+      "raison": "Ce calque passe par window.flHistory (snippets/overlay-history.liquid, rendu par le layout) : pushState à l'ouverture, fermeture au popstate, entrée retirée à la fermeture ; flHistory est appelé 2 fois dans ce fichier (ouverture et fermeture). Le contrôle ne cherche pas history.pushState dans l'aide commune : défaut d'outil."
+    },
+    {
+      "id": "T0707",
+      "fichier": "snippets/media-zoom.liquid",
+      "ligne": 117,
+      "extrait": "this.dialog.showModal();",
+      "raison": "Ce calque passe par window.flHistory (snippets/overlay-history.liquid, rendu par le layout) : pushState à l'ouverture, fermeture au popstate, entrée retirée à la fermeture ; flHistory est appelé 2 fois dans ce fichier (ouverture et fermeture). Le contrôle ne cherche pas history.pushState dans l'aide commune : défaut d'outil."
+    },
+    {
+      "id": "T0707",
+      "fichier": "snippets/quick-view-dialog.liquid",
+      "ligne": 119,
+      "extrait": "async open(trigger) {",
+      "raison": "Ce calque passe par window.flHistory (snippets/overlay-history.liquid, rendu par le layout) : pushState à l'ouverture, fermeture au popstate, entrée retirée à la fermeture ; flHistory est appelé 2 fois dans ce fichier (ouverture et fermeture). Le contrôle ne cherche pas history.pushState dans l'aide commune : défaut d'outil."
+    },
+    {
+      "id": "T0707",
+      "fichier": "snippets/search-overlay.liquid",
+      "ligne": 516,
+      "extrait": "this.overlay.hidden = false;",
+      "raison": "Ce calque passe par window.flHistory (snippets/overlay-history.liquid, rendu par le layout) : pushState à l'ouverture, fermeture au popstate, entrée retirée à la fermeture ; flHistory est appelé 2 fois dans ce fichier (ouverture et fermeture). Le contrôle ne cherche pas history.pushState dans l'aide commune : défaut d'outil."
+    },
+    {
+      "id": "L0234",
+      "fichier": "locales/fr.json",
+      "ligne": 193,
+      "extrait": "\"unavailable\": \"Indisponible\",",
+      "raison": "« Indisponible » est le terme du glossaire bilingue du thème (T1649 : unavailable → « Indisponible ») ; la formule « … n'est pas disponible » que demande L0234 fait remonter ref_glossaire_bilingue_1 sur ces mêmes lignes (mesuré au contrôle n°3, changement défait). Les deux règles se contredisent : à trancher par la session des outils."
+    },
+    {
+      "id": "L0234",
+      "fichier": "locales/fr.json",
+      "ligne": 243,
+      "extrait": "\"unavailable_at\": \"Retrait actuellement indisponible : {{ location }}\",",
+      "raison": "« Indisponible » est le terme du glossaire bilingue du thème (T1649 : unavailable → « Indisponible ») ; la formule « … n'est pas disponible » que demande L0234 fait remonter ref_glossaire_bilingue_1 sur ces mêmes lignes (mesuré au contrôle n°3, changement défait). Les deux règles se contredisent : à trancher par la session des outils."
+    },
+    {
+      "id": "L0234",
+      "fichier": "locales/fr.json",
+      "ligne": 246,
+      "extrait": "\"unavailable\": \"Retrait actuellement indisponible\"",
+      "raison": "« Indisponible » est le terme du glossaire bilingue du thème (T1649 : unavailable → « Indisponible ») ; la formule « … n'est pas disponible » que demande L0234 fait remonter ref_glossaire_bilingue_1 sur ces mêmes lignes (mesuré au contrôle n°3, changement défait). Les deux règles se contredisent : à trancher par la session des outils."
+    },
+    {
+      "id": "L0278",
+      "fichier": "snippets/product-card.liquid",
+      "ligne": 116,
+      "extrait": "assign saving_percent = saving_amount | times: 100.0 | divided_by: card_variant.compare_at_price | floor",
+      "raison": "Arrondi vers le bas voulu (commentaire au-dessus : « Rounded down, never up ») : une remise de 33,9 % affichée « −34 % » annoncerait plus que l'économie réelle, ce qui est trompeur (directive 2005/29/CE) ; tronquer n'annonce jamais plus que la remise. round, que demande L0278, peut surévaluer."
+    },
+    {
+      "id": "L0278",
+      "fichier": "snippets/selling-plan-picker.liquid",
+      "ligne": 74,
+      "extrait": "assign plan_saving = allocation.compare_at_price | minus: allocation.price | times: 100.0 | divided_by: allocation.compare_at_price | floor",
+      "raison": "Arrondi vers le bas voulu (commentaire au-dessus : « Rounded down, never up ») : une remise de 33,9 % affichée « −34 % » annoncerait plus que l'économie réelle, ce qui est trompeur (directive 2005/29/CE) ; tronquer n'annonce jamais plus que la remise. round, que demande L0278, peut surévaluer."
+    },
+    {
+      "id": "T1042",
+      "fichier": "sections/product.liquid",
+      "ligne": 365,
+      "extrait": "{%- capture nojs_swatch -%}",
+      "raison": "La pastille sans JavaScript (.fl-product__nojs-swatch) a forced-color-adjust: none et une bordure en couleur système (product.liquid:974 et règle voisine) ; le contrôle lit le nom « nojs_swatch » de la capture Liquid, pas la règle CSS de la classe : défaut d'outil."
+    },
+    {
+      "id": "T1160",
+      "fichier": "sections/comparison.liquid",
+      "ligne": 501,
+      "extrait": "\"id\": \"price\",",
+      "raison": "La colonne a un réglage product (« price_product », ligne 494, lu ligne 73) dont le prix Shopify passe en premier ; le prix tapé ne sert qu'aux colonnes qui ne sont pas un produit (formule, service). Retirer ce texte casserait les tableaux des marchands (T1270)."
+    },
+    {
+      "id": "T1638",
+      "fichier": "assets/critical.css",
+      "ligne": 231,
+      "extrait": ".fl-card--lift:hover,",
+      "raison": "Les 158 classes suivent BEM (fl-bloc__element--modificateur), la convention de la bibliothèque du projet (liquid-theme-standards) ; le motif kebab-case de stylelint-config-standard l'interdit, et le contrôle ne lit aucune configuration Stylelint du thème où déclarer le motif BEM."
+    },
+    {
+      "id": "T1641",
+      "fichier": "assets/critical.css",
+      "ligne": 336,
+      "extrait": ".shopify-payment-button .shopify-payment-button__button--unbranded:hover:not([disabled]) {",
+      "raison": "Le bouton de paiement accéléré est rendu par Shopify avec sa propre règle de survol (classe, :hover, :not([disabled])) ; la classe parente .shopify-payment-button est ce qui fait gagner la couleur du thème, :where() la ferait perdre et rendrait le bouton illisible au survol."
+    },
+    {
+      "id": "T1583",
+      "fichier": "locales/en.default.json",
+      "ligne": 111,
+      "extrait": "\"contact_notice\": \"{{ shop }} uses these details only to reply\",",
+      "raison": "Le texte {{ shop }} reçoit shop.name (contact.liquid:199, customer-register.liquid:166, article.liquid), un nom de boutique, jamais un nombre : la forme « 1 uses » ne peut pas se produire et un pluriel n'a pas de sens."
+    },
+    {
+      "id": "T1583",
+      "fichier": "locales/en.default.json",
+      "ligne": 112,
+      "extrait": "\"account_notice\": \"{{ shop }} uses these details to manage your account\",",
+      "raison": "Le texte {{ shop }} reçoit shop.name (contact.liquid:199, customer-register.liquid:166, article.liquid), un nom de boutique, jamais un nombre : la forme « 1 uses » ne peut pas se produire et un pluriel n'a pas de sens."
+    },
+    {
+      "id": "T1583",
+      "fichier": "locales/en.default.json",
+      "ligne": 113,
+      "extrait": "\"comment_notice\": \"{{ shop }} uses these details to publish and moderate your comment. Your email address is never shown.\",",
+      "raison": "Le texte {{ shop }} reçoit shop.name (contact.liquid:199, customer-register.liquid:166, article.liquid), un nom de boutique, jamais un nombre : la forme « 1 uses » ne peut pas se produire et un pluriel n'a pas de sens."
+    }
+  ]
 }
