@@ -260,9 +260,9 @@
                     assign video_href = 'https://www.youtube.com/watch?v=' | append: video_id
                   endif
                   # The frame's title says what the video shows: the merchant's
-                  # description, else the cover's alt text, else the section
+                  # title setting, else the cover's alt text, else the section
                   # heading. The generic action name is the last resort.
-                  assign video_title = block.settings.description | strip
+                  assign video_title = block.settings.title | strip
                   if video_title == blank
                     assign video_title = block.settings.cover_image.alt | strip
                   endif
@@ -786,7 +786,7 @@
         },
         {
           "type": "text",
-          "id": "description",
+          "id": "title",
           "label": "t:labels.video_alt_text",
           "info": "t:info.describe_the_video_for_customers_using_a"
         },

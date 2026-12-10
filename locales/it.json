@@ -263,7 +263,8 @@
         "one": "Vedi {{ count }} altra opzione di {{ title }}",
         "many": "Vedi altre {{ count }} di opzioni di {{ title }}",
         "other": "Vedi altre {{ count }} opzioni di {{ title }}"
-      }
+      },
+      "other_product": "Ordina {{ title }} nella sua pagina prodotto"
     },
     "quick_view": {
       "dialog_title": "Anteprima rapida"

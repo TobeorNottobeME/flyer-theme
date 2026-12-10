@@ -1,3 +1,5 @@
+## 1.13.0
+
 This FLYER update adds three languages, two theme styles, new product page
 blocks and two theme settings for product cards.
 
@@ -40,6 +42,9 @@ blocks and two theme settings for product cards.
   text you typed yourself is kept.
 - **Theme style name.** The first theme style is now called **Flyer**.
 - **Text sizes.** They follow the visitor's browser text size.
+- **Quick order list.** A product with more than one option shows one row per
+  value of its first option, with its swatch. A link opens the product page
+  for the other options.
 
 ### Removed
 - **Important: the pickup refresh button.** The classes `fl-pickup__error`
@@ -47,6 +52,9 @@ blocks and two theme settings for product cards.
 - **Theme files.** The `facets-toolbar.js` script, the `quick-view.js`
   script and the `quick-add.liquid` snippet are gone. Their code now ships
   with the snippets that use it.
+- **CSS classes.** `fl-wishlist-btn__icon` is gone: the heart is drawn by the
+  button. Since 1.11.0, `fl-order__lines` and `is-vue` are gone too. CSS you
+  added for them no longer applies.
 
 ### Other fixes and improvements
 - **Cart.** The cart changes the right line when two lines share a key.
@@ -57,3 +65,4 @@ blocks and two theme settings for product cards.
 - **Screen readers.** Product grids are lists, and the video button says what
   it does.
 - **Layout shift.** Pages move less while fonts and app blocks load.
+- **Collage.** In the theme editor, each video block shows its description.

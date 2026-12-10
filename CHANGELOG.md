@@ -70,6 +70,12 @@
   back with a message. The page no longer reloads.
 - **Search suggestions**: two results per type, ten at most.
 - **Text sizes**: they follow the visitor's browser text size.
+- **Quick order list**: a product with more than one option shows one row per
+  value of its first option, the other options at their first available
+  values, and a link opens the product page for the other combinations. Each
+  row shows the swatch of its value; a value sold by another product of a
+  combined listing links to that product. The table no longer reads every
+  variant of every product.
 - **Store data for search engines**: the store is described as an online
   store.
 - **Custom CSS**: product grids are now lists. On the collection page each
@@ -129,6 +135,8 @@
 - **Focus rings**: the comparison table and the quick order list show the
   whole ring, and the video notice link has a full-size target.
 - **Custom Liquid**: text lines stop at a readable length.
+- **Collage videos**: in the theme editor, each video block shows its
+  description.
 
 ### Removed
 - **Important: the pickup refresh button.** The classes `fl-pickup__error`

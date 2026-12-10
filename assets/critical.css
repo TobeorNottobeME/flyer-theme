@@ -310,9 +310,11 @@ a {
 
 /* Shopify's dynamic checkout button ("Buy it now", unbranded) ships white on
    Shopify blue: 3.59:1, under WCAG AA. Dressed as the secondary button so it
-   follows the colour scheme and stays above 4.5:1. Two classes beat the
-   single-class rules Shopify injects at runtime. Branded wallets (Shop Pay,
-   PayPal…) keep their own colours, as Shopify requires. */
+   follows the colour scheme and stays above 4.5:1. Two classes beat
+   Shopify's single-class base rule. Its hover rule (0,3,0) is matched in the
+   product and featured product sections, whose sheet comes after Shopify's.
+   Branded wallets (Shop Pay, PayPal…) keep their own colours, as Shopify
+   requires. */
 .shopify-payment-button .shopify-payment-button__button--unbranded {
   min-height: 44px;
   padding: 12px 24px;
@@ -332,12 +334,6 @@ a {
   background-color: var(--color-surface);
 }
 
-@media (hover: hover) {
-  .shopify-payment-button .shopify-payment-button__button--unbranded:hover:not([disabled]) {
-    color: var(--color-outline-label, var(--color-ink));
-    background-color: var(--color-surface);
-  }
-}
 .shopify-payment-button .shopify-payment-button__more-options {
   display: inline-flex;
   align-items: center;

@@ -1,6 +1,7 @@
 {% comment %}
   Quick order list.
-  Wholesale style table for a whole collection: one row per variant, with an
+  Wholesale style table for a whole collection: one row per value of each
+  product's first option (one row per variant for a single option), with an
   optional thumbnail and SKU, the price and a quantity field.
 
   Progressive enhancement, because /cart/add cannot take several lines in a
@@ -82,12 +83,49 @@
               <tbody>
                 {%- for product in col.products -%}
                   {%- comment -%}
-                    One row per variant is what this table is for. It stops at 50 per
-                    product to keep the page light; the row after the loop links to
-                    the product page for the rest.
+                    One row per value of the product's first option, built from
+                    options_with_values: Shopify then never loads the whole list of
+                    variants (product.variants is read in full, up to 250, whatever
+                    the limit). With one option, that is one row per variant. With
+                    more, each row keeps the other options at their first available
+                    values, and the row after the loop links to the product page for
+                    the other combinations. The loop stops at 50 values.
                   {%- endcomment -%}
-                  {%- for variant in product.variants limit: 50 -%}
+                  {%- assign qol_shown = 0 -%}
+                  {%- for qol_value in product.options_with_values.first.values limit: 50 -%}
+                    {%- comment -%}
+                      In a combined listing, a value can belong to a sibling product
+                      (its product_url leads to another handle): that value is
+                      ordered on the sibling's page, so its row links there. A product
+                      with only the default variant is never part of one, so its
+                      "Default Title" value never reaches this row.
+                    {%- endcomment -%}
                     {%- liquid
+                      assign qol_sibling = false
+                      unless product.has_only_default_variant
+                        assign qol_handle = qol_value.product_url | split: '?' | first | split: '/' | last
+                        if qol_value.product_url != blank and qol_handle != product.handle
+                          assign qol_sibling = true
+                          assign qol_sibling_title = product.title | append: ' — ' | append: qol_value.name
+                        endif
+                      endunless
+                    -%}
+                    {%- if qol_sibling -%}
+                      <tr class="fl-qol__row">
+                        <td class="fl-qol__cell" colspan="{% if show_sku %}4{% else %}3{% endif %}">
+                          <a href="{{ qol_value.product_url }}">
+                            {{- 'products.quick_order.other_product' | t: title: qol_sibling_title -}}
+                          </a>
+                        </td>
+                      </tr>
+                      {%- continue -%}
+                    {%- endif -%}
+                    {%- assign variant = qol_value.variant -%}
+                    {%- if variant == blank -%}
+                      {%- continue -%}
+                    {%- endif -%}
+                    {%- liquid
+                      assign qol_shown = qol_shown | plus: 1
                       assign row_id = section.id | append: '-' | append: variant.id
 
                       assign row_image = variant.image
@@ -134,7 +172,22 @@
                           <div class="fl-qol__names">
                             <a class="fl-qol__title" href="{{ variant.url }}">{{ product.title | escape }}</a>
                             {%- unless product.has_only_default_variant -%}
-                              <span class="fl-qol__variant">{{ variant.title | escape }}</span>
+                              <span class="fl-qol__variant">
+                                {%- comment -%}
+                                  The Shopify swatch of the row's first option value, decorative:
+                                  the variant title beside it says the same in words.
+                                {%- endcomment -%}
+                                {%- if qol_value.swatch.image -%}
+                                  <span class="fl-qol__swatch" aria-hidden="true">
+                                    {{- qol_value.swatch.image | image_url: width: 32 | image_tag: alt: '', loading: 'lazy', width: 16, height: 16, widths: '16, 32', sizes: '16px', class: 'fl-qol__swatch-fill' -}}
+                                  </span>
+                                {%- elsif qol_value.swatch.color -%}
+                                  <span class="fl-qol__swatch" aria-hidden="true">
+                                    <span class="fl-qol__swatch-fill" style="background-color: {{ qol_value.swatch.color }}"></span>
+                                  </span>
+                                {%- endif -%}
+                                {{- variant.title | escape -}}
+                              </span>
                             {%- endunless -%}
                           </div>
                         </div>
@@ -212,11 +265,12 @@
                     </tr>
                   {%- endfor -%}
                   {%- comment -%}
-                    The table stops at 50 variants per product; a product with more
-                    sends the buyer to its own page for the rest instead of hiding them.
+                    Variants without a row (other combinations of a product with
+                    several options, or values past the 50th) are a link away, on
+                    the product page, instead of being hidden.
                   {%- endcomment -%}
-                  {%- if product.variants_count > 50 -%}
-                    {%- assign more_variants = product.variants_count | minus: 50 -%}
+                  {%- assign more_variants = product.variants_count | minus: qol_shown -%}
+                  {%- if more_variants > 0 -%}
                     <tr class="fl-qol__row">
                       <td class="fl-qol__cell" colspan="{% if show_sku %}4{% else %}3{% endif %}">
                         <a href="{{ product.url }}">
@@ -416,8 +470,29 @@
   }
 
   .fl-qol__variant {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
     font-size: var(--font-size-xs);
     color: var(--color-muted);
+  }
+
+  .fl-qol__swatch {
+    flex: none;
+    width: 16px;
+    height: 16px;
+    overflow: hidden;
+    border: 1px solid var(--color-control-border);
+    border-radius: 50%;
+    forced-color-adjust: none;
+  }
+
+  .fl-qol__swatch-fill {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    forced-color-adjust: none;
   }
 
   .fl-qol__cell--sku {

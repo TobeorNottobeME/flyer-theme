@@ -258,7 +258,8 @@
       "more_variants": {
         "one": "See {{ count }} more option for {{ title }}",
         "other": "See {{ count }} more options for {{ title }}"
-      }
+      },
+      "other_product": "Order {{ title }} on its product page"
     },
     "quick_view": {
       "dialog_title": "Quick view"

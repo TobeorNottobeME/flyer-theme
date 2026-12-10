@@ -1256,6 +1256,17 @@
     margin-top: 12px;
   }
 
+  /* Hover of Shopify's unbranded "Buy it now" button, at 0,3,0 like
+     Shopify's own rule: this sheet comes after Shopify's
+     accelerated-checkout stylesheet in the page (content_for_header), so
+     the same specificity wins by order. Base colours are in critical.css. */
+  @media (hover: hover) {
+    .shopify-payment-button__button--unbranded:hover:not([disabled]) {
+      color: var(--color-outline-label, var(--color-ink));
+      background-color: var(--color-surface);
+    }
+  }
+
   /* --- Collapsible rows --- */
   .fl-product__details {
     border-top: 1px solid var(--color-line);

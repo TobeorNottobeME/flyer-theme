@@ -258,7 +258,8 @@
       "more_variants": {
         "one": "{{ count }} weitere Option für {{ title }} ansehen",
         "other": "{{ count }} weitere Optionen für {{ title }} ansehen"
-      }
+      },
+      "other_product": "{{ title }} auf der Produktseite bestellen"
     },
     "quick_view": {
       "dialog_title": "Schnellansicht"

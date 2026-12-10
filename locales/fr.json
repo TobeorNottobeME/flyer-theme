@@ -263,7 +263,8 @@
         "one": "Voir {{ count }} autre option : {{ title }}",
         "many": "Voir {{ count }} d’autres options : {{ title }}",
         "other": "Voir les {{ count }} autres options : {{ title }}"
-      }
+      },
+      "other_product": "Commander {{ title }} sur sa page produit"
     },
     "quick_view": {
       "dialog_title": "Aperçu rapide"
