@@ -21,20 +21,26 @@
         "many": "Carrello: {{ count }} di articoli",
         "other": "Carrello: {{ count }} articoli"
       },
-      "search_label": "Cerca"
+      "search_label": "Apri la ricerca"
     },
     "table": {
       "scroll_hint": "Tabella, scorre in orizzontale"
     },
     "carousel": {
-      "previous_slide": "Precedente",
-      "next_slide": "Successiva",
+      "previous_slide": "Diapositiva precedente",
+      "next_slide": "Diapositiva successiva",
       "go_to_slide": "Vai alla diapositiva {{ index }}",
       "pause_slideshow": "Sospendi la presentazione",
       "play_slideshow": "Avvia la presentazione",
       "carousel_role": "carosello",
       "slide_role": "diapositiva",
-      "slide_position": "{{ index }} di {{ total }}"
+      "slide_position": "{{ index }} di {{ total }}",
+      "previous_announcement": "Annuncio precedente",
+      "next_announcement": "Annuncio successivo",
+      "previous_testimonial": "Testimonianza precedente",
+      "next_testimonial": "Testimonianza successiva",
+      "previous_collections": "Collezioni precedenti",
+      "next_collections": "Collezioni successive"
     },
     "status": {
       "loading": "Caricamento in corso"

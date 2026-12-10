@@ -155,7 +155,7 @@
   }
 
   .fl-faq__summary:focus-visible {
-    outline-offset: -2px;
+    outline-offset: -3px;
   }
 
   .fl-faq__question {
@@ -180,7 +180,9 @@
     transform: translateY(3px) rotate(225deg);
   }
 
+  /* 65 characters a line at most, read in one sweep (80 is the limit). */
   .fl-faq__answer {
+    max-inline-size: 65ch;
     padding-block: 0 24px;
     color: var(--color-muted);
   }

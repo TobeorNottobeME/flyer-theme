@@ -51,6 +51,12 @@
     margin-bottom: 16px;
   }
 
+  /* 65 characters a line at most (80 is the limit), centred as the block. */
+  .fl-richtext__text {
+    max-inline-size: 65ch;
+    margin-inline: auto;
+  }
+
   .fl-richtext__text > p + p {
     margin-top: 1em;
   }

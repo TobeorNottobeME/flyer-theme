@@ -665,8 +665,8 @@
     transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
   }
 
-  /* 48 px targets on touch screens: this sheet loads after critical.css, so it sets them itself. */
-  @media (any-pointer: coarse) {
+  /* 48 px targets on touch screens and phone widths: this sheet loads after critical.css, so it sets them itself. */
+  @media (any-pointer: coarse), (max-width: 749px) {
     .fl-featprod__value {
       min-height: 48px;
       min-width: 48px;
@@ -705,7 +705,7 @@
   }
 
   .fl-featprod__radio:focus-visible + .fl-featprod__value {
-    outline: 2px solid var(--color-ink);
+    outline: 3px solid var(--color-ink);
     outline-offset: 2px;
   }
 
@@ -733,8 +733,8 @@
     transition: background 0.15s ease;
   }
 
-  /* 48 px targets on touch screens: this sheet loads after critical.css, so it sets them itself. */
-  @media (any-pointer: coarse) {
+  /* 48 px targets on touch screens and phone widths: this sheet loads after critical.css, so it sets them itself. */
+  @media (any-pointer: coarse), (max-width: 749px) {
     .fl-featprod__qty-btn {
       min-height: 48px;
     }
@@ -769,7 +769,7 @@
      ring is drawn inside instead. */
   .fl-featprod__qty-btn:focus-visible,
   .fl-featprod__qty-input:focus-visible {
-    outline-offset: -2px;
+    outline-offset: -3px;
   }
 
   .fl-featprod__qty-input {
@@ -783,8 +783,8 @@
     appearance: textfield;
   }
 
-  /* 48 px targets on touch screens: this sheet loads after critical.css, so it sets them itself. */
-  @media (any-pointer: coarse) {
+  /* 48 px targets on touch screens and phone widths: this sheet loads after critical.css, so it sets them itself. */
+  @media (any-pointer: coarse), (max-width: 749px) {
     .fl-featprod__qty-input {
       min-height: 48px;
     }
@@ -830,8 +830,8 @@
     transition: color 0.15s ease;
   }
 
-  /* 48 px targets on touch screens: this sheet loads after critical.css, so it sets them itself. */
-  @media (any-pointer: coarse) {
+  /* 48 px targets on touch screens and phone widths: this sheet loads after critical.css, so it sets them itself. */
+  @media (any-pointer: coarse), (max-width: 749px) {
     .fl-featprod__link {
       min-height: 48px;
     }
@@ -922,7 +922,7 @@
         initGallery() {
           this.thumbs = Array.from(this.querySelectorAll('[data-thumb]'));
           this.thumbs.forEach((button) => {
-            button.addEventListener('click', () => this.showMedia(button.dataset.mediaId));
+            button.addEventListener('click', () => this.showMedia(button.dataset.mediaId), { signal: this.flSignal });
           });
         }
 
@@ -997,16 +997,16 @@
           if (minus) {
             minus.addEventListener('click', () => {
               input.value = clamp(parseInt(input.value, 10) - read('step', 1));
-            });
+            }, { signal: this.flSignal });
           }
           if (plus) {
             plus.addEventListener('click', () => {
               input.value = clamp(parseInt(input.value, 10) + read('step', 1));
-            });
+            }, { signal: this.flSignal });
           }
           input.addEventListener('change', () => {
             input.value = clamp(parseInt(input.value, 10));
-          });
+          }, { signal: this.flSignal });
         }
 
         /* --- Variants (Section Rendering API, option_values) --- */
@@ -1266,7 +1266,7 @@
             if (this.addStatus) this.addStatus.textContent = this.dataset.textAdded;
             this._revertTimer = window.setTimeout(() => this.restoreButton(), 2000);
           };
-          document.addEventListener('fl:cart:change', this._onCartChange);
+          document.addEventListener('fl:cart:change', this._onCartChange, { signal: this.flSignal });
           this.form.addEventListener('submit', () => {
             this._adding = true;
             if (this.addLabel) this.addLabel.textContent = this.dataset.textAdding;
@@ -1276,7 +1276,7 @@
               this._adding = false;
               this.restoreButton();
             }, 8000);
-          });
+          }, { signal: this.flSignal });
         }
       }
     );

@@ -20,20 +20,26 @@
         "one": "{{ count }} item in cart",
         "other": "{{ count }} items in cart"
       },
-      "search_label": "Search"
+      "search_label": "Open search"
     },
     "table": {
       "scroll_hint": "Table, scrolls sideways"
     },
     "carousel": {
-      "previous_slide": "Previous",
-      "next_slide": "Next",
+      "previous_slide": "Previous slide",
+      "next_slide": "Next slide",
       "go_to_slide": "Go to slide {{ index }}",
       "pause_slideshow": "Pause slideshow",
       "play_slideshow": "Play slideshow",
       "carousel_role": "carousel",
       "slide_role": "slide",
-      "slide_position": "{{ index }} of {{ total }}"
+      "slide_position": "{{ index }} of {{ total }}",
+      "previous_announcement": "Previous announcement",
+      "next_announcement": "Next announcement",
+      "previous_testimonial": "Previous testimonial",
+      "next_testimonial": "Next testimonial",
+      "previous_collections": "Previous collections",
+      "next_collections": "Next collections"
     },
     "status": {
       "loading": "Loading"

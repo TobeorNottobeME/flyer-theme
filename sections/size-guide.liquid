@@ -139,6 +139,15 @@
     border: 0;
   }
 
+  /* On a phone the two units are stacked, one per line, as every other
+     group of radio buttons. */
+  @media (max-width: 400px) {
+    .fl-size-guide__units {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+
   .fl-size-guide__unit {
     position: relative;
     display: inline-flex;
@@ -170,7 +179,7 @@
   }
 
   .fl-size-guide__unit input:focus-visible + span {
-    outline: 2px solid var(--color-ink);
+    outline: 3px solid var(--color-ink);
     outline-offset: 2px;
   }
 
@@ -180,6 +189,12 @@
     position: relative;
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
+  }
+
+  /* Drawn inside: the box is as wide as the column, a ring outside it was
+     cut off by the page on both sides. */
+  .fl-size-guide__scroll:focus-visible {
+    outline-offset: -3px;
   }
 
   .fl-size-guide__table {

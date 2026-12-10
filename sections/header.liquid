@@ -533,8 +533,8 @@
     text-decoration: none;
   }
 
-  /* 48 px targets on touch screens: this sheet loads after critical.css, so it sets them itself. */
-  @media (any-pointer: coarse) {
+  /* 48 px targets on touch screens and phone widths: this sheet loads after critical.css, so it sets them itself. */
+  @media (any-pointer: coarse), (max-width: 749px) {
     .fl-header__logo {
       min-height: 48px;
     }
@@ -572,7 +572,10 @@
     position: relative;
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 8px;
+    /* A short label ("FAQ") still makes a 44 x 44 px target. */
+    min-width: 44px;
     min-height: 44px;
     padding: 8px 4px;
     color: var(--color-ink);
@@ -581,8 +584,8 @@
     text-decoration: none;
   }
 
-  /* 48 px targets on touch screens: this sheet loads after critical.css, so it sets them itself. */
-  @media (any-pointer: coarse) {
+  /* 48 px targets on touch screens and phone widths: this sheet loads after critical.css, so it sets them itself. */
+  @media (any-pointer: coarse), (max-width: 749px) {
     .fl-header__link {
       min-height: 48px;
     }
@@ -691,8 +694,8 @@
     text-decoration: none;
   }
 
-  /* 48 px targets on touch screens: this sheet loads after critical.css, so it sets them itself. */
-  @media (any-pointer: coarse) {
+  /* 48 px targets on touch screens and phone widths: this sheet loads after critical.css, so it sets them itself. */
+  @media (any-pointer: coarse), (max-width: 749px) {
     .fl-header__sublink {
       min-height: 48px;
     }
@@ -746,14 +749,15 @@
   }
 
   /* Open search field (750px and up): a pill with the magnifier button at its
-     end; under 750px the icon takes its place. 16px text: no zoom on iPad. */
+     end; under 750px the icon takes its place. 16px text: no zoom on iPad.
+     The field shows 27 characters at least (a product name with its colour)
+     and the field and the button are 44 px tall inside the 1px border. */
   .fl-header__search {
     flex: none;
     display: flex;
     align-items: center;
     gap: 8px;
-    width: clamp(160px, 16vw, 240px);
-    min-height: 44px;
+    min-height: 46px;
     padding-inline-start: 16px;
     border: 1px solid var(--color-control-border, var(--color-line));
     border-radius: var(--radius-btn);
@@ -765,9 +769,9 @@
   }
 
   .fl-header__search-input {
-    flex: 1 1 auto;
-    min-width: 0;
-    min-height: 42px;
+    flex: none;
+    width: 28ch;
+    min-height: 44px;
     padding: 0;
     border: 0;
     background: transparent;
@@ -786,12 +790,28 @@
     align-items: center;
     justify-content: center;
     width: 44px;
-    height: 42px;
+    height: 44px;
     padding: 0;
     border: 0;
     background: none;
     color: var(--color-ink);
     cursor: pointer;
+  }
+
+  /* 48 px on touch screens (an iPad shows the open field). */
+  @media (any-pointer: coarse) {
+    .fl-header__search {
+      min-height: 50px;
+    }
+
+    .fl-header__search-input {
+      min-height: 48px;
+    }
+
+    .fl-header__search-submit {
+      width: 48px;
+      height: 48px;
+    }
   }
 
   @media (min-width: 750px) {
@@ -914,7 +934,7 @@
   }
 
   .fl-header__account::part(signed-out-avatar):focus-visible {
-    outline: 2px solid var(--color-ink);
+    outline: 3px solid var(--color-ink);
     outline-offset: 2px;
   }
 
@@ -1088,7 +1108,7 @@
      ring is drawn inside them. */
   .fl-header__drawer-link:focus-visible,
   .fl-header__drawer-sublink:focus-visible {
-    outline-offset: -2px;
+    outline-offset: -3px;
   }
 
   .fl-header__drawer-sublink--nested {
@@ -1118,8 +1138,8 @@
     text-decoration: none;
   }
 
-  /* 48 px targets on touch screens: this sheet loads after critical.css, so it sets them itself. */
-  @media (any-pointer: coarse) {
+  /* 48 px targets on touch screens and phone widths: this sheet loads after critical.css, so it sets them itself. */
+  @media (any-pointer: coarse), (max-width: 749px) {
     .fl-header__drawer-account {
       min-height: 48px;
     }

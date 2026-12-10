@@ -489,6 +489,14 @@
     }
   }
 
+  /* On a photo a one-colour ring can vanish: the gap between the control and
+     its 3px ink ring is filled with the background colour, so one of the two
+     bands always stands out (WCAG technique C40). */
+  .fl-slideshow__arrow:focus-visible,
+  .fl-slideshow__dot:focus-visible {
+    box-shadow: 0 0 0 2px var(--color-bg);
+  }
+
   .fl-slideshow__arrow--prev {
     left: 12px;
   }

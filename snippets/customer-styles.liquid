@@ -57,8 +57,8 @@
     color: var(--color-muted);
   }
 
-  /* 48 px targets on touch screens: this sheet loads after critical.css, so it sets them itself. */
-  @media (any-pointer: coarse) {
+  /* 48 px targets on touch screens and phone widths: this sheet loads after critical.css, so it sets them itself. */
+  @media (any-pointer: coarse), (max-width: 749px) {
     .fl-account__back {
       min-height: 48px;
     }
@@ -95,8 +95,8 @@
     cursor: pointer;
   }
 
-  /* 48 px targets on touch screens: this sheet loads after critical.css, so it sets them itself. */
-  @media (any-pointer: coarse) {
+  /* 48 px targets on touch screens and phone widths: this sheet loads after critical.css, so it sets them itself. */
+  @media (any-pointer: coarse), (max-width: 749px) {
     .fl-account__link {
       min-height: 48px;
     }
@@ -174,8 +174,8 @@
     min-height: 24px;
   }
 
-  /* 48 px targets on touch screens: this sheet loads after critical.css, so it sets them itself. */
-  @media (any-pointer: coarse) {
+  /* 48 px targets on touch screens and phone widths: this sheet loads after critical.css, so it sets them itself. */
+  @media (any-pointer: coarse), (max-width: 749px) {
     .fl-account__cell > a {
       min-height: 48px;
     }

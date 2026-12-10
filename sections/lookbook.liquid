@@ -231,13 +231,25 @@
     color: var(--color-muted);
   }
 
+  /* 44px tall: a standalone link, as the theme's other targets (48px on
+     touch screens and phone widths, below). */
   .fl-lookbook__link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
     align-self: flex-start;
     font-size: var(--font-size-md);
     color: var(--color-ink);
     text-decoration: underline;
     text-decoration-thickness: 1px;
     text-underline-offset: 4px;
+  }
+
+  /* 48 px targets on touch screens and phone widths: this sheet loads after critical.css, so it sets them itself. */
+  @media (any-pointer: coarse), (max-width: 749px) {
+    .fl-lookbook__link {
+      min-height: 48px;
+    }
   }
 
   .fl-lookbook__price {

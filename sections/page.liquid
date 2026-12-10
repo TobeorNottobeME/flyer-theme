@@ -20,6 +20,11 @@
   .fl-page__title {
     margin-bottom: 32px;
   }
+
+  /* 65 characters a line at most, read in one sweep (80 is the limit). */
+  .fl-page__content {
+    max-inline-size: 65ch;
+  }
 {% endstylesheet %}
 
 {% schema %}

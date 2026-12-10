@@ -263,15 +263,16 @@
     border-top: 1px solid var(--color-line);
   }
 
-  /* A standalone link, not a link inside a sentence: 24px high at least. */
+  /* A standalone link, not a link inside a sentence: 44px high, as the
+     theme's other targets. */
   .fl-article__back a {
     display: inline-flex;
     align-items: center;
-    min-height: 24px;
+    min-height: 44px;
   }
 
-  /* 48 px targets on touch screens: this sheet loads after critical.css, so it sets them itself. */
-  @media (any-pointer: coarse) {
+  /* 48 px targets on touch screens and phone widths: this sheet loads after critical.css, so it sets them itself. */
+  @media (any-pointer: coarse), (max-width: 749px) {
     .fl-article__back a {
       min-height: 48px;
     }
@@ -326,8 +327,8 @@
     min-height: 44px;
   }
 
-  /* 48 px targets on touch screens: this sheet loads after critical.css, so it sets them itself. */
-  @media (any-pointer: coarse) {
+  /* 48 px targets on touch screens and phone widths: this sheet loads after critical.css, so it sets them itself. */
+  @media (any-pointer: coarse), (max-width: 749px) {
     .fl-article__pagination a {
       min-height: 48px;
     }

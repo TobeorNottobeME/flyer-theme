@@ -390,9 +390,20 @@
     min-width: 0;
   }
 
+  /* 44px tall, the height of the row's quantity field beside it. */
   .fl-qol__title {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
     font-weight: 500;
     text-decoration: none;
+  }
+
+  /* 48 px targets on touch screens and phone widths: this sheet loads after critical.css, so it sets them itself. */
+  @media (any-pointer: coarse), (max-width: 749px) {
+    .fl-qol__title {
+      min-height: 48px;
+    }
   }
 
   @media (hover: hover) {

@@ -12,21 +12,6 @@
 {%- liquid
   assign current_variant = product.selected_or_first_available_variant
   assign product_form_id = 'ProductForm-' | append: section.id
-
-  # The hidden id field may only be disabled when the <noscript> select is
-  # actually rendered to replace it. That select lives inside the
-  # variant_picker block AND behind has_only_default_variant: on a
-  # single-variant product — or if the merchant removes the block — disabling
-  # the field left the native POST without any id, and Shopify answered 400.
-  assign has_noscript_variant_select = false
-  unless product.has_only_default_variant
-    for block in section.blocks
-      if block.type == 'variant_picker'
-        assign has_noscript_variant_select = true
-        break
-      endif
-    endfor
-  endunless
   # Wider than the page width, the slot stops growing: cap the size so a
   # wide screen does not fetch images for a width it never gets. The gallery
   # is the 55fr column of a 55/45 grid with a 64px gap, inside the page
@@ -464,10 +449,10 @@
             <div class="fl-product__block fl-product__buy" {{ block.shopify_attributes }}>
               {% form 'product', product, id: product_form_id, data-product-form: '' %}
                 {%- comment -%}
-                  Disabled only when the <noscript> select really replaces it
-                  (multi-variant product + variant_picker block present);
-                  <fl-product> re-enables it on upgrade. Otherwise the field
-                  stays enabled so the native no-JS POST carries the id.
+                  Always enabled: without scripting the option links reload
+                  the page with the chosen variant here, so the native POST
+                  carries it (no <noscript> field replaces it any more; a
+                  disabled field sent no id and Shopify answered 400).
                 {%- endcomment -%}
                 <input
                   type="hidden"
@@ -475,7 +460,6 @@
                   value="{{ current_variant.id }}"
                   data-variant-input
                   data-featured-media="{{ current_variant.featured_media.id }}"
-                  {% if has_noscript_variant_select %}disabled{% endif %}
                 >
 
                 {%- comment -%}
@@ -758,8 +742,8 @@
     text-underline-offset: 0.2em;
   }
 
-  /* 48 px targets on touch screens: this sheet loads after critical.css, so it sets them itself. */
-  @media (any-pointer: coarse) {
+  /* 48 px targets on touch screens and phone widths: this sheet loads after critical.css, so it sets them itself. */
+  @media (any-pointer: coarse), (max-width: 749px) {
     .fl-product__back {
       min-height: 48px;
     }
@@ -789,16 +773,19 @@
     color: var(--color-muted);
   }
 
+  /* 44 x 44 px targets ("Home" is 37px wide): the trail is links only. */
   .fl-breadcrumbs__link {
     display: inline-flex;
     align-items: center;
-    min-height: 24px;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
     color: var(--color-muted);
     text-underline-offset: 0.2em;
   }
 
-  /* 48 px targets on touch screens: this sheet loads after critical.css, so it sets them itself. */
-  @media (any-pointer: coarse) {
+  /* 48 px targets on touch screens and phone widths: this sheet loads after critical.css, so it sets them itself. */
+  @media (any-pointer: coarse), (max-width: 749px) {
     .fl-breadcrumbs__link {
       min-height: 48px;
     }
@@ -1012,8 +999,8 @@
     transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
   }
 
-  /* 48 px targets on touch screens: this sheet loads after critical.css, so it sets them itself. */
-  @media (any-pointer: coarse) {
+  /* 48 px targets on touch screens and phone widths: this sheet loads after critical.css, so it sets them itself. */
+  @media (any-pointer: coarse), (max-width: 749px) {
     .fl-product__value {
       min-height: 48px;
       min-width: 48px;
@@ -1052,7 +1039,7 @@
   }
 
   .fl-product__radio:focus-visible + .fl-product__value {
-    outline: 2px solid var(--color-ink);
+    outline: 3px solid var(--color-ink);
     outline-offset: 2px;
   }
 
@@ -1080,8 +1067,8 @@
     transition: background 0.15s ease;
   }
 
-  /* 48 px targets on touch screens: this sheet loads after critical.css, so it sets them itself. */
-  @media (any-pointer: coarse) {
+  /* 48 px targets on touch screens and phone widths: this sheet loads after critical.css, so it sets them itself. */
+  @media (any-pointer: coarse), (max-width: 749px) {
     .fl-qty__btn {
       min-height: 48px;
     }
@@ -1177,7 +1164,7 @@
 
   /* Touch screens: 48 px links, 8 px apart when they wrap, as the theme's
      other action links (assets/critical.css). */
-  @media (any-pointer: coarse) {
+  @media (any-pointer: coarse), (max-width: 749px) {
     .fl-product__policies {
       row-gap: 8px;
     }
@@ -1228,7 +1215,7 @@
      ring is drawn inside instead. */
   .fl-qty__btn:focus-visible,
   .fl-qty__input:focus-visible {
-    outline-offset: -2px;
+    outline-offset: -3px;
   }
 
   .fl-qty__input {
@@ -1242,8 +1229,8 @@
     appearance: textfield;
   }
 
-  /* 48 px targets on touch screens: this sheet loads after critical.css, so it sets them itself. */
-  @media (any-pointer: coarse) {
+  /* 48 px targets on touch screens and phone widths: this sheet loads after critical.css, so it sets them itself. */
+  @media (any-pointer: coarse), (max-width: 749px) {
     .fl-qty__input {
       min-height: 48px;
     }
@@ -1411,8 +1398,6 @@
           this.flSignal = this.flListeners.signal;
           this.form = this.querySelector('[data-product-form]');
           this.variantInput = this.querySelector('[data-variant-input]');
-          // Scripting is on, so this field is now the source of truth.
-          if (this.variantInput) this.variantInput.disabled = false;
           this.addButton = this.querySelector('[data-add-button]');
           this.addLabel = this.querySelector('[data-add-label]');
           this.addStatus = this.querySelector('[data-add-status]');
@@ -1454,7 +1439,7 @@
         initGallery() {
           this.thumbs = Array.from(this.querySelectorAll('[data-thumb]'));
           this.thumbs.forEach((button) => {
-            button.addEventListener('click', () => this.showMedia(button.dataset.mediaId));
+            button.addEventListener('click', () => this.showMedia(button.dataset.mediaId), { signal: this.flSignal });
           });
         }
 
@@ -1589,16 +1574,16 @@
           if (minus) {
             minus.addEventListener('click', () => {
               input.value = clamp(parseInt(input.value, 10) - read('step', 1));
-            });
+            }, { signal: this.flSignal });
           }
           if (plus) {
             plus.addEventListener('click', () => {
               input.value = clamp(parseInt(input.value, 10) + read('step', 1));
-            });
+            }, { signal: this.flSignal });
           }
           input.addEventListener('change', () => {
             input.value = clamp(parseInt(input.value, 10));
-          });
+          }, { signal: this.flSignal });
         }
 
         /* --- Variants (Section Rendering API, option_values) --- */
@@ -1871,7 +1856,7 @@
             if (this.addStatus) this.addStatus.textContent = this.dataset.textAdded;
             this._revertTimer = window.setTimeout(() => this.restoreButton(), 2000);
           };
-          document.addEventListener('fl:cart:change', this._onCartChange);
+          document.addEventListener('fl:cart:change', this._onCartChange, { signal: this.flSignal });
           this.form.addEventListener('submit', () => {
             this._adding = true;
             if (this.addLabel) this.addLabel.textContent = this.dataset.textAdding;
@@ -1881,7 +1866,7 @@
               this._adding = false;
               this.restoreButton();
             }, 8000);
-          });
+          }, { signal: this.flSignal });
         }
       }
     );

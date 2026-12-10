@@ -25,7 +25,9 @@
 </p>
 
 {% stylesheet %}
+  /* 65 characters a line at most, read in one sweep (80 is the limit). */
   .fl-video-notice {
+    max-inline-size: 65ch;
     margin: 8px 0 0;
     font-size: var(--font-size-xs);
     color: var(--color-muted);

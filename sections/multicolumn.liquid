@@ -172,8 +172,8 @@
     font-size: var(--font-size-md);
   }
 
-  /* 48 px targets on touch screens: this sheet loads after critical.css, so it sets them itself. */
-  @media (any-pointer: coarse) {
+  /* 48 px targets on touch screens and phone widths: this sheet loads after critical.css, so it sets them itself. */
+  @media (any-pointer: coarse), (max-width: 749px) {
     .fl-multicol__col > .fl-multicol__link {
       min-height: 48px;
     }

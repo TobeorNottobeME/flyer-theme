@@ -327,7 +327,7 @@
 
           const preset = select.getAttribute('data-default');
           if (preset) select.value = preset;
-          select.addEventListener('change', fill);
+          select.addEventListener('change', fill, { signal: this.flSignal });
           fill();
         }
       }

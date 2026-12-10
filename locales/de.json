@@ -20,20 +20,26 @@
         "one": "{{ count }} Produkt im Warenkorb",
         "other": "{{ count }} Produkte im Warenkorb"
       },
-      "search_label": "Suchen"
+      "search_label": "Suche öffnen"
     },
     "table": {
       "scroll_hint": "Tabelle, seitlich scrollbar"
     },
     "carousel": {
-      "previous_slide": "Zurück",
-      "next_slide": "Weiter",
+      "previous_slide": "Vorherige Folie",
+      "next_slide": "Nächste Folie",
       "go_to_slide": "Zu Folie {{ index }} wechseln",
       "pause_slideshow": "Slideshow anhalten",
       "play_slideshow": "Slideshow abspielen",
       "carousel_role": "Karussell",
       "slide_role": "Folie",
-      "slide_position": "{{ index }} von {{ total }}"
+      "slide_position": "{{ index }} von {{ total }}",
+      "previous_announcement": "Vorherige Ankündigung",
+      "next_announcement": "Nächste Ankündigung",
+      "previous_testimonial": "Vorheriges Kundenzitat",
+      "next_testimonial": "Nächstes Kundenzitat",
+      "previous_collections": "Vorherige Kollektionen",
+      "next_collections": "Nächste Kollektionen"
     },
     "status": {
       "loading": "Wird geladen"

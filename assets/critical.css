@@ -172,8 +172,11 @@ a {
 /* The hidden attribute always wins: see the utilities layer at the end of
    this file. */
 
+/* 3px, offset 2px: the ring stays at least as large as a 2px band round the
+   control (WCAG 2.4.13) even where a rounded corner, a neighbour or the edge
+   of a scrolling box hides part of it. */
 :focus-visible {
-  outline: 2px solid var(--color-ink);
+  outline: 3px solid var(--color-ink);
   outline-offset: 2px;
 }
 
@@ -368,7 +371,7 @@ a {
   color: var(--color-muted);
   opacity: 1;
 }
-/* Fields keep the theme's focus ring (2px, offset 2px, set on :focus-visible
+/* Fields keep the theme's focus ring (3px, offset 2px, set on :focus-visible
    above): only the border colour is reinforced here. A thinner, flush ring was
    hard to see against the field's own border.
    The field is raised while focused because the joined rows (newsletter in the
@@ -462,7 +465,9 @@ a {
 }
 /* Short notice under a form: who uses the data and why, with the privacy
    policy link (newsletter, contact, account, comments). */
+/* 65 characters a line at most, read in one sweep (80 is the limit). */
 .fl-form-consent {
+  max-inline-size: 65ch;
   margin: 12px 0 0;
   font-size: var(--font-size-xs);
   color: var(--color-muted);
@@ -471,12 +476,12 @@ a {
   margin: 0 0 16px;
 }
 /* On its own line: an inline link inside the notice had its focus ring drawn
-   over the words beside it. 27px tall, a target of 24px at the least. */
+   over the words beside it. 44px tall, the size of every other target. */
 .fl-form-consent a {
-  display: block;
+  display: flex;
+  align-items: center;
   width: fit-content;
-  margin-top: 4px;
-  padding-block: 4px;
+  min-height: 44px;
   color: inherit;
   text-decoration: underline;
   text-underline-offset: 0.15em;
@@ -615,6 +620,14 @@ a {
   overflow-wrap: anywhere;
 }
 
+/* Headings and the titles of cards: a word longer than the line (a long
+   product name, a pasted reference) breaks inside its box instead of
+   widening the page, also in a flex or grid row whose items shrink to their
+   content. */
+:is(h1, h2, h3, h4, h5, h6) {
+  overflow-wrap: anywhere;
+}
+
 .fl-rte :is(img, video, iframe, table) {
   max-width: 100%;
 }
@@ -685,7 +698,7 @@ a {
 /* The focus ring of the scrollable region is drawn inside it: at the width of
    the text column, a ring offset outside would be clipped by the page. */
 .fl-rte__table-scroll:focus-visible {
-  outline-offset: -2px;
+  outline-offset: -3px;
 }
 
 .fl-rte :is(th, td) {
@@ -697,7 +710,9 @@ a {
 /* --- Badges --- */
 .fl-badge {
   display: inline-block;
+  max-inline-size: 100%;
   padding: 4px 12px;
+  overflow-wrap: anywhere;
   font-size: var(--font-size-2xs);
   font-weight: 500;
   letter-spacing: 0.04em;
@@ -793,12 +808,19 @@ a {
 }
 /* Corner comes from the Badges theme setting; the four rules below are toggled
    by the position class written on the card. */
+/* The badges wrap before the wishlist button (48px and its 8px gap at the
+   top right) instead of running under it when a translation is longer. */
 .fl-card__badges {
   position: absolute;
   top: 10px;
   left: 10px;
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
+  max-inline-size: calc(100% - 20px - 56px);
+}
+.fl-card__media:has(.fl-wishlist-btn--card) .fl-card__badges--top-right {
+  top: calc(10px + 48px + 8px);
 }
 .fl-card__badges--top-right {
   top: 10px;
@@ -1077,7 +1099,7 @@ dialog {
    transparent, so high contrast mode still draws it. */
 .fl-wishlist-btn--card:focus-visible {
   outline-color: transparent;
-  box-shadow: 0 0 0 2px var(--color-ink), 0 0 0 5px var(--color-bg);
+  box-shadow: 0 0 0 3px var(--color-ink), 0 0 0 6px var(--color-bg);
 }
 /* On the product page: heart beside the h1. */
 .fl-wishlist-row {
@@ -1248,7 +1270,7 @@ dialog {
   outline: 2px solid transparent;
 }
 .fl-qv__radio:focus-visible + .fl-qv__value {
-  outline: 2px solid var(--color-ink);
+  outline: 3px solid var(--color-ink);
   outline-offset: 2px;
 }
 .fl-qv__swatch {
@@ -1460,10 +1482,12 @@ dialog {
   display: none;
 }
 
-/* Touch screens (any coarse pointer): every button, icon button, field,
-   option and action link is at least 48 x 48 px, the size Shopify's guide
-   and Material ask for; a mouse keeps the 44 px targets. */
-@media (any-pointer: coarse) {
+/* Touch screens (any coarse pointer) and phone widths: every button, icon
+   button, field, option and action link is at least 48 x 48 px, the size
+   Shopify's guide and Material ask for. A phone-sized window that reports a
+   fine pointer (desktop browser, emulator, stylus) gets them too; a mouse on
+   a wider window keeps the 44 px targets. */
+@media (any-pointer: coarse), (max-width: 749px) {
   .fl-btn,
   .fl-form-status__list a,
   .fl-pagination__item,
@@ -1608,6 +1632,16 @@ dialog {
   .fl-cart-page__item,
   tr {
     break-inside: avoid;
+  }
+
+  /* Backgrounds are not printed: a button prints as its label inside a
+     border, both in the text colour of its scheme, not as the button's
+     white label on white paper. */
+  .fl-btn {
+    color: var(--color-ink);
+    background: none;
+    border-color: var(--color-ink);
+    box-shadow: none;
   }
 }
 

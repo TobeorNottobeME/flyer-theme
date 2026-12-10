@@ -51,6 +51,11 @@
     display: block;
   }
 
+  /* 65 characters a line at most, read in one sweep (80 is the limit). */
+  .fl-pagecontent__body {
+    max-inline-size: 65ch;
+  }
+
   .fl-pagecontent__inner {
     width: min(720px, calc(100% - var(--page-margin) * 2));
     min-width: 0;
