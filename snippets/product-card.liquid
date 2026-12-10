@@ -389,6 +389,12 @@
         endif
       endif
     -%}
+    {%- comment -%}
+      A single amount at full price goes without a span of its own (one
+      element less per card on a page of 50); a sale price, which is bold,
+      and a "From" price, whose words and amount must stay one flex item,
+      keep theirs.
+    {%- endcomment -%}
     <span class="fl-price{% if on_sale %} fl-price--sale{% endif %}{% unless product.available %} fl-price--soldout{% endunless %}">
       {%- unless product.available -%}
         <span class="visually-hidden">{{ 'products.card.sold_out' | t }}</span>
@@ -396,12 +402,6 @@
       {%- if on_sale -%}
         <span class="visually-hidden">{{ 'products.card.sale_price' | t }}</span>
       {%- endif -%}
-      {%- comment -%}
-        A single amount at full price goes without a span of its own (one
-        element less per card on a page of 50); a sale price, which is bold,
-        and a "From" price, whose words and amount must stay one flex item,
-        keep theirs.
-      {%- endcomment -%}
       {%- if product.price_varies -%}
         <span class="fl-price__current">{{ 'products.card.from_price_html' | t: price: price_amount }}</span>
       {%- elsif on_sale -%}
