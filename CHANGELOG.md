@@ -118,8 +118,8 @@
   the announcement bar keep their room while they load.
 - **Theme editor**: the sticky header and the comparison's first column scroll
   with the page while the inspector is on.
-- **Collection pages**: product cards are lighter, so a page of 50 products
-  stays under 1,400 page elements. Buttons on a card read their own label
+- **Collection pages**: product cards and the menu drawer are lighter, so a
+  page of 50 products stays under 1,400 page elements. Buttons on a card read their own label
   followed by the product name.
 - **Images**: on the blog, only the first article image loads right away.
   Article images are sized to the page width.

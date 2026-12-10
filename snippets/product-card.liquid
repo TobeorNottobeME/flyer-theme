@@ -358,7 +358,8 @@
     {%- liquid
       # The price, written here rather than rendered from snippets/price (the
       # same markup and sentences as its product-level branch, keep both in
-      # step): the card is rendered inside listing loops, where one level of
+      # step; only the full-price amount goes without its span here): the
+      # card is rendered inside listing loops, where one level of
       # render is the limit. Every amount honours the theme setting Currency
       # format > Show currency codes.
       if settings.currency_code_enabled
@@ -395,10 +396,18 @@
       {%- if on_sale -%}
         <span class="visually-hidden">{{ 'products.card.sale_price' | t }}</span>
       {%- endif -%}
+      {%- comment -%}
+        A single amount at full price goes without a span of its own (one
+        element less per card on a page of 50); a sale price, which is bold,
+        and a "From" price, whose words and amount must stay one flex item,
+        keep theirs.
+      {%- endcomment -%}
       {%- if product.price_varies -%}
         <span class="fl-price__current">{{ 'products.card.from_price_html' | t: price: price_amount }}</span>
-      {%- else -%}
+      {%- elsif on_sale -%}
         <span class="fl-price__current">{{ price_amount }}</span>
+      {%- else -%}
+        {{- price_amount -}}
       {%- endif -%}
       {%- if on_sale -%}
         <s class="fl-price__compare">

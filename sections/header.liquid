@@ -432,15 +432,24 @@
           {%- endif -%}
 
           {%- if header_country or header_language -%}
-            <div class="fl-header__drawer-loc" role="group" aria-labelledby="HeaderDrawer-loc-title">
-              <p class="fl-header__drawer-loc-title" id="HeaderDrawer-loc-title">{{ loc_label }}</p>
-              {%- if header_country -%}
-                {% render 'localization-form', kind: 'country', id_prefix: 'HeaderDrawer', class_prefix: 'fl-header__drawer-loc' %}
-              {%- endif -%}
-              {%- if header_language -%}
-                {% render 'localization-form', kind: 'language', id_prefix: 'HeaderDrawer', class_prefix: 'fl-header__drawer-loc' %}
-              {%- endif -%}
-            </div>
+            {%- comment -%}
+              Like the menu, the drawer's country / language forms come out
+              of their template the first time the drawer opens: until then
+              they would only add some twenty elements to every page. The
+              drawer never opens without JavaScript; the footer's forms stay
+              in the page for that case.
+            {%- endcomment -%}
+            <template data-drawer-loc>
+              <div class="fl-header__drawer-loc" role="group" aria-labelledby="HeaderDrawer-loc-title">
+                <p class="fl-header__drawer-loc-title" id="HeaderDrawer-loc-title">{{ loc_label }}</p>
+                {%- if header_country -%}
+                  {% render 'localization-form', kind: 'country', id_prefix: 'HeaderDrawer', class_prefix: 'fl-header__drawer-loc' %}
+                {%- endif -%}
+                {%- if header_language -%}
+                  {% render 'localization-form', kind: 'language', id_prefix: 'HeaderDrawer', class_prefix: 'fl-header__drawer-loc' %}
+                {%- endif -%}
+              </div>
+            </template>
           {%- endif -%}
         </div>
       {%- endif -%}
@@ -1488,6 +1497,13 @@
         .catch(() => {});
     }
 
+    // The drawer's country / language forms, taken out of their template
+    // once (see the markup).
+    buildDrawerLoc() {
+      const template = this.querySelector('template[data-drawer-loc]');
+      if (template) template.replaceWith(template.content.cloneNode(true));
+    }
+
     // The drawer menu, built once from the bar's menu (see the markup).
     buildDrawerMenu() {
       const target = this.querySelector('[data-drawer-menu]');
@@ -1554,6 +1570,7 @@
 
     openDrawer() {
       this.buildDrawerMenu();
+      this.buildDrawerLoc();
       if (typeof this.drawer.showModal === 'function') {
         this.drawer.showModal();
       } else {
