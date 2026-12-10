@@ -15,7 +15,9 @@
   {%- comment -%}
     A toggle button: its name stays the same and names the product, so every
     heart of a grid is told apart; aria-pressed alone says whether the
-    product is in the wishlist.
+    product is in the wishlist. The heart is drawn by the button's ::before
+    (assets/critical.css), outline, then filled once the product is in the
+    wishlist: no <svg> of its own, so a grid of cards stays light.
   {%- endcomment -%}
   {%- assign wishlist_title = product.title | escape -%}
   <button
@@ -27,8 +29,5 @@
     aria-pressed="false"
     aria-label="{{ 'wishlist.button.add_named' | t: title: wishlist_title }}"
   >
-    <svg class="fl-wishlist-btn__icon" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false">
-      <path d="M10 17s-6.5-4.1-6.5-8.6A3.4 3.4 0 0 1 10 6.3a3.4 3.4 0 0 1 6.5 2.1C16.5 12.9 10 17 10 17Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
-    </svg>
   </button>
 {%- endif -%}

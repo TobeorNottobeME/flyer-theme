@@ -104,18 +104,23 @@
                   assign media_alt = media.alt | default: product.title | escape
                   # The first image is the one on screen at load, and the
                   # largest paint of the page: fetch it before the others.
-                  assign load = 'lazy'
-                  assign priority = 'auto'
-                  if forloop.first
-                    assign load = 'eager'
-                    assign priority = 'high'
-                  endif
+                  # It is also announced in a Link header (preload): the
+                  # request starts with the response instead of waiting for
+                  # the parser (load delay 2054 to 2805 ms on a phone).
                 -%}
-                {{
-                  media.preview_image
-                  | image_url: width: 1600
-                  | image_tag: widths: '400, 600, 700, 800, 1200, 1600', sizes: gallery_sizes, alt: media_alt, loading: load, fetchpriority: priority
-                }}
+                {%- if forloop.first -%}
+                  {{
+                    media.preview_image
+                    | image_url: width: 1600
+                    | image_tag: widths: '400, 600, 700, 800, 1200, 1600', sizes: gallery_sizes, alt: media_alt, loading: 'eager', fetchpriority: 'high', preload: true
+                  }}
+                {%- else -%}
+                  {{
+                    media.preview_image
+                    | image_url: width: 1600
+                    | image_tag: widths: '400, 600, 700, 800, 1200, 1600', sizes: gallery_sizes, alt: media_alt, loading: 'lazy'
+                  }}
+                {%- endif -%}
                 {%- comment -%}
                   Zoom: the same photo, full screen, at 3000 px (snippets/media-zoom).
                 {%- endcomment -%}

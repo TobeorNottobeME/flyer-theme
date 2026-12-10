@@ -148,23 +148,43 @@
             assign first_card_priority = false
           endif
         -%}
+        {%- comment -%}
+          Each card is itself the list item (tag: 'li', with the item's class
+          fl-collection__cell): one element per product instead of two, so the
+          50 products of a page stay under 1400 elements.
+        {%- endcomment -%}
         {%- for product in collection.products -%}
-          <li class="fl-collection__cell">
-            {%- if forloop.first and first_card_priority -%}
-              {% render 'product-card',
-                product: product,
-                sizes: card_sizes,
-                heading_level: 'h2',
-                loading: 'eager',
-                priority: true,
-                view_context: 'collection'
-              %}
-            {%- elsif forloop.index <= eager_count -%}
-              {% render 'product-card', product: product, sizes: card_sizes, heading_level: 'h2', loading: 'eager', view_context: 'collection' %}
-            {%- else -%}
-              {% render 'product-card', product: product, sizes: card_sizes, heading_level: 'h2', view_context: 'collection' %}
-            {%- endif -%}
-          </li>
+          {%- if forloop.first and first_card_priority -%}
+            {% render 'product-card',
+              product: product,
+              sizes: card_sizes,
+              heading_level: 'h2',
+              loading: 'eager',
+              priority: true,
+              view_context: 'collection',
+              tag: 'li',
+              item_class: 'fl-collection__cell'
+            %}
+          {%- elsif forloop.index <= eager_count -%}
+            {% render 'product-card',
+              product: product,
+              sizes: card_sizes,
+              heading_level: 'h2',
+              loading: 'eager',
+              view_context: 'collection',
+              tag: 'li',
+              item_class: 'fl-collection__cell'
+            %}
+          {%- else -%}
+            {% render 'product-card',
+              product: product,
+              sizes: card_sizes,
+              heading_level: 'h2',
+              view_context: 'collection',
+              tag: 'li',
+              item_class: 'fl-collection__cell'
+            %}
+          {%- endif -%}
         {%- endfor -%}
       </ul>
 

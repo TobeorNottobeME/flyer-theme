@@ -44,11 +44,17 @@
         # kept for the first section, so it does not compete lower down.
         assign hero_load = 'eager'
         assign hero_priority = 'auto'
+        assign hero_preload = false
         if section.index > 3
           assign hero_load = 'lazy'
         endif
+        # First section: also announced in a Link header (preload), so the
+        # request starts with the response instead of waiting for the parser to
+        # reach the image past the head (load delay 1519 ms of a 3261 ms LCP
+        # on a phone).
         if section.index == 1 or section.index == nil
           assign hero_priority = 'high'
+          assign hero_preload = true
         endif
         # The section is full width, so there is no page margin to deduct.
         # Above 989px the grid is 3fr 2fr, hence 60vw. On a short screen the
@@ -67,7 +73,8 @@
           class: 'fl-hero__img',
           alt: section.settings.image.alt,
           loading: hero_load,
-          fetchpriority: hero_priority
+          fetchpriority: hero_priority,
+          preload: hero_preload
       }}
     {%- else -%}
       {{ 'lifestyle-1' | placeholder_svg_tag: 'fl-hero__img fl-hero__img--placeholder' | replace: '<svg ', '<svg aria-hidden="true" focusable="false" ' }}

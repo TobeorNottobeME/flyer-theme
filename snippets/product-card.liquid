@@ -25,6 +25,12 @@
     'eager'. Pass 'eager' for the cards of the FIRST row of a grid: one of them
     holds the LCP image and lazy-loading it delays the largest paint. Never pass
     it to a whole grid.
+  @param {string} [tag] - 'li' when the card is itself the item of a list
+    (the collection grid): one element per product instead of two, and 50
+    products stay under 1400 elements on the page. Default 'article'.
+  @param {string} [item_class] - classes added to the card's own element when
+    it is the list item (the collection passes fl-collection__cell, the class
+    the item had before)
   @param {string} [view_context] - 'collection', 'search' or 'recommendation': the card sends shopify:product:view with that context once half of it is on screen
   @param {boolean} [priority] - adds fetchpriority="high", and only where a card
     really is the page's largest image: a collection or a search page. On a page
@@ -137,9 +143,25 @@
     assign card_rating_max = card_rating.scale_max | round
   endif
 
+  # The card's own element: an article, or the list item itself in a list
+  # that passes tag: 'li' (with the item's former class, item_class).
+  assign card_tag = 'article'
+  if tag == 'li'
+    assign card_tag = 'li'
+  endif
+  # One id per card (section and product, as the quick add form): the title
+  # link carries it, and the buttons name themselves with their own wording
+  # followed by the title (aria-labelledby), which keeps the name in step
+  # with the wording the cart drawer swaps while it adds ("Adding…").
+  assign card_section = section_id | default: section.id
+  assign card_uid = card_section | append: '-' | append: product.id
+
   # Theme setting: Product cards > Style. "Card" wraps the tile in its own
   # colour scheme and padding; "standard" leaves it bare.
   assign card_classes = 'fl-card'
+  if card_tag == 'li' and item_class != blank
+    assign card_classes = item_class | append: ' fl-card'
+  endif
   if settings.card_style == 'card'
     assign card_classes = card_classes | append: ' fl-card--boxed color-'
     assign card_classes = card_classes | append: settings.card_color_scheme
@@ -196,7 +218,11 @@
       assign view_payload = blank
   endcase
 -%}
+{%- if card_tag == 'li' -%}
+<li class="{{ card_classes }}">
+{%- else -%}
 <article class="{{ card_classes }}">
+{%- endif %}
   <div class="fl-card__media">
     {%- if view_payload != blank -%}
       <fl-view-event class="fl-card__view" view-event-trigger="intersect" view-event-payload='{{ view_payload | escape }}'></fl-view-event>
@@ -246,9 +272,7 @@
         {%- endfor -%}
         <div class="{{ dots_classes }}" aria-hidden="true">
           {%- for card_dot in (0..card_extra_count) -%}
-            <button type="button" class="fl-card__dot{% if forloop.first %} is-active{% endif %}" tabindex="-1" data-card-dot="{{ forloop.index0 }}">
-              <span class="fl-card__dot-mark"></span>
-            </button>
+            <button type="button" class="fl-card__dot{% if forloop.first %} is-active{% endif %}" tabindex="-1" data-card-dot="{{ forloop.index0 }}"></button>
           {%- endfor -%}
         </div>
       </fl-card-gallery>
@@ -306,7 +330,8 @@
         in step), written here for the same reason as the price: one level of
         render inside listing loops. Its name names the product, so every
         heart of a grid is told apart; aria-pressed says whether the product
-        is in the wishlist (assets/wishlist.js).
+        is in the wishlist (assets/wishlist.js). The heart itself is drawn by
+        the button's ::before (assets/critical.css).
       {%- endcomment -%}
       {%- assign wishlist_title = product.title | escape -%}
       <button
@@ -318,9 +343,6 @@
         aria-pressed="false"
         aria-label="{{ 'wishlist.button.add_named' | t: title: wishlist_title }}"
       >
-        <svg class="fl-wishlist-btn__icon" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false">
-          <path d="M10 17s-6.5-4.1-6.5-8.6A3.4 3.4 0 0 1 10 6.3a3.4 3.4 0 0 1 6.5 2.1C16.5 12.9 10 17 10 17Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
-        </svg>
       </button>
     {%- endif -%}
   </div>
@@ -331,7 +353,7 @@
     {%- endif -%}
     {%- assign card_heading = heading_level | default: 'h3' -%}
     <{{ card_heading }} class="fl-card__title">
-      <a class="fl-card__link" href="{{ product.url }}">{{ product.title | escape }}</a>
+      <a class="fl-card__link" id="CardTitle-{{ card_uid }}" href="{{ product.url }}">{{ product.title | escape }}</a>
     </{{ card_heading }}>
     {%- liquid
       # The price, written here rather than rendered from snippets/price (the
@@ -484,15 +506,22 @@
             endif
           -%}
           {% form 'product', product, id: quick_form_id, class: 'fl-quick', data-quick-add: '' %}
-            <input type="hidden" name="quantity" value="{{ card_variant.quantity_rule.min }}">
+            {%- comment -%}
+              A quantity only where the product's rule asks for more than
+              one: /cart/add and the cart drawer add one without it.
+            {%- endcomment -%}
+            {%- if card_variant.quantity_rule.min > 1 -%}
+              <input type="hidden" name="quantity" value="{{ card_variant.quantity_rule.min }}">
+            {%- endif -%}
             <button
               type="submit"
               name="id"
               value="{{ card_variant.id }}"
               class="fl-btn fl-btn--secondary"
+              id="QuickAddButton-{{ card_uid }}"
+              aria-labelledby="QuickAddButton-{{ card_uid }} CardTitle-{{ card_uid }}"
             >
               {{ 'products.card.quick_add' | t }}
-              <span class="visually-hidden">— {{ product.title | escape }}</span>
             </button>
             {%- if quick_backorder -%}
               <p class="fl-quick__note">
@@ -521,28 +550,48 @@
             {{ form | payment_terms }}
           {% endform %}
         {%- else -%}
-          <a href="{{ product.url }}" class="fl-btn fl-btn--secondary fl-quick">
-            {{ 'products.card.choose_options' | t }}
-            <span class="visually-hidden">— {{ product.title | escape }}</span>
+          <a
+            href="{{ product.url }}"
+            class="fl-btn fl-btn--secondary fl-quick"
+            id="ChooseOptions-{{ card_uid }}"
+            aria-labelledby="ChooseOptions-{{ card_uid }} CardTitle-{{ card_uid }}"
+          >
+            {{- 'products.card.choose_options' | t -}}
           </a>
         {%- endif -%}
         {%- if settings.quick_view_enabled -%}
-          <button type="button" class="fl-card__qv" data-quick-view-open data-handle="{{ product.handle }}">
-            {{ 'products.card.quick_view' | t }}
-            <span class="visually-hidden">— {{ product.title | escape }}</span>
+          <button
+            type="button"
+            class="fl-card__qv"
+            data-quick-view-open
+            data-handle="{{ product.handle }}"
+            id="QuickView-{{ card_uid }}"
+            aria-labelledby="QuickView-{{ card_uid }} CardTitle-{{ card_uid }}"
+          >
+            {{- 'products.card.quick_view' | t -}}
           </button>
         {%- endif -%}
       </div>
     {%- elsif settings.quick_view_enabled and product.available -%}
       <div class="fl-card__quick">
-        <button type="button" class="fl-card__qv" data-quick-view-open data-handle="{{ product.handle }}">
-          {{ 'products.card.quick_view' | t }}
-          <span class="visually-hidden">— {{ product.title | escape }}</span>
+        <button
+          type="button"
+          class="fl-card__qv"
+          data-quick-view-open
+          data-handle="{{ product.handle }}"
+          id="QuickView-{{ card_uid }}"
+          aria-labelledby="QuickView-{{ card_uid }} CardTitle-{{ card_uid }}"
+        >
+          {{- 'products.card.quick_view' | t -}}
         </button>
       </div>
     {%- endif -%}
   </div>
+{%- if card_tag == 'li' -%}
+</li>
+{%- else -%}
 </article>
+{%- endif -%}
 
 {% stylesheet %}
   /* Small gallery: the other photos behind the first, one dot each. The dots
@@ -597,8 +646,11 @@
     }
   }
 
-  /* Two-tone, so one band always stands out on a light or a dark photo. */
-  .fl-card__dot-mark {
+  /* Two-tone, so one band always stands out on a light or a dark photo.
+     The mark is the button's ::before (no element of its own: 50 cards stay
+     under 1400 elements on a collection page). */
+  .fl-card__dot::before {
+    content: '';
     display: block;
     width: 8px;
     height: 8px;
@@ -607,19 +659,19 @@
     box-shadow: 0 0 0 1px var(--color-ink);
   }
 
-  .fl-card__dot.is-active .fl-card__dot-mark {
+  .fl-card__dot.is-active::before {
     background: var(--color-ink);
     box-shadow: 0 0 0 1px var(--color-bg);
   }
 
   @media (forced-colors: active) {
-    .fl-card__dot-mark {
+    .fl-card__dot::before {
       border: 1px solid CanvasText;
     }
 
     /* The background gives way to the system colour: a border as thick as
        half the mark fills the active one with the text colour instead. */
-    .fl-card__dot.is-active .fl-card__dot-mark {
+    .fl-card__dot.is-active::before {
       border-width: 4px;
     }
   }

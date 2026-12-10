@@ -45,8 +45,12 @@
       <ul class="fl-blog__grid" role="list">
         {%- for article in blog.articles -%}
           {%- liquid
+            # Only the first cover loads at once: on a phone the grid is one
+            # column and the second cover starts about 1058px down, under the
+            # first screen (41.4 KiB fetched for nothing). On a wide screen the
+            # next two are in view and lazy loading still fetches them at once.
             assign img_loading = 'lazy'
-            if forloop.index <= 3
+            if forloop.first
               assign img_loading = 'eager'
             endif
             assign excerpt = article.excerpt_or_content | strip_html | truncatewords: 24, '…'

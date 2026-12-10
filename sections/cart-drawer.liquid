@@ -1474,9 +1474,10 @@
       // detached the [data-add-label] node that <fl-product> holds a reference
       // to, so the product button stayed stuck on "Adding…" after the first add.
       // Quick-add buttons have no [data-add-label]: their visible wording is a
-      // bare text node beside a visually-hidden product name, and writing
-      // textContent on the whole button flattened that span into visible text
-      // on restore. Swapping only the text node leaves the span untouched.
+      // bare text node, and the product name comes from the card title
+      // (aria-labelledby names the button with its own text, then the title,
+      // so the name reads "Adding…" while the text does). Swapping only the
+      // text node keeps any other child of the button untouched.
       const label = button.querySelector('[data-add-label]') || this.findLabelTextNode(button) || button;
       const addingText = this.dataset.addingText;
       const addedText = this.dataset.addedText;

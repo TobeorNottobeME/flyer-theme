@@ -311,10 +311,13 @@
     position: relative;
     overflow-x: auto;
     /* Room for the focus ring of the fields and links at the table's edges,
-       which this scrolling area would otherwise clip. */
-    padding-inline: 4px;
-    /* A field or link scrolled into view stops 4px inside the edge, ring included. */
-    scroll-padding-inline: 4px;
+       which this scrolling area would otherwise clip: the ring reaches 5px
+       out (2px offset + 3px), so 8px. At 4px, a title reached by Tab at
+       320 px was scrolled against the edge and lost its left band (474 px²
+       of the 488 a 2px band needs). */
+    padding-inline: 8px;
+    /* A field or link scrolled into view stops 8px inside the edge, ring included. */
+    scroll-padding-inline: 8px;
   }
 
   .fl-qol__table {

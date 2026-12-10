@@ -20,11 +20,20 @@
   </header>
 
   {%- if section.settings.show_featured_image and article.image -%}
+    {%- liquid
+      # The image is as wide as the article: 720px, or the page width less its
+      # two margins below that (.fl-article, min(720px, 100%)). Announced as
+      # 100vw on a phone, a 412px screen fetched the 1000px file for a 364px
+      # slot (27.8 KiB more than needed).
+      assign page_margins = settings.min_page_margin | times: 2
+      assign article_breakpoint = page_margins | plus: 720
+      assign article_image_sizes = '(min-width: ' | append: article_breakpoint | append: 'px) 720px, calc(100vw - ' | append: page_margins | append: 'px)'
+    -%}
     <div class="fl-article__media">
       {{
         article.image
         | image_url: width: 1400
-        | image_tag: widths: '480, 720, 1000, 1400', sizes: '(max-width: 749px) 100vw, 720px', alt: article.image.alt
+        | image_tag: widths: '480, 720, 1000, 1400', sizes: article_image_sizes, alt: article.image.alt
       }}
     </div>
   {%- endif -%}

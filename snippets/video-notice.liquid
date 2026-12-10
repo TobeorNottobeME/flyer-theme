@@ -33,7 +33,12 @@
     color: var(--color-muted);
   }
 
+  /* One box, never split over two lines: split, its focus ring only went
+     round the two fragments (2143 px² of the 2208 a 2px band round the link
+     needs at 200 %); whole, it wraps as a unit and the ring goes all round
+     it (1106 of 689 at 200 %, 1104 at 400 %, 1352 of 846 at 390). */
   .fl-video-notice a {
+    display: inline-block;
     color: inherit;
     text-decoration: underline;
   }

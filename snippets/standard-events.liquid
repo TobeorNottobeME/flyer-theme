@@ -206,6 +206,38 @@
     })
   );
 
+  // The messages of an updateCart result (userErrors, then warnings), each
+  // said once, or an empty string.
+  function resultMessage(result) {
+    if (!result || typeof result !== 'object') return '';
+    const said = [];
+    for (const list of [result.userErrors, result.warnings]) {
+      for (const entry of Array.isArray(list) ? list : []) {
+        const text = entry && typeof entry.message === 'string' ? entry.message.trim() : '';
+        if (text && !said.includes(text)) said.push(text);
+      }
+    }
+    return said.join(' ');
+  }
+
+  // Without a cart drawer or cart page (cart set to a page, on another
+  // template), the reason is shown in a notice at the top of the page and read
+  // at once. Built on first use, so pages that never need it carry nothing.
+  function pageAlert(message) {
+    let region = document.querySelector('[data-fl-actions-alert]');
+    if (!region) {
+      region = document.createElement('p');
+      region.className = 'fl-actions-alert';
+      region.setAttribute('role', 'alert');
+      region.setAttribute('data-fl-actions-alert', '');
+      document.body.prepend(region);
+    }
+    region.textContent = '';
+    window.setTimeout(() => {
+      region.textContent = message;
+    }, 60);
+  }
+
   // Shopify.actions: the theme's drawer answers openCart and updateCart.
   // configure() only counts once per page; it runs here, never in a
   // component that can connect twice.
@@ -225,10 +257,24 @@
       eventTarget: () => drawer || cartPage || document,
       handler: async (defaultHandler) => {
         const result = await defaultHandler();
+        // What Shopify said about the request (over the stock: "Only 3 items
+        // were added…"; a refused line): shown and read, never dropped, in
+        // the store's own words. The result itself goes back to the caller
+        // untouched.
+        const message = resultMessage(result);
         if (drawer && typeof drawer.refresh === 'function') {
           await drawer.refresh();
+          if (message) {
+            // The reason is written AFTER refresh(), which replaces the
+            // drawer's regions, then the drawer opens on it; the page region
+            // reads it at once.
+            drawer.showError(message);
+            if (typeof drawer.announcePage === 'function') drawer.announcePage(message);
+            drawer.open();
+          }
         } else if (cartPage && typeof cartPage.resync === 'function') {
           await cartPage.resync();
+          if (message && typeof cartPage.showError === 'function') cartPage.showError(message);
         } else {
           // No cart on this page: the header count follows the new cart.
           try {
@@ -237,6 +283,7 @@
           } catch {
             // the count catches up on the next page
           }
+          if (message) pageAlert(message);
         }
         return result;
       }
@@ -248,3 +295,26 @@
     window.addEventListener('load', configureActions, { once: true });
   }
 </script>
+
+{% stylesheet %}
+  /* The notice of an app's cart update that Shopify answered with a reason,
+     on a page without the cart drawer: ink on the scheme's surface, with the
+     ink as border, like the drawer's own error message. Empty, it takes no
+     room. */
+  .fl-actions-alert {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: var(--z-index-popover);
+    margin: 0;
+    padding: 12px 16px;
+    border-block-end: 2px solid var(--color-ink);
+    font-size: var(--font-size-sm);
+    font-weight: 500;
+    color: var(--color-ink);
+    background: var(--color-surface);
+  }
+
+  .fl-actions-alert:empty {
+    display: none;
+  }
+{% endstylesheet %}

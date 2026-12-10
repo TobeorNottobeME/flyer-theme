@@ -258,10 +258,12 @@
     -webkit-overflow-scrolling: touch;
   }
 
-  /* Drawn inside: the box is as wide as the column, a ring outside it was
-     cut off by the page on both sides. */
+  /* Drawn outside, in the page gutter (2px + 3px): drawn inside, the sticky
+     first column (raised above the table) and the scrollbar covered its left
+     and bottom bands, leaving 1917 px² of the 3277 a 2px band needs at
+     390 px. Measured outside: 5004 px² at 390, 4584 at 320, 8441 at 200 %. */
   .fl-comparison__scroll:focus-visible {
-    outline-offset: -3px;
+    outline-offset: 2px;
   }
 
   .fl-comparison__table {

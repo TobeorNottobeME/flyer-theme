@@ -72,9 +72,13 @@
 - **Text sizes**: they follow the visitor's browser text size.
 - **Store data for search engines**: the store is described as an online
   store.
-- **Custom CSS**: product grids are now lists, with each card in its own
-  list item. Many theme rules carry less weight, so your own CSS can win
-  where it did not before.
+- **Custom CSS**: product grids are now lists. On the collection page each
+  card is itself the list item (`fl-collection__cell fl-card`); elsewhere
+  each card sits in its own list item. Many theme rules carry less weight,
+  so your own CSS can win where it did not before.
+- **Faster first view**: the theme preloads one font, the heading font,
+  instead of two. The first image of the hero, the image banner and the
+  product gallery is requested first.
 - **Default texts, updating from 1.10.11 or earlier**: 1.11.0 and 1.12.0
   changed the default text of some sections. A text you never edited shows
   the new default; a text you typed yourself is kept. Countdown: the button
@@ -114,6 +118,17 @@
   the announcement bar keep their room while they load.
 - **Theme editor**: the sticky header and the comparison's first column scroll
   with the page while the inspector is on.
+- **Collection pages**: product cards are lighter, so a page of 50 products
+  stays under 1,400 page elements. Buttons on a card read their own label
+  followed by the product name.
+- **Images**: on the blog, only the first article image loads right away.
+  Article images are sized to the page width.
+- **Cart changes from apps**: a cart change that an app makes with the
+  Shopify cart actions is announced to screen readers, and its error shows
+  on the page.
+- **Focus rings**: the comparison table and the quick order list show the
+  whole ring, and the video notice link has a full-size target.
+- **Custom Liquid**: text lines stop at a readable length.
 
 ### Removed
 - **Important: the pickup refresh button.** The classes `fl-pickup__error`
@@ -121,6 +136,9 @@
 - **Three theme files**: the `facets-toolbar.js` script, the `quick-view.js`
   script and the `quick-add.liquid` snippet are gone. Their code now ships
   with the snippets that use it.
+- **Wishlist icon element**: the class `fl-wishlist-btn__icon` is gone. The
+  heart is now drawn by the button itself (`.fl-wishlist-btn::before`). CSS
+  you added for the icon no longer applies.
 
 ## 1.12.0 - 2026-11-28
 

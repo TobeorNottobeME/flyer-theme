@@ -32,20 +32,31 @@
       (/cdn/fonts/), and a hint to fonts.shopifycdn.com opened a connection
       that nothing used.
     {%- endcomment -%}
-    {% unless settings.type_body_font.system? %}
-      {{ settings.type_body_font | font_url | preload_tag: as: 'font', crossorigin: 'anonymous' }}
-    {% endunless %}
     {%- comment -%}
-      Headings are usually the largest contentful paint; without this preload
-      the h1 waits for the heading face after the stylesheet has been parsed.
+      One font preload at most. The first image of the hero, the banner and
+      the product gallery is preloaded too (image_tag preload: true, sent in
+      a Link header), and two preloads per page is the ceiling: more of them
+      share the first round trips and delay the image they were meant to
+      speed up. The heading face is the one preloaded: headings are the
+      largest text above the fold and their swap shows most. Every face is
+      declared with font-display: swap and a size-adjusted local fallback
+      (snippets/css-variables), so the text paints at once either way. With
+      a system heading font, the body face takes its place.
     {%- endcomment -%}
-    {% unless settings.type_heading_font.system? or settings.type_heading_font == settings.type_body_font %}
-      {{ settings.type_heading_font | font_url | preload_tag: as: 'font', crossorigin: 'anonymous' }}
+    {%- liquid
+      assign preload_font = settings.type_heading_font
+      if preload_font.system?
+        assign preload_font = settings.type_body_font
+      endif
+    -%}
+    {% unless preload_font.system? %}
+      {{ preload_font | font_url | preload_tag: as: 'font', crossorigin: 'anonymous' }}
     {% endunless %}
 
     {%- comment -%}
       No preload hint on the stylesheet: it is render-blocking in the <head>
-      anyway, and two preloads at most (the fonts) keep the LCP image ahead.
+      anyway, and two preloads at most (one font, the LCP image) keep the
+      image ahead.
     {%- endcomment -%}
     {{ 'critical.css' | asset_url | stylesheet_tag }}
 
