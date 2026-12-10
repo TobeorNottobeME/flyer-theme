@@ -533,6 +533,13 @@
     text-decoration: none;
   }
 
+  /* 48 px targets on touch screens: this sheet loads after critical.css, so it sets them itself. */
+  @media (any-pointer: coarse) {
+    .fl-header__logo {
+      min-height: 48px;
+    }
+  }
+
   .fl-header__wordmark {
     font-family: var(--font-heading-family);
     font-weight: 600;
@@ -572,6 +579,13 @@
     font-size: var(--font-size-md);
     white-space: nowrap;
     text-decoration: none;
+  }
+
+  /* 48 px targets on touch screens: this sheet loads after critical.css, so it sets them itself. */
+  @media (any-pointer: coarse) {
+    .fl-header__link {
+      min-height: 48px;
+    }
   }
 
   :where(fl-header).is-collapsed .fl-header__nav {
@@ -675,6 +689,13 @@
     color: var(--color-ink);
     font-size: var(--font-size-md);
     text-decoration: none;
+  }
+
+  /* 48 px targets on touch screens: this sheet loads after critical.css, so it sets them itself. */
+  @media (any-pointer: coarse) {
+    .fl-header__sublink {
+      min-height: 48px;
+    }
   }
 
   /* Same rule that underlines the top-level links, inset to the panel padding:
@@ -1095,6 +1116,13 @@
     min-height: 44px;
     color: var(--color-ink);
     text-decoration: none;
+  }
+
+  /* 48 px targets on touch screens: this sheet loads after critical.css, so it sets them itself. */
+  @media (any-pointer: coarse) {
+    .fl-header__drawer-account {
+      min-height: 48px;
+    }
   }
 
   @media (hover: hover) {

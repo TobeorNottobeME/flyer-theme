@@ -389,6 +389,13 @@
     transition: color 0.15s ease;
   }
 
+  /* 48 px targets on touch screens: this sheet loads after critical.css, so it sets them itself. */
+  @media (any-pointer: coarse) {
+    .fl-footer__link {
+      min-height: 48px;
+    }
+  }
+
   @media (hover: hover) {
     .fl-footer__link:hover {
       color: var(--color-ink);

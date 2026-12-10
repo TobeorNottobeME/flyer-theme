@@ -257,6 +257,14 @@
     cursor: pointer;
   }
 
+  /* 48 px targets on touch screens and phone widths: this sheet loads after critical.css, so it sets them itself. */
+  @media (any-pointer: coarse), (max-width: 749px) {
+    .fl-search__close,
+    .fl-search__submit {
+      min-height: 48px;
+    }
+  }
+
   @media (hover: hover) {
     .fl-search__close:hover,
     .fl-search__submit:hover {
@@ -321,6 +329,13 @@
     min-height: 44px;
     margin-top: 20px;
     color: var(--color-ink);
+  }
+
+  /* 48 px targets on touch screens: this sheet loads after critical.css, so it sets them itself. */
+  @media (any-pointer: coarse) {
+    .fl-search__viewall {
+      min-height: 48px;
+    }
   }
 
   .fl-search__viewall[hidden] {

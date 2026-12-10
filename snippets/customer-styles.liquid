@@ -57,6 +57,13 @@
     color: var(--color-muted);
   }
 
+  /* 48 px targets on touch screens: this sheet loads after critical.css, so it sets them itself. */
+  @media (any-pointer: coarse) {
+    .fl-account__back {
+      min-height: 48px;
+    }
+  }
+
   .fl-account__form {
     margin: 0;
   }
@@ -86,6 +93,13 @@
     text-decoration: underline;
     text-underline-offset: 0.2em;
     cursor: pointer;
+  }
+
+  /* 48 px targets on touch screens: this sheet loads after critical.css, so it sets them itself. */
+  @media (any-pointer: coarse) {
+    .fl-account__link {
+      min-height: 48px;
+    }
   }
 
   @media (hover: hover) {
@@ -158,6 +172,13 @@
     display: inline-flex;
     align-items: center;
     min-height: 24px;
+  }
+
+  /* 48 px targets on touch screens: this sheet loads after critical.css, so it sets them itself. */
+  @media (any-pointer: coarse) {
+    .fl-account__cell > a {
+      min-height: 48px;
+    }
   }
 
   .fl-account__cell-label {

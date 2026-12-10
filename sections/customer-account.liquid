@@ -143,6 +143,13 @@
     min-height: 44px;
   }
 
+  /* 48 px targets on touch screens: this sheet loads after critical.css, so it sets them itself. */
+  @media (any-pointer: coarse) {
+    .fl-account__pagination a {
+      min-height: 48px;
+    }
+  }
+
   .fl-account__table {
     width: 100%;
     border-collapse: collapse;

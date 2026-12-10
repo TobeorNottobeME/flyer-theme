@@ -701,6 +701,13 @@
     transition: color 0.15s ease;
   }
 
+  /* 48 px targets on touch screens: this sheet loads after critical.css, so it sets them itself. */
+  @media (any-pointer: coarse) {
+    .fl-cart-page__remove {
+      min-height: 48px;
+    }
+  }
+
   @media (hover: hover) {
     .fl-cart-page__remove:hover {
       color: var(--color-ink);
@@ -805,6 +812,13 @@
     font-size: var(--font-size-sm);
     color: var(--color-muted);
     transition: color 0.15s ease;
+  }
+
+  /* 48 px targets on touch screens: this sheet loads after critical.css, so it sets them itself. */
+  @media (any-pointer: coarse) {
+    .fl-cart-page__continue {
+      min-height: 48px;
+    }
   }
 
   @media (hover: hover) {
@@ -969,6 +983,14 @@
       } catch {
         // the page keeps what it shows
       }
+      // The header count follows the cart just read: an app's
+      // Shopify.actions.updateCart, Back, or the network coming back. The
+      // layout renders no cart drawer here to do it.
+      const state = { cart: null };
+      await this.readCart(state);
+      if (state.cart && typeof state.cart.item_count === 'number') {
+        document.dispatchEvent(new CustomEvent('fl:cart:change', { bubbles: true, detail: { itemCount: state.cart.item_count } }));
+      }
     }
 
     lineKey(el) {
@@ -1043,6 +1065,8 @@
       }
       const input = event.target.closest('[data-qty-input]');
       if (!input) return;
+      // Fired by render() replacing the field, not by the visitor (see render).
+      if (this.rendering) return;
       const line = this.lineIndex(input);
       if (!line) return;
       // Enter or leaving the field: the typing delay is dropped.
@@ -1269,7 +1293,17 @@
       if (!fresh || !current) return;
       // Digits typed while the previous quantity was on its way stay in the field.
       const typed = this.typedQuantity();
-      current.innerHTML = fresh.innerHTML;
+      // Taking the focused quantity field out of the page makes the browser
+      // fire its change event (its value was edited since it got focus). That
+      // event is not the visitor's: the quantity has already been sent, and the
+      // line position it carries now points at the next line, which would be
+      // emptied too when 0 was typed. handleChange ignores it.
+      this.rendering = true;
+      try {
+        current.innerHTML = fresh.innerHTML;
+      } finally {
+        this.rendering = false;
+      }
       // A note being typed is not saved by a quantity change: keep it.
       const note = this.querySelector('[name="note"]');
       if (note && noteValue !== null) note.value = noteValue;

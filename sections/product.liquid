@@ -758,6 +758,13 @@
     text-underline-offset: 0.2em;
   }
 
+  /* 48 px targets on touch screens: this sheet loads after critical.css, so it sets them itself. */
+  @media (any-pointer: coarse) {
+    .fl-product__back {
+      min-height: 48px;
+    }
+  }
+
   /* The gap keeps 8 px between two links; the separator sits after it, at the
      start of the next item, with its own 8 px before the next link. */
   .fl-breadcrumbs__list {
@@ -788,6 +795,13 @@
     min-height: 24px;
     color: var(--color-muted);
     text-underline-offset: 0.2em;
+  }
+
+  /* 48 px targets on touch screens: this sheet loads after critical.css, so it sets them itself. */
+  @media (any-pointer: coarse) {
+    .fl-breadcrumbs__link {
+      min-height: 48px;
+    }
   }
 
   .fl-breadcrumbs__current {
@@ -998,6 +1012,14 @@
     transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
   }
 
+  /* 48 px targets on touch screens: this sheet loads after critical.css, so it sets them itself. */
+  @media (any-pointer: coarse) {
+    .fl-product__value {
+      min-height: 48px;
+      min-width: 48px;
+    }
+  }
+
   @media (hover: hover) {
     .fl-product__value:hover {
       border-color: var(--color-ink);
@@ -1056,6 +1078,13 @@
     font-size: var(--font-size-xl);
     cursor: pointer;
     transition: background 0.15s ease;
+  }
+
+  /* 48 px targets on touch screens: this sheet loads after critical.css, so it sets them itself. */
+  @media (any-pointer: coarse) {
+    .fl-qty__btn {
+      min-height: 48px;
+    }
   }
 
   @media (hover: hover) {
@@ -1211,6 +1240,13 @@
     background: var(--color-bg);
     color: var(--color-ink);
     appearance: textfield;
+  }
+
+  /* 48 px targets on touch screens: this sheet loads after critical.css, so it sets them itself. */
+  @media (any-pointer: coarse) {
+    .fl-qty__input {
+      min-height: 48px;
+    }
   }
 
   .fl-qty__input::-webkit-outer-spin-button,

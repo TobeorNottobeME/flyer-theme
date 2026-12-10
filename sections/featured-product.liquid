@@ -665,6 +665,14 @@
     transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
   }
 
+  /* 48 px targets on touch screens: this sheet loads after critical.css, so it sets them itself. */
+  @media (any-pointer: coarse) {
+    .fl-featprod__value {
+      min-height: 48px;
+      min-width: 48px;
+    }
+  }
+
   @media (hover: hover) {
     .fl-featprod__value:hover {
       border-color: var(--color-ink);
@@ -725,6 +733,13 @@
     transition: background 0.15s ease;
   }
 
+  /* 48 px targets on touch screens: this sheet loads after critical.css, so it sets them itself. */
+  @media (any-pointer: coarse) {
+    .fl-featprod__qty-btn {
+      min-height: 48px;
+    }
+  }
+
   @media (hover: hover) {
     .fl-featprod__qty-btn:hover {
       background: var(--color-surface);
@@ -768,6 +783,13 @@
     appearance: textfield;
   }
 
+  /* 48 px targets on touch screens: this sheet loads after critical.css, so it sets them itself. */
+  @media (any-pointer: coarse) {
+    .fl-featprod__qty-input {
+      min-height: 48px;
+    }
+  }
+
   .fl-featprod__qty-input::-webkit-outer-spin-button,
   .fl-featprod__qty-input::-webkit-inner-spin-button {
     appearance: none;
@@ -806,6 +828,13 @@
     font-size: var(--font-size-sm);
     color: var(--color-muted);
     transition: color 0.15s ease;
+  }
+
+  /* 48 px targets on touch screens: this sheet loads after critical.css, so it sets them itself. */
+  @media (any-pointer: coarse) {
+    .fl-featprod__link {
+      min-height: 48px;
+    }
   }
 
   @media (hover: hover) {

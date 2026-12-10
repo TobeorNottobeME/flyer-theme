@@ -273,6 +273,13 @@
     user-select: none;
   }
 
+  /* 48 px targets on touch screens: this sheet loads after critical.css, so it sets them itself. */
+  @media (any-pointer: coarse) {
+    .fl-toolbar__drawer-toggle {
+      min-height: 48px;
+    }
+  }
+
   .fl-toolbar__drawer-toggle::-webkit-details-marker {
     display: none;
   }
@@ -433,6 +440,13 @@
     user-select: none;
   }
 
+  /* 48 px targets on touch screens: this sheet loads after critical.css, so it sets them itself. */
+  @media (any-pointer: coarse) {
+    .fl-facet__toggle {
+      min-height: 48px;
+    }
+  }
+
   .fl-facet__toggle::-webkit-details-marker {
     display: none;
   }
@@ -523,6 +537,13 @@
     cursor: pointer;
   }
 
+  /* 48 px targets on touch screens: this sheet loads after critical.css, so it sets them itself. */
+  @media (any-pointer: coarse) {
+    .fl-facet__more {
+      min-height: 48px;
+    }
+  }
+
   .fl-facet__note {
     margin-block-end: 12px;
     font-size: var(--font-size-xs);
@@ -549,6 +570,13 @@
     min-height: 44px;
     padding-block: 8px;
     padding-inline: 16px;
+  }
+
+  /* 48 px targets on touch screens: this sheet loads after critical.css, so it sets them itself. */
+  @media (any-pointer: coarse) {
+    .fl-toolbar__sort-apply {
+      min-height: 48px;
+    }
   }
 
   .fl-toolbar__apply {
@@ -699,6 +727,13 @@
     transition: background 0.15s ease;
   }
 
+  /* 48 px targets on touch screens: this sheet loads after critical.css, so it sets them itself. */
+  @media (any-pointer: coarse) {
+    .fl-active-filters__pill {
+      min-height: 48px;
+    }
+  }
+
   @media (hover: hover) {
     .fl-active-filters__pill:hover {
       background: var(--color-line);
@@ -712,6 +747,13 @@
     margin-inline-start: 4px;
     font-size: var(--font-size-sm);
     color: var(--color-muted);
+  }
+
+  /* 48 px targets on touch screens: this sheet loads after critical.css, so it sets them itself. */
+  @media (any-pointer: coarse) {
+    .fl-active-filters__clear {
+      min-height: 48px;
+    }
   }
 
   /* A list (one item per card), so screen readers announce the count. */

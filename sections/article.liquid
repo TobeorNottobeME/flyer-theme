@@ -270,6 +270,13 @@
     min-height: 24px;
   }
 
+  /* 48 px targets on touch screens: this sheet loads after critical.css, so it sets them itself. */
+  @media (any-pointer: coarse) {
+    .fl-article__back a {
+      min-height: 48px;
+    }
+  }
+
   .fl-article__comments {
     margin-top: 56px;
   }
@@ -317,6 +324,13 @@
     display: inline-flex;
     align-items: center;
     min-height: 44px;
+  }
+
+  /* 48 px targets on touch screens: this sheet loads after critical.css, so it sets them itself. */
+  @media (any-pointer: coarse) {
+    .fl-article__pagination a {
+      min-height: 48px;
+    }
   }
 {% endstylesheet %}
 

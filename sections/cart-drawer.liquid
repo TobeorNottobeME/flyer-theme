@@ -856,6 +856,13 @@
     transition: color 0.15s ease;
   }
 
+  /* 48 px targets on touch screens and phone widths: this sheet loads after critical.css, so it sets them itself. */
+  @media (any-pointer: coarse), (max-width: 749px) {
+    .fl-cart__remove {
+      min-height: 48px;
+    }
+  }
+
   @media (hover: hover) {
     .fl-cart__remove:hover {
       color: var(--color-ink);
@@ -926,6 +933,13 @@
     font-size: var(--font-size-sm);
     color: var(--color-muted);
     cursor: pointer;
+  }
+
+  /* 48 px targets on touch screens: this sheet loads after critical.css, so it sets them itself. */
+  @media (any-pointer: coarse) {
+    .fl-cart__note-toggle {
+      min-height: 48px;
+    }
   }
 
   .fl-cart__note-toggle::-webkit-details-marker {
@@ -1174,6 +1188,8 @@
     handleFieldChange(event) {
       const qty = event.target.closest('[data-cart-qty]');
       if (qty) {
+        // Fired by renderContents() replacing the field (see there): ignored.
+        if (this.rendering) return;
         // Enter or leaving the field: sent now, the typing delay is dropped.
         window.clearTimeout(this.qtyTimer);
         this.qtyTimer = null;
@@ -1811,7 +1827,15 @@
       const focusSelector = hadFocus ? this.focusSelectorFor(active) : null;
       // Digits typed while the previous quantity was on its way stay in the field.
       const typed = hadFocus && this.qtyTimer && active.hasAttribute('data-cart-qty') ? active.value : null;
-      current.innerHTML = fresh.innerHTML;
+      // Taking the focused quantity field out makes the browser fire its change
+      // event: not the visitor's, and its line position may now point at the
+      // next line. handleFieldChange ignores it.
+      this.rendering = true;
+      try {
+        current.innerHTML = fresh.innerHTML;
+      } finally {
+        this.rendering = false;
+      }
       if (!hadFocus || !this.classList.contains('is-open')) return;
       let target = null;
       if (focusSelector) target = this.querySelector(focusSelector);
