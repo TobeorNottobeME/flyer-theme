@@ -819,13 +819,15 @@ a {
   gap: 8px;
   max-inline-size: calc(100% - 20px - 56px);
 }
-.fl-card__media:has(.fl-wishlist-btn--card) .fl-card__badges--top-right {
-  top: calc(10px + 48px + 8px);
-}
 .fl-card__badges--top-right {
   top: 10px;
   right: 10px;
   left: auto;
+}
+/* At the top right the wishlist button holds the corner: the badges start
+   under it. After the rule above, which it overrides. */
+.fl-card__media:has(.fl-wishlist-btn--card) .fl-card__badges--top-right {
+  top: calc(10px + 48px + 8px);
 }
 .fl-card__badges--bottom-left {
   top: auto;
@@ -1487,7 +1489,7 @@ dialog {
    Shopify's guide and Material ask for. A phone-sized window that reports a
    fine pointer (desktop browser, emulator, stylus) gets them too; a mouse on
    a wider window keeps the 44 px targets. */
-@media (any-pointer: coarse), (max-width: 749px) {
+@media (any-pointer: coarse), (width <= 749px) {
   .fl-btn,
   .fl-form-status__list a,
   .fl-pagination__item,
@@ -1574,7 +1576,7 @@ dialog {
    (close, quantity, remove, add, checkout, search) are 48 x 48 px too, like
    the header icons. A phone-sized window that reports a fine pointer
    (desktop browser, emulator, stylus) would otherwise get 44 px. */
-@media (max-width: 749px) {
+@media (width <= 749px) {
   .fl-header__drawer .fl-header__icon-btn,
   .fl-search__close,
   .fl-search__submit,
