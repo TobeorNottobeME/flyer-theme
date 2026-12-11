@@ -109,7 +109,7 @@
     "used_by_the_framed_layouts": "Utilisé par les mises en page encadrées.",
     "used_when_there_is_more_than_one": "Utilisé lorsqu’il y a plus d’une annonce.",
     "follow_on_shop": "Permet aux clients de suivre votre boutique dans l’application « Shop ». Nécessite Shop Pay. [En savoir plus](https://help.shopify.com/manual/online-store/themes/customizing-themes/follow-on-shop) sur ce bouton.",
-    "withdrawal_link": "Page ou formulaire où le client renonce à un contrat (UE). Laissez vide pour lier la politique de remboursement.",
+    "withdrawal_link": "Page ou formulaire où le client renonce à un contrat (UE). Laissez vide pour lier la politique de remboursement, ou la page de contact si la boutique n’en a pas.",
     "accessibility_link": "Masqué s’il est vide",
     "show_cookie_preferences": "Ouvre les préférences du [bandeau de cookies](https://help.shopify.com/manual/privacy-and-security/privacy/customer-privacy-settings/privacy-settings). Affiché lorsque le bandeau est activé.",
     "shown_above_the_highlighted_column": "Affiché au-dessus de la colonne mise en avant.",

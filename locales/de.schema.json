@@ -109,7 +109,7 @@
     "used_by_the_framed_layouts": "Wird von den gerahmten Layouts verwendet",
     "used_when_there_is_more_than_one": "Wird verwendet, wenn es mehr als eine Ankündigung gibt",
     "follow_on_shop": "Ermöglicht es Kunden, Ihrem Shop in der Shop-App zu folgen. Erfordert Shop Pay. [Weitere Informationen](https://help.shopify.com/manual/online-store/themes/customizing-themes/follow-on-shop) zur Schaltfläche „Follow on Shop“.",
-    "withdrawal_link": "Seite oder Formular, über das Kunden einen Vertrag widerrufen (EU). Leer lassen, um auf die Rückerstattungsrichtlinie zu verlinken.",
+    "withdrawal_link": "Seite oder Formular, über das Kunden einen Vertrag widerrufen (EU). Leer lassen, um auf die Rückerstattungsrichtlinie zu verlinken, oder auf die Kontaktseite, wenn der Shop keine hat.",
     "accessibility_link": "Ausgeblendet, wenn leer",
     "show_cookie_preferences": "Öffnet die Einstellungen des [Cookie-Banners](https://help.shopify.com/manual/privacy-and-security/privacy/customer-privacy-settings/privacy-settings). Wird angezeigt, wenn das Banner aktiviert ist.",
     "shown_above_the_highlighted_column": "Wird über der hervorgehobenen Spalte angezeigt",

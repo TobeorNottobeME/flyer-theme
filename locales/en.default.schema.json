@@ -109,7 +109,7 @@
     "used_by_the_framed_layouts": "Used by the framed layouts",
     "used_when_there_is_more_than_one": "Used when there is more than one announcement",
     "follow_on_shop": "Lets customers follow your store on the Shop app. Requires Shop Pay. [Learn more](https://help.shopify.com/manual/online-store/themes/customizing-themes/follow-on-shop) about the Follow on Shop button.",
-    "withdrawal_link": "Page or form where customers withdraw from a contract (EU). Leave empty to link the refund policy.",
+    "withdrawal_link": "Page or form where customers withdraw from a contract (EU). Leave empty to link the refund policy, or the contact page when the store has none.",
     "accessibility_link": "Hidden when empty",
     "show_cookie_preferences": "Opens the [cookie banner](https://help.shopify.com/manual/privacy-and-security/privacy/customer-privacy-settings/privacy-settings) preferences. Shown when the banner is turned on.",
     "shown_above_the_highlighted_column": "Shown above the highlighted column",

@@ -66,3 +66,6 @@ blocks and two theme settings for product cards.
   it does.
 - **Layout shift.** Pages move less while fonts and app blocks load.
 - **Collage.** In the theme editor, each video block shows its description.
+- **Footer.** The withdrawal link always shows. With no page set, it opens
+  your contact page.
+- **Touch targets.** Product card and blog titles are larger targets.

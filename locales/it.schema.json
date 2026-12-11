@@ -109,7 +109,7 @@
     "used_by_the_framed_layouts": "Usato dai layout con cornice",
     "used_when_there_is_more_than_one": "Usato quando c’è più di un annuncio",
     "follow_on_shop": "Consente ai clienti di seguire il negozio sull’app Shop. Richiede Shop Pay. [Maggiori informazioni](https://help.shopify.com/manual/online-store/themes/customizing-themes/follow-on-shop) sul pulsante Segui su Shop.",
-    "withdrawal_link": "Pagina o modulo con cui i clienti recedono da un contratto (UE). Lasciare vuoto per collegare la politica di rimborso.",
+    "withdrawal_link": "Pagina o modulo con cui i clienti recedono da un contratto (UE). Lasciare vuoto per collegare la politica di rimborso, o la pagina dei contatti se il negozio non ne ha una.",
     "accessibility_link": "Nascosto se vuoto",
     "show_cookie_preferences": "Apre le preferenze del [banner dei cookie](https://help.shopify.com/manual/privacy-and-security/privacy/customer-privacy-settings/privacy-settings). Visibile quando il banner è attivo.",
     "shown_above_the_highlighted_column": "Mostrato sopra la colonna evidenziata",

@@ -36,9 +36,15 @@
   /* One box, never split over two lines: split, its focus ring only went
      round the two fragments (2143 px² of the 2208 a 2px band round the link
      needs at 200 %); whole, it wraps as a unit and the ring goes all round
-     it (1106 of 689 at 200 %, 1104 at 400 %, 1352 of 846 at 390). */
+     it (1106 of 689 at 200 %, 1104 at 400 %, 1352 of 846 at 390).
+     24px tall at least (WCAG 2.5.8), 21px of text before: the 4px above and
+     below are taken back by the negative margin, so the line keeps its
+     height. */
   .fl-video-notice a {
     display: inline-block;
+    min-height: 24px;
+    padding-block: 4px;
+    margin-block: -4px;
     color: inherit;
     text-decoration: underline;
   }

@@ -137,6 +137,12 @@
 - **Custom Liquid**: text lines stop at a readable length.
 - **Collage videos**: in the theme editor, each video block shows its
   description.
+- **Right of withdrawal**: with no withdrawal link set and no refund policy,
+  the footer links the store's contact page, so the link is always there.
+- **Touch and keyboard targets**: product card, blog and featured blog titles
+  are 44 px tall targets, and the quantity label of the product page, the
+  featured product and the quick view is as wide as its words, so the field
+  keeps its own 48 px target.
 
 ### Removed
 - **Important: the pickup refresh button.** The classes `fl-pickup__error`

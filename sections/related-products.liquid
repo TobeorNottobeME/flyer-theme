@@ -137,9 +137,10 @@
   }
 
   /* Heights taken from a real card measured on the demo, so the reserved block
-     is the height of the one that replaces it: vendor 21 px, title 18, price
-     26, buttons 102 (10 px of padding, two 44 px buttons, a 4 px gap), plus the
-     three 4 px gaps of .fl-card__info = 179 px. The shorter bars of 1.8.17 left
+     is the height of the one that replaces it: vendor 21 px, title 44 (an
+     18 px line in its 44 px link), price 26, buttons 102 (10 px of padding,
+     two 44 px buttons, a 4 px gap), plus the three 4 px gaps of
+     .fl-card__info = 205 px. The shorter bars of 1.8.17 left
      the footer moving when the grid landed (+56 px at 1440, +162 px at 390).
      A title that wraps to two lines on a narrow screen still moves it a little:
      the theme cannot know the merchant's product names in advance. */
@@ -156,8 +157,10 @@
     font-size: var(--font-size-xs);
   }
 
+  /* The bar of one line, centred in the 44px the title link takes. */
   .fl-related__ghost-line--title {
     width: 70%;
+    margin-block: max(0px, calc((44px - 1.15em) / 2));
   }
 
   .fl-related__ghost-line--price {
@@ -199,6 +202,7 @@
 
     .fl-related__ghost-line--title {
       height: 2.3em;
+      margin-block: max(0px, calc((44px - 2.3em) / 2));
     }
 
     .fl-related__ghost-line--price {

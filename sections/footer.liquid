@@ -292,10 +292,15 @@
           {%- endif -%}
           {%- liquid
             # Withdrawal (EU right of withdrawal, online since 19 June 2026):
-            # the merchant's own page, or the refund policy when none is set.
+            # the merchant's own page, or the refund policy when none is set,
+            # or the store's contact page when there is no refund policy either,
+            # so a new store never shows a footer without a way to withdraw.
             assign withdrawal_url = section.settings.withdrawal_link
             if withdrawal_url == blank and shop.refund_policy.body != blank
               assign withdrawal_url = shop.refund_policy.url
+            endif
+            if withdrawal_url == blank and pages.contact.url != blank
+              assign withdrawal_url = pages.contact.url
             endif
           -%}
           {%- if withdrawal_url != blank or section.settings.accessibility_link != blank or section.settings.show_cookie_preferences -%}

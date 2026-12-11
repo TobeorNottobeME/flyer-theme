@@ -109,7 +109,7 @@
     "used_by_the_framed_layouts": "Lo usan los diseños enmarcados",
     "used_when_there_is_more_than_one": "Se usa cuando hay más de un anuncio",
     "follow_on_shop": "Permite a los clientes seguir su tienda en la app Shop. Requiere Shop Pay. [Más información](https://help.shopify.com/manual/online-store/themes/customizing-themes/follow-on-shop) sobre el botón Seguir en Shop.",
-    "withdrawal_link": "Página o formulario donde los clientes desisten de un contrato (UE). Déjelo vacío para enlazar la política de reembolso.",
+    "withdrawal_link": "Página o formulario donde los clientes desisten de un contrato (UE). Déjelo vacío para enlazar la política de reembolso, o la página de contacto si la tienda no tiene una.",
     "accessibility_link": "Se oculta si está vacío",
     "show_cookie_preferences": "Abre las preferencias del [banner de cookies](https://help.shopify.com/manual/privacy-and-security/privacy/customer-privacy-settings/privacy-settings). Se muestra cuando el banner está activado.",
     "shown_above_the_highlighted_column": "Se muestra sobre la columna destacada",

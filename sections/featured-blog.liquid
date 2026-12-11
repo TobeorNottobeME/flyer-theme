@@ -322,7 +322,12 @@
     font-weight: 500;
   }
 
+  /* A 44px target on its own (WCAG 2.5.5), the title centred in it: 25px
+     tall before, as tall as its line. */
   .fl-featblog__link {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
     text-decoration: none;
   }
 

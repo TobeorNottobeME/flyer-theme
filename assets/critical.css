@@ -388,6 +388,12 @@ a {
   font-size: var(--font-size-sm);
   color: var(--color-muted);
 }
+/* The label of a narrow field (quantity) is as wide as its words: at the full
+   width of the column, a 24px band larger than the 56 x 48 field became the
+   field's target (342 x 24 at 390 px, under the 44 and 48px targets). */
+.fl-label--fit {
+  width: fit-content;
+}
 .fl-field {
   margin-bottom: 20px;
 }
@@ -837,11 +843,14 @@ a {
   left: auto;
 }
 .fl-card__link {
-  /* At least 24px tall as a target on its own (19px of text before), with
-     no layout shift: the padding is taken back by the negative margin. */
-  display: inline-block;
-  padding-block: 4px;
-  margin-block: -4px;
+  /* A 44px target on its own (WCAG 2.5.5), the title centred in it: 26px
+     tall before (19px of text and 4px above and below), under 44 x 44 for a
+     keyboard user. A box taller than the text rather than padding taken back
+     by a negative margin, so the focus ring stays clear of the vendor and the
+     price beside it. */
+  display: flex;
+  align-items: center;
+  min-height: 44px;
   text-decoration: none;
 }
 .fl-card__link::after {
