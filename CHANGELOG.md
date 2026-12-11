@@ -142,7 +142,9 @@
 - **Touch and keyboard targets**: product card, blog and featured blog titles
   are 44 px tall targets, and the quantity label of the product page, the
   featured product and the quick view is as wide as its words, so the field
-  keeps its own 48 px target.
+  keeps its own 48 px target. The video privacy link, the links of the form
+  error summary, the product page back and policy links, the pickup summary
+  and the account links are 44 px tall too (they were 24 px).
 
 ### Removed
 - **Important: the pickup refresh button.** The classes `fl-pickup__error`

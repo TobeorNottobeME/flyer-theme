@@ -45,13 +45,13 @@
     color: var(--color-muted);
   }
 
-  /* Standalone links and text buttons on the account pages stay at least
-     24px high: at their small size the bare line box fell under the minimum
-     target size (inline links inside a sentence are exempt and untouched). */
+  /* Standalone links and text buttons on the account pages are 44px targets
+     at least (WCAG 2.5.5): at their small size the bare line box was 20px
+     (inline links inside a sentence are exempt and untouched). */
   .fl-account__back {
     display: inline-flex;
     align-items: center;
-    min-height: 24px;
+    min-height: 44px;
     margin-bottom: 20px;
     font-size: var(--font-size-sm);
     color: var(--color-muted);
@@ -83,7 +83,7 @@
   .fl-account__link {
     display: inline-flex;
     align-items: center;
-    min-height: 24px;
+    min-height: 44px;
     padding: 0;
     font: inherit;
     font-size: var(--font-size-md);
@@ -171,7 +171,8 @@
   .fl-account__cell > a {
     display: inline-flex;
     align-items: center;
-    min-height: 24px;
+    min-height: 44px;
+    min-width: 44px;
   }
 
   /* 48 px targets on touch screens and phone widths: this sheet loads after critical.css, so it sets them itself. */
