@@ -3097,9 +3097,9 @@
       "id": "code-referentiel-ref-oeil-reglages-1",
       "version": "1.13.0",
       "etat": "corrige",
-      "ou": "sections/comparison.liquid:1",
+      "ou": "sections/comparison.liquid:498",
       "commit": "69435bb",
-      "raison": "Relevé au contrôle de 658e040 (1.12.0) : T1160 sur le prix tapé d'une colonne du tableau comparatif ; la colonne a un réglage product (price_product) dont le prix Shopify passe en premier, ajouté sur flyer-en-cours et décrit dans les notes 1.13.0 (Changed, « Important: comparison prices »). Contrôle complet de 8cf98e4 (verifier-theme.py) : code 0, 0 ÉCHEC, ref_oeil_reglages_1 à 0 relevé. Mesure entière signée de 6a13171 sur le thème d'essai 215610753414 (non-regression.py, 77 étapes sur 77, pages sans compte en EN et FR, 1440, 390, 320, 200 %, 400 %) : « DÉFAUTS À CORRIGER (19) » puis « RÉFÉRENCE : première mesure de ce thème » ; aucun des 19 ne vient de ce point : 9 cibles-44 du lien de la notice vidéo, corrigées en 8cf98e4, et 10 fausses alertes d'outil signalées (anneau-aaa ×6, T0730 ×4)."
+      "raison": "Relevé au contrôle de 658e040 (1.12.0) : T1160 sur le prix tapé d'une colonne du tableau comparatif ; la colonne a un réglage de type product (id product, libellé « price_product ») dont le prix Shopify passe en premier, ajouté sur flyer-en-cours et décrit dans les notes 1.13.0 (Changed, « Important: comparison prices »). Contrôle complet de 8cf98e4 (verifier-theme.py) : code 0, 0 ÉCHEC, ref_oeil_reglages_1 à 0 relevé. Mesure entière signée de 6a13171 sur le thème d'essai 215610753414 (non-regression.py, 77 étapes sur 77, pages sans compte en EN et FR, 1440, 390, 320, 200 %, 400 %) : « DÉFAUTS À CORRIGER (19) » puis « RÉFÉRENCE : première mesure de ce thème » ; aucun des 19 ne vient de ce point : 9 cibles-44 du lien de la notice vidéo, corrigées en 8cf98e4, et 10 fausses alertes d'outil signalées (anneau-aaa ×6, T0730 ×4)."
     },
     {
       "id": "code-referentiel-ref-outils-de-controle-de-la-langue-2",
