@@ -1,5 +1,3 @@
-## 1.13.0
-
 This FLYER update adds three languages, two theme styles, new product page
 blocks and two theme settings for product cards.
 
