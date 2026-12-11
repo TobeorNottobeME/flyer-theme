@@ -107,18 +107,25 @@
                   # It is also announced in a Link header (preload): the
                   # request starts with the response instead of waiting for
                   # the parser (load delay 2054 to 2805 ms on a phone).
+                  # Six widths, each close to a common screen: 650 for a phone
+                  # at 412 px and 1.75 (637 px shown) and the 642 px column at
+                  # 1, 750 at 375 px and 2, 1100 at 390 px and 3, 1300 for the
+                  # column at 2. With 700 as the nearest file, a phone at
+                  # 412 px took 16 KiB too many on the largest paint
+                  # (Lighthouse, 11/12/2026).
+                  assign gallery_widths = '450, 650, 750, 1100, 1300, 1600'
                 -%}
                 {%- if forloop.first -%}
                   {{
                     media.preview_image
                     | image_url: width: 1600
-                    | image_tag: widths: '400, 600, 700, 800, 1200, 1600', sizes: gallery_sizes, alt: media_alt, loading: 'eager', fetchpriority: 'high', preload: true
+                    | image_tag: widths: gallery_widths, sizes: gallery_sizes, alt: media_alt, loading: 'eager', fetchpriority: 'high', preload: true
                   }}
                 {%- else -%}
                   {{
                     media.preview_image
                     | image_url: width: 1600
-                    | image_tag: widths: '400, 600, 700, 800, 1200, 1600', sizes: gallery_sizes, alt: media_alt, loading: 'lazy'
+                    | image_tag: widths: gallery_widths, sizes: gallery_sizes, alt: media_alt, loading: 'lazy'
                   }}
                 {%- endif -%}
                 {%- comment -%}

@@ -63,12 +63,18 @@
         # the screen: that condition comes first, or a laptop in landscape
         # fetches a file twice the width it shows.
         assign hero_sizes = '(max-height: 620px) and (min-width: 560px) 50vw, (max-width: 989px) 100vw, 60vw'
+        # Six widths, each close to a common screen: 750 for a phone at
+        # 412 px and 1.75 (721 px needed), 1100 at 2.625, 1300 for 390 to
+        # 430 px at 3; 900, 1300, 1800 and 2400 for 60vw of a 1440 or 1920
+        # screen at 1 and 2. With 600 and 900 only, a phone at 412 px took
+        # the 900 file for 721 px shown (Lighthouse, 11/12/2026: 20 KiB too
+        # many on the largest paint of the home page).
       -%}
       {{
         section.settings.image
         | image_url: width: 2400
         | image_tag:
-          widths: '600, 900, 1200, 1600, 2000, 2400',
+          widths: '750, 900, 1100, 1300, 1800, 2400',
           sizes: hero_sizes,
           class: 'fl-hero__img',
           alt: section.settings.image.alt,
