@@ -2630,10 +2630,10 @@
     {
       "id": "code-referentiel-ref-architecture-du-theme-3",
       "version": "2.0.0",
-      "etat": "corrige",
-      "ou": "sections/collage.liquid:789",
-      "commit": "abe3a6b",
-      "raison": "Relevé au contrôle de 658e040 (1.12.0) : T0204, T0283, T0285 corrigés sur flyer-en-cours (2473a5f, 0908fa9) ; T0217 des 6 autres blocs ne sort plus depuis la correction de l'outil (PR 62, main 3006e6a) ; T0217 du bloc vidéo du collage corrigé en abe3a6b : son réglage principal s'appelle title (à la 1.10.11 ce bloc n'avait que cover_image et video_url : aucun texte de marchand perdu). Contrôle complet de 8cf98e4 (verifier-theme.py) : code 0, 0 ÉCHEC, ref_architecture_du_theme_3 à 0 relevé. Mesure entière signée de 6a13171 sur le thème d'essai 215610753414 (non-regression.py, 77 étapes sur 77, pages sans compte en EN et FR, 1440, 390, 320, 200 %, 400 %) : « DÉFAUTS À CORRIGER (19) » puis « RÉFÉRENCE : première mesure de ce thème » ; aucun des 19 ne vient de ce point : 9 cibles-44 du lien de la notice vidéo, corrigées en 8cf98e4, et 10 fausses alertes d'outil signalées (anneau-aaa ×6, T0730 ×4). Version 2.0.0 : mesure entière signée de 3099618 (77 étapes sur 77, thème d'essai 215610753414) rejugée sans --refaire : 0 défaut, 0 régression ; contrôle complet de l'arbre numéroté 2.0.0 : code 0, 459 OK, 0 ÉCHEC, 0 ALERTE."
+      "etat": "defaut_outil",
+      "ou": "sections/faq.liquid:287",
+      "commit": "334ac53",
+      "raison": "T0217 relevé à 2.0.0 sur 6 blocs : sections/faq.liquid:287 (bloc question : question, answer), sections/image-with-text.liquid:282 (button : label), sections/rich-text.liquid:143 (button : label), sections/lookbook.liquid:365 (look : caption, link_label), sections/size-guide.liquid:362 (row : label, values), sections/testimonials.liquid:497 (testimonial : quote, author, detail). Chacun de ces blocs porte les mêmes réglages au commit vendu 746be16 (registre 1.12.0, code_commit 746be16 ; lu par git show 746be16:<fichier>, ids identiques à ceux de main) : donner à l'un l'id heading, title ou text renommerait un réglage déjà vendu et ferait perdre son texte au marchand à la mise à jour (T1156). La règle le sait depuis la décision du 10/12/2026 sur FLYER (_deja_vendu, lu dans liquid-tools/controles de origin/main) ; elle lit la version vendue dans l'historique git. Mesuré : contrôle complet de 334ac53 dans le dépôt (verifier-theme.py, outils identiques à origin/main 6403cad pour liquid-tools) : code 0, 459 OK, 0 ÉCHEC, 0 ALERTE, ref_architecture_du_theme_3 à 0 relevé ; le même contrôle sur un export sans .git (git archive HEAD) : 0 ÉCHEC, 3 ALERTE, dont ref_architecture_du_theme_3 à 6 relevés, ceux de cette demande. L'outil se trompe quand il n'a pas l'historique : il ne peut plus lire les réglages vendus. Le T0217 du bloc vidéo du collage (sections/collage.liquid:789, bloc neuf sans texte vendu) reste corrigé en abe3a6b."
     },
     {
       "id": "code-referentiel-ref-boutons-taille-et-espacement-1",
@@ -2740,19 +2740,19 @@
     },
     {
       "id": "code-referentiel-ref-editeur-de-theme-2",
-      "version": "1.12.0",
+      "version": "2.0.0",
       "etat": "defaut_outil",
       "ou": "CHANGELOG.md:250",
-      "commit": "8cf98e4",
-      "raison": "T1156 ×2 sur deux entrées publiées du CHANGELOG (rappel « Important: » de la 1.11.1 et option « Image zoom » de la 1.5.0), lignes inchangées depuis 746be16 : versions vendues dont le journal ne se réécrit pas. L'outil a été corrigé (PR 62) : ref_editeur_de_theme_2 à 0 relevé au contrôle complet de 8cf98e4."
+      "commit": "334ac53",
+      "raison": "T1156 ×2 relevé à 2.0.0 sur deux entrées anciennes du CHANGELOG : CHANGELOG.md:250 (section 1.11.1, ligne 247 : rappel « Important » que la 1.11.0 a retiré le crédit du thème du pied de page, sans rien à ressaisir) et CHANGELOG.md:1369 (section 1.5.0, ligne 1345 : option Image zoom remplacée). Ces versions sont vendues depuis longtemps, et leur journal ne se réécrit pas ; la version de main, 2.0.0 (CHANGELOG.md:3), est elle-même majeure. Dans le dépôt, la règle compare les schémas de main (2.0.0, majeure) à ceux de la version précédente lue dans l'historique git (1.12.0, dernier état 3099618, parent de 9c38a7f qui numérote 2.0.0) : contrôle complet de 334ac53, ref_editeur_de_theme_2 à 0 relevé. Sans .git (export git archive HEAD, même contrôle), elle relit tout le CHANGELOG et juge des versions passées : 2 relevés, ceux de cette demande. L'outil se trompe hors du dépôt git ; fermeture déjà donnée en 1.12.0 pour la même raison, refaite à la version de main lue."
     },
     {
       "id": "code-referentiel-ref-editeur-de-theme-3",
       "version": "2.0.0",
-      "etat": "corrige",
-      "ou": "release-notes.md:1",
-      "commit": "7a60950",
-      "raison": "T1125 corrigé sur flyer-en-cours, T1174 (bloc vidéo du collage) corrigé en abe3a6b ; T1157, T0139 et T1705 sur release-notes.md : la session des outils a jugé le titre « ## 1.13.0 » de la première ligne un vrai défaut (complément 0d660aab) ; retiré en 7a60950 (le fichier ne porte qu'un résumé et des titres H3, comme release-notes.fr.md). Contrôle complet de l'arbre numéroté 2.0.0 (outils f40d40d) : code 0, 459 OK, 0 ÉCHEC, 0 ALERTE ; ref_editeur_de_theme_3 à 0 relevé."
+      "etat": "defaut_outil",
+      "ou": "sections/faq.liquid:292",
+      "commit": "334ac53",
+      "raison": "T1174 relevé à 2.0.0 sur 6 réglages principaux : sections/faq.liquid:292 (question), sections/image-with-text.liquid:287 (label), sections/rich-text.liquid:148 (label), sections/lookbook.liquid:395 (caption), sections/size-guide.liquid:367 (label), sections/testimonials.liquid:502 (quote). Chacun de ces blocs porte les mêmes réglages au commit vendu 746be16 (registre 1.12.0, code_commit 746be16 ; lu par git show 746be16:<fichier>, ids identiques à ceux de main) : donner à l'un l'id heading, title ou text renommerait un réglage déjà vendu et ferait perdre son texte au marchand à la mise à jour (T1156). La règle le sait depuis la décision du 10/12/2026 sur FLYER (_deja_vendu, lu dans liquid-tools/controles de origin/main) ; elle lit la version vendue dans l'historique git. Mesuré : contrôle complet de 334ac53 dans le dépôt (verifier-theme.py, outils identiques à origin/main 6403cad pour liquid-tools) : code 0, 459 OK, 0 ÉCHEC, 0 ALERTE, ref_editeur_de_theme_3 à 0 relevé ; le même contrôle sur un export sans .git (git archive HEAD) : 0 ÉCHEC, 3 ALERTE, dont ref_editeur_de_theme_3 à 6 relevés, ceux de cette demande. L'outil se trompe quand il n'a pas l'historique : il ne peut plus lire les réglages vendus. Le reste du point est inchangé : T1174 du bloc vidéo du collage corrigé en abe3a6b ; titre de release-notes.md:1 retiré en 7a60950."
     },
     {
       "id": "code-referentiel-ref-ergonomie-e-commerce-1",
@@ -3486,6 +3486,34 @@
       "ou": "config/settings_schema.json:5",
       "commit": "9c38a7f",
       "raison": "Version 2.0.0 numérotée sur 3099618 sans toucher au code mesuré (config/settings_schema.json:5, README.txt:1, entrée datée du CHANGELOG qui dit pourquoi elle est majeure : deux réglages globaux ajoutés, card_media_gallery et card_show_rating), mesure rangée ; contrôle complet de l'arbre numéroté (outils f40d40d) : code 0, 459 OK, 0 ÉCHEC, 0 ALERTE ; T2027 ne sort plus à 2.0.0, le CHANGELOG n'a pas été réécrit pour le faire taire."
+    },
+    {
+      "id": "complement-42836574",
+      "version": "2.0.0",
+      "etat": "corrige",
+      "ou": ".kiosk/corrections.json:2896",
+      "commit": "334ac53",
+      "raison": "Correction ciblée C36(3) tenue en 334ac53, sans changement de code ni de numéro : les 47 fichiers de code changés depuis le zip 746be16 que nul point ne nommait sont nommés par le point « corrige » qui les a changés (mesure_sur et raison de 13 points, avec le commit et le changement de chaque fichier ; aucun fichier remis à 746be16). Mesuré : la règle de feu-vert rejouée sur 334ac53 (mêmes HORS_CIBLE et RE_FICHIER_OU, registre 1.12.0) : 113 fichiers de code changés, tous nommés sauf .theme-check.yml et REUSE.toml, que l'expression ne lisait pas ; la session des outils a corrigé l'outil (PR 73) et juge la correction ciblée passée, 113 fichiers sur 113 (complément 8e42d047). Contrôle complet de 334ac53 : code 0, 459 OK, 0 ÉCHEC, 0 ALERTE."
+    },
+    {
+      "id": "complement-8e42d047",
+      "version": "2.0.0",
+      "etat": "corrige",
+      "ou": ".kiosk/contenu-fr.json:90",
+      "commit": "f523deb",
+      "raison": "Dictionnaire du contenu de départ complété en f523deb, sans changement de code ni de numéro. Avant : langues.py --controler sur 334ac53, « LANGUES À CORRIGER — 178 texte(s) de départ, 90 traduit(s), 1 problème(s) » (88 textes sans traduction : les défauts de schéma devenus des clés t:text_defaults.* et t:html_defaults.* en 2.0.0). 88 entrées ajoutées, à partir de .kiosk/contenu-fr.json:90 : 38 reprennent la traduction déjà donnée au même texte anglais (encore écrit en clair dans les gabarits et préréglages, même français dans le zip), 50 le français de locales/fr.schema.json. Après : « LANGUES PURES — 178 texte(s) de départ, 178 traduit(s), 0 problème(s) » ; --perimees : 0 entrée périmée sur 178 ; 0 valeur vide."
+    },
+    {
+      "id": "correction-2.0.0-notes-de-version",
+      "version": "2.0.0",
+      "etat": "corrige",
+      "ou": "release-notes.fr.md:1",
+      "commit": "2473a5f",
+      "mesure_sur": [
+        "release-notes.md",
+        "release-notes.fr.md"
+      ],
+      "raison": "T1157 (notes de version livrées) : au contrôle de 746be16, la version vendue 1.12.0, « CHANGELOG.md:68 T1157 aucun release-notes.md à la racine du thème et le titre H3 « Fixed » n'est pas dans la liste permise ». Corrigé en 2473a5f : release-notes.md et release-notes.fr.md créés à la racine, un résumé puis des titres H3 de la liste permise. release-notes.md retouché ensuite avec les corrections de la 2.0.0 (abe3a6b, 6a13171, 8cf98e4), puis titre « ## 1.13.0 » de sa première ligne retiré en 7a60950 (complément 0d660aab). Après : contrôle complet de 334ac53, code 0, 459 OK, 0 ÉCHEC, 0 ALERTE, ref_editeur_de_theme_3 à 0 relevé, et sans .git (git archive HEAD) aucun T1157 ; mesure entière signée de 3099618, 0 défaut, 0 régression. Cette correction était rangée sous code-referentiel-ref-editeur-de-theme-3, fermé « defaut_outil » à 2.0.0 pour ses 6 blocs vendus : elle garde ici son point « corrige » (règle C36(3))."
     }
   ]
 }

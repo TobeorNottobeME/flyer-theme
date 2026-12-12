@@ -1,3 +1,11 @@
 {
-  "exceptions": []
+  "exceptions": [
+    {
+      "id": "L0640",
+      "fichier": ".kiosk/contenu-fr.json",
+      "ligne": 157,
+      "extrait": "\"t:text_defaults.shipping_returns_window_gift_wrapping\": \"Expédition\\nDélai de retour\\nEmballage cadeau\\nAssistance prioritaire\\nAccès en avant-première\",",
+      "raison": "Fausse alerte : pour une entrée du dictionnaire, la règle prend la clé comme texte anglais ; cette clé est une référence t:, et l'anglais réel est sa valeur dans locales/en.default.schema.json (text_defaults.shipping_returns_window_gift_wrapping) : « Shipping / Returns window / Gift wrapping / Priority support / Early access ». « Assistance prioritaire » y rend « Priority support », sans rien ajouter. La même liste, écrite en clair dans le dictionnaire (clé « Shipping\\nReturns window\\n… »), a la même traduction et n'est pas relevée. La règle devrait lire la valeur anglaise d'une clé t: avant de comparer."
+    }
+  ]
 }
