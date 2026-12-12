@@ -1,11 +1,11 @@
 {
  "slug": "flyer",
- "version": "1.12.0",
- "commit": "7fd4223",
+ "version": "2.0.0",
+ "commit": "47d4843",
  "zip": "FLYER-Kiosk-FR.zip",
- "empreinte": "885f6c4cdbd506f4ad7bb463fb5b6f8b911e065a0b688e5ffce1029db6948349",
- "sha256_cloud": "852ef677ef25eb77c65edb64f05cf29bea122f85fabf140c26282c3db8e55568",
+ "empreinte": "f96de493614a89c0a89479e8737f6836b4e5517db7a1313e648e92a7e365d8c1",
+ "sha256_cloud": "9beb86aee08a7fa406485dacc9274ce4686943e4414fc2e80551e32c14e82d36",
  "format": "paquets/flyer.json",
- "fabrique_le": "2026-11-29",
+ "fabrique_le": "2026-12-12",
  "langue": "fr"
 }
