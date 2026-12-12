@@ -1,0 +1,3881 @@
+{
+ "outil": "liquid-tools/mesures/parcours.cjs",
+ "date": "2026-12-11T19:27:46.209Z",
+ "commande": [
+  "mcjnmm-7s.myshopify.com",
+  "215610753414",
+  "1.12.0",
+  "en",
+  "produit,tiroir,rapide,panier,recherche,404,favoris",
+  "largeur=1440",
+  "collection=collections/all",
+  "produit=products/field-jacket",
+  "favoris=pages/flyer-wishlist"
+ ],
+ "boutique": "mcjnmm-7s.myshopify.com",
+ "theme": "215610753414",
+ "version_attendue": "1.12.0",
+ "nature": "mesures, pas de verdict : l'agent juge",
+ "passes": [
+  {
+   "langue": "en",
+   "largeur": 1440,
+   "gestes": [
+    "produit",
+    "tiroir",
+    "rapide",
+    "panier",
+    "recherche",
+    "404",
+    "favoris"
+   ],
+   "resultats": {
+    "404": {
+     "page": {
+      "url": "https://mcjnmm-7s.myshopify.com/en/pages/kiosk-parcours-introuvable-404",
+      "statut": 404,
+      "langue": "en",
+      "largeur": 1440,
+      "locale": "en",
+      "version": "1.12.0",
+      "debordement_px": 0
+     },
+     "lien_accueil": true,
+     "lien_catalogue": false,
+     "pied_position": {
+      "pied_bas": 1227,
+      "fenetre": 900,
+      "page_haute": 1227
+     },
+     "h1": "Page not found",
+     "champ_recherche": false,
+     "liens": 1,
+     "premiers_liens": [
+      "/en"
+     ],
+     "entete": true,
+     "pied": true,
+     "texte": "Page not found The page you were looking for doesn’t exist Continue shopping",
+     "produit": {
+      "page": {
+       "url": "https://mcjnmm-7s.myshopify.com/en/products/kiosk-parcours-introuvable-404",
+       "statut": 404,
+       "langue": "en",
+       "largeur": 1440,
+       "locale": "en",
+       "version": "1.12.0",
+       "debordement_px": 0
+      },
+      "lien_accueil": true,
+      "lien_catalogue": false,
+      "pied_position": {
+       "pied_bas": 1227,
+       "fenetre": 900,
+       "page_haute": 1227
+      },
+      "h1": "Page not found",
+      "champ_recherche": false,
+      "liens": 1,
+      "premiers_liens": [
+       "/en"
+      ],
+      "entete": true,
+      "pied": true,
+      "texte": "Page not found The page you were looking for doesn’t exist Continue shopping"
+     },
+     "duree_s": 68
+    },
+    "collection": {
+     "page": {
+      "url": "https://mcjnmm-7s.myshopify.com/en/collections/all",
+      "statut": 200,
+      "langue": "en",
+      "largeur": 1440,
+      "locale": "en",
+      "version": "1.12.0",
+      "debordement_px": 0
+     },
+     "ajout_rapide": {
+      "url": "https://mcjnmm-7s.myshopify.com/en/collections/all",
+      "langue": "en",
+      "largeur": 1440,
+      "inventaire": {
+       "formulaires": 42,
+       "boutons_hors_formulaire": 0,
+       "boutons_actifs": 42,
+       "commandes_options": 56
+      },
+      "carte": {
+       "titre": "Canvas Market Bag",
+       "type": "formulaire /cart/add",
+       "variante": "68664575525254",
+       "bouton": "Add to cart Canvas Market Bag",
+       "bouton_cadre": {
+        "x": 417,
+        "y": 811,
+        "l": 293,
+        "h": 44
+       },
+       "recouvre_titre_px2": 0,
+       "recouvre_prix_px2": 0
+      },
+      "ajout": {
+       "action": {
+        "navigue": false,
+        "url_avant": "https://mcjnmm-7s.myshopify.com/en/collections/all",
+        "url_apres": "https://mcjnmm-7s.myshopify.com/en/collections/all",
+        "clic": "reel"
+       },
+       "reponse_cart_add": 200,
+       "cart_js": {
+        "item_count": 1,
+        "lignes": [
+         "Canvas Market Bag ×1"
+        ]
+       },
+       "ligne_est_la_carte": true,
+       "tiroir": {
+        "ouvert": true,
+        "titres_trouves": [
+         {
+          "titre": "Canvas Market Bag",
+          "present": true
+         }
+        ],
+        "sous_total": "Subtotal €39,00 EUR"
+       },
+       "compteur_egal_cart_js": true
+      },
+      "fermeture": {
+       "echap_ferme": true,
+       "calque_residuel": {
+        "calque": "div.fl-cart__panel.fl-drawer",
+        "points_bloques": []
+       }
+      }
+     },
+     "duree_s": 52
+    },
+    "produit": {
+     "page": {
+      "url": "https://mcjnmm-7s.myshopify.com/en/products/field-jacket",
+      "statut": 200,
+      "langue": "en",
+      "largeur": 1440,
+      "locale": "en",
+      "version": "1.12.0",
+      "debordement_px": 0
+     },
+     "produit": "Field Jacket",
+     "variantes": 12,
+     "options": [
+      "Color (2)",
+      "Size (3)",
+      "Fabric (2)"
+     ],
+     "etat_initial": {
+      "formulaire": "form#ProductForm-template--34682309607814__main.shopify-product-form",
+      "variante": "68664574902662",
+      "url_variante": null,
+      "prix": "€145,00 EUR",
+      "bouton": {
+       "texte": "Add to cart",
+       "desactive": false
+      },
+      "image": {
+       "src": "cjnmm-7s.myshopify.com/cdn/shop/files/overshirt-b_8d95a1f3-1c7c-40a1-9279-305e97d62279.jpg",
+       "alt": "Dark jacket on a hanger against a wooden fence"
+      },
+      "options_sans_choix": [],
+      "alerte": null,
+      "focus": "body.fl-numbered"
+     },
+     "prix_premier_ecran": {
+      "texte": "€145,00 EUR",
+      "element": "div.fl-product__price",
+      "haut": 284,
+      "bas": 313,
+      "hauteur_ecran": 900,
+      "dans_premier_ecran": true,
+      "taille_prix": 18,
+      "taille_h1": 39.366
+     },
+     "variante_initiale": {
+      "id": 68664574902662,
+      "titre": "Ecru / S / Cotton",
+      "disponible": true,
+      "prix_cents": 14500
+     },
+     "donnees_structurees": {
+      "blocs": 1,
+      "erreurs": [],
+      "types": [
+       "ProductGroup"
+      ],
+      "produits": 0,
+      "groupes": 1,
+      "offres": [
+       {
+        "prix": "145.00",
+        "devise": "EUR",
+        "dispo": "http://schema.org/InStock",
+        "url": "https://mcjnmm-7s.myshopify.com/en/products/field-jacket?variant=68664574902662",
+        "sku": "ESSAI-JKT-ECR-S-COT"
+       },
+       {
+        "prix": "165.00",
+        "devise": "EUR",
+        "dispo": "http://schema.org/InStock",
+        "url": "https://mcjnmm-7s.myshopify.com/en/products/field-jacket?variant=68664574935430",
+        "sku": "ESSAI-JKT-ECR-S-LIN"
+       },
+       {
+        "prix": "145.00",
+        "devise": "EUR",
+        "dispo": "http://schema.org/InStock",
+        "url": "https://mcjnmm-7s.myshopify.com/en/products/field-jacket?variant=68664574968198",
+        "sku": "ESSAI-JKT-ECR-M-COT"
+       },
+       {
+        "prix": "165.00",
+        "devise": "EUR",
+        "dispo": "http://schema.org/InStock",
+        "url": "https://mcjnmm-7s.myshopify.com/en/products/field-jacket?variant=68664575000966",
+        "sku": "ESSAI-JKT-ECR-M-LIN"
+       },
+       {
+        "prix": "145.00",
+        "devise": "EUR",
+        "dispo": "http://schema.org/OutOfStock",
+        "url": "https://mcjnmm-7s.myshopify.com/en/products/field-jacket?variant=68664575033734",
+        "sku": "ESSAI-JKT-ECR-L-COT"
+       },
+       {
+        "prix": "165.00",
+        "devise": "EUR",
+        "dispo": "http://schema.org/OutOfStock",
+        "url": "https://mcjnmm-7s.myshopify.com/en/products/field-jacket?variant=68664575066502",
+        "sku": "ESSAI-JKT-ECR-L-LIN"
+       },
+       {
+        "prix": "145.00",
+        "devise": "EUR",
+        "dispo": "http://schema.org/InStock",
+        "url": "https://mcjnmm-7s.myshopify.com/en/products/field-jacket?variant=68664575099270",
+        "sku": "ESSAI-JKT-NAV-S-COT"
+       },
+       {
+        "prix": "165.00",
+        "devise": "EUR",
+        "dispo": "http://schema.org/InStock",
+        "url": "https://mcjnmm-7s.myshopify.com/en/products/field-jacket?variant=68664575132038",
+        "sku": "ESSAI-JKT-NAV-S-LIN"
+       },
+       {
+        "prix": "145.00",
+        "devise": "EUR",
+        "dispo": "http://schema.org/InStock",
+        "url": "https://mcjnmm-7s.myshopify.com/en/products/field-jacket?variant=68664575164806",
+        "sku": "ESSAI-JKT-NAV-M-COT"
+       },
+       {
+        "prix": "165.00",
+        "devise": "EUR",
+        "dispo": "http://schema.org/InStock",
+        "url": "https://mcjnmm-7s.myshopify.com/en/products/field-jacket?variant=68664575197574",
+        "sku": "ESSAI-JKT-NAV-M-LIN"
+       },
+       {
+        "prix": "145.00",
+        "devise": "EUR",
+        "dispo": "http://schema.org/OutOfStock",
+        "url": "https://mcjnmm-7s.myshopify.com/en/products/field-jacket?variant=68664575230342",
+        "sku": "ESSAI-JKT-NAV-L-COT"
+       },
+       {
+        "prix": "165.00",
+        "devise": "EUR",
+        "dispo": "http://schema.org/OutOfStock",
+        "url": "https://mcjnmm-7s.myshopify.com/en/products/field-jacket?variant=68664575263110",
+        "sku": "ESSAI-JKT-NAV-L-LIN"
+       }
+      ],
+      "images": [
+       "https://mcjnmm-7s.myshopify.com/cdn/shop/files/overshirt-b_8d95a1f3-1c7c-40a1-9279-305e97d62279.jpg?v=1796411628&width=1920",
+       "https://mcjnmm-7s.myshopify.com/cdn/shop/files/overshirt-b_8d95a1f3-1c7c-40a1-9279-305e97d62279.jpg?v=1796411628&width=1920",
+       "https://mcjnmm-7s.myshopify.com/cdn/shop/files/overshirt-b_8d95a1f3-1c7c-40a1-9279-305e97d62279.jpg?v=1796411628&width=1920",
+       "https://mcjnmm-7s.myshopify.com/cdn/shop/files/overshirt-b_8d95a1f3-1c7c-40a1-9279-305e97d62279.jpg?v=1796411628&width=1920",
+       "https://mcjnmm-7s.myshopify.com/cdn/shop/files/overshirt-b_8d95a1f3-1c7c-40a1-9279-305e97d62279.jpg?v=1796411628&width=1920",
+       "https://mcjnmm-7s.myshopify.com/cdn/shop/files/overshirt-b_8d95a1f3-1c7c-40a1-9279-305e97d62279.jpg?v=1796411628&width=1920"
+      ],
+      "fils": [],
+      "fiche": {
+       "noms": [
+        "Field Jacket"
+       ],
+       "sans_nom": 0,
+       "h1": "Field Jacket",
+       "marques": [
+        1
+       ],
+       "gtins": [],
+       "skus_var": [
+        "ESSAI-JKT-ECR-S-COT",
+        "ESSAI-JKT-ECR-S-LIN",
+        "ESSAI-JKT-ECR-M-COT",
+        "ESSAI-JKT-ECR-M-LIN",
+        "ESSAI-JKT-ECR-L-COT",
+        "ESSAI-JKT-ECR-L-LIN",
+        "ESSAI-JKT-NAV-S-COT",
+        "ESSAI-JKT-NAV-S-LIN",
+        "ESSAI-JKT-NAV-M-COT",
+        "ESSAI-JKT-NAV-M-LIN",
+        "ESSAI-JKT-NAV-L-COT",
+        "ESSAI-JKT-NAV-L-LIN"
+       ],
+       "groupes_id": [
+        "16781557793158"
+       ],
+       "dans_groupe": [],
+       "note": null,
+       "fil_noms": [],
+       "fil_visible": "Home Field Jacket",
+       "note_visible": false
+      },
+      "controle": {
+       "blocs_illisibles": 0,
+       "produits": 0,
+       "groupes": 1,
+       "prix_variante_cents": 14500,
+       "offre_au_prix_de_la_variante": true,
+       "devise_panier": "EUR",
+       "devises_offres": [
+        "EUR"
+       ],
+       "devise_conforme": true,
+       "images_non_https": [],
+       "fil_positions_suivies": true,
+       "nom_absent": false,
+       "nom_hors_h1": null,
+       "image_absente": false,
+       "prix_nuls": [],
+       "dispos_hors_liste": [],
+       "identifiants_faux": [],
+       "identifiants_doubles": [],
+       "groupe_incoherent": null,
+       "fil_different": null,
+       "note_incomplete": false,
+       "note_invisible": false
+      }
+     },
+     "retrait": {
+      "boutique_active": true,
+      "avant": {
+       "elements": 4,
+       "visibles": 4,
+       "texte": "Pickup available at 56 Rue de Stalingrad Usually ready in 24 hours"
+      },
+      "apres_variante": {
+       "elements": 4,
+       "visibles": 4,
+       "texte": "Pickup available at 56 Rue de Stalingrad Usually ready in 24 hours"
+      }
+     },
+     "recommandations": [
+      {
+       "section": "div#shopify-section-template--34682309607814__related.shopify-section",
+       "visible": true,
+       "hauteur": 781,
+       "titre": "You might also like",
+       "produits": 4,
+       "squelettes": 0,
+       "squelettes_dans_le_dom": 0,
+       "aria_busy": false,
+       "messages": [],
+       "texte": "You might also like RUE STUDIO Rib Socks 3-Pack €19,00 EUR Choose options Open quick view RUE STUDIO Wool Cap €29,00 EUR Add to cart Open quick view RUE STUDIO Crew Sweatshirt €69,00 EUR Choose option"
+      }
+     ],
+     "paiements_acceleres": {
+      "elements": 2,
+      "visibles": 2,
+      "exemples": [
+       "div.shopify-payment-button",
+       "shopify-accelerated-checkout"
+      ]
+     },
+     "valeur_indisponible": {
+      "option": "Size",
+      "valeur": "L",
+      "commande": {
+       "type": "radio",
+       "deja": false,
+       "valeur": null,
+       "visible": true,
+       "disabled": false,
+       "aria_disabled": null,
+       "classe": "fl-product__value is-unavailable",
+       "nom": "L Unavailable",
+       "signalee": true
+      },
+      "clic": {
+       "clic": "reel"
+      },
+      "apres": {
+       "variante_formulaire": "68664575033734",
+       "variante_titre": "Ecru / L / Cotton",
+       "variante_disponible": false,
+       "valeur_de_la_variante": "L",
+       "valeur_affichee": "L",
+       "bouton": {
+        "texte": "Sold out",
+        "desactive": true
+       },
+       "url_variante": "68664575033734"
+      },
+      "achetable": false
+     },
+     "variante": {
+      "reprises": [],
+      "cible": {
+       "id": 68664574935430,
+       "titre": "Ecru / S / Linen",
+       "prix_cents": 16500
+      },
+      "commandes": [
+       {
+        "option": "Color",
+        "valeur": "Ecru",
+        "commande": "radio",
+        "deja_choisie": true,
+        "essai": 1
+       },
+       {
+        "option": "Size",
+        "valeur": "S",
+        "commande": "radio",
+        "clic": "reel",
+        "essai": 1
+       },
+       {
+        "option": "Fabric",
+        "valeur": "Linen",
+        "commande": "radio",
+        "clic": "reel",
+        "essai": 1
+       }
+      ],
+      "id_formulaire": "68664574935430",
+      "id_egal_cible": true,
+      "url_variante": "68664574935430",
+      "prix_affiche": "€165,00 EUR",
+      "prix_affiche_egal_variante": true,
+      "bouton": {
+       "texte": "Add to cart",
+       "desactive": false
+      },
+      "image_avant": {
+       "src": "cjnmm-7s.myshopify.com/cdn/shop/files/overshirt-b_8d95a1f3-1c7c-40a1-9279-305e97d62279.jpg",
+       "alt": "Dark jacket on a hanger against a wooden fence"
+      },
+      "image_apres": {
+       "src": "cjnmm-7s.myshopify.com/cdn/shop/files/overshirt-b_8d95a1f3-1c7c-40a1-9279-305e97d62279.jpg",
+       "alt": "Dark jacket on a hanger against a wooden fence"
+      },
+      "alerte": null,
+      "format_prix": {
+       "avant": "€9,99_EUR",
+       "apres": "€9,99_EUR",
+       "identique": true
+      },
+      "media": {
+       "sans_objet": "la variante choisie n'a pas d'image associée"
+      }
+     },
+     "galerie": {
+      "medias": 1,
+      "images": 1,
+      "grande": "img",
+      "vignettes": 0,
+      "grandes_rendues": 1,
+      "balayage": false
+     },
+     "titre_traduit": {
+      "fr": "Veste de terrain",
+      "en": "Field Jacket",
+      "description_identique": false,
+      "h1": "Field Jacket"
+     },
+     "ajout": {
+      "action": {
+       "navigue": false,
+       "url_avant": "https://mcjnmm-7s.myshopify.com/en/products/field-jacket?variant=68664574935430",
+       "url_apres": "https://mcjnmm-7s.myshopify.com/en/products/field-jacket?variant=68664574935430",
+       "clic": "reel"
+      },
+      "reponse_cart_add": 200,
+      "etat_chargement": [
+       "contenu",
+       "disabled",
+       "aria-busy"
+      ],
+      "temps_retour": {
+       "retour_ms": 1,
+       "par": "bouton",
+       "vide_ms": null,
+       "texte_vide": null,
+       "reponse_ms": 805
+      },
+      "bouton_avant": {
+       "desactive": false,
+       "texte": "Add to cart",
+       "aria": ""
+      },
+      "bouton_apres": {
+       "desactive": false,
+       "texte": "Add to cart",
+       "aria": "",
+       "ms": 3473
+      },
+      "ligne_cart_js": {
+       "variant_id": 68664574935430,
+       "quantite": 1,
+       "prix_ligne": 16500,
+       "prix_unitaire": 16500,
+       "a_image": true,
+       "titre": "Field Jacket",
+       "variante": "Ecru / S / Linen"
+      },
+      "ligne_prix_egal_variante": true,
+      "tiroir": {
+       "ouvert": true,
+       "element": "div.fl-cart__panel.fl-drawer",
+       "cadre": {
+        "x": 1020,
+        "y": 0,
+        "l": 420,
+        "h": 900
+       },
+       "dans_ecran": true,
+       "titres_trouves": [
+        {
+         "titre": "Field Jacket",
+         "present": true
+        }
+       ],
+       "sous_total": "Subtotal €165,00 EUR",
+       "champs_quantite": 1,
+       "commandes": [
+        {
+         "nom": "Close",
+         "role": "fermer"
+        },
+        {
+         "nom": "Decrease quantity for Field Jacket",
+         "role": "moins"
+        },
+        {
+         "nom": "Increase quantity for Field Jacket",
+         "role": "plus"
+        },
+        {
+         "nom": "Remove Field Jacket",
+         "role": "retrait"
+        }
+       ],
+       "focus": "button.fl-cart__close « Close »",
+       "texte": "Your cart 1 1 item KIOSK Field Jacket Color: Ecru · Size: S · Fabric: Linen €165,00 EUR Quantity — Field Jacket Remove Subtotal €165,00 EUR Taxes included. Shipping calculated at checkout. Order note Mark this order as a gift Check out View cart Added to cart"
+      },
+      "sous_total_egal_cart_js": true,
+      "compteur": {
+       "cart_js_item_count": 1,
+       "egal_cart_js": true,
+       "elements": [
+        {
+         "element": "span.fl-header__cart-count",
+         "texte": "1",
+         "visible": true,
+         "valeur": 1
+        },
+        {
+         "element": "span.fl-cart__count",
+         "texte": "1",
+         "visible": true,
+         "valeur": 1
+        },
+        {
+         "element": "input#FlCartDrawerQty-1.fl-cart__qty-input",
+         "texte": "",
+         "visible": true,
+         "valeur": null
+        }
+       ],
+       "liens_panier": [
+        {
+         "element": "button.fl-header__icon-btn.fl-header__cart",
+         "nom": "1 item in cart"
+        },
+        {
+         "element": "a.fl-cart__view",
+         "nom": "View cart"
+        }
+       ]
+      },
+      "cart_js": {
+       "item_count": 1,
+       "total_price": 16500
+      },
+      "suggestions": {
+       "suggestions": 0
+      }
+     },
+     "titre_ligne": "Field Jacket",
+     "duree_s": 36
+    },
+    "tiroir": {
+     "suite_de": "produit (même page, même panier)",
+     "etapes": [
+      {
+       "annonces": [
+        "focus « KIOSK Field Jacket Color: Ecru · Size: S · Fabric: Linen €33 »",
+        "aria-live=polite « 2 items in cart »"
+       ],
+       "etape": "+1",
+       "action": {
+        "navigue": false,
+        "url_avant": "https://mcjnmm-7s.myshopify.com/en/products/field-jacket?variant=68664574935430",
+        "url_apres": "https://mcjnmm-7s.myshopify.com/en/products/field-jacket?variant=68664574935430",
+        "clic": "reel"
+       },
+       "reponse": "200 /en/cart/change.js",
+       "cart_js": {
+        "item_count": 2,
+        "total_price": 33000,
+        "quantites": [
+         2
+        ]
+       },
+       "tiroir_ouvert": true,
+       "sous_total": "Subtotal €330,00 EUR",
+       "sous_total_egal_cart_js": true,
+       "compteur_egal_cart_js": true,
+       "compteur": "span.fl-header__cart-count=2 ; span.fl-cart__count=2 ; input#FlCartDrawerQty-1.fl-cart__qty-input=",
+       "focus": "button.fl-cart__qty-btn « Increase quantity for Field Jacket »"
+      },
+      {
+       "annonces": [
+        "focus « KIOSK Field Jacket Color: Ecru · Size: S · Fabric: Linen €16 »",
+        "aria-live=polite « 1 item in cart »"
+       ],
+       "etape": "−1",
+       "action": {
+        "navigue": false,
+        "url_avant": "https://mcjnmm-7s.myshopify.com/en/products/field-jacket?variant=68664574935430",
+        "url_apres": "https://mcjnmm-7s.myshopify.com/en/products/field-jacket?variant=68664574935430",
+        "clic": "reel"
+       },
+       "reponse": "200 /en/cart/change.js",
+       "cart_js": {
+        "item_count": 1,
+        "total_price": 16500,
+        "quantites": [
+         1
+        ]
+       },
+       "tiroir_ouvert": true,
+       "sous_total": "Subtotal €165,00 EUR",
+       "sous_total_egal_cart_js": true,
+       "compteur_egal_cart_js": true,
+       "compteur": "span.fl-header__cart-count=1 ; span.fl-cart__count=1 ; input#FlCartDrawerQty-1.fl-cart__qty-input=",
+       "focus": "button.fl-cart__qty-btn « Decrease quantity for Field Jacket »"
+      },
+      {
+       "etape": "saisie 3",
+       "action": {
+        "navigue": false,
+        "url_avant": "https://mcjnmm-7s.myshopify.com/en/products/field-jacket?variant=68664574935430",
+        "url_apres": "https://mcjnmm-7s.myshopify.com/en/products/field-jacket?variant=68664574935430"
+       },
+       "reponse": "200 /en/cart/change.js",
+       "cart_js": {
+        "item_count": 3,
+        "total_price": 49500,
+        "quantites": [
+         3
+        ]
+       },
+       "sous_total": "Subtotal €495,00 EUR",
+       "sous_total_egal_cart_js": true,
+       "compteur_egal_cart_js": true,
+       "lignes": [
+        {
+         "titre": "Field Jacket",
+         "trouve": true,
+         "bloc": "div.fl-cart__details",
+         "quantite": 3,
+         "prix_ok": true,
+         "quantite_affichee": 3,
+         "image": true,
+         "valeurs_absentes": [],
+         "texte": "KIOSK Field Jacket Color: Ecru · Size: S · Fabric: Linen €495,00 EUR €165,00 EUR each Quantity — Field Jacket Remove"
+        }
+       ]
+      },
+      {
+       "annonces": [
+        "aria-live=polite « 0 items in cart »"
+       ],
+       "etape": "retrait 1",
+       "action": {
+        "navigue": false,
+        "url_avant": "https://mcjnmm-7s.myshopify.com/en/products/field-jacket?variant=68664574935430",
+        "url_apres": "https://mcjnmm-7s.myshopify.com/en/products/field-jacket?variant=68664574935430",
+        "clic": "clavier",
+        "ressaisie": 0
+       },
+       "reponse": "200 /en/cart/change.js",
+       "cart_js": {
+        "item_count": 0,
+        "total_price": 0,
+        "quantites": []
+       },
+       "tiroir_ouvert": true,
+       "sous_total": null,
+       "sous_total_egal_cart_js": null,
+       "compteur_egal_cart_js": true,
+       "compteur": "span.fl-header__cart-count.is-empty=0 (caché) ; span.fl-cart__count=0",
+       "focus": "a.fl-btn.fl-btn--secondary « Continue shopping »",
+       "texte_tiroir": "Your cart 0 0 items Your cart is empty Continue shopping",
+       "clavier": true
+      }
+     ],
+     "molette": {
+      "type": "number",
+      "avant": "3",
+      "apres": "3",
+      "requete": null
+     },
+     "etat_vide": {
+      "cart_js_item_count": 0,
+      "tiroir_ouvert": true,
+      "texte": "Your cart 0 0 items Your cart is empty Continue shopping",
+      "compteur_egal_cart_js": true,
+      "message_vide": true
+     },
+     "fermeture": {
+      "echap_ferme": true,
+      "focus_apres": "button.fl-btn.fl-product__add « Add to cart »",
+      "calque_residuel": {
+       "calque": "div.fl-cart__panel.fl-drawer",
+       "points_bloques": []
+      }
+     },
+     "duree_s": 12
+    },
+    "liens_variante": {
+     "page": {
+      "url": "https://mcjnmm-7s.myshopify.com/en/products/field-jacket?variant=68664575033734",
+      "statut": 200,
+      "langue": "en",
+      "largeur": 1440,
+      "locale": "en",
+      "version": "1.12.0",
+      "debordement_px": 0
+     },
+     "cible": {
+      "id": 68664575033734,
+      "titre": "Ecru / L / Cotton",
+      "disponible": false,
+      "prix_cents": 14500
+     },
+     "statut": 200,
+     "variante": "68664575033734",
+     "prix": "Sold out €145,00 EUR",
+     "bouton": {
+      "texte": "Sold out",
+      "desactive": true
+     },
+     "prix_egal": true,
+     "combinaison": {
+      "statut": 200,
+      "liquid_error": false,
+      "formulaire": true
+     },
+     "duree_s": 99
+    },
+    "actions_panier": {
+     "pages": [
+      {
+       "page": "produit",
+       "url": "https://mcjnmm-7s.myshopify.com/en/products/field-jacket",
+       "action": {
+        "presente": true,
+        "resolue": true,
+        "resultat": true,
+        "total": 1,
+        "refus": [],
+        "avertissements": []
+       },
+       "recharge": false,
+       "cart_js_item_count": 1,
+       "compteur_egal_cart_js": true
+      },
+      {
+       "page": "panier",
+       "url": "https://mcjnmm-7s.myshopify.com/en/cart",
+       "action": {
+        "presente": true,
+        "resolue": true,
+        "resultat": true,
+        "total": 1,
+        "refus": [],
+        "avertissements": []
+       },
+       "recharge": false,
+       "cart_js_item_count": 1,
+       "compteur_egal_cart_js": true
+      },
+      {
+       "page": "accueil",
+       "url": "https://mcjnmm-7s.myshopify.com/en",
+       "action": {
+        "presente": true,
+        "resolue": true,
+        "resultat": true,
+        "total": 1,
+        "refus": [],
+        "avertissements": []
+       },
+       "recharge": false,
+       "cart_js_item_count": 1,
+       "compteur_egal_cart_js": true
+      },
+      {
+       "page": "collection",
+       "url": "https://mcjnmm-7s.myshopify.com/en/collections/all",
+       "action": {
+        "presente": true,
+        "resolue": true,
+        "resultat": true,
+        "total": 1,
+        "refus": [],
+        "avertissements": []
+       },
+       "recharge": false,
+       "cart_js_item_count": 1,
+       "compteur_egal_cart_js": true
+      },
+      {
+       "page": "collections",
+       "url": "https://mcjnmm-7s.myshopify.com/en/collections",
+       "action": {
+        "presente": true,
+        "resolue": true,
+        "resultat": true,
+        "total": 1,
+        "refus": [],
+        "avertissements": []
+       },
+       "recharge": false,
+       "cart_js_item_count": 1,
+       "compteur_egal_cart_js": true
+      },
+      {
+       "page": "recherche",
+       "url": "https://mcjnmm-7s.myshopify.com/en/search?q=a",
+       "action": {
+        "presente": true,
+        "resolue": true,
+        "resultat": true,
+        "total": 1,
+        "refus": [],
+        "avertissements": []
+       },
+       "recharge": false,
+       "cart_js_item_count": 1,
+       "compteur_egal_cart_js": true
+      },
+      {
+       "page": "404",
+       "url": "https://mcjnmm-7s.myshopify.com/en/pages/kiosk-page-absente-404",
+       "action": {
+        "presente": true,
+        "resolue": true,
+        "resultat": true,
+        "total": 1,
+        "refus": [],
+        "avertissements": []
+       },
+       "recharge": false,
+       "cart_js_item_count": 1,
+       "compteur_egal_cart_js": true
+      }
+     ],
+     "duree_s": 238
+    },
+    "stock_fiche": {
+     "page": {
+      "url": "https://mcjnmm-7s.myshopify.com/en/products/field-jacket?variant=68664574902662",
+      "statut": 200,
+      "langue": "en",
+      "largeur": 1440,
+      "locale": "en",
+      "version": "1.12.0",
+      "debordement_px": 0
+     },
+     "variante": 68664574902662,
+     "disponibles_selon_registre": 3,
+     "demande": 5,
+     "fiche": {
+      "action": {
+       "navigue": false,
+       "url_avant": "https://mcjnmm-7s.myshopify.com/en/products/field-jacket?variant=68664574902662",
+       "url_apres": "https://mcjnmm-7s.myshopify.com/en/products/field-jacket?variant=68664574902662",
+       "clic": "reel"
+      },
+      "reponse_cart_add": 422,
+      "envois_cart_add": 1,
+      "cart_js_quantite": 3,
+      "compteur_egal_cart_js": true,
+      "compteur": "span.fl-header__cart-count=3 ; span.fl-cart__count=3 ; input#FlCartDrawerQty-1.fl-cart__qty-input=",
+      "messages": [
+       {
+        "texte": "Only 3 items were added to your cart due to availability.",
+        "visible": true,
+        "annonce": null,
+        "element": "p#Quantity-template--34682309607814__main-error.fl-field__error",
+        "pres_du_formulaire": true
+       },
+       {
+        "texte": "KIOSKField Jacket Color: Ecru · Size: S · Fabric: Cotton €435,00 EUR€145,00 EUR each Quantity — Field Jacket Remove",
+        "visible": false,
+        "annonce": null,
+        "element": "div.fl-cart__body",
+        "observe": true
+       }
+      ]
+     },
+     "update_cart": {
+      "page": {
+       "url": "https://mcjnmm-7s.myshopify.com/en/products/field-jacket?variant=68664574902662",
+       "statut": 200,
+       "langue": "en",
+       "largeur": 1440,
+       "locale": "en",
+       "version": "1.12.0",
+       "debordement_px": 0
+      },
+      "action": {
+       "presente": true,
+       "resolue": true,
+       "resultat": true,
+       "total": 3,
+       "refus": [],
+       "avertissements": [
+        "Only 3 items were added to your cart due to availability."
+       ]
+      },
+      "recharge": false,
+      "cart_js_quantite": 3,
+      "messages": [
+       {
+        "texte": "Only 3 items were added to your cart due to availability.",
+        "visible": true,
+        "annonce": "role=alert",
+        "element": "p.fl-cart__status.fl-cart__status--error"
+       },
+       {
+        "texte": "Only 3 items were added to your cart due to availability.",
+        "visible": false,
+        "annonce": "role=alert",
+        "element": "p.visually-hidden"
+       },
+       {
+        "texte": "Quantity — Field Jacket",
+        "visible": false,
+        "annonce": null,
+        "element": "label.visually-hidden"
+       },
+       {
+        "texte": "KIOSKField Jacket Color: Ecru · Size: S · Fabric: Cotton €435,00 EUR€145,00 EUR each Quantity — Field Jacket Remove",
+        "visible": false,
+        "annonce": null,
+        "element": "div.fl-cart__body",
+        "observe": true
+       }
+      ]
+     },
+     "duree_s": 80
+    },
+    "donnees_partage": {
+     "adresses": [
+      {
+       "nom": "fiche",
+       "url": "https://mcjnmm-7s.myshopify.com/en/products/field-jacket",
+       "analyse": {
+        "haut": [
+         "ProductGroup"
+        ],
+        "produit_au_premier_niveau": true,
+        "detaches": [],
+        "manquants": [],
+        "identifiants": {
+         "type": "ProductGroup",
+         "skus": [
+          "ESSAI-JKT-ECR-L-COT",
+          "ESSAI-JKT-ECR-L-LIN",
+          "ESSAI-JKT-ECR-M-COT",
+          "ESSAI-JKT-ECR-M-LIN",
+          "ESSAI-JKT-ECR-S-COT",
+          "ESSAI-JKT-ECR-S-LIN",
+          "ESSAI-JKT-NAV-L-COT",
+          "ESSAI-JKT-NAV-L-LIN",
+          "ESSAI-JKT-NAV-M-COT",
+          "ESSAI-JKT-NAV-M-LIN",
+          "ESSAI-JKT-NAV-S-COT",
+          "ESSAI-JKT-NAV-S-LIN"
+         ],
+         "groupe": "16781557793158"
+        },
+        "images": []
+       },
+       "og": "https://mcjnmm-7s.myshopify.com/cdn/shop/files/overshirt-b_8d95a1f3-1c7c-40a1-9279-305e97d62279.jpg?v=1796411628&width=1200"
+      },
+      {
+       "nom": "fiche sous la collection",
+       "url": "https://mcjnmm-7s.myshopify.com/en/collections/all/products/field-jacket",
+       "analyse": {
+        "haut": [
+         "ProductGroup"
+        ],
+        "produit_au_premier_niveau": true,
+        "detaches": [],
+        "manquants": [],
+        "identifiants": {
+         "type": "ProductGroup",
+         "skus": [
+          "ESSAI-JKT-ECR-L-COT",
+          "ESSAI-JKT-ECR-L-LIN",
+          "ESSAI-JKT-ECR-M-COT",
+          "ESSAI-JKT-ECR-M-LIN",
+          "ESSAI-JKT-ECR-S-COT",
+          "ESSAI-JKT-ECR-S-LIN",
+          "ESSAI-JKT-NAV-L-COT",
+          "ESSAI-JKT-NAV-L-LIN",
+          "ESSAI-JKT-NAV-M-COT",
+          "ESSAI-JKT-NAV-M-LIN",
+          "ESSAI-JKT-NAV-S-COT",
+          "ESSAI-JKT-NAV-S-LIN"
+         ],
+         "groupe": "16781557793158"
+        },
+        "images": []
+       },
+       "og": "https://mcjnmm-7s.myshopify.com/cdn/shop/files/overshirt-b_8d95a1f3-1c7c-40a1-9279-305e97d62279.jpg?v=1796411628&width=1200"
+      },
+      {
+       "nom": "fiche en français",
+       "url": "https://mcjnmm-7s.myshopify.com/products/field-jacket",
+       "analyse": {
+        "haut": [
+         "ProductGroup"
+        ],
+        "produit_au_premier_niveau": true,
+        "detaches": [],
+        "manquants": [],
+        "identifiants": {
+         "type": "ProductGroup",
+         "skus": [
+          "ESSAI-JKT-ECR-L-COT",
+          "ESSAI-JKT-ECR-L-LIN",
+          "ESSAI-JKT-ECR-M-COT",
+          "ESSAI-JKT-ECR-M-LIN",
+          "ESSAI-JKT-ECR-S-COT",
+          "ESSAI-JKT-ECR-S-LIN",
+          "ESSAI-JKT-NAV-L-COT",
+          "ESSAI-JKT-NAV-L-LIN",
+          "ESSAI-JKT-NAV-M-COT",
+          "ESSAI-JKT-NAV-M-LIN",
+          "ESSAI-JKT-NAV-S-COT",
+          "ESSAI-JKT-NAV-S-LIN"
+         ],
+         "groupe": "16781557793158"
+        },
+        "images": []
+       },
+       "og": "https://mcjnmm-7s.myshopify.com/cdn/shop/files/overshirt-b_8d95a1f3-1c7c-40a1-9279-305e97d62279.jpg?v=1796411628&width=1200"
+      }
+     ],
+     "images": [],
+     "partage": [
+      {
+       "nom": "accueil",
+       "url": "https://mcjnmm-7s.myshopify.com/en",
+       "og": null,
+       "statut": null
+      },
+      {
+       "nom": "collection",
+       "url": "https://mcjnmm-7s.myshopify.com/en/collections/all",
+       "og": null,
+       "statut": null
+      },
+      {
+       "nom": "article",
+       "url": "https://mcjnmm-7s.myshopify.com/en/blogs/journal/caring-for-linen",
+       "og": "https://mcjnmm-7s.myshopify.com/cdn/shop/articles/hero-portrait.jpg?v=1796411355&width=1200",
+       "statut": 0,
+       "liens_commentaires": []
+      },
+      {
+       "nom": "fiche",
+       "url": "https://mcjnmm-7s.myshopify.com/en/products/field-jacket",
+       "og": "https://mcjnmm-7s.myshopify.com/cdn/shop/files/overshirt-b_8d95a1f3-1c7c-40a1-9279-305e97d62279.jpg?v=1796411628&width=1",
+       "statut": null
+      }
+     ],
+     "duree_s": 196
+    },
+    "toutes_variantes": {
+     "page": {
+      "url": "https://mcjnmm-7s.myshopify.com/en/products/field-jacket",
+      "statut": 200,
+      "langue": "en",
+      "largeur": 1440,
+      "locale": "en",
+      "version": "1.12.0",
+      "debordement_px": 0
+     },
+     "variantes": [
+      {
+       "id": 68664574902662,
+       "titre": "Ecru / S / Cotton",
+       "disponible": true,
+       "prix": 14500,
+       "prix_barre": null,
+       "choix": {
+        "touches": 1
+       },
+       "id_formulaire": "68664574902662",
+       "url_variante": "68664574902662",
+       "prix_affiche": "€145,00 EUR",
+       "prix_ok": true,
+       "barre_affichee": null,
+       "barre_ok": null,
+       "bouton": {
+        "texte": "Add to cart",
+        "desactive": false
+       }
+      },
+      {
+       "id": 68664574935430,
+       "titre": "Ecru / S / Linen",
+       "disponible": true,
+       "prix": 16500,
+       "prix_barre": null,
+       "choix": {
+        "touches": 1
+       },
+       "id_formulaire": "68664574935430",
+       "url_variante": "68664574935430",
+       "prix_affiche": "€165,00 EUR",
+       "prix_ok": true,
+       "barre_affichee": null,
+       "barre_ok": null,
+       "bouton": {
+        "texte": "Add to cart",
+        "desactive": false
+       }
+      },
+      {
+       "id": 68664574968198,
+       "titre": "Ecru / M / Cotton",
+       "disponible": true,
+       "prix": 14500,
+       "prix_barre": null,
+       "choix": {
+        "touches": 2
+       },
+       "id_formulaire": "68664574968198",
+       "url_variante": "68664574968198",
+       "prix_affiche": "€145,00 EUR",
+       "prix_ok": true,
+       "barre_affichee": null,
+       "barre_ok": null,
+       "bouton": {
+        "texte": "Add to cart",
+        "desactive": false
+       }
+      },
+      {
+       "id": 68664575000966,
+       "titre": "Ecru / M / Linen",
+       "disponible": true,
+       "prix": 16500,
+       "prix_barre": null,
+       "choix": {
+        "touches": 1
+       },
+       "id_formulaire": "68664575000966",
+       "url_variante": "68664575000966",
+       "prix_affiche": "€165,00 EUR",
+       "prix_ok": true,
+       "barre_affichee": null,
+       "barre_ok": null,
+       "bouton": {
+        "texte": "Add to cart",
+        "desactive": false
+       }
+      },
+      {
+       "id": 68664575033734,
+       "titre": "Ecru / L / Cotton",
+       "disponible": false,
+       "prix": 14500,
+       "prix_barre": null,
+       "choix": {
+        "touches": 2
+       },
+       "id_formulaire": "68664575033734",
+       "url_variante": "68664575033734",
+       "prix_affiche": "Sold out €145,00 EUR",
+       "prix_ok": true,
+       "barre_affichee": null,
+       "barre_ok": null,
+       "bouton": {
+        "texte": "Sold out",
+        "desactive": true
+       }
+      },
+      {
+       "id": 68664575066502,
+       "titre": "Ecru / L / Linen",
+       "disponible": false,
+       "prix": 16500,
+       "prix_barre": null,
+       "choix": {
+        "touches": 1
+       },
+       "id_formulaire": "68664575066502",
+       "url_variante": "68664575066502",
+       "prix_affiche": "Sold out €165,00 EUR",
+       "prix_ok": true,
+       "barre_affichee": null,
+       "barre_ok": null,
+       "bouton": {
+        "texte": "Sold out",
+        "desactive": true
+       }
+      },
+      {
+       "id": 68664575099270,
+       "titre": "Navy / S / Cotton",
+       "disponible": true,
+       "prix": 14500,
+       "prix_barre": null,
+       "choix": {
+        "touches": 3
+       },
+       "id_formulaire": "68664575099270",
+       "url_variante": "68664575099270",
+       "prix_affiche": "€145,00 EUR",
+       "prix_ok": true,
+       "barre_affichee": null,
+       "barre_ok": null,
+       "bouton": {
+        "texte": "Add to cart",
+        "desactive": false
+       }
+      },
+      {
+       "id": 68664575132038,
+       "titre": "Navy / S / Linen",
+       "disponible": true,
+       "prix": 16500,
+       "prix_barre": null,
+       "choix": {
+        "touches": 1
+       },
+       "id_formulaire": "68664575132038",
+       "url_variante": "68664575132038",
+       "prix_affiche": "€165,00 EUR",
+       "prix_ok": true,
+       "barre_affichee": null,
+       "barre_ok": null,
+       "bouton": {
+        "texte": "Add to cart",
+        "desactive": false
+       }
+      },
+      {
+       "id": 68664575164806,
+       "titre": "Navy / M / Cotton",
+       "disponible": true,
+       "prix": 14500,
+       "prix_barre": null,
+       "choix": {
+        "touches": 2
+       },
+       "id_formulaire": "68664575164806",
+       "url_variante": "68664575164806",
+       "prix_affiche": "€145,00 EUR",
+       "prix_ok": true,
+       "barre_affichee": null,
+       "barre_ok": null,
+       "bouton": {
+        "texte": "Add to cart",
+        "desactive": false
+       }
+      },
+      {
+       "id": 68664575197574,
+       "titre": "Navy / M / Linen",
+       "disponible": true,
+       "prix": 16500,
+       "prix_barre": null,
+       "choix": {
+        "touches": 1
+       },
+       "id_formulaire": "68664575197574",
+       "url_variante": "68664575197574",
+       "prix_affiche": "€165,00 EUR",
+       "prix_ok": true,
+       "barre_affichee": null,
+       "barre_ok": null,
+       "bouton": {
+        "texte": "Add to cart",
+        "desactive": false
+       }
+      },
+      {
+       "id": 68664575230342,
+       "titre": "Navy / L / Cotton",
+       "disponible": false,
+       "prix": 14500,
+       "prix_barre": null,
+       "choix": {
+        "touches": 2
+       },
+       "id_formulaire": "68664575230342",
+       "url_variante": "68664575230342",
+       "prix_affiche": "Sold out €145,00 EUR",
+       "prix_ok": true,
+       "barre_affichee": null,
+       "barre_ok": null,
+       "bouton": {
+        "texte": "Sold out",
+        "desactive": true
+       }
+      },
+      {
+       "id": 68664575263110,
+       "titre": "Navy / L / Linen",
+       "disponible": false,
+       "prix": 16500,
+       "prix_barre": null,
+       "choix": {
+        "touches": 1
+       },
+       "id_formulaire": "68664575263110",
+       "url_variante": "68664575263110",
+       "prix_affiche": "Sold out €165,00 EUR",
+       "prix_ok": true,
+       "barre_affichee": null,
+       "barre_ok": null,
+       "bouton": {
+        "texte": "Sold out",
+        "desactive": true
+       }
+      }
+     ],
+     "option_choisie": {
+      "option": "Color",
+      "valeur": "Navy",
+      "type": "radio",
+      "choisi": true,
+      "avant": {
+       "fond": "rgb(255, 255, 255)",
+       "fond_parent": "rgb(255, 255, 255)",
+       "bord": 1,
+       "couleur_bord": "rgba(26, 26, 26, 0.55)",
+       "contour": 0,
+       "couleur_contour": "rgb(95, 95, 95)",
+       "ombre": "rgba(26, 26, 26, 0) 0px 0px 0px 0px",
+       "avant": null,
+       "apres": null
+      },
+      "apres": {
+       "fond": "rgba(0, 0, 0, 0)",
+       "fond_parent": "rgb(255, 255, 255)",
+       "bord": 1,
+       "couleur_bord": "rgb(26, 26, 26)",
+       "contour": 0,
+       "couleur_contour": "rgb(95, 95, 95)",
+       "ombre": "rgb(26, 26, 26) 0px 0px 0px 1px inset",
+       "avant": null,
+       "apres": null
+      }
+     },
+     "duree_s": 48
+    },
+    "largeurs": {
+     "pages": [
+      {
+       "page": {
+        "url": "https://mcjnmm-7s.myshopify.com/en",
+        "statut": 200,
+        "langue": "en",
+        "largeur": 1440,
+        "locale": "en",
+        "version": "1.12.0",
+        "debordement_px": 0
+       },
+       "mesures": [
+        {
+         "w": 375,
+         "largeur": 375,
+         "debordement": 0,
+         "gauche": 24,
+         "droite": 351,
+         "bord_gauche": "li.fl-trust__item « Shipping A tracking link reach »",
+         "bord_droit": "li.fl-trust__item « Returns Not the right fit? Our »"
+        },
+        {
+         "w": 425,
+         "largeur": 425,
+         "debordement": 0,
+         "gauche": 24,
+         "droite": 401,
+         "bord_gauche": "li.fl-trust__item « Shipping A tracking link reach »",
+         "bord_droit": "li.fl-trust__item « Returns Not the right fit? Our »"
+        },
+        {
+         "w": 600,
+         "largeur": 600,
+         "debordement": 0,
+         "gauche": 24,
+         "droite": 576,
+         "bord_gauche": "li.fl-trust__item « Shipping A tracking link reach »",
+         "bord_droit": "li.fl-trust__item « Returns Not the right fit? Our »"
+        },
+        {
+         "w": 768,
+         "largeur": 768,
+         "debordement": 0,
+         "gauche": 24,
+         "droite": 744,
+         "bord_gauche": "h2.fl-featured__heading « Essentials »",
+         "bord_droit": "li.fl-featured__cell « RUE STUDIO Crew Sweatshirt €69 »"
+        },
+        {
+         "w": 840,
+         "largeur": 840,
+         "debordement": 0,
+         "gauche": 24,
+         "droite": 816,
+         "bord_gauche": "h2.fl-featured__heading « Essentials »",
+         "bord_droit": "li.fl-featured__cell « RUE STUDIO Crew Sweatshirt €69 »"
+        },
+        {
+         "w": 1024,
+         "largeur": 1024,
+         "debordement": 0,
+         "gauche": 24,
+         "droite": 1000,
+         "bord_gauche": "h2.fl-featured__heading « Essentials »",
+         "bord_droit": "li.fl-featured__cell « RUE STUDIO Linen Scarf €39,00  »"
+        },
+        {
+         "w": 1200,
+         "largeur": 1200,
+         "debordement": 0,
+         "gauche": 24,
+         "droite": 1176,
+         "bord_gauche": "h2.fl-featured__heading « Essentials »",
+         "bord_droit": "li.fl-featured__cell « RUE STUDIO Linen Scarf €39,00  »"
+        },
+        {
+         "w": 1600,
+         "largeur": 1600,
+         "debordement": 0,
+         "gauche": 184,
+         "droite": 1416,
+         "bord_gauche": "h2.fl-featured__heading « Essentials »",
+         "bord_droit": "li.fl-featured__cell « RUE STUDIO Linen Scarf €39,00  »"
+        },
+        {
+         "w": 1920,
+         "largeur": 1920,
+         "debordement": 0,
+         "gauche": 344,
+         "droite": 1576,
+         "bord_gauche": "h2.fl-featured__heading « Essentials »",
+         "bord_droit": "li.fl-featured__cell « RUE STUDIO Linen Scarf €39,00  »"
+        },
+        {
+         "w": 2560,
+         "largeur": 2560,
+         "debordement": 0,
+         "gauche": 664,
+         "droite": 1896,
+         "bord_gauche": "h2.fl-featured__heading « Essentials »",
+         "bord_droit": "li.fl-featured__cell « RUE STUDIO Linen Scarf €39,00  »"
+        }
+       ]
+      },
+      {
+       "page": {
+        "url": "https://mcjnmm-7s.myshopify.com/en/collections/all",
+        "statut": 200,
+        "langue": "en",
+        "largeur": 1440,
+        "locale": "en",
+        "version": "1.12.0",
+        "debordement_px": 0
+       },
+       "mesures": [
+        {
+         "w": 375,
+         "largeur": 375,
+         "debordement": 0,
+         "gauche": null,
+         "droite": null,
+         "bord_gauche": null,
+         "bord_droit": null
+        },
+        {
+         "w": 425,
+         "largeur": 425,
+         "debordement": 0,
+         "gauche": null,
+         "droite": null,
+         "bord_gauche": null,
+         "bord_droit": null
+        },
+        {
+         "w": 600,
+         "largeur": 600,
+         "debordement": 0,
+         "gauche": null,
+         "droite": null,
+         "bord_gauche": null,
+         "bord_droit": null
+        },
+        {
+         "w": 768,
+         "largeur": 768,
+         "debordement": 0,
+         "gauche": 24,
+         "droite": 744,
+         "bord_gauche": "li.fl-collection__cell « RUE STUDIO Boxy Tee €35,00 EUR »",
+         "bord_droit": "li.fl-collection__cell « RUE STUDIO Canvas Tote €45,00  »"
+        },
+        {
+         "w": 840,
+         "largeur": 840,
+         "debordement": 0,
+         "gauche": 24,
+         "droite": 816,
+         "bord_gauche": "li.fl-collection__cell « RUE STUDIO Boxy Tee €35,00 EUR »",
+         "bord_droit": "li.fl-collection__cell « RUE STUDIO Canvas Tote €45,00  »"
+        },
+        {
+         "w": 1024,
+         "largeur": 1024,
+         "debordement": 0,
+         "gauche": 24,
+         "droite": 1000,
+         "bord_gauche": "li.fl-collection__cell « RUE STUDIO Boxy Tee €35,00 EUR »",
+         "bord_droit": "li.fl-collection__cell « RUE STUDIO Crew Sweatshirt €69 »"
+        },
+        {
+         "w": 1200,
+         "largeur": 1200,
+         "debordement": 0,
+         "gauche": 24,
+         "droite": 1176,
+         "bord_gauche": "li.fl-collection__cell « RUE STUDIO Boxy Tee €35,00 EUR »",
+         "bord_droit": "li.fl-collection__cell « RUE STUDIO Crew Sweatshirt €69 »"
+        },
+        {
+         "w": 1600,
+         "largeur": 1600,
+         "debordement": 0,
+         "gauche": 184,
+         "droite": 1416,
+         "bord_gauche": "li.fl-collection__cell « RUE STUDIO Boxy Tee €35,00 EUR »",
+         "bord_droit": "li.fl-collection__cell « RUE STUDIO Crew Sweatshirt €69 »"
+        },
+        {
+         "w": 1920,
+         "largeur": 1920,
+         "debordement": 0,
+         "gauche": 344,
+         "droite": 1576,
+         "bord_gauche": "li.fl-collection__cell « RUE STUDIO Boxy Tee €35,00 EUR »",
+         "bord_droit": "li.fl-collection__cell « RUE STUDIO Crew Sweatshirt €69 »"
+        },
+        {
+         "w": 2560,
+         "largeur": 2560,
+         "debordement": 0,
+         "gauche": 664,
+         "droite": 1896,
+         "bord_gauche": "li.fl-collection__cell « RUE STUDIO Boxy Tee €35,00 EUR »",
+         "bord_droit": "li.fl-collection__cell « RUE STUDIO Crew Sweatshirt €69 »"
+        }
+       ]
+      },
+      {
+       "page": {
+        "url": "https://mcjnmm-7s.myshopify.com/en/products/field-jacket",
+        "statut": 200,
+        "langue": "en",
+        "largeur": 1440,
+        "locale": "en",
+        "version": "1.12.0",
+        "debordement_px": 0
+       },
+       "mesures": [
+        {
+         "w": 375,
+         "largeur": 375,
+         "debordement": 0,
+         "gauche": null,
+         "droite": null,
+         "bord_gauche": null,
+         "bord_droit": null
+        },
+        {
+         "w": 425,
+         "largeur": 425,
+         "debordement": 0,
+         "gauche": null,
+         "droite": null,
+         "bord_gauche": null,
+         "bord_droit": null
+        },
+        {
+         "w": 600,
+         "largeur": 600,
+         "debordement": 0,
+         "gauche": null,
+         "droite": null,
+         "bord_gauche": null,
+         "bord_droit": null
+        },
+        {
+         "w": 768,
+         "largeur": 768,
+         "debordement": 0,
+         "gauche": 24,
+         "droite": 744,
+         "bord_gauche": "h2 « You might also like »",
+         "bord_droit": "h2 « You might also like »"
+        },
+        {
+         "w": 840,
+         "largeur": 840,
+         "debordement": 0,
+         "gauche": 24,
+         "droite": 816,
+         "bord_gauche": "h2 « You might also like »",
+         "bord_droit": "h2 « You might also like »"
+        },
+        {
+         "w": 1024,
+         "largeur": 1024,
+         "debordement": 0,
+         "gauche": 24,
+         "droite": 1000,
+         "bord_gauche": "h2 « You might also like »",
+         "bord_droit": "h2 « You might also like »"
+        },
+        {
+         "w": 1200,
+         "largeur": 1200,
+         "debordement": 0,
+         "gauche": 24,
+         "droite": 1176,
+         "bord_gauche": "h2 « You might also like »",
+         "bord_droit": "h2 « You might also like »"
+        },
+        {
+         "w": 1600,
+         "largeur": 1600,
+         "debordement": 0,
+         "gauche": 184,
+         "droite": 1416,
+         "bord_gauche": "h2 « You might also like »",
+         "bord_droit": "h2 « You might also like »"
+        },
+        {
+         "w": 1920,
+         "largeur": 1920,
+         "debordement": 0,
+         "gauche": 344,
+         "droite": 1576,
+         "bord_gauche": "h2 « You might also like »",
+         "bord_droit": "p.fl-tax-note « Taxes included. Shipping calcu »"
+        },
+        {
+         "w": 2560,
+         "largeur": 2560,
+         "debordement": 0,
+         "gauche": 664,
+         "droite": 1896,
+         "bord_gauche": "h2 « You might also like »",
+         "bord_droit": "p.fl-tax-note « Taxes included. Shipping calcu »"
+        }
+       ]
+      }
+     ],
+     "duree_s": 170
+    },
+    "panier": {
+     "page": {
+      "url": "https://mcjnmm-7s.myshopify.com/en/cart",
+      "statut": 200,
+      "langue": "en",
+      "largeur": 1440,
+      "locale": "en",
+      "version": "1.12.0",
+      "debordement_px": 0
+     },
+     "preparation": {
+      "lignes": 2,
+      "statut_cart_add": 200,
+      "titres": [
+       "Field Jacket",
+       "Canvas Market Bag"
+      ]
+     },
+     "initial": {
+      "champs_quantite": 2,
+      "titres_trouves": [
+       {
+        "titre": "Field Jacket",
+        "present": true
+       },
+       {
+        "titre": "Canvas Market Bag",
+        "present": true
+       }
+      ],
+      "sous_total": "Subtotal €184,00 EUR",
+      "note": {
+       "visible": true,
+       "valeur": ""
+      },
+      "bouton_commander": "Check out",
+      "retraits": 2,
+      "texte": "Cart 2 items KIOSK Canvas Market Bag Size: One size €39,00 EUR €39,00 EUR Quantity — Canvas Market Bag Remove KIOSK Field Jacket Color: Ecru · Size: S · Fabric: Cotton €145,00 EUR €145,00 EUR Quantity — Field Jacket Remove Order note Mark this order as a gift Subtotal €184,00 EUR Taxes included. Shi",
+      "cart_js": {
+       "item_count": 2,
+       "total_price": 18400
+      },
+      "sous_total_egal_cart_js": true,
+      "compteur": {
+       "cart_js_item_count": 2,
+       "egal_cart_js": true,
+       "elements": [
+        {
+         "element": "span.fl-header__cart-count",
+         "texte": "2",
+         "visible": true,
+         "valeur": 2
+        }
+       ],
+       "liens_panier": [
+        {
+         "element": "a.fl-header__icon-btn.fl-header__cart",
+         "nom": "2 items in cart"
+        }
+       ]
+      }
+     },
+     "paiements_livraison": {
+      "paiements_nommes": [],
+      "icones_sans_nom": [],
+      "livraison": true,
+      "boutique_paiement": false
+     },
+     "touche_entree": {
+      "quantite": {
+       "envois": [
+        {
+         "action": "/en/cart",
+         "methode": "post",
+         "bouton_par_defaut": {
+          "name": "update",
+          "valeur": null,
+          "texte": "Update"
+         }
+        }
+       ],
+       "envois_programmes": 0,
+       "vers_commande": false,
+       "url_apres": null
+      },
+      "note": {
+       "envois": [],
+       "envois_programmes": 0,
+       "vers_commande": false,
+       "url_apres": null
+      }
+     },
+     "mise_a_jour": {
+      "action": {
+       "navigue": false,
+       "url_avant": "https://mcjnmm-7s.myshopify.com/en/cart",
+       "url_apres": "https://mcjnmm-7s.myshopify.com/en/cart",
+       "fait": [
+        "quantité 2",
+        "note"
+       ],
+       "commande": "aucun bouton de mise à jour visible : changement seul (Ajax du thème, ou rien)"
+      },
+      "cart_js": {
+       "item_count": 3,
+       "total_price": 22300,
+       "quantites": [
+        2,
+        1
+       ],
+       "note": "Test parcours KIOSK 2026-12-11"
+      },
+      "champ_note": true,
+      "note_envoyee": "Test parcours KIOSK 2026-12-11",
+      "note_egale": true,
+      "sous_total": "Subtotal €223,00 EUR",
+      "sous_total_egal_cart_js": true,
+      "compteur": {
+       "cart_js_item_count": 3,
+       "egal_cart_js": true,
+       "elements": [
+        {
+         "element": "span.fl-header__cart-count",
+         "texte": "3",
+         "visible": true,
+         "valeur": 3
+        }
+       ],
+       "liens_panier": [
+        {
+         "element": "a.fl-header__icon-btn.fl-header__cart",
+         "nom": "3 items in cart"
+        }
+       ]
+      },
+      "annonces": [
+       "aria-live=polite « 3 items in cart »"
+      ],
+      "lignes": [
+       {
+        "titre": "Canvas Market Bag",
+        "trouve": true,
+        "bloc": "li.fl-cart-page__item",
+        "quantite": 2,
+        "prix_ok": true,
+        "quantite_affichee": 2,
+        "image": true,
+        "valeurs_absentes": [],
+        "texte": "KIOSK Canvas Market Bag Size: One size €39,00 EUR €78,00 EUR Quantity — Canvas Market Bag Remove"
+       },
+       {
+        "titre": "Field Jacket",
+        "trouve": true,
+        "bloc": "li.fl-cart-page__item",
+        "quantite": 1,
+        "prix_ok": true,
+        "quantite_affichee": 1,
+        "image": true,
+        "valeurs_absentes": [],
+        "texte": "KIOSK Field Jacket Color: Ecru · Size: S · Fabric: Cotton €145,00 EUR €145,00 EUR Quantity — Field Jacket Remove"
+       }
+      ]
+     },
+     "note_seule": {
+      "action": {
+       "navigue": false,
+       "url_avant": "https://mcjnmm-7s.myshopify.com/en/cart",
+       "url_apres": "https://mcjnmm-7s.myshopify.com/en/cart",
+       "fait": [
+        "note"
+       ],
+       "commande": "aucun bouton de mise à jour visible : changement seul"
+      },
+      "envoyee": "Test parcours KIOSK 2026-12-11 (seule)",
+      "enregistree": "Test parcours KIOSK 2026-12-11 (seule)",
+      "egale": true
+     },
+     "quantite_zero": {
+      "action": {
+       "navigue": false,
+       "url_avant": "https://mcjnmm-7s.myshopify.com/en/cart",
+       "url_apres": "https://mcjnmm-7s.myshopify.com/en/cart",
+       "fait": [
+        "quantité 0"
+       ],
+       "commande": "changement seul"
+      },
+      "lignes_avant": 2,
+      "lignes_apres": 1,
+      "champs_quantite_apres": 1,
+      "ligne_retiree": true
+     },
+     "retraits": [
+      {
+       "action": {
+        "navigue": false,
+        "url_avant": "https://mcjnmm-7s.myshopify.com/en/cart",
+        "url_apres": "https://mcjnmm-7s.myshopify.com/en/cart",
+        "clic": "reel"
+       },
+       "focus": "a.fl-btn",
+       "lignes_avant": 1,
+       "lignes_apres": 0,
+       "cart_js": {
+        "item_count": 0,
+        "total_price": 0
+       },
+       "sous_total": null,
+       "sous_total_egal_cart_js": null,
+       "compteur": {
+        "cart_js_item_count": 0,
+        "egal_cart_js": true,
+        "elements": [
+         {
+          "element": "span.fl-header__cart-count.is-empty",
+          "texte": "0",
+          "visible": false,
+          "valeur": 0
+         }
+        ],
+        "liens_panier": [
+         {
+          "element": "a.fl-header__icon-btn.fl-header__cart",
+          "nom": "0 items in cart"
+         }
+        ]
+       },
+       "texte": "Cart Your cart is empty Continue shopping"
+      }
+     ],
+     "etat_vide": {
+      "cart_js_item_count": 0,
+      "page": {
+       "h1": "Cart",
+       "texte": "Cart Your cart is empty Continue shopping",
+       "pied_position": {
+        "pied_bas": 1193,
+        "fenetre": 900,
+        "page_haute": 1193
+       }
+      },
+      "message_vide": true
+     },
+     "moins_a_un": {
+      "page": {
+       "url": "https://mcjnmm-7s.myshopify.com/en/cart",
+       "statut": 200,
+       "langue": "en",
+       "largeur": 1440,
+       "locale": "en",
+       "version": "1.12.0",
+       "debordement_px": 0
+      },
+      "bouton": {
+       "desactive": false,
+       "nom": "Decrease quantity for Canvas M"
+      },
+      "desactive": false,
+      "action": {
+       "navigue": false,
+       "clic": "reel",
+       "erreur": null
+      },
+      "apres": 0
+     },
+     "duree_s": 93
+    },
+    "recherche": {
+     "mot_present": {
+      "page": {
+       "url": "https://mcjnmm-7s.myshopify.com/en/search?q=field",
+       "statut": 200,
+       "langue": "en",
+       "largeur": 1440,
+       "locale": "en",
+       "version": "1.12.0",
+       "debordement_px": 0
+      },
+      "mot": "field",
+      "mot_source": "premier mot du titre « Field Jacket » (en)",
+      "h1": "Search",
+      "cartes_produits": 1,
+      "handles": [
+       "field-jacket"
+      ],
+      "autres_resultats": 0,
+      "texte_compte": "1 result",
+      "extrait": "Search What are you looking for? Search 1 result for “field” Availability Price Sort by Relevance Price, low to high Price, high to low Sort KIOSK Field Jacket From €145,00 EUR Choose options Open quick view",
+      "filtres": {
+       "marques_actives": [],
+       "prix_max": 1,
+       "cases": 2,
+       "liens": 0,
+       "actifs": 0,
+       "tri": 1
+      },
+      "filtres_collection": null,
+      "champ_dans_la_page": true,
+      "entree": {
+       "action": "/en/search",
+       "methode": "get",
+       "champs": [
+        "q"
+       ],
+       "racine_langue": "/en/",
+       "garde_la_langue": true
+      }
+     },
+     "predictive": {
+      "page": "https://mcjnmm-7s.myshopify.com/en/search?q=field",
+      "langue": "en",
+      "largeur": 1440,
+      "mot_present": {
+       "mot": "field",
+       "champs": [
+        {
+         "champ": "input#FlHeaderSearch-sections--34682309804422__header.fl-header__search-input",
+         "visible": true,
+         "predictif": false,
+         "dans_main": false
+        },
+        {
+         "champ": "input#FlSearchOverlayInput.fl-search__input",
+         "visible": false,
+         "predictif": true,
+         "dans_main": false
+        },
+        {
+         "champ": "input#FlSearchInput-template--34682309411206__main.fl-input.fl-searchpage__input",
+         "visible": true,
+         "predictif": false,
+         "dans_main": true
+        }
+       ],
+       "ouverture": null,
+       "champ": "input#FlHeaderSearch-sections--34682309804422__header.fl-header__search-input",
+       "champ_predictif": false,
+       "requete": {
+        "statut": 200,
+        "url": "/en/search/suggest?q=field&resources%5Btype%5D=query%2Cproduct%2Ccollection%2Cpage%2Carticle&resources%5Blimit%5D=2&resources%5Blimit_scope%"
+       },
+       "resultats": {
+        "zone": null,
+        "focus": "input#FlSearchOverlayInput.fl-search__input"
+       }
+      },
+      "mot_absent": {
+       "mot": "zzzqx",
+       "champs": [
+        {
+         "champ": "input#FlHeaderSearch-sections--34682309804422__header.fl-header__search-input",
+         "visible": true,
+         "predictif": false,
+         "dans_main": false
+        },
+        {
+         "champ": "input#FlSearchOverlayInput.fl-search__input",
+         "visible": true,
+         "predictif": true,
+         "dans_main": false
+        },
+        {
+         "champ": "input#FlSearchInput-template--34682309411206__main.fl-input.fl-searchpage__input",
+         "visible": true,
+         "predictif": false,
+         "dans_main": true
+        }
+       ],
+       "ouverture": null,
+       "champ": "input#FlSearchOverlayInput.fl-search__input",
+       "champ_predictif": true,
+       "requete": {
+        "statut": 200,
+        "url": "/en/search/suggest?q=zzzqx&resources%5Btype%5D=query%2Cproduct%2Ccollection%2Cpage%2Carticle&resources%5Blimit%5D=2&resources%5Blimit_scope%"
+       },
+       "resultats": {
+        "zone": "div#FlSearchResults.fl-search__groups",
+        "visible": false,
+        "cadre": {
+         "x": 0,
+         "y": 0,
+         "l": 0,
+         "h": 0
+        },
+        "dans_ecran": true,
+        "liens": 0,
+        "produits": 0,
+        "texte": "",
+        "annonce": null,
+        "focus": "input#FlSearchOverlayInput.fl-search__input",
+        "regles": null
+       }
+      },
+      "apres_echap": {
+       "champ": "input#FlSearchOverlayInput.fl-search__input",
+       "champ_visible": false,
+       "zone_visible": false,
+       "focus": "input#FlHeaderSearch-sections--34682309804422__header.fl-header__search-input",
+       "calque_residuel": {
+        "calque": "div#FlSearchOverlay.fl-search__overlay",
+        "points_bloques": []
+       }
+      }
+     },
+     "mot_absent": {
+      "page": {
+       "url": "https://mcjnmm-7s.myshopify.com/en/search?q=zzzqx",
+       "statut": 200,
+       "langue": "en",
+       "largeur": 1440,
+       "locale": "en",
+       "version": "1.12.0",
+       "debordement_px": 0
+      },
+      "mot": "zzzqx",
+      "h1": "Search",
+      "cartes_produits": 4,
+      "handles": [
+       "boxy-tee",
+       "canvas-market-bag",
+       "canvas-tote",
+       "crew-sweatshirt"
+      ],
+      "autres_resultats": 1,
+      "texte_compte": null,
+      "extrait": "Search What are you looking for? Search No results found for “zzzqx” SUGGESTIONS Continue shopping Collections Ask us for help PRODUCTS TO EXPLORE RUE STUDIO Boxy Tee €35,00 EUR Choose options Open quick view KIOSK Canvas Market Bag €39,00 EUR Add to cart Open quick view RUE STUDIO Canvas Tote €45,0",
+      "champ_dans_la_page": true,
+      "termes_repris": true,
+      "pied_position": {
+       "pied_bas": 1931,
+       "fenetre": 900,
+       "page_haute": 1931
+      }
+     },
+     "filtree": {
+      "page": {
+       "url": "https://mcjnmm-7s.myshopify.com/en/search?q=field&filter.v.availability=1",
+       "statut": 200,
+       "langue": "en",
+       "largeur": 1440,
+       "locale": "en",
+       "version": "1.12.0",
+       "debordement_px": 0
+      },
+      "q": "field",
+      "commandes": 1,
+      "filtres_presents": true,
+      "lien": "a.fl-active-filters__clear",
+      "q_lue": "field",
+      "q_gardee": true,
+      "q_entite": false
+     },
+     "filtree_zero": {
+      "page": {
+       "url": "https://mcjnmm-7s.myshopify.com/en/search?q=l%27zzzqx&filter.v.availability=1",
+       "statut": 200,
+       "langue": "en",
+       "largeur": 1440,
+       "locale": "en",
+       "version": "1.12.0",
+       "debordement_px": 0
+      },
+      "q": "l'zzzqx",
+      "commandes": 2,
+      "filtres_presents": true,
+      "lien": "a.fl-active-filters__clear",
+      "q_lue": "l'zzzqx",
+      "q_gardee": true,
+      "q_entite": false
+     },
+     "speciale": {
+      "page": {
+       "url": "https://mcjnmm-7s.myshopify.com/en/search?q=A%26B+l%27%C3%A9t%C3%A9+%3C%2Fscript%3E%3Cscript%3Ewindow.__kpXss%3D1%3C%2Fscript%3E",
+       "statut": 200,
+       "langue": "en",
+       "largeur": 1440,
+       "locale": "en",
+       "version": "1.12.0",
+       "debordement_px": 0
+      },
+      "q": "A&B l'été </script><script>window.__kpXss=1</script>",
+      "xss_execute": false,
+      "entites_texte": [],
+      "entites_champ": [],
+      "champ": "A&B l'été </script><script>window.__kpXss=1</script>",
+      "xss_litteral": null
+     },
+     "duree_s": 190
+    },
+    "favoris": {
+     "collection": {
+      "url": "https://mcjnmm-7s.myshopify.com/en/collections/all",
+      "statut": 200,
+      "langue": "en",
+      "largeur": 1440,
+      "locale": "en",
+      "version": "1.12.0",
+      "debordement_px": 0
+     },
+     "boutons": {
+      "nombre": 50,
+      "visibles_sans_survol": 50,
+      "premier": {
+       "element": "button.fl-wishlist-btn.fl-wishlist-btn--card",
+       "marque": {
+        "attribut": "class",
+        "valeur": "fl-wishlist-btn fl-wishlist-btn--card"
+       },
+       "handle": "boxy-tee",
+       "visible": true,
+       "aria_pressed": "false",
+       "actif": false,
+       "nom": "Add Boxy Tee to wishlist"
+      }
+     },
+     "ajouts": [
+      {
+       "produit": "boxy-tee",
+       "bouton": "button.fl-wishlist-btn.fl-wishlist-btn--card",
+       "marque": {
+        "attribut": "class",
+        "valeur": "fl-wishlist-btn fl-wishlist-btn--card"
+       },
+       "avant": {
+        "aria_pressed": "false",
+        "actif": false
+       },
+       "action": {
+        "navigue": false,
+        "url_avant": "https://mcjnmm-7s.myshopify.com/en/collections/all",
+        "url_apres": "https://mcjnmm-7s.myshopify.com/en/collections/all",
+        "clic": "reel"
+       },
+       "apres": {
+        "aria_pressed": "true",
+        "actif": true,
+        "nom": "Add Boxy Tee to wishlist"
+       }
+      },
+      {
+       "produit": "canvas-market-bag",
+       "bouton": "button.fl-wishlist-btn.fl-wishlist-btn--card",
+       "marque": {
+        "attribut": "class",
+        "valeur": "fl-wishlist-btn fl-wishlist-btn--card"
+       },
+       "avant": {
+        "aria_pressed": "false",
+        "actif": false
+       },
+       "action": {
+        "navigue": false,
+        "url_avant": "https://mcjnmm-7s.myshopify.com/en/collections/all",
+        "url_apres": "https://mcjnmm-7s.myshopify.com/en/collections/all",
+        "clic": "reel"
+       },
+       "apres": {
+        "aria_pressed": "true",
+        "actif": true,
+        "nom": "Add Canvas Market Bag to wishlist"
+       }
+      }
+     ],
+     "stockage": {
+      "cles_changees": [
+       {
+        "cle": "fl:wishlist",
+        "avant": null,
+        "apres": "[\"boxy-tee\",\"canvas-market-bag\"]"
+       }
+      ],
+      "cle_des_favoris": "fl:wishlist",
+      "favoris_stockes": 2,
+      "handles_stockes": [
+       "boxy-tee",
+       "canvas-market-bag"
+      ]
+     },
+     "page_favoris": {
+      "page": {
+       "url": "https://mcjnmm-7s.myshopify.com/en/pages/flyer-wishlist",
+       "statut": 200,
+       "langue": "en",
+       "largeur": 1440,
+       "locale": "en",
+       "version": "1.12.0",
+       "debordement_px": 0
+      },
+      "source": "favoris=… (donné à la commande)",
+      "fenetre_s": 15,
+      "requetes": 151,
+      "requetes_meme_origine": 146,
+      "repetees_meme_origine": 2,
+      "plus_repetees": [
+       {
+        "url": "/.well-known/shopify/monorail/unstable/produce_batch",
+        "n": 2
+       }
+      ],
+      "calme_atteint": true,
+      "calme_ms": 1304,
+      "calme_plafond_ms": 10000,
+      "cartes": {
+       "zone": "div.fl-product-grid.fl-wishlist__grid",
+       "cartes_visibles": 2,
+       "handles_visibles": [
+        "boxy-tee",
+        "canvas-market-bag"
+       ],
+       "cartes_dans_le_dom": 2,
+       "ajouts_de_cartes": 0,
+       "boutons_favoris_en_place": 2,
+       "texte_etat_vide": null,
+       "extrait": "Wishlist Clear list RUE STUDIO Boxy Tee €35,00 EUR Choose options Open quick view KIOSK Canvas Market Bag €39,00 EUR Add to cart Open quick view"
+      },
+      "favoris_stockes": 2,
+      "cartes_egales_stockage": true
+     },
+     "retrait": {
+      "retraits": [
+       {
+        "navigue": false,
+        "url_avant": "https://mcjnmm-7s.myshopify.com/en/pages/flyer-wishlist",
+        "url_apres": "https://mcjnmm-7s.myshopify.com/en/pages/flyer-wishlist",
+        "essais": 1,
+        "produit": "boxy-tee",
+        "bouton": "button.fl-wishlist-btn.fl-wishlist-btn--card",
+        "clic": "reel",
+        "annonces": [
+         "role=status « Removed from wishlist: Boxy Tee »"
+        ],
+        "focus": {
+         "element": "button.fl-wishlist-btn.fl-wishlist-btn--card",
+         "body": false,
+         "dans_carte": true,
+         "dans_vide": false,
+         "titre": false
+        }
+       },
+       {
+        "navigue": false,
+        "url_avant": "https://mcjnmm-7s.myshopify.com/en/pages/flyer-wishlist",
+        "url_apres": "https://mcjnmm-7s.myshopify.com/en/pages/flyer-wishlist",
+        "essais": 1,
+        "produit": "canvas-market-bag",
+        "bouton": "button.fl-wishlist-btn.fl-wishlist-btn--card",
+        "clic": "reel",
+        "annonces": [
+         "role=status « Removed from wishlist: Canvas Market Bag »"
+        ],
+        "focus": {
+         "element": "div.fl-wishlist__empty",
+         "body": false,
+         "dans_carte": false,
+         "dans_vide": true,
+         "titre": false
+        }
+       }
+      ],
+      "cartes_restantes": 0,
+      "handles_restants": [],
+      "cartes_restantes_dans_le_dom": 0,
+      "ajouts_de_cartes_depuis_le_chargement": 0,
+      "favoris_stockes": 0,
+      "texte_etat_vide": "Your wishlist is empty Continue shopping",
+      "extrait": "Wishlist Your wishlist is empty Continue shopping Removed from wishlist: Canvas Market Bag",
+      "vide_apres_retrait": true
+     },
+     "stockage_remis": {
+      "cles": [
+       "fl:wishlist"
+      ],
+      "egal_avant": true,
+      "autres_cles_changees_par_la_page": []
+     },
+     "duree_s": 75
+    }
+   }
+  }
+ ],
+ "choix": {
+  "collection": "collections/all",
+  "produit": "products/field-jacket",
+  "favoris": "pages/flyer-wishlist",
+  "simple": "products/canvas-market-bag",
+  "simple_source": "products.json de collections/all : une seule variante",
+  "mot": "field",
+  "mot_source": "premier mot du titre « Field Jacket »"
+ },
+ "ok": true,
+ "panier_final": {
+  "item_count": 0,
+  "note": "",
+  "preuve": "POST /cart/clear.js et /cart/update.js (note vide) puis GET /cart.js dans la page https://mcjnmm-7s.myshopify.com/en/pages/flyer-wishlist"
+ },
+ "chargements": {
+  "nombre": 37,
+  "hors_ligne": 0,
+  "detail": "1 amorce du cookie par le socle + les chargements de pages vus par le contexte (redirections comprises dans le chargement qui les déclenche) ; « hors_ligne » : navigations lancées par le thème pendant une coupure du geste reseau, qui ne partent pas (hors du compte et de l'écart minimal)",
+  "ecart_min_ms": 32171,
+  "liste": [
+   "19:28:19 GET https://mcjnmm-7s.myshopify.com/en",
+   "19:28:53 GET https://mcjnmm-7s.myshopify.com/en/collections/all",
+   "19:29:40 GET https://mcjnmm-7s.myshopify.com/en/products/field-jacket",
+   "19:30:30 GET https://mcjnmm-7s.myshopify.com/en/products/field-jacket",
+   "19:31:04 GET https://mcjnmm-7s.myshopify.com/en/products/field-jacket?variant=68664575033734",
+   "19:31:39 GET https://mcjnmm-7s.myshopify.com/en/products/field-jacket?option_values=1%2C2%2C3",
+   "19:32:13 GET https://mcjnmm-7s.myshopify.com/en/products/field-jacket",
+   "19:32:46 GET https://mcjnmm-7s.myshopify.com/en/cart",
+   "19:33:19 GET https://mcjnmm-7s.myshopify.com/en",
+   "19:33:52 GET https://mcjnmm-7s.myshopify.com/en/collections/all",
+   "19:34:26 GET https://mcjnmm-7s.myshopify.com/en/collections",
+   "19:35:00 GET https://mcjnmm-7s.myshopify.com/en/search?q=a",
+   "19:35:34 GET https://mcjnmm-7s.myshopify.com/en/pages/kiosk-page-absente-404",
+   "19:36:06 GET https://mcjnmm-7s.myshopify.com/en/products/field-jacket?variant=68664574902662",
+   "19:36:53 GET https://mcjnmm-7s.myshopify.com/en/products/field-jacket?variant=68664574902662",
+   "19:37:26 GET https://mcjnmm-7s.myshopify.com/en/products/field-jacket",
+   "19:37:59 GET https://mcjnmm-7s.myshopify.com/en/collections/all/products/field-jacket",
+   "19:38:33 GET https://mcjnmm-7s.myshopify.com/products/field-jacket",
+   "19:39:06 GET https://mcjnmm-7s.myshopify.com/en",
+   "19:39:40 GET https://mcjnmm-7s.myshopify.com/en/collections/all",
+   "19:40:14 GET https://mcjnmm-7s.myshopify.com/en/blogs/journal/caring-for-linen",
+   "19:40:47 GET https://mcjnmm-7s.myshopify.com/en/products/field-jacket",
+   "19:41:30 GET https://mcjnmm-7s.myshopify.com/en",
+   "19:42:24 GET https://mcjnmm-7s.myshopify.com/en/collections/all",
+   "19:43:47 GET https://mcjnmm-7s.myshopify.com/en/products/field-jacket",
+   "19:44:22 GET https://mcjnmm-7s.myshopify.com/en/cart",
+   "19:45:16 GET https://mcjnmm-7s.myshopify.com/en/cart",
+   "19:45:54 GET https://mcjnmm-7s.myshopify.com/en/search?q=field",
+   "19:46:30 GET https://mcjnmm-7s.myshopify.com/en/search?q=zzzqx",
+   "19:47:28 GET https://mcjnmm-7s.myshopify.com/en/search?q=field&filter.v.availability=1",
+   "19:48:01 GET https://mcjnmm-7s.myshopify.com/en/search?q=l%27zzzqx&filter.v.availability=1",
+   "19:48:35 GET https://mcjnmm-7s.myshopify.com/en/search?q=A%26B+l%27%C3%A9t%C3%A9+%3C%2Fscript%3E%3Cscript%3Ewindow.__kpXss%3D1%3C%2Fscript%3E",
+   "19:49:08 GET https://mcjnmm-7s.myshopify.com/en/pages/kiosk-parcours-introuvable-404",
+   "19:49:42 GET https://mcjnmm-7s.myshopify.com/en/products/kiosk-parcours-introuvable-404",
+   "19:50:15 GET https://mcjnmm-7s.myshopify.com/en/collections/all",
+   "19:51:00 GET https://mcjnmm-7s.myshopify.com/en/pages/flyer-wishlist"
+  ],
+  "prechargements": []
+ },
+ "console": {
+  "resume": {
+   "pages": 36,
+   "theme": 0,
+   "a_classer": 0,
+   "shopify": 2379,
+   "socle": 0,
+   "bandeau_cookies_visible": 0,
+   "par_passe": {
+    "en-1440": {
+     "pages": 36,
+     "theme": 0,
+     "a_classer": 0,
+     "shopify": 2379,
+     "debordement_max_px": 0
+    }
+   }
+  },
+  "visites": [
+   {
+    "n": 1,
+    "geste": "support",
+    "langue": "en",
+    "largeur": 1440,
+    "url": "https://mcjnmm-7s.myshopify.com/en",
+    "statut": 200,
+    "servi": {
+     "id": 215610753414,
+     "version": "1.12.0",
+     "locale": "en",
+     "barre": false,
+     "bandeau": "masque",
+     "style_socle": true,
+     "defilement": "auto",
+     "langue_ok": true
+    },
+    "debordement_px": 0,
+    "console": {
+     "theme": {
+      "nombre": 0
+     },
+     "a_classer": {
+      "nombre": 0
+     },
+     "shopify": {
+      "nombre": 49,
+      "exemples": [
+       "requetes_echec : net::ERR_FAILED https://cdn.shopify.com/shopifycloud/preview-bar/preview-bar-modules.js",
+       "erreurs : Failed to load resource: net::ERR_FAILED",
+       "requetes_echec : net::ERR_BLOCKED_BY_CLIENT.Inspector https://mcjnmm-7s.myshopify.com/.well-known/shopify/monorail/unstable/produce_batch"
+      ]
+     },
+     "socle": {
+      "nombre": 0,
+      "cause": "script d'initialisation de navigateur.cjs (appendChild sur un document sans <html>), pas le thème"
+     }
+    },
+    "bandeau_cookies_visible": false
+   },
+   {
+    "n": 2,
+    "geste": "collection",
+    "langue": "en",
+    "largeur": 1440,
+    "url": "https://mcjnmm-7s.myshopify.com/en/collections/all",
+    "statut": 200,
+    "servi": {
+     "id": 215610753414,
+     "version": "1.12.0",
+     "locale": "en",
+     "barre": false,
+     "bandeau": "masque",
+     "style_socle": true,
+     "defilement": "auto",
+     "langue_ok": true
+    },
+    "debordement_px": 0,
+    "console": {
+     "theme": {
+      "nombre": 0
+     },
+     "a_classer": {
+      "nombre": 0
+     },
+     "shopify": {
+      "nombre": 87,
+      "exemples": [
+       "requetes_echec : net::ERR_BLOCKED_BY_CLIENT.Inspector https://mcjnmm-7s.myshopify.com/.well-known/shopify/monorail/unstable/produce_batch",
+       "erreurs : Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector",
+       "requetes_echec : net::ERR_BLOCKED_BY_CLIENT.Inspector https://mcjnmm-7s.myshopify.com/.well-known/shopify/monorail/unstable/produce_batch"
+      ]
+     },
+     "socle": {
+      "nombre": 0,
+      "cause": "script d'initialisation de navigateur.cjs (appendChild sur un document sans <html>), pas le thème"
+     }
+    },
+    "bandeau_cookies_visible": false
+   },
+   {
+    "n": 3,
+    "geste": "produit",
+    "langue": "en",
+    "largeur": 1440,
+    "url": "https://mcjnmm-7s.myshopify.com/en/products/field-jacket",
+    "statut": 200,
+    "servi": {
+     "id": 215610753414,
+     "version": "1.12.0",
+     "locale": "en",
+     "barre": false,
+     "bandeau": "masque",
+     "style_socle": true,
+     "defilement": "auto",
+     "langue_ok": true
+    },
+    "debordement_px": 0,
+    "console": {
+     "theme": {
+      "nombre": 0
+     },
+     "a_classer": {
+      "nombre": 0
+     },
+     "shopify": {
+      "nombre": 162,
+      "exemples": [
+       "requetes_echec : net::ERR_FAILED https://cdn.shopify.com/shopifycloud/preview-bar/preview-bar-modules.js",
+       "erreurs : Failed to load resource: net::ERR_FAILED",
+       "requetes_echec : net::ERR_BLOCKED_BY_CLIENT.Inspector https://mcjnmm-7s.myshopify.com/.well-known/shopify/monorail/unstable/produce_batch"
+      ]
+     },
+     "socle": {
+      "nombre": 0,
+      "cause": "script d'initialisation de navigateur.cjs (appendChild sur un document sans <html>), pas le thème"
+     }
+    },
+    "bandeau_cookies_visible": false
+   },
+   {
+    "n": 4,
+    "geste": "liens_variante",
+    "langue": "en",
+    "largeur": 1440,
+    "url": "https://mcjnmm-7s.myshopify.com/en/products/field-jacket",
+    "statut": 200,
+    "servi": {
+     "id": 215610753414,
+     "version": "1.12.0",
+     "locale": "en",
+     "barre": false,
+     "bandeau": "masque",
+     "style_socle": true,
+     "defilement": "auto",
+     "langue_ok": true
+    },
+    "debordement_px": 0,
+    "console": {
+     "theme": {
+      "nombre": 0
+     },
+     "a_classer": {
+      "nombre": 0
+     },
+     "shopify": {
+      "nombre": 72,
+      "exemples": [
+       "requetes_echec : net::ERR_FAILED https://cdn.shopify.com/shopifycloud/preview-bar/preview-bar-modules.js",
+       "erreurs : Failed to load resource: net::ERR_FAILED",
+       "requetes_echec : net::ERR_BLOCKED_BY_CLIENT.Inspector https://mcjnmm-7s.myshopify.com/.well-known/shopify/monorail/unstable/produce_batch"
+      ]
+     },
+     "socle": {
+      "nombre": 0,
+      "cause": "script d'initialisation de navigateur.cjs (appendChild sur un document sans <html>), pas le thème"
+     }
+    },
+    "bandeau_cookies_visible": false
+   },
+   {
+    "n": 5,
+    "geste": "liens_variante",
+    "langue": "en",
+    "largeur": 1440,
+    "url": "https://mcjnmm-7s.myshopify.com/en/products/field-jacket?variant=68664575033734",
+    "statut": 200,
+    "servi": {
+     "id": 215610753414,
+     "version": "1.12.0",
+     "locale": "en",
+     "barre": false,
+     "bandeau": "masque",
+     "style_socle": true,
+     "defilement": "auto",
+     "langue_ok": true
+    },
+    "debordement_px": 0,
+    "console": {
+     "theme": {
+      "nombre": 0
+     },
+     "a_classer": {
+      "nombre": 0
+     },
+     "shopify": {
+      "nombre": 76,
+      "exemples": [
+       "requetes_echec : net::ERR_BLOCKED_BY_CLIENT.Inspector https://mcjnmm-7s.myshopify.com/.well-known/shopify/monorail/unstable/produce_batch",
+       "erreurs : Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector",
+       "requetes_echec : net::ERR_BLOCKED_BY_CLIENT.Inspector https://mcjnmm-7s.myshopify.com/.well-known/shopify/monorail/unstable/produce_batch"
+      ]
+     },
+     "socle": {
+      "nombre": 0,
+      "cause": "script d'initialisation de navigateur.cjs (appendChild sur un document sans <html>), pas le thème"
+     }
+    },
+    "bandeau_cookies_visible": false
+   },
+   {
+    "n": 6,
+    "geste": "liens_variante",
+    "langue": "en",
+    "largeur": 1440,
+    "url": "https://mcjnmm-7s.myshopify.com/en/products/field-jacket?option_values=1%2C2%2C3",
+    "statut": 200,
+    "servi": {
+     "id": 215610753414,
+     "version": "1.12.0",
+     "locale": "en",
+     "barre": false,
+     "bandeau": "masque",
+     "style_socle": true,
+     "defilement": "auto",
+     "langue_ok": true
+    },
+    "debordement_px": 0,
+    "console": {
+     "theme": {
+      "nombre": 0
+     },
+     "a_classer": {
+      "nombre": 0
+     },
+     "shopify": {
+      "nombre": 78,
+      "exemples": [
+       "requetes_echec : net::ERR_BLOCKED_BY_CLIENT.Inspector https://mcjnmm-7s.myshopify.com/.well-known/shopify/monorail/unstable/produce_batch",
+       "erreurs : Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector",
+       "requetes_echec : net::ERR_BLOCKED_BY_CLIENT.Inspector https://mcjnmm-7s.myshopify.com/.well-known/shopify/monorail/unstable/produce_batch"
+      ]
+     },
+     "socle": {
+      "nombre": 0,
+      "cause": "script d'initialisation de navigateur.cjs (appendChild sur un document sans <html>), pas le thème"
+     }
+    },
+    "bandeau_cookies_visible": false
+   },
+   {
+    "n": 7,
+    "geste": "actions_panier",
+    "langue": "en",
+    "largeur": 1440,
+    "url": "https://mcjnmm-7s.myshopify.com/en/products/field-jacket",
+    "statut": 200,
+    "servi": {
+     "id": 215610753414,
+     "version": "1.12.0",
+     "locale": "en",
+     "barre": false,
+     "bandeau": "masque",
+     "style_socle": true,
+     "defilement": "auto",
+     "langue_ok": true
+    },
+    "debordement_px": 0,
+    "console": {
+     "theme": {
+      "nombre": 0
+     },
+     "a_classer": {
+      "nombre": 0
+     },
+     "shopify": {
+      "nombre": 72,
+      "exemples": [
+       "requetes_echec : net::ERR_BLOCKED_BY_CLIENT.Inspector https://mcjnmm-7s.myshopify.com/.well-known/shopify/monorail/unstable/produce_batch",
+       "erreurs : Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector",
+       "requetes_echec : net::ERR_BLOCKED_BY_CLIENT.Inspector https://mcjnmm-7s.myshopify.com/.well-known/shopify/monorail/unstable/produce_batch"
+      ]
+     },
+     "socle": {
+      "nombre": 0,
+      "cause": "script d'initialisation de navigateur.cjs (appendChild sur un document sans <html>), pas le thème"
+     }
+    },
+    "bandeau_cookies_visible": false
+   },
+   {
+    "n": 8,
+    "geste": "actions_panier",
+    "langue": "en",
+    "largeur": 1440,
+    "url": "https://mcjnmm-7s.myshopify.com/en/cart",
+    "statut": 200,
+    "servi": {
+     "id": 215610753414,
+     "version": "1.12.0",
+     "locale": "en",
+     "barre": false,
+     "bandeau": "masque",
+     "style_socle": true,
+     "defilement": "auto",
+     "langue_ok": true
+    },
+    "debordement_px": 0,
+    "console": {
+     "theme": {
+      "nombre": 0
+     },
+     "a_classer": {
+      "nombre": 0
+     },
+     "shopify": {
+      "nombre": 55,
+      "exemples": [
+       "requetes_echec : net::ERR_FAILED https://cdn.shopify.com/shopifycloud/preview-bar/preview-bar-modules.js",
+       "erreurs : Failed to load resource: net::ERR_FAILED",
+       "requetes_echec : net::ERR_BLOCKED_BY_CLIENT.Inspector https://mcjnmm-7s.myshopify.com/.well-known/shopify/monorail/unstable/produce_batch"
+      ]
+     },
+     "socle": {
+      "nombre": 0,
+      "cause": "script d'initialisation de navigateur.cjs (appendChild sur un document sans <html>), pas le thème"
+     }
+    },
+    "bandeau_cookies_visible": false
+   },
+   {
+    "n": 9,
+    "geste": "actions_panier",
+    "langue": "en",
+    "largeur": 1440,
+    "url": "https://mcjnmm-7s.myshopify.com/en",
+    "statut": 200,
+    "servi": {
+     "id": 215610753414,
+     "version": "1.12.0",
+     "locale": "en",
+     "barre": false,
+     "bandeau": "masque",
+     "style_socle": true,
+     "defilement": "auto",
+     "langue_ok": true
+    },
+    "debordement_px": 0,
+    "console": {
+     "theme": {
+      "nombre": 0
+     },
+     "a_classer": {
+      "nombre": 0
+     },
+     "shopify": {
+      "nombre": 38,
+      "exemples": [
+       "requetes_echec : net::ERR_FAILED https://cdn.shopify.com/shopifycloud/preview-bar/preview-bar-modules.js",
+       "erreurs : Failed to load resource: net::ERR_FAILED",
+       "requetes_echec : net::ERR_BLOCKED_BY_CLIENT.Inspector https://mcjnmm-7s.myshopify.com/.well-known/shopify/monorail/unstable/produce_batch"
+      ]
+     },
+     "socle": {
+      "nombre": 0,
+      "cause": "script d'initialisation de navigateur.cjs (appendChild sur un document sans <html>), pas le thème"
+     }
+    },
+    "bandeau_cookies_visible": false
+   },
+   {
+    "n": 10,
+    "geste": "actions_panier",
+    "langue": "en",
+    "largeur": 1440,
+    "url": "https://mcjnmm-7s.myshopify.com/en/collections/all",
+    "statut": 200,
+    "servi": {
+     "id": 215610753414,
+     "version": "1.12.0",
+     "locale": "en",
+     "barre": false,
+     "bandeau": "masque",
+     "style_socle": true,
+     "defilement": "auto",
+     "langue_ok": true
+    },
+    "debordement_px": 0,
+    "console": {
+     "theme": {
+      "nombre": 0
+     },
+     "a_classer": {
+      "nombre": 0
+     },
+     "shopify": {
+      "nombre": 65,
+      "exemples": [
+       "requetes_echec : net::ERR_FAILED https://cdn.shopify.com/shopifycloud/preview-bar/preview-bar-modules.js",
+       "erreurs : Failed to load resource: net::ERR_FAILED",
+       "requetes_echec : net::ERR_BLOCKED_BY_CLIENT.Inspector https://mcjnmm-7s.myshopify.com/.well-known/shopify/monorail/unstable/produce_batch"
+      ]
+     },
+     "socle": {
+      "nombre": 0,
+      "cause": "script d'initialisation de navigateur.cjs (appendChild sur un document sans <html>), pas le thème"
+     }
+    },
+    "bandeau_cookies_visible": false
+   },
+   {
+    "n": 11,
+    "geste": "actions_panier",
+    "langue": "en",
+    "largeur": 1440,
+    "url": "https://mcjnmm-7s.myshopify.com/en/collections",
+    "statut": 200,
+    "servi": {
+     "id": 215610753414,
+     "version": "1.12.0",
+     "locale": "en",
+     "barre": false,
+     "bandeau": "masque",
+     "style_socle": true,
+     "defilement": "auto",
+     "langue_ok": true
+    },
+    "debordement_px": 0,
+    "console": {
+     "theme": {
+      "nombre": 0
+     },
+     "a_classer": {
+      "nombre": 0
+     },
+     "shopify": {
+      "nombre": 47,
+      "exemples": [
+       "requetes_echec : net::ERR_FAILED https://cdn.shopify.com/shopifycloud/preview-bar/preview-bar-modules.js",
+       "erreurs : Failed to load resource: net::ERR_FAILED",
+       "requetes_echec : net::ERR_BLOCKED_BY_CLIENT.Inspector https://mcjnmm-7s.myshopify.com/.well-known/shopify/monorail/unstable/produce_batch"
+      ]
+     },
+     "socle": {
+      "nombre": 0,
+      "cause": "script d'initialisation de navigateur.cjs (appendChild sur un document sans <html>), pas le thème"
+     }
+    },
+    "bandeau_cookies_visible": false
+   },
+   {
+    "n": 12,
+    "geste": "actions_panier",
+    "langue": "en",
+    "largeur": 1440,
+    "url": "https://mcjnmm-7s.myshopify.com/en/search?q=a",
+    "statut": 200,
+    "servi": {
+     "id": 215610753414,
+     "version": "1.12.0",
+     "locale": "en",
+     "barre": false,
+     "bandeau": "masque",
+     "style_socle": true,
+     "defilement": "auto",
+     "langue_ok": true
+    },
+    "debordement_px": 0,
+    "console": {
+     "theme": {
+      "nombre": 0
+     },
+     "a_classer": {
+      "nombre": 0
+     },
+     "shopify": {
+      "nombre": 47,
+      "exemples": [
+       "requetes_echec : net::ERR_FAILED https://cdn.shopify.com/shopifycloud/preview-bar/preview-bar-modules.js",
+       "erreurs : Failed to load resource: net::ERR_FAILED",
+       "requetes_echec : net::ERR_BLOCKED_BY_CLIENT.Inspector https://mcjnmm-7s.myshopify.com/.well-known/shopify/monorail/unstable/produce_batch"
+      ]
+     },
+     "socle": {
+      "nombre": 0,
+      "cause": "script d'initialisation de navigateur.cjs (appendChild sur un document sans <html>), pas le thème"
+     }
+    },
+    "bandeau_cookies_visible": false
+   },
+   {
+    "n": 13,
+    "geste": "actions_panier",
+    "langue": "en",
+    "largeur": 1440,
+    "url": "https://mcjnmm-7s.myshopify.com/en/pages/kiosk-page-absente-404",
+    "statut": 404,
+    "servi": {
+     "id": 215610753414,
+     "version": "1.12.0",
+     "locale": "en",
+     "barre": false,
+     "bandeau": "masque",
+     "style_socle": true,
+     "defilement": "auto",
+     "langue_ok": true
+    },
+    "debordement_px": 0,
+    "console": {
+     "theme": {
+      "nombre": 0
+     },
+     "a_classer": {
+      "nombre": 0
+     },
+     "shopify": {
+      "nombre": 49,
+      "exemples": [
+       "http : 404 https://mcjnmm-7s.myshopify.com/en/pages/kiosk-page-absente-404",
+       "erreurs : Failed to load resource: the server responded with a status of 404 (Not Found)",
+       "requetes_echec : net::ERR_BLOCKED_BY_CLIENT.Inspector https://mcjnmm-7s.myshopify.com/.well-known/shopify/monorail/unstable/produce_batch"
+      ]
+     },
+     "socle": {
+      "nombre": 0,
+      "cause": "script d'initialisation de navigateur.cjs (appendChild sur un document sans <html>), pas le thème"
+     }
+    },
+    "bandeau_cookies_visible": false
+   },
+   {
+    "n": 14,
+    "geste": "stock_fiche",
+    "langue": "en",
+    "largeur": 1440,
+    "url": "https://mcjnmm-7s.myshopify.com/en/products/field-jacket?variant=68664574902662",
+    "statut": 200,
+    "servi": {
+     "id": 215610753414,
+     "version": "1.12.0",
+     "locale": "en",
+     "barre": false,
+     "bandeau": "masque",
+     "style_socle": true,
+     "defilement": "auto",
+     "langue_ok": true
+    },
+    "debordement_px": 0,
+    "console": {
+     "theme": {
+      "nombre": 0
+     },
+     "a_classer": {
+      "nombre": 0
+     },
+     "shopify": {
+      "nombre": 102,
+      "exemples": [
+       "requetes_echec : net::ERR_FAILED https://cdn.shopify.com/shopifycloud/preview-bar/preview-bar-modules.js",
+       "erreurs : Failed to load resource: net::ERR_FAILED",
+       "requetes_echec : net::ERR_BLOCKED_BY_CLIENT.Inspector https://mcjnmm-7s.myshopify.com/.well-known/shopify/monorail/unstable/produce_batch"
+      ]
+     },
+     "socle": {
+      "nombre": 0,
+      "cause": "script d'initialisation de navigateur.cjs (appendChild sur un document sans <html>), pas le thème"
+     }
+    },
+    "bandeau_cookies_visible": false
+   },
+   {
+    "n": 15,
+    "geste": "stock_fiche",
+    "langue": "en",
+    "largeur": 1440,
+    "url": "https://mcjnmm-7s.myshopify.com/en/products/field-jacket?variant=68664574902662",
+    "statut": 200,
+    "servi": {
+     "id": 215610753414,
+     "version": "1.12.0",
+     "locale": "en",
+     "barre": false,
+     "bandeau": "masque",
+     "style_socle": true,
+     "defilement": "auto",
+     "langue_ok": true
+    },
+    "debordement_px": 0,
+    "console": {
+     "theme": {
+      "nombre": 0
+     },
+     "a_classer": {
+      "nombre": 0
+     },
+     "shopify": {
+      "nombre": 88,
+      "exemples": [
+       "requetes_echec : net::ERR_FAILED https://cdn.shopify.com/shopifycloud/preview-bar/preview-bar-modules.js",
+       "erreurs : Failed to load resource: net::ERR_FAILED",
+       "requetes_echec : net::ERR_BLOCKED_BY_CLIENT.Inspector https://mcjnmm-7s.myshopify.com/.well-known/shopify/monorail/unstable/produce_batch"
+      ]
+     },
+     "socle": {
+      "nombre": 0,
+      "cause": "script d'initialisation de navigateur.cjs (appendChild sur un document sans <html>), pas le thème"
+     }
+    },
+    "bandeau_cookies_visible": false
+   },
+   {
+    "n": 16,
+    "geste": "donnees_partage",
+    "langue": "en",
+    "largeur": 1440,
+    "url": "https://mcjnmm-7s.myshopify.com/en/products/field-jacket",
+    "statut": 200,
+    "servi": null,
+    "debordement_px": null,
+    "console": {
+     "theme": {
+      "nombre": 0
+     },
+     "a_classer": {
+      "nombre": 0
+     },
+     "shopify": {
+      "nombre": 76,
+      "exemples": [
+       "requetes_echec : net::ERR_FAILED https://cdn.shopify.com/shopifycloud/preview-bar/preview-bar-modules.js",
+       "erreurs : Failed to load resource: net::ERR_FAILED",
+       "requetes_echec : net::ERR_BLOCKED_BY_CLIENT.Inspector https://mcjnmm-7s.myshopify.com/.well-known/shopify/monorail/unstable/produce_batch"
+      ]
+     },
+     "socle": {
+      "nombre": 0,
+      "cause": "script d'initialisation de navigateur.cjs (appendChild sur un document sans <html>), pas le thème"
+     }
+    }
+   },
+   {
+    "n": 17,
+    "geste": "donnees_partage",
+    "langue": "en",
+    "largeur": 1440,
+    "url": "https://mcjnmm-7s.myshopify.com/en/collections/all/products/field-jacket",
+    "statut": 200,
+    "servi": null,
+    "debordement_px": null,
+    "console": {
+     "theme": {
+      "nombre": 0
+     },
+     "a_classer": {
+      "nombre": 0
+     },
+     "shopify": {
+      "nombre": 72,
+      "exemples": [
+       "requetes_echec : net::ERR_FAILED https://cdn.shopify.com/shopifycloud/preview-bar/preview-bar-modules.js",
+       "erreurs : Failed to load resource: net::ERR_FAILED",
+       "requetes_echec : net::ERR_BLOCKED_BY_CLIENT.Inspector https://mcjnmm-7s.myshopify.com/.well-known/shopify/monorail/unstable/produce_batch"
+      ]
+     },
+     "socle": {
+      "nombre": 0,
+      "cause": "script d'initialisation de navigateur.cjs (appendChild sur un document sans <html>), pas le thème"
+     }
+    }
+   },
+   {
+    "n": 18,
+    "geste": "donnees_partage",
+    "langue": "en",
+    "largeur": 1440,
+    "url": "https://mcjnmm-7s.myshopify.com/products/field-jacket",
+    "statut": 200,
+    "servi": null,
+    "debordement_px": null,
+    "console": {
+     "theme": {
+      "nombre": 0
+     },
+     "a_classer": {
+      "nombre": 0
+     },
+     "shopify": {
+      "nombre": 79,
+      "exemples": [
+       "requetes_echec : net::ERR_FAILED https://cdn.shopify.com/shopifycloud/preview-bar/preview-bar-modules.js",
+       "erreurs : Failed to load resource: net::ERR_FAILED",
+       "requetes_echec : net::ERR_BLOCKED_BY_CLIENT.Inspector https://mcjnmm-7s.myshopify.com/.well-known/shopify/monorail/unstable/produce_batch"
+      ]
+     },
+     "socle": {
+      "nombre": 0,
+      "cause": "script d'initialisation de navigateur.cjs (appendChild sur un document sans <html>), pas le thème"
+     }
+    }
+   },
+   {
+    "n": 19,
+    "geste": "donnees_partage",
+    "langue": "en",
+    "largeur": 1440,
+    "url": "https://mcjnmm-7s.myshopify.com/en",
+    "statut": 200,
+    "servi": null,
+    "debordement_px": null,
+    "console": {
+     "theme": {
+      "nombre": 0
+     },
+     "a_classer": {
+      "nombre": 0
+     },
+     "shopify": {
+      "nombre": 47,
+      "exemples": [
+       "requetes_echec : net::ERR_FAILED https://cdn.shopify.com/shopifycloud/preview-bar/preview-bar-modules.js",
+       "erreurs : Failed to load resource: net::ERR_FAILED",
+       "requetes_echec : net::ERR_BLOCKED_BY_CLIENT.Inspector https://mcjnmm-7s.myshopify.com/.well-known/shopify/monorail/unstable/produce_batch"
+      ]
+     },
+     "socle": {
+      "nombre": 0,
+      "cause": "script d'initialisation de navigateur.cjs (appendChild sur un document sans <html>), pas le thème"
+     }
+    }
+   },
+   {
+    "n": 20,
+    "geste": "donnees_partage",
+    "langue": "en",
+    "largeur": 1440,
+    "url": "https://mcjnmm-7s.myshopify.com/en/collections/all",
+    "statut": 200,
+    "servi": null,
+    "debordement_px": null,
+    "console": {
+     "theme": {
+      "nombre": 0
+     },
+     "a_classer": {
+      "nombre": 0
+     },
+     "shopify": {
+      "nombre": 61,
+      "exemples": [
+       "requetes_echec : net::ERR_FAILED https://cdn.shopify.com/shopifycloud/preview-bar/preview-bar-modules.js",
+       "erreurs : Failed to load resource: net::ERR_FAILED",
+       "requetes_echec : net::ERR_BLOCKED_BY_CLIENT.Inspector https://mcjnmm-7s.myshopify.com/.well-known/shopify/monorail/unstable/produce_batch"
+      ]
+     },
+     "socle": {
+      "nombre": 0,
+      "cause": "script d'initialisation de navigateur.cjs (appendChild sur un document sans <html>), pas le thème"
+     }
+    }
+   },
+   {
+    "n": 21,
+    "geste": "donnees_partage",
+    "langue": "en",
+    "largeur": 1440,
+    "url": "https://mcjnmm-7s.myshopify.com/en/blogs/journal/caring-for-linen",
+    "statut": 200,
+    "servi": null,
+    "debordement_px": null,
+    "console": {
+     "theme": {
+      "nombre": 0
+     },
+     "a_classer": {
+      "nombre": 0
+     },
+     "shopify": {
+      "nombre": 47,
+      "exemples": [
+       "requetes_echec : net::ERR_FAILED https://cdn.shopify.com/shopifycloud/preview-bar/preview-bar-modules.js",
+       "erreurs : Failed to load resource: net::ERR_FAILED",
+       "requetes_echec : net::ERR_BLOCKED_BY_CLIENT.Inspector https://mcjnmm-7s.myshopify.com/.well-known/shopify/monorail/unstable/produce_batch"
+      ]
+     },
+     "socle": {
+      "nombre": 0,
+      "cause": "script d'initialisation de navigateur.cjs (appendChild sur un document sans <html>), pas le thème"
+     }
+    }
+   },
+   {
+    "n": 22,
+    "geste": "toutes_variantes",
+    "langue": "en",
+    "largeur": 1440,
+    "url": "https://mcjnmm-7s.myshopify.com/en/products/field-jacket",
+    "statut": 200,
+    "servi": {
+     "id": 215610753414,
+     "version": "1.12.0",
+     "locale": "en",
+     "barre": false,
+     "bandeau": "masque",
+     "style_socle": true,
+     "defilement": "auto",
+     "langue_ok": true
+    },
+    "debordement_px": 0,
+    "console": {
+     "theme": {
+      "nombre": 0
+     },
+     "a_classer": {
+      "nombre": 0
+     },
+     "shopify": {
+      "nombre": 141,
+      "exemples": [
+       "requetes_echec : net::ERR_FAILED https://cdn.shopify.com/shopifycloud/preview-bar/preview-bar-modules.js",
+       "erreurs : Failed to load resource: net::ERR_FAILED",
+       "requetes_echec : net::ERR_BLOCKED_BY_CLIENT.Inspector https://mcjnmm-7s.myshopify.com/.well-known/shopify/monorail/unstable/produce_batch"
+      ]
+     },
+     "socle": {
+      "nombre": 0,
+      "cause": "script d'initialisation de navigateur.cjs (appendChild sur un document sans <html>), pas le thème"
+     }
+    },
+    "bandeau_cookies_visible": false
+   },
+   {
+    "n": 23,
+    "geste": "largeurs",
+    "langue": "en",
+    "largeur": 1440,
+    "url": "https://mcjnmm-7s.myshopify.com/en",
+    "statut": 200,
+    "servi": {
+     "id": 215610753414,
+     "version": "1.12.0",
+     "locale": "en",
+     "barre": false,
+     "bandeau": "masque",
+     "style_socle": true,
+     "defilement": "auto",
+     "langue_ok": true
+    },
+    "debordement_px": 0,
+    "console": {
+     "theme": {
+      "nombre": 0
+     },
+     "a_classer": {
+      "nombre": 0
+     },
+     "shopify": {
+      "nombre": 48,
+      "exemples": [
+       "requetes_echec : net::ERR_FAILED https://cdn.shopify.com/shopifycloud/preview-bar/preview-bar-modules.js",
+       "erreurs : Failed to load resource: net::ERR_FAILED",
+       "requetes_echec : net::ERR_BLOCKED_BY_CLIENT.Inspector https://mcjnmm-7s.myshopify.com/.well-known/shopify/monorail/unstable/produce_batch"
+      ]
+     },
+     "socle": {
+      "nombre": 0,
+      "cause": "script d'initialisation de navigateur.cjs (appendChild sur un document sans <html>), pas le thème"
+     }
+    },
+    "bandeau_cookies_visible": false
+   },
+   {
+    "n": 24,
+    "geste": "largeurs",
+    "langue": "en",
+    "largeur": 1440,
+    "url": "https://mcjnmm-7s.myshopify.com/en/collections/all",
+    "statut": 200,
+    "servi": {
+     "id": 215610753414,
+     "version": "1.12.0",
+     "locale": "en",
+     "barre": false,
+     "bandeau": "masque",
+     "style_socle": true,
+     "defilement": "auto",
+     "langue_ok": true
+    },
+    "debordement_px": 0,
+    "console": {
+     "theme": {
+      "nombre": 0
+     },
+     "a_classer": {
+      "nombre": 0
+     },
+     "shopify": {
+      "nombre": 69,
+      "exemples": [
+       "requetes_echec : net::ERR_FAILED https://cdn.shopify.com/shopifycloud/preview-bar/preview-bar-modules.js",
+       "erreurs : Failed to load resource: net::ERR_FAILED",
+       "requetes_echec : net::ERR_BLOCKED_BY_CLIENT.Inspector https://mcjnmm-7s.myshopify.com/.well-known/shopify/monorail/unstable/produce_batch"
+      ]
+     },
+     "socle": {
+      "nombre": 0,
+      "cause": "script d'initialisation de navigateur.cjs (appendChild sur un document sans <html>), pas le thème"
+     }
+    },
+    "bandeau_cookies_visible": false
+   },
+   {
+    "n": 25,
+    "geste": "largeurs",
+    "langue": "en",
+    "largeur": 1440,
+    "url": "https://mcjnmm-7s.myshopify.com/en/products/field-jacket",
+    "statut": 200,
+    "servi": {
+     "id": 215610753414,
+     "version": "1.12.0",
+     "locale": "en",
+     "barre": false,
+     "bandeau": "masque",
+     "style_socle": true,
+     "defilement": "auto",
+     "langue_ok": true
+    },
+    "debordement_px": 0,
+    "console": {
+     "theme": {
+      "nombre": 0
+     },
+     "a_classer": {
+      "nombre": 0
+     },
+     "shopify": {
+      "nombre": 80,
+      "exemples": [
+       "requetes_echec : net::ERR_FAILED https://cdn.shopify.com/shopifycloud/preview-bar/preview-bar-modules.js",
+       "erreurs : Failed to load resource: net::ERR_FAILED",
+       "requetes_echec : net::ERR_BLOCKED_BY_CLIENT.Inspector https://mcjnmm-7s.myshopify.com/.well-known/shopify/monorail/unstable/produce_batch"
+      ]
+     },
+     "socle": {
+      "nombre": 0,
+      "cause": "script d'initialisation de navigateur.cjs (appendChild sur un document sans <html>), pas le thème"
+     }
+    },
+    "bandeau_cookies_visible": false
+   },
+   {
+    "n": 26,
+    "geste": "panier",
+    "langue": "en",
+    "largeur": 1440,
+    "url": "https://mcjnmm-7s.myshopify.com/en/cart",
+    "statut": 200,
+    "servi": {
+     "id": 215610753414,
+     "version": "1.12.0",
+     "locale": "en",
+     "barre": false,
+     "bandeau": "masque",
+     "style_socle": true,
+     "defilement": "auto",
+     "langue_ok": true
+    },
+    "debordement_px": 0,
+    "console": {
+     "theme": {
+      "nombre": 0
+     },
+     "a_classer": {
+      "nombre": 0
+     },
+     "shopify": {
+      "nombre": 77,
+      "exemples": [
+       "requetes_echec : net::ERR_FAILED https://cdn.shopify.com/shopifycloud/preview-bar/preview-bar-modules.js",
+       "erreurs : Failed to load resource: net::ERR_FAILED",
+       "requetes_echec : net::ERR_BLOCKED_BY_CLIENT.Inspector https://mcjnmm-7s.myshopify.com/.well-known/shopify/monorail/unstable/produce_batch"
+      ]
+     },
+     "socle": {
+      "nombre": 0,
+      "cause": "script d'initialisation de navigateur.cjs (appendChild sur un document sans <html>), pas le thème"
+     }
+    },
+    "bandeau_cookies_visible": false
+   },
+   {
+    "n": 27,
+    "geste": "panier",
+    "langue": "en",
+    "largeur": 1440,
+    "url": "https://mcjnmm-7s.myshopify.com/en/cart",
+    "statut": 200,
+    "servi": {
+     "id": 215610753414,
+     "version": "1.12.0",
+     "locale": "en",
+     "barre": false,
+     "bandeau": "masque",
+     "style_socle": true,
+     "defilement": "auto",
+     "langue_ok": true
+    },
+    "debordement_px": 0,
+    "console": {
+     "theme": {
+      "nombre": 0
+     },
+     "a_classer": {
+      "nombre": 0
+     },
+     "shopify": {
+      "nombre": 61,
+      "exemples": [
+       "requetes_echec : net::ERR_FAILED https://cdn.shopify.com/shopifycloud/preview-bar/preview-bar-modules.js",
+       "erreurs : Failed to load resource: net::ERR_FAILED",
+       "requetes_echec : net::ERR_BLOCKED_BY_CLIENT.Inspector https://mcjnmm-7s.myshopify.com/.well-known/shopify/monorail/unstable/produce_batch"
+      ]
+     },
+     "socle": {
+      "nombre": 0,
+      "cause": "script d'initialisation de navigateur.cjs (appendChild sur un document sans <html>), pas le thème"
+     }
+    },
+    "bandeau_cookies_visible": false
+   },
+   {
+    "n": 28,
+    "geste": "recherche",
+    "langue": "en",
+    "largeur": 1440,
+    "url": "https://mcjnmm-7s.myshopify.com/en/search?q=field",
+    "statut": 200,
+    "servi": {
+     "id": 215610753414,
+     "version": "1.12.0",
+     "locale": "en",
+     "barre": false,
+     "bandeau": "masque",
+     "style_socle": true,
+     "defilement": "auto",
+     "langue_ok": true
+    },
+    "debordement_px": 0,
+    "console": {
+     "theme": {
+      "nombre": 0
+     },
+     "a_classer": {
+      "nombre": 0
+     },
+     "shopify": {
+      "nombre": 47,
+      "exemples": [
+       "requetes_echec : net::ERR_FAILED https://cdn.shopify.com/shopifycloud/preview-bar/preview-bar-modules.js",
+       "erreurs : Failed to load resource: net::ERR_FAILED",
+       "requetes_echec : net::ERR_BLOCKED_BY_CLIENT.Inspector https://mcjnmm-7s.myshopify.com/.well-known/shopify/monorail/unstable/produce_batch"
+      ]
+     },
+     "socle": {
+      "nombre": 0,
+      "cause": "script d'initialisation de navigateur.cjs (appendChild sur un document sans <html>), pas le thème"
+     }
+    },
+    "bandeau_cookies_visible": false
+   },
+   {
+    "n": 29,
+    "geste": "recherche",
+    "langue": "en",
+    "largeur": 1440,
+    "url": "https://mcjnmm-7s.myshopify.com/en/search?q=zzzqx",
+    "statut": 200,
+    "servi": {
+     "id": 215610753414,
+     "version": "1.12.0",
+     "locale": "en",
+     "barre": false,
+     "bandeau": "masque",
+     "style_socle": true,
+     "defilement": "auto",
+     "langue_ok": true
+    },
+    "debordement_px": 0,
+    "console": {
+     "theme": {
+      "nombre": 0
+     },
+     "a_classer": {
+      "nombre": 0
+     },
+     "shopify": {
+      "nombre": 45,
+      "exemples": [
+       "requetes_echec : net::ERR_FAILED https://cdn.shopify.com/shopifycloud/preview-bar/preview-bar-modules.js",
+       "erreurs : Failed to load resource: net::ERR_FAILED",
+       "requetes_echec : net::ERR_BLOCKED_BY_CLIENT.Inspector https://mcjnmm-7s.myshopify.com/.well-known/shopify/monorail/unstable/produce_batch"
+      ]
+     },
+     "socle": {
+      "nombre": 0,
+      "cause": "script d'initialisation de navigateur.cjs (appendChild sur un document sans <html>), pas le thème"
+     }
+    },
+    "bandeau_cookies_visible": false
+   },
+   {
+    "n": 30,
+    "geste": "recherche",
+    "langue": "en",
+    "largeur": 1440,
+    "url": "https://mcjnmm-7s.myshopify.com/en/search?q=field&filter.v.availability=1",
+    "statut": 200,
+    "servi": {
+     "id": 215610753414,
+     "version": "1.12.0",
+     "locale": "en",
+     "barre": false,
+     "bandeau": "masque",
+     "style_socle": true,
+     "defilement": "auto",
+     "langue_ok": true
+    },
+    "debordement_px": 0,
+    "console": {
+     "theme": {
+      "nombre": 0
+     },
+     "a_classer": {
+      "nombre": 0
+     },
+     "shopify": {
+      "nombre": 45,
+      "exemples": [
+       "requetes_echec : net::ERR_FAILED https://cdn.shopify.com/shopifycloud/preview-bar/preview-bar-modules.js",
+       "erreurs : Failed to load resource: net::ERR_FAILED",
+       "requetes_echec : net::ERR_BLOCKED_BY_CLIENT.Inspector https://mcjnmm-7s.myshopify.com/.well-known/shopify/monorail/unstable/produce_batch"
+      ]
+     },
+     "socle": {
+      "nombre": 0,
+      "cause": "script d'initialisation de navigateur.cjs (appendChild sur un document sans <html>), pas le thème"
+     }
+    },
+    "bandeau_cookies_visible": false
+   },
+   {
+    "n": 31,
+    "geste": "recherche",
+    "langue": "en",
+    "largeur": 1440,
+    "url": "https://mcjnmm-7s.myshopify.com/en/search?q=l%27zzzqx&filter.v.availability=1",
+    "statut": 200,
+    "servi": {
+     "id": 215610753414,
+     "version": "1.12.0",
+     "locale": "en",
+     "barre": false,
+     "bandeau": "masque",
+     "style_socle": true,
+     "defilement": "auto",
+     "langue_ok": true
+    },
+    "debordement_px": 0,
+    "console": {
+     "theme": {
+      "nombre": 0
+     },
+     "a_classer": {
+      "nombre": 0
+     },
+     "shopify": {
+      "nombre": 41,
+      "exemples": [
+       "requetes_echec : net::ERR_BLOCKED_BY_CLIENT.Inspector https://mcjnmm-7s.myshopify.com/.well-known/shopify/monorail/unstable/produce_batch",
+       "erreurs : Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector",
+       "requetes_echec : net::ERR_BLOCKED_BY_CLIENT.Inspector https://mcjnmm-7s.myshopify.com/.well-known/shopify/monorail/unstable/produce_batch"
+      ]
+     },
+     "socle": {
+      "nombre": 0,
+      "cause": "script d'initialisation de navigateur.cjs (appendChild sur un document sans <html>), pas le thème"
+     }
+    },
+    "bandeau_cookies_visible": false
+   },
+   {
+    "n": 32,
+    "geste": "recherche",
+    "langue": "en",
+    "largeur": 1440,
+    "url": "https://mcjnmm-7s.myshopify.com/en/search?q=A%26B+l%27%C3%A9t%C3%A9+%3C%2Fscript%3E%3Cscript%3Ewindow.__kpXss%3D1%3C%2Fscript%3E",
+    "statut": 200,
+    "servi": {
+     "id": 215610753414,
+     "version": "1.12.0",
+     "locale": "en",
+     "barre": false,
+     "bandeau": "masque",
+     "style_socle": true,
+     "defilement": "auto",
+     "langue_ok": true
+    },
+    "debordement_px": 0,
+    "console": {
+     "theme": {
+      "nombre": 0
+     },
+     "a_classer": {
+      "nombre": 0
+     },
+     "shopify": {
+      "nombre": 51,
+      "exemples": [
+       "requetes_echec : net::ERR_BLOCKED_BY_CLIENT.Inspector https://mcjnmm-7s.myshopify.com/.well-known/shopify/monorail/unstable/produce_batch",
+       "erreurs : Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector",
+       "requetes_echec : net::ERR_BLOCKED_BY_CLIENT.Inspector https://mcjnmm-7s.myshopify.com/.well-known/shopify/monorail/unstable/produce_batch"
+      ]
+     },
+     "socle": {
+      "nombre": 0,
+      "cause": "script d'initialisation de navigateur.cjs (appendChild sur un document sans <html>), pas le thème"
+     }
+    },
+    "bandeau_cookies_visible": false
+   },
+   {
+    "n": 33,
+    "geste": "404",
+    "langue": "en",
+    "largeur": 1440,
+    "url": "https://mcjnmm-7s.myshopify.com/en/pages/kiosk-parcours-introuvable-404",
+    "statut": 404,
+    "servi": {
+     "id": 215610753414,
+     "version": "1.12.0",
+     "locale": "en",
+     "barre": false,
+     "bandeau": "masque",
+     "style_socle": true,
+     "defilement": "auto",
+     "langue_ok": true
+    },
+    "debordement_px": 0,
+    "console": {
+     "theme": {
+      "nombre": 0
+     },
+     "a_classer": {
+      "nombre": 0
+     },
+     "shopify": {
+      "nombre": 40,
+      "exemples": [
+       "http : 404 https://mcjnmm-7s.myshopify.com/en/pages/kiosk-parcours-introuvable-404",
+       "erreurs : Failed to load resource: the server responded with a status of 404 (Not Found)",
+       "requetes_echec : net::ERR_FAILED https://cdn.shopify.com/shopifycloud/preview-bar/preview-bar-modules.js"
+      ]
+     },
+     "socle": {
+      "nombre": 0,
+      "cause": "script d'initialisation de navigateur.cjs (appendChild sur un document sans <html>), pas le thème"
+     },
+     "voulu_404": []
+    },
+    "bandeau_cookies_visible": false,
+    "page_404_voulue": true
+   },
+   {
+    "n": 34,
+    "geste": "404",
+    "langue": "en",
+    "largeur": 1440,
+    "url": "https://mcjnmm-7s.myshopify.com/en/products/kiosk-parcours-introuvable-404",
+    "statut": 404,
+    "servi": {
+     "id": 215610753414,
+     "version": "1.12.0",
+     "locale": "en",
+     "barre": false,
+     "bandeau": "masque",
+     "style_socle": true,
+     "defilement": "auto",
+     "langue_ok": true
+    },
+    "debordement_px": 0,
+    "console": {
+     "theme": {
+      "nombre": 0
+     },
+     "a_classer": {
+      "nombre": 0
+     },
+     "shopify": {
+      "nombre": 49,
+      "exemples": [
+       "http : 404 https://mcjnmm-7s.myshopify.com/en/products/kiosk-parcours-introuvable-404",
+       "erreurs : Failed to load resource: the server responded with a status of 404 (Not Found)",
+       "requetes_echec : net::ERR_FAILED https://cdn.shopify.com/shopifycloud/preview-bar/preview-bar-modules.js"
+      ]
+     },
+     "socle": {
+      "nombre": 0,
+      "cause": "script d'initialisation de navigateur.cjs (appendChild sur un document sans <html>), pas le thème"
+     },
+     "voulu_404": []
+    },
+    "bandeau_cookies_visible": false,
+    "page_404_voulue": true
+   },
+   {
+    "n": 35,
+    "geste": "favoris",
+    "langue": "en",
+    "largeur": 1440,
+    "url": "https://mcjnmm-7s.myshopify.com/en/collections/all",
+    "statut": 200,
+    "servi": {
+     "id": 215610753414,
+     "version": "1.12.0",
+     "locale": "en",
+     "barre": false,
+     "bandeau": "masque",
+     "style_socle": true,
+     "defilement": "auto",
+     "langue_ok": true
+    },
+    "debordement_px": 0,
+    "console": {
+     "theme": {
+      "nombre": 0
+     },
+     "a_classer": {
+      "nombre": 0
+     },
+     "shopify": {
+      "nombre": 65,
+      "exemples": [
+       "requetes_echec : net::ERR_FAILED https://cdn.shopify.com/shopifycloud/preview-bar/preview-bar-modules.js",
+       "erreurs : Failed to load resource: net::ERR_FAILED",
+       "requetes_echec : net::ERR_BLOCKED_BY_CLIENT.Inspector https://mcjnmm-7s.myshopify.com/.well-known/shopify/monorail/unstable/produce_batch"
+      ]
+     },
+     "socle": {
+      "nombre": 0,
+      "cause": "script d'initialisation de navigateur.cjs (appendChild sur un document sans <html>), pas le thème"
+     }
+    },
+    "bandeau_cookies_visible": false
+   },
+   {
+    "n": 36,
+    "geste": "favoris",
+    "langue": "en",
+    "largeur": 1440,
+    "url": "https://mcjnmm-7s.myshopify.com/en/pages/flyer-wishlist",
+    "statut": 200,
+    "servi": {
+     "id": 215610753414,
+     "version": "1.12.0",
+     "locale": "en",
+     "barre": false,
+     "bandeau": "masque",
+     "style_socle": true,
+     "defilement": "auto",
+     "langue_ok": true
+    },
+    "debordement_px": 0,
+    "console": {
+     "theme": {
+      "nombre": 0
+     },
+     "a_classer": {
+      "nombre": 0
+     },
+     "shopify": {
+      "nombre": 51,
+      "exemples": [
+       "requetes_echec : net::ERR_FAILED https://cdn.shopify.com/shopifycloud/preview-bar/preview-bar-modules.js",
+       "erreurs : Failed to load resource: net::ERR_FAILED",
+       "requetes_echec : net::ERR_BLOCKED_BY_CLIENT.Inspector https://mcjnmm-7s.myshopify.com/.well-known/shopify/monorail/unstable/produce_batch"
+      ]
+     },
+     "socle": {
+      "nombre": 0,
+      "cause": "script d'initialisation de navigateur.cjs (appendChild sur un document sans <html>), pas le thème"
+     }
+    },
+    "bandeau_cookies_visible": false
+   }
+  ]
+ },
+ "absolus": [],
+ "duree_s": 1422
+}

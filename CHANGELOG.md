@@ -1,6 +1,10 @@
 # Changelog
 
-## [Unreleased]
+## 2.0.0 - 2026-12-12
+
+This is a major version because it adds two global theme settings, "Show more
+images" and "Show rating" (Theme settings › Product cards). Shopify counts a new
+global setting as a major change.
 
 ### Added
 - **Languages**: the theme now ships in Italian, German and Spanish, for the
@@ -128,7 +132,9 @@
   page of 50 products stays under 1,400 page elements. Buttons on a card read their own label
   followed by the product name.
 - **Images**: on the blog, only the first article image loads right away.
-  Article images are sized to the page width.
+  Article images are sized to the page width. On phones, the first image of
+  the split hero, the product gallery and the other image sections comes in a
+  size closer to the screen, so less is downloaded.
 - **Cart changes from apps**: a cart change that an app makes with the
   Shopify cart actions is announced to screen readers, and its error shows
   on the page.

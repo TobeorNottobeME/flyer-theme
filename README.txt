@@ -1,4 +1,4 @@
-FLYER 1.12.0 - free Shopify theme by KIOSK
+FLYER 2.0.0 - free Shopify theme by KIOSK
 https://kioskthemes.com
 
 Languages: English and French (switches with your store language).
