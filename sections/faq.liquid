@@ -73,11 +73,12 @@
               <span class="fl-faq__chevron" aria-hidden="true"></span>
             </summary>
             {%- if faq_answer != blank -%}
-              <div
-                class="fl-faq__answer fl-rte"
-                role="region"
-                aria-labelledby="FaqSummary-{{ section.id }}-{{ block.id }}"
-              >
+              {%- comment -%}
+                No role="region" here: the native <details>/<summary> pair already
+                exposes the answer, and one landmark per question filled the page
+                with landmarks.
+              {%- endcomment -%}
+              <div class="fl-faq__answer fl-rte">
                 {{ faq_answer }}
               </div>
             {%- endif -%}

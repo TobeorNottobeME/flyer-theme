@@ -167,11 +167,12 @@
                   <span class="fl-collapsible__icon" aria-hidden="true"></span>
                 </summary>
                 {%- if row_body != blank -%}
-                  <div
-                    class="fl-collapsible__content fl-rte"
-                    role="region"
-                    aria-labelledby="Summary-{{ section.id }}-{{ block.id }}"
-                  >
+                  {%- comment -%}
+                    No role="region" here: the native <details>/<summary> pair already
+                    exposes the row, and one landmark per row named by its heading
+                    gave the page several landmarks of the same name.
+                  {%- endcomment -%}
+                  <div class="fl-collapsible__content fl-rte">
                     {{ row_body }}
                   </div>
                 {%- endif -%}
