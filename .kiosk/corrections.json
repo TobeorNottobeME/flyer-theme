@@ -2528,27 +2528,27 @@
     },
     {
       "id": "code-sections-hors-demo",
-      "version": "1.13.0",
+      "version": "2.0.0",
       "etat": "corrige",
       "ou": "templates/page.toutes-sections.json:56",
       "commit": "2473a5f",
-      "raison": "La section testimonials, que le marchand peut ajouter, est placée avec les blocs de son preset dans le gabarit de démo templates/page.toutes-sections.json (ligne 56, depuis 7d2fb60, gardée), fond par défaut, sans réglage de ressource de la boutique. Contrôle complet de 8cf98e4 (verifier-theme.py) : code 0, 0 ÉCHEC. Mesure entière signée de 6a13171 sur le thème d'essai 215610753414 (non-regression.py, 77 étapes sur 77, pages sans compte en EN et FR, 1440, 390, 320, 200 %, 400 %) : « DÉFAUTS À CORRIGER (19) » puis « RÉFÉRENCE : première mesure de ce thème » ; aucun des 19 ne vient de ce point : 9 cibles-44 du lien de la notice vidéo, corrigées en 8cf98e4, et 10 fausses alertes d'outil signalées (anneau-aaa ×6, T0730 ×4)."
+      "raison": "La section testimonials, que le marchand peut ajouter, est placée avec les blocs de son preset dans le gabarit de démo templates/page.toutes-sections.json (ligne 56, depuis 7d2fb60, gardée), fond par défaut, sans réglage de ressource de la boutique. Contrôle complet de 8cf98e4 (verifier-theme.py) : code 0, 0 ÉCHEC. Mesure entière signée de 6a13171 sur le thème d'essai 215610753414 (non-regression.py, 77 étapes sur 77, pages sans compte en EN et FR, 1440, 390, 320, 200 %, 400 %) : « DÉFAUTS À CORRIGER (19) » puis « RÉFÉRENCE : première mesure de ce thème » ; aucun des 19 ne vient de ce point : 9 cibles-44 du lien de la notice vidéo, corrigées en 8cf98e4, et 10 fausses alertes d'outil signalées (anneau-aaa ×6, T0730 ×4). Version 2.0.0 : mesure entière signée de 3099618 (77 étapes sur 77, thème d'essai 215610753414) rejugée sans --refaire : 0 défaut, 0 régression ; contrôle complet de l'arbre numéroté 2.0.0 : code 0, 459 OK, 0 ÉCHEC, 0 ALERTE."
     },
     {
       "id": "code-recherche-filtree-filtres-et-tout-effacer-gardes-requete-enc",
-      "version": "1.13.0",
+      "version": "2.0.0",
       "etat": "corrige",
       "ou": "sections/search.liquid:45",
       "commit": "2473a5f",
-      "raison": "search.terms arrive échappé en HTML (l&#39;huile) : les entités &#39; &quot; &lt; &gt; &amp; sont rendues avant url_encode (search.liquid:43-45), la requête n'est encodée qu'une fois. Contrôle complet de 8cf98e4 (verifier-theme.py) : code 0, 0 ÉCHEC, « recherche filtree : filtres et Tout effacer gardes, requete encodee une fois » OK (RECH). Mesure entière signée de 6a13171 sur le thème d'essai 215610753414 (non-regression.py, 77 étapes sur 77, pages sans compte en EN et FR, 1440, 390, 320, 200 %, 400 %) : « DÉFAUTS À CORRIGER (19) » puis « RÉFÉRENCE : première mesure de ce thème » ; aucun des 19 ne vient de ce point : 9 cibles-44 du lien de la notice vidéo, corrigées en 8cf98e4, et 10 fausses alertes d'outil signalées (anneau-aaa ×6, T0730 ×4)."
+      "raison": "search.terms arrive échappé en HTML (l&#39;huile) : les entités &#39; &quot; &lt; &gt; &amp; sont rendues avant url_encode (search.liquid:43-45), la requête n'est encodée qu'une fois. Contrôle complet de 8cf98e4 (verifier-theme.py) : code 0, 0 ÉCHEC, « recherche filtree : filtres et Tout effacer gardes, requete encodee une fois » OK (RECH). Mesure entière signée de 6a13171 sur le thème d'essai 215610753414 (non-regression.py, 77 étapes sur 77, pages sans compte en EN et FR, 1440, 390, 320, 200 %, 400 %) : « DÉFAUTS À CORRIGER (19) » puis « RÉFÉRENCE : première mesure de ce thème » ; aucun des 19 ne vient de ce point : 9 cibles-44 du lien de la notice vidéo, corrigées en 8cf98e4, et 10 fausses alertes d'outil signalées (anneau-aaa ×6, T0730 ×4). Version 2.0.0 : mesure entière signée de 3099618 (77 étapes sur 77, thème d'essai 215610753414) rejugée sans --refaire : 0 défaut, 0 régression ; contrôle complet de l'arbre numéroté 2.0.0 : code 0, 459 OK, 0 ÉCHEC, 0 ALERTE."
     },
     {
       "id": "code-referentiel-ref-accessibilite-3",
-      "version": "1.13.0",
+      "version": "2.0.0",
       "etat": "corrige",
       "ou": "sections/cart-drawer.liquid:102",
       "commit": "69435bb",
-      "raison": "Relevé au contrôle de 658e040 (1.12.0) : 4 relevé(s) T0313 dans sections/cart-drawer.liquid, sections/collection.liquid, sections/featured-collection.liquid, sections/related-products.liquid. Corrigé sur flyer-en-cours (0908fa9, 2473a5f). Contrôle complet de 8cf98e4 (verifier-theme.py) : code 0, 0 ÉCHEC, ref_accessibilite_3 à 0 relevé. Mesure entière signée de 6a13171 sur le thème d'essai 215610753414 (non-regression.py, 77 étapes sur 77, pages sans compte en EN et FR, 1440, 390, 320, 200 %, 400 %) : « DÉFAUTS À CORRIGER (19) » puis « RÉFÉRENCE : première mesure de ce thème » ; aucun des 19 ne vient de ce point : 9 cibles-44 du lien de la notice vidéo, corrigées en 8cf98e4, et 10 fausses alertes d'outil signalées (anneau-aaa ×6, T0730 ×4).",
+      "raison": "Relevé au contrôle de 658e040 (1.12.0) : 4 relevé(s) T0313 dans sections/cart-drawer.liquid, sections/collection.liquid, sections/featured-collection.liquid, sections/related-products.liquid. Corrigé sur flyer-en-cours (0908fa9, 2473a5f). Contrôle complet de 8cf98e4 (verifier-theme.py) : code 0, 0 ÉCHEC, ref_accessibilite_3 à 0 relevé. Mesure entière signée de 6a13171 sur le thème d'essai 215610753414 (non-regression.py, 77 étapes sur 77, pages sans compte en EN et FR, 1440, 390, 320, 200 %, 400 %) : « DÉFAUTS À CORRIGER (19) » puis « RÉFÉRENCE : première mesure de ce thème » ; aucun des 19 ne vient de ce point : 9 cibles-44 du lien de la notice vidéo, corrigées en 8cf98e4, et 10 fausses alertes d'outil signalées (anneau-aaa ×6, T0730 ×4). Version 2.0.0 : mesure entière signée de 3099618 (77 étapes sur 77, thème d'essai 215610753414) rejugée sans --refaire : 0 défaut, 0 régression ; contrôle complet de l'arbre numéroté 2.0.0 : code 0, 459 OK, 0 ÉCHEC, 0 ALERTE.",
       "mesure_sur": [
         "sections/collection.liquid",
         "sections/featured-collection.liquid",
@@ -2557,11 +2557,11 @@
     },
     {
       "id": "code-referentiel-ref-anglais-grammaire-et-style-4",
-      "version": "1.13.0",
+      "version": "2.0.0",
       "etat": "corrige",
       "ou": "README.txt:12",
-      "commit": "2473a5f",
-      "raison": "Relevé au contrôle de 658e040 (1.12.0) : 5 relevé(s) L0377, L0399, L0415 dans README.txt, locales/en.default.json, locales/en.default.schema.json. Corrigé sur flyer-en-cours (0908fa9, 2473a5f). Contrôle complet de 8cf98e4 (verifier-theme.py) : code 0, 0 ÉCHEC, ref_anglais_grammaire_et_style_4 à 0 relevé. Mesure entière signée de 6a13171 sur le thème d'essai 215610753414 (non-regression.py, 77 étapes sur 77, pages sans compte en EN et FR, 1440, 390, 320, 200 %, 400 %) : « DÉFAUTS À CORRIGER (19) » puis « RÉFÉRENCE : première mesure de ce thème » ; aucun des 19 ne vient de ce point : 9 cibles-44 du lien de la notice vidéo, corrigées en 8cf98e4, et 10 fausses alertes d'outil signalées (anneau-aaa ×6, T0730 ×4).",
+      "commit": "9c38a7f",
+      "raison": "Relevé au contrôle de 658e040 (1.12.0) : 5 relevé(s) L0377, L0399, L0415 dans README.txt, locales/en.default.json, locales/en.default.schema.json. Corrigé sur flyer-en-cours (0908fa9, 2473a5f). Contrôle complet de 8cf98e4 (verifier-theme.py) : code 0, 0 ÉCHEC, ref_anglais_grammaire_et_style_4 à 0 relevé. Mesure entière signée de 6a13171 sur le thème d'essai 215610753414 (non-regression.py, 77 étapes sur 77, pages sans compte en EN et FR, 1440, 390, 320, 200 %, 400 %) : « DÉFAUTS À CORRIGER (19) » puis « RÉFÉRENCE : première mesure de ce thème » ; aucun des 19 ne vient de ce point : 9 cibles-44 du lien de la notice vidéo, corrigées en 8cf98e4, et 10 fausses alertes d'outil signalées (anneau-aaa ×6, T0730 ×4). Version 2.0.0 : mesure entière signée de 3099618 (77 étapes sur 77, thème d'essai 215610753414) rejugée sans --refaire : 0 défaut, 0 régression ; contrôle complet de l'arbre numéroté 2.0.0 : code 0, 459 OK, 0 ÉCHEC, 0 ALERTE.",
       "mesure_sur": [
         "locales/en.default.json",
         "locales/en.default.schema.json"
@@ -2569,22 +2569,22 @@
     },
     {
       "id": "code-referentiel-ref-anglais-grammaire-et-style-5",
-      "version": "1.13.0",
+      "version": "2.0.0",
       "etat": "corrige",
       "ou": "locales/en.default.schema.json:40",
       "commit": "6a13171",
-      "raison": "Relevé au contrôle de 658e040 (1.12.0) : 3 relevé(s) L0417, L0420 dans README.txt, locales/en.default.schema.json. Corrigé sur flyer-en-cours (2473a5f). Contrôle complet de 8cf98e4 (verifier-theme.py) : code 0, 0 ÉCHEC, ref_anglais_grammaire_et_style_5 à 0 relevé. Mesure entière signée de 6a13171 sur le thème d'essai 215610753414 (non-regression.py, 77 étapes sur 77, pages sans compte en EN et FR, 1440, 390, 320, 200 %, 400 %) : « DÉFAUTS À CORRIGER (19) » puis « RÉFÉRENCE : première mesure de ce thème » ; aucun des 19 ne vient de ce point : 9 cibles-44 du lien de la notice vidéo, corrigées en 8cf98e4, et 10 fausses alertes d'outil signalées (anneau-aaa ×6, T0730 ×4).",
+      "raison": "Relevé au contrôle de 658e040 (1.12.0) : 3 relevé(s) L0417, L0420 dans README.txt, locales/en.default.schema.json. Corrigé sur flyer-en-cours (2473a5f). Contrôle complet de 8cf98e4 (verifier-theme.py) : code 0, 0 ÉCHEC, ref_anglais_grammaire_et_style_5 à 0 relevé. Mesure entière signée de 6a13171 sur le thème d'essai 215610753414 (non-regression.py, 77 étapes sur 77, pages sans compte en EN et FR, 1440, 390, 320, 200 %, 400 %) : « DÉFAUTS À CORRIGER (19) » puis « RÉFÉRENCE : première mesure de ce thème » ; aucun des 19 ne vient de ce point : 9 cibles-44 du lien de la notice vidéo, corrigées en 8cf98e4, et 10 fausses alertes d'outil signalées (anneau-aaa ×6, T0730 ×4). Version 2.0.0 : mesure entière signée de 3099618 (77 étapes sur 77, thème d'essai 215610753414) rejugée sans --refaire : 0 défaut, 0 régression ; contrôle complet de l'arbre numéroté 2.0.0 : code 0, 459 OK, 0 ÉCHEC, 0 ALERTE.",
       "mesure_sur": [
         "README.txt"
       ]
     },
     {
       "id": "code-referentiel-ref-anglais-mots-confondus-1",
-      "version": "1.13.0",
+      "version": "2.0.0",
       "etat": "corrige",
       "ou": "locales/en.default.schema.json:355",
       "commit": "6a13171",
-      "raison": "Relevé au contrôle de 658e040 (1.12.0) : 6 relevé(s) L1020, L1022 dans CHANGELOG.md, docs/DESIGN.md, locales/en.default.schema.json. Corrigé sur flyer-en-cours (2473a5f). Contrôle complet de 8cf98e4 (verifier-theme.py) : code 0, 0 ÉCHEC, ref_anglais_mots_confondus_1 à 0 relevé. Mesure entière signée de 6a13171 sur le thème d'essai 215610753414 (non-regression.py, 77 étapes sur 77, pages sans compte en EN et FR, 1440, 390, 320, 200 %, 400 %) : « DÉFAUTS À CORRIGER (19) » puis « RÉFÉRENCE : première mesure de ce thème » ; aucun des 19 ne vient de ce point : 9 cibles-44 du lien de la notice vidéo, corrigées en 8cf98e4, et 10 fausses alertes d'outil signalées (anneau-aaa ×6, T0730 ×4).",
+      "raison": "Relevé au contrôle de 658e040 (1.12.0) : 6 relevé(s) L1020, L1022 dans CHANGELOG.md, docs/DESIGN.md, locales/en.default.schema.json. Corrigé sur flyer-en-cours (2473a5f). Contrôle complet de 8cf98e4 (verifier-theme.py) : code 0, 0 ÉCHEC, ref_anglais_mots_confondus_1 à 0 relevé. Mesure entière signée de 6a13171 sur le thème d'essai 215610753414 (non-regression.py, 77 étapes sur 77, pages sans compte en EN et FR, 1440, 390, 320, 200 %, 400 %) : « DÉFAUTS À CORRIGER (19) » puis « RÉFÉRENCE : première mesure de ce thème » ; aucun des 19 ne vient de ce point : 9 cibles-44 du lien de la notice vidéo, corrigées en 8cf98e4, et 10 fausses alertes d'outil signalées (anneau-aaa ×6, T0730 ×4). Version 2.0.0 : mesure entière signée de 3099618 (77 étapes sur 77, thème d'essai 215610753414) rejugée sans --refaire : 0 défaut, 0 régression ; contrôle complet de l'arbre numéroté 2.0.0 : code 0, 459 OK, 0 ÉCHEC, 0 ALERTE.",
       "mesure_sur": [
         "CHANGELOG.md",
         "docs/DESIGN.md"
@@ -2592,35 +2592,35 @@
     },
     {
       "id": "code-referentiel-ref-anglais-royaume-uni-canada-australie-2",
-      "version": "1.13.0",
+      "version": "2.0.0",
       "etat": "corrige",
       "ou": "locales/en.default.schema.json:48",
       "commit": "6a13171",
-      "raison": "Relevé au contrôle de 658e040 (1.12.0) : 1 relevé(s) L0834 dans locales/en.default.schema.json. Corrigé sur flyer-en-cours (2473a5f). Contrôle complet de 8cf98e4 (verifier-theme.py) : code 0, 0 ÉCHEC, ref_anglais_royaume_uni_canada_australie_2 à 0 relevé. Mesure entière signée de 6a13171 sur le thème d'essai 215610753414 (non-regression.py, 77 étapes sur 77, pages sans compte en EN et FR, 1440, 390, 320, 200 %, 400 %) : « DÉFAUTS À CORRIGER (19) » puis « RÉFÉRENCE : première mesure de ce thème » ; aucun des 19 ne vient de ce point : 9 cibles-44 du lien de la notice vidéo, corrigées en 8cf98e4, et 10 fausses alertes d'outil signalées (anneau-aaa ×6, T0730 ×4)."
+      "raison": "Relevé au contrôle de 658e040 (1.12.0) : 1 relevé(s) L0834 dans locales/en.default.schema.json. Corrigé sur flyer-en-cours (2473a5f). Contrôle complet de 8cf98e4 (verifier-theme.py) : code 0, 0 ÉCHEC, ref_anglais_royaume_uni_canada_australie_2 à 0 relevé. Mesure entière signée de 6a13171 sur le thème d'essai 215610753414 (non-regression.py, 77 étapes sur 77, pages sans compte en EN et FR, 1440, 390, 320, 200 %, 400 %) : « DÉFAUTS À CORRIGER (19) » puis « RÉFÉRENCE : première mesure de ce thème » ; aucun des 19 ne vient de ce point : 9 cibles-44 du lien de la notice vidéo, corrigées en 8cf98e4, et 10 fausses alertes d'outil signalées (anneau-aaa ×6, T0730 ×4). Version 2.0.0 : mesure entière signée de 3099618 (77 étapes sur 77, thème d'essai 215610753414) rejugée sans --refaire : 0 défaut, 0 régression ; contrôle complet de l'arbre numéroté 2.0.0 : code 0, 459 OK, 0 ÉCHEC, 0 ALERTE."
     },
     {
       "id": "code-referentiel-ref-anglais-vocabulaire-du-commerce-2",
-      "version": "1.13.0",
+      "version": "2.0.0",
       "etat": "corrige",
       "ou": "locales/en.default.json:467",
       "commit": "abe3a6b",
-      "raison": "Relevé au contrôle de 658e040 (1.12.0) : 1 relevé(s) L0427 dans locales/en.default.json. Corrigé sur flyer-en-cours (0908fa9). Contrôle complet de 8cf98e4 (verifier-theme.py) : code 0, 0 ÉCHEC, ref_anglais_vocabulaire_du_commerce_2 à 0 relevé. Mesure entière signée de 6a13171 sur le thème d'essai 215610753414 (non-regression.py, 77 étapes sur 77, pages sans compte en EN et FR, 1440, 390, 320, 200 %, 400 %) : « DÉFAUTS À CORRIGER (19) » puis « RÉFÉRENCE : première mesure de ce thème » ; aucun des 19 ne vient de ce point : 9 cibles-44 du lien de la notice vidéo, corrigées en 8cf98e4, et 10 fausses alertes d'outil signalées (anneau-aaa ×6, T0730 ×4)."
+      "raison": "Relevé au contrôle de 658e040 (1.12.0) : 1 relevé(s) L0427 dans locales/en.default.json. Corrigé sur flyer-en-cours (0908fa9). Contrôle complet de 8cf98e4 (verifier-theme.py) : code 0, 0 ÉCHEC, ref_anglais_vocabulaire_du_commerce_2 à 0 relevé. Mesure entière signée de 6a13171 sur le thème d'essai 215610753414 (non-regression.py, 77 étapes sur 77, pages sans compte en EN et FR, 1440, 390, 320, 200 %, 400 %) : « DÉFAUTS À CORRIGER (19) » puis « RÉFÉRENCE : première mesure de ce thème » ; aucun des 19 ne vient de ce point : 9 cibles-44 du lien de la notice vidéo, corrigées en 8cf98e4, et 10 fausses alertes d'outil signalées (anneau-aaa ×6, T0730 ×4). Version 2.0.0 : mesure entière signée de 3099618 (77 étapes sur 77, thème d'essai 215610753414) rejugée sans --refaire : 0 défaut, 0 régression ; contrôle complet de l'arbre numéroté 2.0.0 : code 0, 459 OK, 0 ÉCHEC, 0 ALERTE."
     },
     {
       "id": "code-referentiel-ref-anglais-vocabulaire-du-commerce-4",
-      "version": "1.13.0",
+      "version": "2.0.0",
       "etat": "corrige",
       "ou": "locales/en.default.json:361",
       "commit": "abe3a6b",
-      "raison": "Relevé au contrôle de 658e040 (1.12.0) : 1 relevé(s) L0469 dans locales/en.default.json. Corrigé sur flyer-en-cours (0908fa9). Contrôle complet de 8cf98e4 (verifier-theme.py) : code 0, 0 ÉCHEC, ref_anglais_vocabulaire_du_commerce_4 à 0 relevé. Mesure entière signée de 6a13171 sur le thème d'essai 215610753414 (non-regression.py, 77 étapes sur 77, pages sans compte en EN et FR, 1440, 390, 320, 200 %, 400 %) : « DÉFAUTS À CORRIGER (19) » puis « RÉFÉRENCE : première mesure de ce thème » ; aucun des 19 ne vient de ce point : 9 cibles-44 du lien de la notice vidéo, corrigées en 8cf98e4, et 10 fausses alertes d'outil signalées (anneau-aaa ×6, T0730 ×4)."
+      "raison": "Relevé au contrôle de 658e040 (1.12.0) : 1 relevé(s) L0469 dans locales/en.default.json. Corrigé sur flyer-en-cours (0908fa9). Contrôle complet de 8cf98e4 (verifier-theme.py) : code 0, 0 ÉCHEC, ref_anglais_vocabulaire_du_commerce_4 à 0 relevé. Mesure entière signée de 6a13171 sur le thème d'essai 215610753414 (non-regression.py, 77 étapes sur 77, pages sans compte en EN et FR, 1440, 390, 320, 200 %, 400 %) : « DÉFAUTS À CORRIGER (19) » puis « RÉFÉRENCE : première mesure de ce thème » ; aucun des 19 ne vient de ce point : 9 cibles-44 du lien de la notice vidéo, corrigées en 8cf98e4, et 10 fausses alertes d'outil signalées (anneau-aaa ×6, T0730 ×4). Version 2.0.0 : mesure entière signée de 3099618 (77 étapes sur 77, thème d'essai 215610753414) rejugée sans --refaire : 0 défaut, 0 régression ; contrôle complet de l'arbre numéroté 2.0.0 : code 0, 459 OK, 0 ÉCHEC, 0 ALERTE."
     },
     {
       "id": "code-referentiel-ref-architecture-du-theme-1",
-      "version": "1.13.0",
+      "version": "2.0.0",
       "etat": "corrige",
       "ou": "templates/index.json:12",
       "commit": "2473a5f",
-      "raison": "Relevé au contrôle de 658e040 (1.12.0) : 22 relevé(s) T0196 dans sections/footer-group.json, sections/header-group.json, templates/index.json, templates/page.toutes-sections.json. Corrigé sur flyer-en-cours (2473a5f). Contrôle complet de 8cf98e4 (verifier-theme.py) : code 0, 0 ÉCHEC, ref_architecture_du_theme_1 à 0 relevé « a corriger » (2 relevé(s) d'information, non bloquants). Mesure entière signée de 6a13171 sur le thème d'essai 215610753414 (non-regression.py, 77 étapes sur 77, pages sans compte en EN et FR, 1440, 390, 320, 200 %, 400 %) : « DÉFAUTS À CORRIGER (19) » puis « RÉFÉRENCE : première mesure de ce thème » ; aucun des 19 ne vient de ce point : 9 cibles-44 du lien de la notice vidéo, corrigées en 8cf98e4, et 10 fausses alertes d'outil signalées (anneau-aaa ×6, T0730 ×4).",
+      "raison": "Relevé au contrôle de 658e040 (1.12.0) : 22 relevé(s) T0196 dans sections/footer-group.json, sections/header-group.json, templates/index.json, templates/page.toutes-sections.json. Corrigé sur flyer-en-cours (2473a5f). Contrôle complet de 8cf98e4 (verifier-theme.py) : code 0, 0 ÉCHEC, ref_architecture_du_theme_1 à 0 relevé « a corriger » (2 relevé(s) d'information, non bloquants). Mesure entière signée de 6a13171 sur le thème d'essai 215610753414 (non-regression.py, 77 étapes sur 77, pages sans compte en EN et FR, 1440, 390, 320, 200 %, 400 %) : « DÉFAUTS À CORRIGER (19) » puis « RÉFÉRENCE : première mesure de ce thème » ; aucun des 19 ne vient de ce point : 9 cibles-44 du lien de la notice vidéo, corrigées en 8cf98e4, et 10 fausses alertes d'outil signalées (anneau-aaa ×6, T0730 ×4). Version 2.0.0 : mesure entière signée de 3099618 (77 étapes sur 77, thème d'essai 215610753414) rejugée sans --refaire : 0 défaut, 0 régression ; contrôle complet de l'arbre numéroté 2.0.0 : code 0, 459 OK, 0 ÉCHEC, 0 ALERTE.",
       "mesure_sur": [
         "sections/footer-group.json",
         "sections/header-group.json",
@@ -2629,38 +2629,38 @@
     },
     {
       "id": "code-referentiel-ref-architecture-du-theme-3",
-      "version": "1.13.0",
+      "version": "2.0.0",
       "etat": "corrige",
       "ou": "sections/collage.liquid:789",
       "commit": "abe3a6b",
-      "raison": "Relevé au contrôle de 658e040 (1.12.0) : T0204, T0283, T0285 corrigés sur flyer-en-cours (2473a5f, 0908fa9) ; T0217 des 6 autres blocs ne sort plus depuis la correction de l'outil (PR 62, main 3006e6a) ; T0217 du bloc vidéo du collage corrigé en abe3a6b : son réglage principal s'appelle title (à la 1.10.11 ce bloc n'avait que cover_image et video_url : aucun texte de marchand perdu). Contrôle complet de 8cf98e4 (verifier-theme.py) : code 0, 0 ÉCHEC, ref_architecture_du_theme_3 à 0 relevé. Mesure entière signée de 6a13171 sur le thème d'essai 215610753414 (non-regression.py, 77 étapes sur 77, pages sans compte en EN et FR, 1440, 390, 320, 200 %, 400 %) : « DÉFAUTS À CORRIGER (19) » puis « RÉFÉRENCE : première mesure de ce thème » ; aucun des 19 ne vient de ce point : 9 cibles-44 du lien de la notice vidéo, corrigées en 8cf98e4, et 10 fausses alertes d'outil signalées (anneau-aaa ×6, T0730 ×4)."
+      "raison": "Relevé au contrôle de 658e040 (1.12.0) : T0204, T0283, T0285 corrigés sur flyer-en-cours (2473a5f, 0908fa9) ; T0217 des 6 autres blocs ne sort plus depuis la correction de l'outil (PR 62, main 3006e6a) ; T0217 du bloc vidéo du collage corrigé en abe3a6b : son réglage principal s'appelle title (à la 1.10.11 ce bloc n'avait que cover_image et video_url : aucun texte de marchand perdu). Contrôle complet de 8cf98e4 (verifier-theme.py) : code 0, 0 ÉCHEC, ref_architecture_du_theme_3 à 0 relevé. Mesure entière signée de 6a13171 sur le thème d'essai 215610753414 (non-regression.py, 77 étapes sur 77, pages sans compte en EN et FR, 1440, 390, 320, 200 %, 400 %) : « DÉFAUTS À CORRIGER (19) » puis « RÉFÉRENCE : première mesure de ce thème » ; aucun des 19 ne vient de ce point : 9 cibles-44 du lien de la notice vidéo, corrigées en 8cf98e4, et 10 fausses alertes d'outil signalées (anneau-aaa ×6, T0730 ×4). Version 2.0.0 : mesure entière signée de 3099618 (77 étapes sur 77, thème d'essai 215610753414) rejugée sans --refaire : 0 défaut, 0 régression ; contrôle complet de l'arbre numéroté 2.0.0 : code 0, 459 OK, 0 ÉCHEC, 0 ALERTE."
     },
     {
       "id": "code-referentiel-ref-boutons-taille-et-espacement-1",
-      "version": "1.13.0",
+      "version": "2.0.0",
       "etat": "corrige",
       "ou": "sections/collection.liquid:481",
-      "commit": "69435bb",
-      "raison": "Relevé au contrôle de 658e040 (1.12.0) : 1 relevé(s) T0490 dans sections/collection.liquid. Corrigé sur flyer-en-cours (0908fa9). Contrôle complet de 8cf98e4 (verifier-theme.py) : code 0, 0 ÉCHEC, ref_boutons_taille_et_espacement_1 à 0 relevé. Mesure entière signée de 6a13171 sur le thème d'essai 215610753414 (non-regression.py, 77 étapes sur 77, pages sans compte en EN et FR, 1440, 390, 320, 200 %, 400 %) : « DÉFAUTS À CORRIGER (19) » puis « RÉFÉRENCE : première mesure de ce thème » ; aucun des 19 ne vient de ce point : 9 cibles-44 du lien de la notice vidéo, corrigées en 8cf98e4, et 10 fausses alertes d'outil signalées (anneau-aaa ×6, T0730 ×4)."
+      "commit": "3099618",
+      "raison": "Relevé au contrôle de 658e040 (1.12.0) : 1 relevé(s) T0490 dans sections/collection.liquid. Corrigé sur flyer-en-cours (0908fa9). Contrôle complet de 8cf98e4 (verifier-theme.py) : code 0, 0 ÉCHEC, ref_boutons_taille_et_espacement_1 à 0 relevé. Mesure entière signée de 6a13171 sur le thème d'essai 215610753414 (non-regression.py, 77 étapes sur 77, pages sans compte en EN et FR, 1440, 390, 320, 200 %, 400 %) : « DÉFAUTS À CORRIGER (19) » puis « RÉFÉRENCE : première mesure de ce thème » ; aucun des 19 ne vient de ce point : 9 cibles-44 du lien de la notice vidéo, corrigées en 8cf98e4, et 10 fausses alertes d'outil signalées (anneau-aaa ×6, T0730 ×4). Version 2.0.0 : mesure entière signée de 3099618 (77 étapes sur 77, thème d'essai 215610753414) rejugée sans --refaire : 0 défaut, 0 régression ; contrôle complet de l'arbre numéroté 2.0.0 : code 0, 459 OK, 0 ÉCHEC, 0 ALERTE."
     },
     {
       "id": "code-referentiel-ref-cas-limites-2",
-      "version": "1.13.0",
+      "version": "2.0.0",
       "etat": "corrige",
       "ou": "sections/featured-product.liquid:1007",
-      "commit": "6a13171",
-      "raison": "Relevé au contrôle de 658e040 (1.12.0) : 2 relevé(s) T1340 dans assets/quick-view.js, sections/featured-product.liquid. Corrigé sur flyer-en-cours (0908fa9, 2473a5f). Contrôle complet de 8cf98e4 (verifier-theme.py) : code 0, 0 ÉCHEC, ref_cas_limites_2 à 0 relevé. Mesure entière signée de 6a13171 sur le thème d'essai 215610753414 (non-regression.py, 77 étapes sur 77, pages sans compte en EN et FR, 1440, 390, 320, 200 %, 400 %) : « DÉFAUTS À CORRIGER (19) » puis « RÉFÉRENCE : première mesure de ce thème » ; aucun des 19 ne vient de ce point : 9 cibles-44 du lien de la notice vidéo, corrigées en 8cf98e4, et 10 fausses alertes d'outil signalées (anneau-aaa ×6, T0730 ×4).",
+      "commit": "3099618",
+      "raison": "Relevé au contrôle de 658e040 (1.12.0) : 2 relevé(s) T1340 dans assets/quick-view.js, sections/featured-product.liquid. Corrigé sur flyer-en-cours (0908fa9, 2473a5f). Contrôle complet de 8cf98e4 (verifier-theme.py) : code 0, 0 ÉCHEC, ref_cas_limites_2 à 0 relevé. Mesure entière signée de 6a13171 sur le thème d'essai 215610753414 (non-regression.py, 77 étapes sur 77, pages sans compte en EN et FR, 1440, 390, 320, 200 %, 400 %) : « DÉFAUTS À CORRIGER (19) » puis « RÉFÉRENCE : première mesure de ce thème » ; aucun des 19 ne vient de ce point : 9 cibles-44 du lien de la notice vidéo, corrigées en 8cf98e4, et 10 fausses alertes d'outil signalées (anneau-aaa ×6, T0730 ×4). Version 2.0.0 : mesure entière signée de 3099618 (77 étapes sur 77, thème d'essai 215610753414) rejugée sans --refaire : 0 défaut, 0 régression ; contrôle complet de l'arbre numéroté 2.0.0 : code 0, 459 OK, 0 ÉCHEC, 0 ALERTE.",
       "mesure_sur": [
         "assets/quick-view.js"
       ]
     },
     {
       "id": "code-referentiel-ref-cas-limites-3",
-      "version": "1.13.0",
+      "version": "2.0.0",
       "etat": "corrige",
       "ou": "sections/search.liquid:18",
       "commit": "2473a5f",
-      "raison": "Relevé au contrôle de 658e040 (1.12.0) : 4 relevé(s) T1378, T1405 dans sections/product.liquid, sections/search.liquid, snippets/facets-toolbar.liquid. Corrigé sur flyer-en-cours (0908fa9, 2473a5f). Contrôle complet de 8cf98e4 (verifier-theme.py) : code 0, 0 ÉCHEC, ref_cas_limites_3 à 0 relevé. Mesure entière signée de 6a13171 sur le thème d'essai 215610753414 (non-regression.py, 77 étapes sur 77, pages sans compte en EN et FR, 1440, 390, 320, 200 %, 400 %) : « DÉFAUTS À CORRIGER (19) » puis « RÉFÉRENCE : première mesure de ce thème » ; aucun des 19 ne vient de ce point : 9 cibles-44 du lien de la notice vidéo, corrigées en 8cf98e4, et 10 fausses alertes d'outil signalées (anneau-aaa ×6, T0730 ×4).",
+      "raison": "Relevé au contrôle de 658e040 (1.12.0) : 4 relevé(s) T1378, T1405 dans sections/product.liquid, sections/search.liquid, snippets/facets-toolbar.liquid. Corrigé sur flyer-en-cours (0908fa9, 2473a5f). Contrôle complet de 8cf98e4 (verifier-theme.py) : code 0, 0 ÉCHEC, ref_cas_limites_3 à 0 relevé. Mesure entière signée de 6a13171 sur le thème d'essai 215610753414 (non-regression.py, 77 étapes sur 77, pages sans compte en EN et FR, 1440, 390, 320, 200 %, 400 %) : « DÉFAUTS À CORRIGER (19) » puis « RÉFÉRENCE : première mesure de ce thème » ; aucun des 19 ne vient de ce point : 9 cibles-44 du lien de la notice vidéo, corrigées en 8cf98e4, et 10 fausses alertes d'outil signalées (anneau-aaa ×6, T0730 ×4). Version 2.0.0 : mesure entière signée de 3099618 (77 étapes sur 77, thème d'essai 215610753414) rejugée sans --refaire : 0 défaut, 0 régression ; contrôle complet de l'arbre numéroté 2.0.0 : code 0, 459 OK, 0 ÉCHEC, 0 ALERTE.",
       "mesure_sur": [
         "sections/product.liquid",
         "snippets/facets-toolbar.liquid"
@@ -2668,11 +2668,11 @@
     },
     {
       "id": "code-referentiel-ref-consentement-et-droit-pays-anglophones-1",
-      "version": "1.13.0",
+      "version": "2.0.0",
       "etat": "corrige",
       "ou": "sections/email-signup-banner.liquid:115",
       "commit": "2473a5f",
-      "raison": "Relevé au contrôle de 658e040 (1.12.0) : 3 relevé(s) L0962 dans sections/email-signup-banner.liquid, sections/footer.liquid, sections/newsletter.liquid. Corrigé sur flyer-en-cours (0908fa9, 2473a5f). Contrôle complet de 8cf98e4 (verifier-theme.py) : code 0, 0 ÉCHEC, ref_consentement_et_droit_pays_anglophones_1 à 0 relevé. Mesure entière signée de 6a13171 sur le thème d'essai 215610753414 (non-regression.py, 77 étapes sur 77, pages sans compte en EN et FR, 1440, 390, 320, 200 %, 400 %) : « DÉFAUTS À CORRIGER (19) » puis « RÉFÉRENCE : première mesure de ce thème » ; aucun des 19 ne vient de ce point : 9 cibles-44 du lien de la notice vidéo, corrigées en 8cf98e4, et 10 fausses alertes d'outil signalées (anneau-aaa ×6, T0730 ×4).",
+      "raison": "Relevé au contrôle de 658e040 (1.12.0) : 3 relevé(s) L0962 dans sections/email-signup-banner.liquid, sections/footer.liquid, sections/newsletter.liquid. Corrigé sur flyer-en-cours (0908fa9, 2473a5f). Contrôle complet de 8cf98e4 (verifier-theme.py) : code 0, 0 ÉCHEC, ref_consentement_et_droit_pays_anglophones_1 à 0 relevé. Mesure entière signée de 6a13171 sur le thème d'essai 215610753414 (non-regression.py, 77 étapes sur 77, pages sans compte en EN et FR, 1440, 390, 320, 200 %, 400 %) : « DÉFAUTS À CORRIGER (19) » puis « RÉFÉRENCE : première mesure de ce thème » ; aucun des 19 ne vient de ce point : 9 cibles-44 du lien de la notice vidéo, corrigées en 8cf98e4, et 10 fausses alertes d'outil signalées (anneau-aaa ×6, T0730 ×4). Version 2.0.0 : mesure entière signée de 3099618 (77 étapes sur 77, thème d'essai 215610753414) rejugée sans --refaire : 0 défaut, 0 régression ; contrôle complet de l'arbre numéroté 2.0.0 : code 0, 459 OK, 0 ÉCHEC, 0 ALERTE.",
       "mesure_sur": [
         "sections/footer.liquid",
         "sections/newsletter.liquid"
@@ -2680,22 +2680,22 @@
     },
     {
       "id": "code-referentiel-ref-consentement-et-droit-pays-anglophones-2",
-      "version": "1.13.0",
+      "version": "2.0.0",
       "etat": "corrige",
-      "ou": "sections/product.liquid:1324",
-      "commit": "8cf98e4",
-      "raison": "Relevé au contrôle de 658e040 (1.12.0) : 2 relevé(s) L0981, L0987 dans sections/product.liquid, snippets/product-card.liquid. Corrigé sur flyer-en-cours (0908fa9). Contrôle complet de 8cf98e4 (verifier-theme.py) : code 0, 0 ÉCHEC, ref_consentement_et_droit_pays_anglophones_2 à 0 relevé. Mesure entière signée de 6a13171 sur le thème d'essai 215610753414 (non-regression.py, 77 étapes sur 77, pages sans compte en EN et FR, 1440, 390, 320, 200 %, 400 %) : « DÉFAUTS À CORRIGER (19) » puis « RÉFÉRENCE : première mesure de ce thème » ; aucun des 19 ne vient de ce point : 9 cibles-44 du lien de la notice vidéo, corrigées en 8cf98e4, et 10 fausses alertes d'outil signalées (anneau-aaa ×6, T0730 ×4). Fichier retouché en 8cf98e4 après cette mesure (cibles de 44 px), remesuré en ciblé sur le thème d'essai : a11y.cjs sur pages/flyer-all-sections, EN 1440 et EN/FR 390, 320, 200 %, 400 % : lien de la notice vidéo 151,4 × 44,8 (EN) et 190,7 × 44,8 (FR) au lieu de 151 × 29, 0 relevé sur lui ; sonde du rendu : lien du résumé d'erreurs du contact 121,3 × 49,6, retour et lien de politique de la fiche 44 px de haut à 1440 et 48 à 390.",
+      "ou": "sections/product.liquid:1331",
+      "commit": "3099618",
+      "raison": "Relevé au contrôle de 658e040 (1.12.0) : 2 relevé(s) L0981, L0987 dans sections/product.liquid, snippets/product-card.liquid. Corrigé sur flyer-en-cours (0908fa9). Contrôle complet de 8cf98e4 (verifier-theme.py) : code 0, 0 ÉCHEC, ref_consentement_et_droit_pays_anglophones_2 à 0 relevé. Mesure entière signée de 6a13171 sur le thème d'essai 215610753414 (non-regression.py, 77 étapes sur 77, pages sans compte en EN et FR, 1440, 390, 320, 200 %, 400 %) : « DÉFAUTS À CORRIGER (19) » puis « RÉFÉRENCE : première mesure de ce thème » ; aucun des 19 ne vient de ce point : 9 cibles-44 du lien de la notice vidéo, corrigées en 8cf98e4, et 10 fausses alertes d'outil signalées (anneau-aaa ×6, T0730 ×4). Fichier retouché en 8cf98e4 après cette mesure (cibles de 44 px), remesuré en ciblé sur le thème d'essai : a11y.cjs sur pages/flyer-all-sections, EN 1440 et EN/FR 390, 320, 200 %, 400 % : lien de la notice vidéo 151,4 × 44,8 (EN) et 190,7 × 44,8 (FR) au lieu de 151 × 29, 0 relevé sur lui ; sonde du rendu : lien du résumé d'erreurs du contact 121,3 × 49,6, retour et lien de politique de la fiche 44 px de haut à 1440 et 48 à 390. Version 2.0.0 : mesure entière signée de 3099618 (77 étapes sur 77, thème d'essai 215610753414) rejugée sans --refaire : 0 défaut, 0 régression ; contrôle complet de l'arbre numéroté 2.0.0 : code 0, 459 OK, 0 ÉCHEC, 0 ALERTE.",
       "mesure_sur": [
         "snippets/product-card.liquid"
       ]
     },
     {
       "id": "code-referentiel-ref-controle-qualite-de-la-langue-1",
-      "version": "1.13.0",
+      "version": "2.0.0",
       "etat": "corrige",
       "ou": "sections/collapsible-content.liquid:493",
-      "commit": "0908fa9",
-      "raison": "Relevé au contrôle de 658e040 (1.12.0) : 17 relevé(s) T1910 dans sections/collapsible-content.liquid, sections/email-signup-banner.liquid, sections/faq.liquid, sections/hero-split.liquid, sections/image-banner.liquid, sections/lookbook.liquid. Corrigé sur flyer-en-cours (0908fa9, 2473a5f). Contrôle complet de 8cf98e4 (verifier-theme.py) : code 0, 0 ÉCHEC, ref_controle_qualite_de_la_langue_1 à 0 relevé. Mesure entière signée de 6a13171 sur le thème d'essai 215610753414 (non-regression.py, 77 étapes sur 77, pages sans compte en EN et FR, 1440, 390, 320, 200 %, 400 %) : « DÉFAUTS À CORRIGER (19) » puis « RÉFÉRENCE : première mesure de ce thème » ; aucun des 19 ne vient de ce point : 9 cibles-44 du lien de la notice vidéo, corrigées en 8cf98e4, et 10 fausses alertes d'outil signalées (anneau-aaa ×6, T0730 ×4).",
+      "commit": "3099618",
+      "raison": "Relevé au contrôle de 658e040 (1.12.0) : 17 relevé(s) T1910 dans sections/collapsible-content.liquid, sections/email-signup-banner.liquid, sections/faq.liquid, sections/hero-split.liquid, sections/image-banner.liquid, sections/lookbook.liquid. Corrigé sur flyer-en-cours (0908fa9, 2473a5f). Contrôle complet de 8cf98e4 (verifier-theme.py) : code 0, 0 ÉCHEC, ref_controle_qualite_de_la_langue_1 à 0 relevé. Mesure entière signée de 6a13171 sur le thème d'essai 215610753414 (non-regression.py, 77 étapes sur 77, pages sans compte en EN et FR, 1440, 390, 320, 200 %, 400 %) : « DÉFAUTS À CORRIGER (19) » puis « RÉFÉRENCE : première mesure de ce thème » ; aucun des 19 ne vient de ce point : 9 cibles-44 du lien de la notice vidéo, corrigées en 8cf98e4, et 10 fausses alertes d'outil signalées (anneau-aaa ×6, T0730 ×4). Version 2.0.0 : mesure entière signée de 3099618 (77 étapes sur 77, thème d'essai 215610753414) rejugée sans --refaire : 0 défaut, 0 régression ; contrôle complet de l'arbre numéroté 2.0.0 : code 0, 459 OK, 0 ÉCHEC, 0 ALERTE.",
       "mesure_sur": [
         "sections/email-signup-banner.liquid",
         "sections/faq.liquid",
@@ -2706,30 +2706,30 @@
     },
     {
       "id": "code-referentiel-ref-controle-qualite-de-la-langue-2",
-      "version": "1.13.0",
+      "version": "2.0.0",
       "etat": "corrige",
       "ou": "docs/DESIGN.md:43",
       "commit": "2473a5f",
-      "raison": "Relevé au contrôle de 658e040 (1.12.0) : 4 relevé(s) T1912 dans docs/DESIGN.md, docs/INSTALLATION.md. Corrigé sur flyer-en-cours (2473a5f). Contrôle complet de 8cf98e4 (verifier-theme.py) : code 0, 0 ÉCHEC, ref_controle_qualite_de_la_langue_2 à 0 relevé « a corriger » (7 relevé(s) d'information, non bloquants). Mesure entière signée de 6a13171 sur le thème d'essai 215610753414 (non-regression.py, 77 étapes sur 77, pages sans compte en EN et FR, 1440, 390, 320, 200 %, 400 %) : « DÉFAUTS À CORRIGER (19) » puis « RÉFÉRENCE : première mesure de ce thème » ; aucun des 19 ne vient de ce point : 9 cibles-44 du lien de la notice vidéo, corrigées en 8cf98e4, et 10 fausses alertes d'outil signalées (anneau-aaa ×6, T0730 ×4).",
+      "raison": "Relevé au contrôle de 658e040 (1.12.0) : 4 relevé(s) T1912 dans docs/DESIGN.md, docs/INSTALLATION.md. Corrigé sur flyer-en-cours (2473a5f). Contrôle complet de 8cf98e4 (verifier-theme.py) : code 0, 0 ÉCHEC, ref_controle_qualite_de_la_langue_2 à 0 relevé « a corriger » (7 relevé(s) d'information, non bloquants). Mesure entière signée de 6a13171 sur le thème d'essai 215610753414 (non-regression.py, 77 étapes sur 77, pages sans compte en EN et FR, 1440, 390, 320, 200 %, 400 %) : « DÉFAUTS À CORRIGER (19) » puis « RÉFÉRENCE : première mesure de ce thème » ; aucun des 19 ne vient de ce point : 9 cibles-44 du lien de la notice vidéo, corrigées en 8cf98e4, et 10 fausses alertes d'outil signalées (anneau-aaa ×6, T0730 ×4). Version 2.0.0 : mesure entière signée de 3099618 (77 étapes sur 77, thème d'essai 215610753414) rejugée sans --refaire : 0 défaut, 0 régression ; contrôle complet de l'arbre numéroté 2.0.0 : code 0, 459 OK, 0 ÉCHEC, 0 ALERTE.",
       "mesure_sur": [
         "docs/INSTALLATION.md"
       ]
     },
     {
       "id": "code-referentiel-ref-deroule-de-travail-qa-1",
-      "version": "1.13.0",
+      "version": "2.0.0",
       "etat": "corrige",
       "ou": ".theme-check.yml:3",
       "commit": "2473a5f",
-      "raison": "Relevé au contrôle de 658e040 (1.12.0) : T1434 (nom du préréglage « Flyer ») et T1439 (AssetSizeJavaScript et AssetSizeCSS activés, severity error, seuils 10 000 et 100 000) corrigés en 2473a5f ; T1429 sur les entrées publiées du CHANGELOG ne sort plus depuis la correction de l'outil (PR 62). Contrôle complet de 8cf98e4 (verifier-theme.py) : code 0, 0 ÉCHEC, ref_deroule_de_travail_qa_1 à 0 relevé « a corriger » (4 relevé(s) d'information, non bloquants). Mesure entière signée de 6a13171 sur le thème d'essai 215610753414 (non-regression.py, 77 étapes sur 77, pages sans compte en EN et FR, 1440, 390, 320, 200 %, 400 %) : « DÉFAUTS À CORRIGER (19) » puis « RÉFÉRENCE : première mesure de ce thème » ; aucun des 19 ne vient de ce point : 9 cibles-44 du lien de la notice vidéo, corrigées en 8cf98e4, et 10 fausses alertes d'outil signalées (anneau-aaa ×6, T0730 ×4)."
+      "raison": "Relevé au contrôle de 658e040 (1.12.0) : T1434 (nom du préréglage « Flyer ») et T1439 (AssetSizeJavaScript et AssetSizeCSS activés, severity error, seuils 10 000 et 100 000) corrigés en 2473a5f ; T1429 sur les entrées publiées du CHANGELOG ne sort plus depuis la correction de l'outil (PR 62). Contrôle complet de 8cf98e4 (verifier-theme.py) : code 0, 0 ÉCHEC, ref_deroule_de_travail_qa_1 à 0 relevé « a corriger » (4 relevé(s) d'information, non bloquants). Mesure entière signée de 6a13171 sur le thème d'essai 215610753414 (non-regression.py, 77 étapes sur 77, pages sans compte en EN et FR, 1440, 390, 320, 200 %, 400 %) : « DÉFAUTS À CORRIGER (19) » puis « RÉFÉRENCE : première mesure de ce thème » ; aucun des 19 ne vient de ce point : 9 cibles-44 du lien de la notice vidéo, corrigées en 8cf98e4, et 10 fausses alertes d'outil signalées (anneau-aaa ×6, T0730 ×4). Version 2.0.0 : mesure entière signée de 3099618 (77 étapes sur 77, thème d'essai 215610753414) rejugée sans --refaire : 0 défaut, 0 régression ; contrôle complet de l'arbre numéroté 2.0.0 : code 0, 459 OK, 0 ÉCHEC, 0 ALERTE."
     },
     {
       "id": "code-referentiel-ref-editeur-de-theme-1",
-      "version": "1.13.0",
+      "version": "2.0.0",
       "etat": "corrige",
-      "ou": "sections/hero-split.liquid:487",
-      "commit": "69435bb",
-      "raison": "Relevé au contrôle de 658e040 (1.12.0) : 7 relevé(s) T1126 dans sections/hero-split.liquid, sections/multicolumn.liquid, sections/multirow.liquid, sections/rich-text.liquid, sections/size-guide.liquid, sections/video.liquid. Corrigé sur flyer-en-cours (0908fa9, 2473a5f). Contrôle complet de 8cf98e4 (verifier-theme.py) : code 0, 0 ÉCHEC, ref_editeur_de_theme_1 à 0 relevé. Mesure entière signée de 6a13171 sur le thème d'essai 215610753414 (non-regression.py, 77 étapes sur 77, pages sans compte en EN et FR, 1440, 390, 320, 200 %, 400 %) : « DÉFAUTS À CORRIGER (19) » puis « RÉFÉRENCE : première mesure de ce thème » ; aucun des 19 ne vient de ce point : 9 cibles-44 du lien de la notice vidéo, corrigées en 8cf98e4, et 10 fausses alertes d'outil signalées (anneau-aaa ×6, T0730 ×4).",
+      "ou": "sections/hero-split.liquid:493",
+      "commit": "3099618",
+      "raison": "Relevé au contrôle de 658e040 (1.12.0) : 7 relevé(s) T1126 dans sections/hero-split.liquid, sections/multicolumn.liquid, sections/multirow.liquid, sections/rich-text.liquid, sections/size-guide.liquid, sections/video.liquid. Corrigé sur flyer-en-cours (0908fa9, 2473a5f). Contrôle complet de 8cf98e4 (verifier-theme.py) : code 0, 0 ÉCHEC, ref_editeur_de_theme_1 à 0 relevé. Mesure entière signée de 6a13171 sur le thème d'essai 215610753414 (non-regression.py, 77 étapes sur 77, pages sans compte en EN et FR, 1440, 390, 320, 200 %, 400 %) : « DÉFAUTS À CORRIGER (19) » puis « RÉFÉRENCE : première mesure de ce thème » ; aucun des 19 ne vient de ce point : 9 cibles-44 du lien de la notice vidéo, corrigées en 8cf98e4, et 10 fausses alertes d'outil signalées (anneau-aaa ×6, T0730 ×4). Version 2.0.0 : mesure entière signée de 3099618 (77 étapes sur 77, thème d'essai 215610753414) rejugée sans --refaire : 0 défaut, 0 régression ; contrôle complet de l'arbre numéroté 2.0.0 : code 0, 459 OK, 0 ÉCHEC, 0 ALERTE.",
       "mesure_sur": [
         "sections/multicolumn.liquid",
         "sections/multirow.liquid",
@@ -2742,36 +2742,36 @@
       "id": "code-referentiel-ref-editeur-de-theme-2",
       "version": "1.12.0",
       "etat": "defaut_outil",
-      "ou": "CHANGELOG.md:244",
+      "ou": "CHANGELOG.md:250",
       "commit": "8cf98e4",
       "raison": "T1156 ×2 sur deux entrées publiées du CHANGELOG (rappel « Important: » de la 1.11.1 et option « Image zoom » de la 1.5.0), lignes inchangées depuis 746be16 : versions vendues dont le journal ne se réécrit pas. L'outil a été corrigé (PR 62) : ref_editeur_de_theme_2 à 0 relevé au contrôle complet de 8cf98e4."
     },
     {
       "id": "code-referentiel-ref-editeur-de-theme-3",
-      "version": "1.12.0",
-      "etat": "defaut_outil",
+      "version": "2.0.0",
+      "etat": "corrige",
       "ou": "release-notes.md:1",
-      "commit": "8cf98e4",
-      "raison": "T1125 corrigé sur flyer-en-cours ; T1174 (bloc vidéo du collage) corrigé en abe3a6b (réglage principal title). Reste, au contrôle complet de 8cf98e4, T1157 « aucune entrée pour la version 1.12.0 (theme_version) » : les notes décrivent la version à venir (## 1.13.0) et le contrôle les compare à theme_version, qui ne passe à 1.13.0 qu'après un contrôle propre (C36-2, V26) ; T0139 dit l'inverse si le titre est 1.12.0. Aucun état des notes ne passe les deux avant le numéro : défaut de l'outil, signalé à la session des outils."
+      "commit": "7a60950",
+      "raison": "T1125 corrigé sur flyer-en-cours, T1174 (bloc vidéo du collage) corrigé en abe3a6b ; T1157, T0139 et T1705 sur release-notes.md : la session des outils a jugé le titre « ## 1.13.0 » de la première ligne un vrai défaut (complément 0d660aab) ; retiré en 7a60950 (le fichier ne porte qu'un résumé et des titres H3, comme release-notes.fr.md). Contrôle complet de l'arbre numéroté 2.0.0 (outils f40d40d) : code 0, 459 OK, 0 ÉCHEC, 0 ALERTE ; ref_editeur_de_theme_3 à 0 relevé."
     },
     {
       "id": "code-referentiel-ref-ergonomie-e-commerce-1",
-      "version": "1.13.0",
+      "version": "2.0.0",
       "etat": "corrige",
       "ou": "sections/product.liquid:67",
-      "commit": "8cf98e4",
-      "raison": "Relevé au contrôle de 658e040 (1.12.0) : 2 relevé(s) T0604, T0606 dans sections/product.liquid, snippets/media-zoom.liquid. Corrigé sur flyer-en-cours (0908fa9). Contrôle complet de 8cf98e4 (verifier-theme.py) : code 0, 0 ÉCHEC, ref_ergonomie_e_commerce_1 à 0 relevé. Mesure entière signée de 6a13171 sur le thème d'essai 215610753414 (non-regression.py, 77 étapes sur 77, pages sans compte en EN et FR, 1440, 390, 320, 200 %, 400 %) : « DÉFAUTS À CORRIGER (19) » puis « RÉFÉRENCE : première mesure de ce thème » ; aucun des 19 ne vient de ce point : 9 cibles-44 du lien de la notice vidéo, corrigées en 8cf98e4, et 10 fausses alertes d'outil signalées (anneau-aaa ×6, T0730 ×4). Fichier retouché en 8cf98e4 après cette mesure (cibles de 44 px), remesuré en ciblé sur le thème d'essai : a11y.cjs sur pages/flyer-all-sections, EN 1440 et EN/FR 390, 320, 200 %, 400 % : lien de la notice vidéo 151,4 × 44,8 (EN) et 190,7 × 44,8 (FR) au lieu de 151 × 29, 0 relevé sur lui ; sonde du rendu : lien du résumé d'erreurs du contact 121,3 × 49,6, retour et lien de politique de la fiche 44 px de haut à 1440 et 48 à 390.",
+      "commit": "3099618",
+      "raison": "Relevé au contrôle de 658e040 (1.12.0) : 2 relevé(s) T0604, T0606 dans sections/product.liquid, snippets/media-zoom.liquid. Corrigé sur flyer-en-cours (0908fa9). Contrôle complet de 8cf98e4 (verifier-theme.py) : code 0, 0 ÉCHEC, ref_ergonomie_e_commerce_1 à 0 relevé. Mesure entière signée de 6a13171 sur le thème d'essai 215610753414 (non-regression.py, 77 étapes sur 77, pages sans compte en EN et FR, 1440, 390, 320, 200 %, 400 %) : « DÉFAUTS À CORRIGER (19) » puis « RÉFÉRENCE : première mesure de ce thème » ; aucun des 19 ne vient de ce point : 9 cibles-44 du lien de la notice vidéo, corrigées en 8cf98e4, et 10 fausses alertes d'outil signalées (anneau-aaa ×6, T0730 ×4). Fichier retouché en 8cf98e4 après cette mesure (cibles de 44 px), remesuré en ciblé sur le thème d'essai : a11y.cjs sur pages/flyer-all-sections, EN 1440 et EN/FR 390, 320, 200 %, 400 % : lien de la notice vidéo 151,4 × 44,8 (EN) et 190,7 × 44,8 (FR) au lieu de 151 × 29, 0 relevé sur lui ; sonde du rendu : lien du résumé d'erreurs du contact 121,3 × 49,6, retour et lien de politique de la fiche 44 px de haut à 1440 et 48 à 390. Version 2.0.0 : mesure entière signée de 3099618 (77 étapes sur 77, thème d'essai 215610753414) rejugée sans --refaire : 0 défaut, 0 régression ; contrôle complet de l'arbre numéroté 2.0.0 : code 0, 459 OK, 0 ÉCHEC, 0 ALERTE.",
       "mesure_sur": [
         "snippets/media-zoom.liquid"
       ]
     },
     {
       "id": "code-referentiel-ref-ergonomie-e-commerce-2",
-      "version": "1.13.0",
+      "version": "2.0.0",
       "etat": "corrige",
       "ou": "sections/featured-product.liquid:399",
-      "commit": "6a13171",
-      "raison": "Relevé au contrôle de 658e040 (1.12.0) : 10 relevé(s) T0620, T0623, T0631, T0635, T0641 dans sections/cart-drawer.liquid, sections/featured-product.liquid, sections/product.liquid, sections/quick-order-list.liquid, sections/quick-view.liquid, snippets/quick-add.liquid. Corrigé sur flyer-en-cours (0908fa9, 2473a5f). Contrôle complet de 8cf98e4 (verifier-theme.py) : code 0, 0 ÉCHEC, ref_ergonomie_e_commerce_2 à 0 relevé. Mesure entière signée de 6a13171 sur le thème d'essai 215610753414 (non-regression.py, 77 étapes sur 77, pages sans compte en EN et FR, 1440, 390, 320, 200 %, 400 %) : « DÉFAUTS À CORRIGER (19) » puis « RÉFÉRENCE : première mesure de ce thème » ; aucun des 19 ne vient de ce point : 9 cibles-44 du lien de la notice vidéo, corrigées en 8cf98e4, et 10 fausses alertes d'outil signalées (anneau-aaa ×6, T0730 ×4).",
+      "commit": "3099618",
+      "raison": "Relevé au contrôle de 658e040 (1.12.0) : 10 relevé(s) T0620, T0623, T0631, T0635, T0641 dans sections/cart-drawer.liquid, sections/featured-product.liquid, sections/product.liquid, sections/quick-order-list.liquid, sections/quick-view.liquid, snippets/quick-add.liquid. Corrigé sur flyer-en-cours (0908fa9, 2473a5f). Contrôle complet de 8cf98e4 (verifier-theme.py) : code 0, 0 ÉCHEC, ref_ergonomie_e_commerce_2 à 0 relevé. Mesure entière signée de 6a13171 sur le thème d'essai 215610753414 (non-regression.py, 77 étapes sur 77, pages sans compte en EN et FR, 1440, 390, 320, 200 %, 400 %) : « DÉFAUTS À CORRIGER (19) » puis « RÉFÉRENCE : première mesure de ce thème » ; aucun des 19 ne vient de ce point : 9 cibles-44 du lien de la notice vidéo, corrigées en 8cf98e4, et 10 fausses alertes d'outil signalées (anneau-aaa ×6, T0730 ×4). Version 2.0.0 : mesure entière signée de 3099618 (77 étapes sur 77, thème d'essai 215610753414) rejugée sans --refaire : 0 défaut, 0 régression ; contrôle complet de l'arbre numéroté 2.0.0 : code 0, 459 OK, 0 ÉCHEC, 0 ALERTE.",
       "mesure_sur": [
         "sections/cart-drawer.liquid",
         "sections/product.liquid",
@@ -2790,11 +2790,11 @@
     },
     {
       "id": "code-referentiel-ref-ergonomie-e-commerce-4",
-      "version": "1.13.0",
+      "version": "2.0.0",
       "etat": "corrige",
       "ou": "snippets/product-card.liquid:92",
       "commit": "9ecc792",
-      "raison": "Relevé au contrôle de 658e040 (1.12.0) : 8 relevé(s) T0674, T0691, T0695, T0698 dans sections/article.liquid, sections/contact.liquid, sections/customer-login.liquid, sections/customer-register.liquid, sections/product.liquid, snippets/product-card.liquid. Corrigé sur flyer-en-cours (0908fa9, 2473a5f). Contrôle complet de 8cf98e4 (verifier-theme.py) : code 0, 0 ÉCHEC, ref_ergonomie_e_commerce_4 à 0 relevé. Mesure entière signée de 6a13171 sur le thème d'essai 215610753414 (non-regression.py, 77 étapes sur 77, pages sans compte en EN et FR, 1440, 390, 320, 200 %, 400 %) : « DÉFAUTS À CORRIGER (19) » puis « RÉFÉRENCE : première mesure de ce thème » ; aucun des 19 ne vient de ce point : 9 cibles-44 du lien de la notice vidéo, corrigées en 8cf98e4, et 10 fausses alertes d'outil signalées (anneau-aaa ×6, T0730 ×4).",
+      "raison": "Relevé au contrôle de 658e040 (1.12.0) : 8 relevé(s) T0674, T0691, T0695, T0698 dans sections/article.liquid, sections/contact.liquid, sections/customer-login.liquid, sections/customer-register.liquid, sections/product.liquid, snippets/product-card.liquid. Corrigé sur flyer-en-cours (0908fa9, 2473a5f). Contrôle complet de 8cf98e4 (verifier-theme.py) : code 0, 0 ÉCHEC, ref_ergonomie_e_commerce_4 à 0 relevé. Mesure entière signée de 6a13171 sur le thème d'essai 215610753414 (non-regression.py, 77 étapes sur 77, pages sans compte en EN et FR, 1440, 390, 320, 200 %, 400 %) : « DÉFAUTS À CORRIGER (19) » puis « RÉFÉRENCE : première mesure de ce thème » ; aucun des 19 ne vient de ce point : 9 cibles-44 du lien de la notice vidéo, corrigées en 8cf98e4, et 10 fausses alertes d'outil signalées (anneau-aaa ×6, T0730 ×4). Version 2.0.0 : mesure entière signée de 3099618 (77 étapes sur 77, thème d'essai 215610753414) rejugée sans --refaire : 0 défaut, 0 régression ; contrôle complet de l'arbre numéroté 2.0.0 : code 0, 459 OK, 0 ÉCHEC, 0 ALERTE.",
       "mesure_sur": [
         "sections/article.liquid",
         "sections/contact.liquid",
@@ -2805,43 +2805,43 @@
     },
     {
       "id": "code-referentiel-ref-ergonomie-e-commerce-5",
-      "version": "1.13.0",
+      "version": "2.0.0",
       "etat": "corrige",
       "ou": "sections/cart-drawer.liquid:1583",
       "commit": "69435bb",
-      "raison": "Relevé au contrôle de 658e040 (1.12.0) : T0618, T0637, T0675, T0705, T0712 corrigés sur flyer-en-cours (tiroir, contact, connexion, inscription, newsletter, pied de page) ; T0704 et T0707 ne sortent plus depuis la correction de l'outil (PR 62). Contrôle complet de 8cf98e4 (verifier-theme.py) : code 0, 0 ÉCHEC, ref_ergonomie_e_commerce_5 à 0 relevé. Mesure entière signée de 6a13171 sur le thème d'essai 215610753414 (non-regression.py, 77 étapes sur 77, pages sans compte en EN et FR, 1440, 390, 320, 200 %, 400 %) : « DÉFAUTS À CORRIGER (19) » puis « RÉFÉRENCE : première mesure de ce thème » ; aucun des 19 ne vient de ce point : 9 cibles-44 du lien de la notice vidéo, corrigées en 8cf98e4, et 10 fausses alertes d'outil signalées (anneau-aaa ×6, T0730 ×4)."
+      "raison": "Relevé au contrôle de 658e040 (1.12.0) : T0618, T0637, T0675, T0705, T0712 corrigés sur flyer-en-cours (tiroir, contact, connexion, inscription, newsletter, pied de page) ; T0704 et T0707 ne sortent plus depuis la correction de l'outil (PR 62). Contrôle complet de 8cf98e4 (verifier-theme.py) : code 0, 0 ÉCHEC, ref_ergonomie_e_commerce_5 à 0 relevé. Mesure entière signée de 6a13171 sur le thème d'essai 215610753414 (non-regression.py, 77 étapes sur 77, pages sans compte en EN et FR, 1440, 390, 320, 200 %, 400 %) : « DÉFAUTS À CORRIGER (19) » puis « RÉFÉRENCE : première mesure de ce thème » ; aucun des 19 ne vient de ce point : 9 cibles-44 du lien de la notice vidéo, corrigées en 8cf98e4, et 10 fausses alertes d'outil signalées (anneau-aaa ×6, T0730 ×4). Version 2.0.0 : mesure entière signée de 3099618 (77 étapes sur 77, thème d'essai 215610753414) rejugée sans --refaire : 0 défaut, 0 régression ; contrôle complet de l'arbre numéroté 2.0.0 : code 0, 459 OK, 0 ÉCHEC, 0 ALERTE."
     },
     {
       "id": "code-referentiel-ref-ergonomie-e-commerce-6",
-      "version": "1.13.0",
+      "version": "2.0.0",
       "etat": "corrige",
       "ou": "sections/slideshow.liquid:112",
       "commit": "0908fa9",
-      "raison": "Relevé au contrôle de 658e040 (1.12.0) : 1 relevé(s) T0700 dans sections/slideshow.liquid. Corrigé sur flyer-en-cours (0908fa9). Contrôle complet de 8cf98e4 (verifier-theme.py) : code 0, 0 ÉCHEC, ref_ergonomie_e_commerce_6 à 0 relevé. Mesure entière signée de 6a13171 sur le thème d'essai 215610753414 (non-regression.py, 77 étapes sur 77, pages sans compte en EN et FR, 1440, 390, 320, 200 %, 400 %) : « DÉFAUTS À CORRIGER (19) » puis « RÉFÉRENCE : première mesure de ce thème » ; aucun des 19 ne vient de ce point : 9 cibles-44 du lien de la notice vidéo, corrigées en 8cf98e4, et 10 fausses alertes d'outil signalées (anneau-aaa ×6, T0730 ×4)."
+      "raison": "Relevé au contrôle de 658e040 (1.12.0) : 1 relevé(s) T0700 dans sections/slideshow.liquid. Corrigé sur flyer-en-cours (0908fa9). Contrôle complet de 8cf98e4 (verifier-theme.py) : code 0, 0 ÉCHEC, ref_ergonomie_e_commerce_6 à 0 relevé. Mesure entière signée de 6a13171 sur le thème d'essai 215610753414 (non-regression.py, 77 étapes sur 77, pages sans compte en EN et FR, 1440, 390, 320, 200 %, 400 %) : « DÉFAUTS À CORRIGER (19) » puis « RÉFÉRENCE : première mesure de ce thème » ; aucun des 19 ne vient de ce point : 9 cibles-44 du lien de la notice vidéo, corrigées en 8cf98e4, et 10 fausses alertes d'outil signalées (anneau-aaa ×6, T0730 ×4). Version 2.0.0 : mesure entière signée de 3099618 (77 étapes sur 77, thème d'essai 215610753414) rejugée sans --refaire : 0 défaut, 0 régression ; contrôle complet de l'arbre numéroté 2.0.0 : code 0, 459 OK, 0 ÉCHEC, 0 ALERTE."
     },
     {
       "id": "code-referentiel-ref-evenements-standard-de-la-vitrine-1",
-      "version": "1.13.0",
+      "version": "2.0.0",
       "etat": "corrige",
       "ou": "sections/product.liquid:60",
-      "commit": "8cf98e4",
-      "raison": "Relevé au contrôle de 658e040 (1.12.0) : 1 relevé(s) T1781 dans sections/product.liquid. Corrigé sur flyer-en-cours (0908fa9). Contrôle complet de 8cf98e4 (verifier-theme.py) : code 0, 0 ÉCHEC, ref_evenements_standard_de_la_vitrine_1 à 0 relevé. Mesure entière signée de 6a13171 sur le thème d'essai 215610753414 (non-regression.py, 77 étapes sur 77, pages sans compte en EN et FR, 1440, 390, 320, 200 %, 400 %) : « DÉFAUTS À CORRIGER (19) » puis « RÉFÉRENCE : première mesure de ce thème » ; aucun des 19 ne vient de ce point : 9 cibles-44 du lien de la notice vidéo, corrigées en 8cf98e4, et 10 fausses alertes d'outil signalées (anneau-aaa ×6, T0730 ×4). Fichier retouché en 8cf98e4 après cette mesure (cibles de 44 px), remesuré en ciblé sur le thème d'essai : a11y.cjs sur pages/flyer-all-sections, EN 1440 et EN/FR 390, 320, 200 %, 400 % : lien de la notice vidéo 151,4 × 44,8 (EN) et 190,7 × 44,8 (FR) au lieu de 151 × 29, 0 relevé sur lui ; sonde du rendu : lien du résumé d'erreurs du contact 121,3 × 49,6, retour et lien de politique de la fiche 44 px de haut à 1440 et 48 à 390."
+      "commit": "3099618",
+      "raison": "Relevé au contrôle de 658e040 (1.12.0) : 1 relevé(s) T1781 dans sections/product.liquid. Corrigé sur flyer-en-cours (0908fa9). Contrôle complet de 8cf98e4 (verifier-theme.py) : code 0, 0 ÉCHEC, ref_evenements_standard_de_la_vitrine_1 à 0 relevé. Mesure entière signée de 6a13171 sur le thème d'essai 215610753414 (non-regression.py, 77 étapes sur 77, pages sans compte en EN et FR, 1440, 390, 320, 200 %, 400 %) : « DÉFAUTS À CORRIGER (19) » puis « RÉFÉRENCE : première mesure de ce thème » ; aucun des 19 ne vient de ce point : 9 cibles-44 du lien de la notice vidéo, corrigées en 8cf98e4, et 10 fausses alertes d'outil signalées (anneau-aaa ×6, T0730 ×4). Fichier retouché en 8cf98e4 après cette mesure (cibles de 44 px), remesuré en ciblé sur le thème d'essai : a11y.cjs sur pages/flyer-all-sections, EN 1440 et EN/FR 390, 320, 200 %, 400 % : lien de la notice vidéo 151,4 × 44,8 (EN) et 190,7 × 44,8 (FR) au lieu de 151 × 29, 0 relevé sur lui ; sonde du rendu : lien du résumé d'erreurs du contact 121,3 × 49,6, retour et lien de politique de la fiche 44 px de haut à 1440 et 48 à 390. Version 2.0.0 : mesure entière signée de 3099618 (77 étapes sur 77, thème d'essai 215610753414) rejugée sans --refaire : 0 défaut, 0 régression ; contrôle complet de l'arbre numéroté 2.0.0 : code 0, 459 OK, 0 ÉCHEC, 0 ALERTE."
     },
     {
       "id": "code-referentiel-ref-exigences-du-theme-store-1",
-      "version": "1.13.0",
+      "version": "2.0.0",
       "etat": "corrige",
-      "ou": "sections/product.liquid:245",
-      "commit": "8cf98e4",
-      "raison": "Relevé au contrôle de 658e040 (1.12.0) : 1 relevé(s) T0035 dans sections/product.liquid. Corrigé sur flyer-en-cours (0908fa9). Contrôle complet de 8cf98e4 (verifier-theme.py) : code 0, 0 ÉCHEC, ref_exigences_du_theme_store_1 à 0 relevé. Mesure entière signée de 6a13171 sur le thème d'essai 215610753414 (non-regression.py, 77 étapes sur 77, pages sans compte en EN et FR, 1440, 390, 320, 200 %, 400 %) : « DÉFAUTS À CORRIGER (19) » puis « RÉFÉRENCE : première mesure de ce thème » ; aucun des 19 ne vient de ce point : 9 cibles-44 du lien de la notice vidéo, corrigées en 8cf98e4, et 10 fausses alertes d'outil signalées (anneau-aaa ×6, T0730 ×4). Fichier retouché en 8cf98e4 après cette mesure (cibles de 44 px), remesuré en ciblé sur le thème d'essai : a11y.cjs sur pages/flyer-all-sections, EN 1440 et EN/FR 390, 320, 200 %, 400 % : lien de la notice vidéo 151,4 × 44,8 (EN) et 190,7 × 44,8 (FR) au lieu de 151 × 29, 0 relevé sur lui ; sonde du rendu : lien du résumé d'erreurs du contact 121,3 × 49,6, retour et lien de politique de la fiche 44 px de haut à 1440 et 48 à 390."
+      "ou": "sections/product.liquid:252",
+      "commit": "3099618",
+      "raison": "Relevé au contrôle de 658e040 (1.12.0) : 1 relevé(s) T0035 dans sections/product.liquid. Corrigé sur flyer-en-cours (0908fa9). Contrôle complet de 8cf98e4 (verifier-theme.py) : code 0, 0 ÉCHEC, ref_exigences_du_theme_store_1 à 0 relevé. Mesure entière signée de 6a13171 sur le thème d'essai 215610753414 (non-regression.py, 77 étapes sur 77, pages sans compte en EN et FR, 1440, 390, 320, 200 %, 400 %) : « DÉFAUTS À CORRIGER (19) » puis « RÉFÉRENCE : première mesure de ce thème » ; aucun des 19 ne vient de ce point : 9 cibles-44 du lien de la notice vidéo, corrigées en 8cf98e4, et 10 fausses alertes d'outil signalées (anneau-aaa ×6, T0730 ×4). Fichier retouché en 8cf98e4 après cette mesure (cibles de 44 px), remesuré en ciblé sur le thème d'essai : a11y.cjs sur pages/flyer-all-sections, EN 1440 et EN/FR 390, 320, 200 %, 400 % : lien de la notice vidéo 151,4 × 44,8 (EN) et 190,7 × 44,8 (FR) au lieu de 151 × 29, 0 relevé sur lui ; sonde du rendu : lien du résumé d'erreurs du contact 121,3 × 49,6, retour et lien de politique de la fiche 44 px de haut à 1440 et 48 à 390. Version 2.0.0 : mesure entière signée de 3099618 (77 étapes sur 77, thème d'essai 215610753414) rejugée sans --refaire : 0 défaut, 0 régression ; contrôle complet de l'arbre numéroté 2.0.0 : code 0, 459 OK, 0 ÉCHEC, 0 ALERTE."
     },
     {
       "id": "code-referentiel-ref-exigences-du-theme-store-2",
-      "version": "1.13.0",
+      "version": "2.0.0",
       "etat": "corrige",
       "ou": "sections/blog.liquid:76",
       "commit": "6a13171",
-      "raison": "Relevé au contrôle de 658e040 (1.12.0) : 7 relevé(s) T0061, T0103 dans sections/blog.liquid, sections/collapsible-content.liquid, sections/hero-split.liquid, sections/multicolumn.liquid, sections/multirow.liquid, sections/rich-text.liquid. Corrigé sur flyer-en-cours (0908fa9, 2473a5f). Contrôle complet de 8cf98e4 (verifier-theme.py) : code 0, 0 ÉCHEC, ref_exigences_du_theme_store_2 à 0 relevé. Mesure entière signée de 6a13171 sur le thème d'essai 215610753414 (non-regression.py, 77 étapes sur 77, pages sans compte en EN et FR, 1440, 390, 320, 200 %, 400 %) : « DÉFAUTS À CORRIGER (19) » puis « RÉFÉRENCE : première mesure de ce thème » ; aucun des 19 ne vient de ce point : 9 cibles-44 du lien de la notice vidéo, corrigées en 8cf98e4, et 10 fausses alertes d'outil signalées (anneau-aaa ×6, T0730 ×4).",
+      "raison": "Relevé au contrôle de 658e040 (1.12.0) : 7 relevé(s) T0061, T0103 dans sections/blog.liquid, sections/collapsible-content.liquid, sections/hero-split.liquid, sections/multicolumn.liquid, sections/multirow.liquid, sections/rich-text.liquid. Corrigé sur flyer-en-cours (0908fa9, 2473a5f). Contrôle complet de 8cf98e4 (verifier-theme.py) : code 0, 0 ÉCHEC, ref_exigences_du_theme_store_2 à 0 relevé. Mesure entière signée de 6a13171 sur le thème d'essai 215610753414 (non-regression.py, 77 étapes sur 77, pages sans compte en EN et FR, 1440, 390, 320, 200 %, 400 %) : « DÉFAUTS À CORRIGER (19) » puis « RÉFÉRENCE : première mesure de ce thème » ; aucun des 19 ne vient de ce point : 9 cibles-44 du lien de la notice vidéo, corrigées en 8cf98e4, et 10 fausses alertes d'outil signalées (anneau-aaa ×6, T0730 ×4). Version 2.0.0 : mesure entière signée de 3099618 (77 étapes sur 77, thème d'essai 215610753414) rejugée sans --refaire : 0 défaut, 0 régression ; contrôle complet de l'arbre numéroté 2.0.0 : code 0, 459 OK, 0 ÉCHEC, 0 ALERTE.",
       "mesure_sur": [
         "sections/collapsible-content.liquid",
         "sections/hero-split.liquid",
@@ -2852,22 +2852,22 @@
     },
     {
       "id": "code-referentiel-ref-exigences-du-theme-store-4",
-      "version": "1.13.0",
+      "version": "2.0.0",
       "etat": "corrige",
       "ou": "snippets/facets-toolbar.liquid:180",
       "commit": "2473a5f",
-      "raison": "Relevé au contrôle de 658e040 (1.12.0) : 2 relevé(s) T0177, T0178 dans snippets/facets-toolbar.liquid, snippets/selling-plan-picker.liquid. Corrigé sur flyer-en-cours (2473a5f). Contrôle complet de 8cf98e4 (verifier-theme.py) : code 0, 0 ÉCHEC, ref_exigences_du_theme_store_4 à 0 relevé « a corriger » (1 relevé(s) d'information, non bloquants). Mesure entière signée de 6a13171 sur le thème d'essai 215610753414 (non-regression.py, 77 étapes sur 77, pages sans compte en EN et FR, 1440, 390, 320, 200 %, 400 %) : « DÉFAUTS À CORRIGER (19) » puis « RÉFÉRENCE : première mesure de ce thème » ; aucun des 19 ne vient de ce point : 9 cibles-44 du lien de la notice vidéo, corrigées en 8cf98e4, et 10 fausses alertes d'outil signalées (anneau-aaa ×6, T0730 ×4).",
+      "raison": "Relevé au contrôle de 658e040 (1.12.0) : 2 relevé(s) T0177, T0178 dans snippets/facets-toolbar.liquid, snippets/selling-plan-picker.liquid. Corrigé sur flyer-en-cours (2473a5f). Contrôle complet de 8cf98e4 (verifier-theme.py) : code 0, 0 ÉCHEC, ref_exigences_du_theme_store_4 à 0 relevé « a corriger » (1 relevé(s) d'information, non bloquants). Mesure entière signée de 6a13171 sur le thème d'essai 215610753414 (non-regression.py, 77 étapes sur 77, pages sans compte en EN et FR, 1440, 390, 320, 200 %, 400 %) : « DÉFAUTS À CORRIGER (19) » puis « RÉFÉRENCE : première mesure de ce thème » ; aucun des 19 ne vient de ce point : 9 cibles-44 du lien de la notice vidéo, corrigées en 8cf98e4, et 10 fausses alertes d'outil signalées (anneau-aaa ×6, T0730 ×4). Version 2.0.0 : mesure entière signée de 3099618 (77 étapes sur 77, thème d'essai 215610753414) rejugée sans --refaire : 0 défaut, 0 régression ; contrôle complet de l'arbre numéroté 2.0.0 : code 0, 459 OK, 0 ÉCHEC, 0 ALERTE.",
       "mesure_sur": [
         "snippets/selling-plan-picker.liquid"
       ]
     },
     {
       "id": "code-referentiel-ref-finition-premium-2",
-      "version": "1.13.0",
+      "version": "2.0.0",
       "etat": "corrige",
-      "ou": "CHANGELOG.md:105",
-      "commit": "8cf98e4",
-      "raison": "Relevé au contrôle de 658e040 (1.12.0) : 7 relevé(s) T1239, T1251, T1270 dans CHANGELOG.md, sections/cart-drawer.liquid, sections/cart.liquid, sections/quick-order-list.liquid, sections/quick-view.liquid, snippets/css-variables.liquid. Corrigé sur flyer-en-cours (0908fa9, 2473a5f). Contrôle complet de 8cf98e4 (verifier-theme.py) : code 0, 0 ÉCHEC, ref_finition_premium_2 à 0 relevé « a corriger » (9 relevé(s) d'information, non bloquants). Mesure entière signée de 6a13171 sur le thème d'essai 215610753414 (non-regression.py, 77 étapes sur 77, pages sans compte en EN et FR, 1440, 390, 320, 200 %, 400 %) : « DÉFAUTS À CORRIGER (19) » puis « RÉFÉRENCE : première mesure de ce thème » ; aucun des 19 ne vient de ce point : 9 cibles-44 du lien de la notice vidéo, corrigées en 8cf98e4, et 10 fausses alertes d'outil signalées (anneau-aaa ×6, T0730 ×4). Fichier retouché en 8cf98e4 après cette mesure : une phrase de plus dans les notes en attente (cibles de 44 px), aucun autre changement.",
+      "ou": "CHANGELOG.md:109",
+      "commit": "9c38a7f",
+      "raison": "Relevé au contrôle de 658e040 (1.12.0) : 7 relevé(s) T1239, T1251, T1270 dans CHANGELOG.md, sections/cart-drawer.liquid, sections/cart.liquid, sections/quick-order-list.liquid, sections/quick-view.liquid, snippets/css-variables.liquid. Corrigé sur flyer-en-cours (0908fa9, 2473a5f). Contrôle complet de 8cf98e4 (verifier-theme.py) : code 0, 0 ÉCHEC, ref_finition_premium_2 à 0 relevé « a corriger » (9 relevé(s) d'information, non bloquants). Mesure entière signée de 6a13171 sur le thème d'essai 215610753414 (non-regression.py, 77 étapes sur 77, pages sans compte en EN et FR, 1440, 390, 320, 200 %, 400 %) : « DÉFAUTS À CORRIGER (19) » puis « RÉFÉRENCE : première mesure de ce thème » ; aucun des 19 ne vient de ce point : 9 cibles-44 du lien de la notice vidéo, corrigées en 8cf98e4, et 10 fausses alertes d'outil signalées (anneau-aaa ×6, T0730 ×4). Fichier retouché en 8cf98e4 après cette mesure : une phrase de plus dans les notes en attente (cibles de 44 px), aucun autre changement. Version 2.0.0 : mesure entière signée de 3099618 (77 étapes sur 77, thème d'essai 215610753414) rejugée sans --refaire : 0 défaut, 0 régression ; contrôle complet de l'arbre numéroté 2.0.0 : code 0, 459 OK, 0 ÉCHEC, 0 ALERTE.",
       "mesure_sur": [
         "sections/cart-drawer.liquid",
         "sections/cart.liquid",
@@ -2878,22 +2878,22 @@
     },
     {
       "id": "code-referentiel-ref-finition-premium-3",
-      "version": "1.13.0",
+      "version": "2.0.0",
       "etat": "corrige",
       "ou": "sections/header.liquid:447",
       "commit": "447d00a",
-      "raison": "Relevé au contrôle de 658e040 (1.12.0) : 2 relevé(s) T1314 dans sections/comparison.liquid, sections/header.liquid. Corrigé sur flyer-en-cours (0908fa9). Contrôle complet de 8cf98e4 (verifier-theme.py) : code 0, 0 ÉCHEC, ref_finition_premium_3 à 0 relevé. Mesure entière signée de 6a13171 sur le thème d'essai 215610753414 (non-regression.py, 77 étapes sur 77, pages sans compte en EN et FR, 1440, 390, 320, 200 %, 400 %) : « DÉFAUTS À CORRIGER (19) » puis « RÉFÉRENCE : première mesure de ce thème » ; aucun des 19 ne vient de ce point : 9 cibles-44 du lien de la notice vidéo, corrigées en 8cf98e4, et 10 fausses alertes d'outil signalées (anneau-aaa ×6, T0730 ×4).",
+      "raison": "Relevé au contrôle de 658e040 (1.12.0) : 2 relevé(s) T1314 dans sections/comparison.liquid, sections/header.liquid. Corrigé sur flyer-en-cours (0908fa9). Contrôle complet de 8cf98e4 (verifier-theme.py) : code 0, 0 ÉCHEC, ref_finition_premium_3 à 0 relevé. Mesure entière signée de 6a13171 sur le thème d'essai 215610753414 (non-regression.py, 77 étapes sur 77, pages sans compte en EN et FR, 1440, 390, 320, 200 %, 400 %) : « DÉFAUTS À CORRIGER (19) » puis « RÉFÉRENCE : première mesure de ce thème » ; aucun des 19 ne vient de ce point : 9 cibles-44 du lien de la notice vidéo, corrigées en 8cf98e4, et 10 fausses alertes d'outil signalées (anneau-aaa ×6, T0730 ×4). Version 2.0.0 : mesure entière signée de 3099618 (77 étapes sur 77, thème d'essai 215610753414) rejugée sans --refaire : 0 défaut, 0 régression ; contrôle complet de l'arbre numéroté 2.0.0 : code 0, 459 OK, 0 ÉCHEC, 0 ALERTE.",
       "mesure_sur": [
         "sections/comparison.liquid"
       ]
     },
     {
       "id": "code-referentiel-ref-finition-premium-4",
-      "version": "1.13.0",
+      "version": "2.0.0",
       "etat": "corrige",
       "ou": "locales/en.default.json:1",
       "commit": "abe3a6b",
-      "raison": "Relevé au contrôle de 658e040 (1.12.0) : 32 relevé(s) T1266, T1268, T1274, T1280, T1299, T1300, T1307, T1320 dans config/settings_data.json, locales/en.default.json, locales/en.default.schema.json, sections/featured-product.liquid, sections/product.liquid, sections/quick-view.liquid. Corrigé sur flyer-en-cours (0908fa9, 2473a5f). Contrôle complet de 8cf98e4 (verifier-theme.py) : code 0, 0 ÉCHEC, ref_finition_premium_4 à 0 relevé. Mesure entière signée de 6a13171 sur le thème d'essai 215610753414 (non-regression.py, 77 étapes sur 77, pages sans compte en EN et FR, 1440, 390, 320, 200 %, 400 %) : « DÉFAUTS À CORRIGER (19) » puis « RÉFÉRENCE : première mesure de ce thème » ; aucun des 19 ne vient de ce point : 9 cibles-44 du lien de la notice vidéo, corrigées en 8cf98e4, et 10 fausses alertes d'outil signalées (anneau-aaa ×6, T0730 ×4).",
+      "raison": "Relevé au contrôle de 658e040 (1.12.0) : 32 relevé(s) T1266, T1268, T1274, T1280, T1299, T1300, T1307, T1320 dans config/settings_data.json, locales/en.default.json, locales/en.default.schema.json, sections/featured-product.liquid, sections/product.liquid, sections/quick-view.liquid. Corrigé sur flyer-en-cours (0908fa9, 2473a5f). Contrôle complet de 8cf98e4 (verifier-theme.py) : code 0, 0 ÉCHEC, ref_finition_premium_4 à 0 relevé. Mesure entière signée de 6a13171 sur le thème d'essai 215610753414 (non-regression.py, 77 étapes sur 77, pages sans compte en EN et FR, 1440, 390, 320, 200 %, 400 %) : « DÉFAUTS À CORRIGER (19) » puis « RÉFÉRENCE : première mesure de ce thème » ; aucun des 19 ne vient de ce point : 9 cibles-44 du lien de la notice vidéo, corrigées en 8cf98e4, et 10 fausses alertes d'outil signalées (anneau-aaa ×6, T0730 ×4). Version 2.0.0 : mesure entière signée de 3099618 (77 étapes sur 77, thème d'essai 215610753414) rejugée sans --refaire : 0 défaut, 0 régression ; contrôle complet de l'arbre numéroté 2.0.0 : code 0, 459 OK, 0 ÉCHEC, 0 ALERTE.",
       "mesure_sur": [
         "config/settings_data.json",
         "locales/en.default.schema.json",
@@ -2904,22 +2904,22 @@
     },
     {
       "id": "code-referentiel-ref-formats-prix-dates-pluriels-3",
-      "version": "1.13.0",
+      "version": "2.0.0",
       "etat": "corrige",
       "ou": "snippets/gift-card-recipient.liquid:18",
       "commit": "2473a5f",
-      "raison": "Relevé au contrôle de 658e040 (1.12.0) : 3 relevé(s) L0536, L0537 dans snippets/date-long.liquid, snippets/gift-card-recipient.liquid. Corrigé sur flyer-en-cours (2473a5f). Contrôle complet de 8cf98e4 (verifier-theme.py) : code 0, 0 ÉCHEC, ref_formats_prix_dates_pluriels_3 à 0 relevé. Mesure entière signée de 6a13171 sur le thème d'essai 215610753414 (non-regression.py, 77 étapes sur 77, pages sans compte en EN et FR, 1440, 390, 320, 200 %, 400 %) : « DÉFAUTS À CORRIGER (19) » puis « RÉFÉRENCE : première mesure de ce thème » ; aucun des 19 ne vient de ce point : 9 cibles-44 du lien de la notice vidéo, corrigées en 8cf98e4, et 10 fausses alertes d'outil signalées (anneau-aaa ×6, T0730 ×4).",
+      "raison": "Relevé au contrôle de 658e040 (1.12.0) : 3 relevé(s) L0536, L0537 dans snippets/date-long.liquid, snippets/gift-card-recipient.liquid. Corrigé sur flyer-en-cours (2473a5f). Contrôle complet de 8cf98e4 (verifier-theme.py) : code 0, 0 ÉCHEC, ref_formats_prix_dates_pluriels_3 à 0 relevé. Mesure entière signée de 6a13171 sur le thème d'essai 215610753414 (non-regression.py, 77 étapes sur 77, pages sans compte en EN et FR, 1440, 390, 320, 200 %, 400 %) : « DÉFAUTS À CORRIGER (19) » puis « RÉFÉRENCE : première mesure de ce thème » ; aucun des 19 ne vient de ce point : 9 cibles-44 du lien de la notice vidéo, corrigées en 8cf98e4, et 10 fausses alertes d'outil signalées (anneau-aaa ×6, T0730 ×4). Version 2.0.0 : mesure entière signée de 3099618 (77 étapes sur 77, thème d'essai 215610753414) rejugée sans --refaire : 0 défaut, 0 régression ; contrôle complet de l'arbre numéroté 2.0.0 : code 0, 459 OK, 0 ÉCHEC, 0 ALERTE.",
       "mesure_sur": [
         "snippets/date-long.liquid"
       ]
     },
     {
       "id": "code-referentiel-ref-formulaires-et-listes-deroulantes-3",
-      "version": "1.13.0",
+      "version": "2.0.0",
       "etat": "corrige",
       "ou": "sections/article.liquid:153",
       "commit": "69435bb",
-      "raison": "Relevé au contrôle de 658e040 (1.12.0) : 16 relevé(s) T0546 dans sections/article.liquid, sections/contact.liquid, sections/customer-login.liquid, sections/customer-register.liquid, sections/email-signup-banner.liquid, sections/footer.liquid. Corrigé sur flyer-en-cours (0908fa9, 2473a5f). Contrôle complet de 8cf98e4 (verifier-theme.py) : code 0, 0 ÉCHEC, ref_formulaires_et_listes_deroulantes_3 à 0 relevé « a corriger » (13 relevé(s) d'information, non bloquants). Mesure entière signée de 6a13171 sur le thème d'essai 215610753414 (non-regression.py, 77 étapes sur 77, pages sans compte en EN et FR, 1440, 390, 320, 200 %, 400 %) : « DÉFAUTS À CORRIGER (19) » puis « RÉFÉRENCE : première mesure de ce thème » ; aucun des 19 ne vient de ce point : 9 cibles-44 du lien de la notice vidéo, corrigées en 8cf98e4, et 10 fausses alertes d'outil signalées (anneau-aaa ×6, T0730 ×4).",
+      "raison": "Relevé au contrôle de 658e040 (1.12.0) : 16 relevé(s) T0546 dans sections/article.liquid, sections/contact.liquid, sections/customer-login.liquid, sections/customer-register.liquid, sections/email-signup-banner.liquid, sections/footer.liquid. Corrigé sur flyer-en-cours (0908fa9, 2473a5f). Contrôle complet de 8cf98e4 (verifier-theme.py) : code 0, 0 ÉCHEC, ref_formulaires_et_listes_deroulantes_3 à 0 relevé « a corriger » (13 relevé(s) d'information, non bloquants). Mesure entière signée de 6a13171 sur le thème d'essai 215610753414 (non-regression.py, 77 étapes sur 77, pages sans compte en EN et FR, 1440, 390, 320, 200 %, 400 %) : « DÉFAUTS À CORRIGER (19) » puis « RÉFÉRENCE : première mesure de ce thème » ; aucun des 19 ne vient de ce point : 9 cibles-44 du lien de la notice vidéo, corrigées en 8cf98e4, et 10 fausses alertes d'outil signalées (anneau-aaa ×6, T0730 ×4). Version 2.0.0 : mesure entière signée de 3099618 (77 étapes sur 77, thème d'essai 215610753414) rejugée sans --refaire : 0 défaut, 0 régression ; contrôle complet de l'arbre numéroté 2.0.0 : code 0, 459 OK, 0 ÉCHEC, 0 ALERTE.",
       "mesure_sur": [
         "sections/contact.liquid",
         "sections/customer-login.liquid",
@@ -2930,19 +2930,19 @@
     },
     {
       "id": "code-referentiel-ref-francais-grammaire-et-orthographe-2",
-      "version": "1.13.0",
+      "version": "2.0.0",
       "etat": "corrige",
       "ou": "locales/fr.json:323",
       "commit": "abe3a6b",
-      "raison": "Relevé au contrôle de 658e040 (1.12.0) : 3 relevé(s) L0115, L0117 dans locales/fr.json. Corrigé sur flyer-en-cours (0908fa9). Contrôle complet de 8cf98e4 (verifier-theme.py) : code 0, 0 ÉCHEC, ref_francais_grammaire_et_orthographe_2 à 0 relevé. Mesure entière signée de 6a13171 sur le thème d'essai 215610753414 (non-regression.py, 77 étapes sur 77, pages sans compte en EN et FR, 1440, 390, 320, 200 %, 400 %) : « DÉFAUTS À CORRIGER (19) » puis « RÉFÉRENCE : première mesure de ce thème » ; aucun des 19 ne vient de ce point : 9 cibles-44 du lien de la notice vidéo, corrigées en 8cf98e4, et 10 fausses alertes d'outil signalées (anneau-aaa ×6, T0730 ×4)."
+      "raison": "Relevé au contrôle de 658e040 (1.12.0) : 3 relevé(s) L0115, L0117 dans locales/fr.json. Corrigé sur flyer-en-cours (0908fa9). Contrôle complet de 8cf98e4 (verifier-theme.py) : code 0, 0 ÉCHEC, ref_francais_grammaire_et_orthographe_2 à 0 relevé. Mesure entière signée de 6a13171 sur le thème d'essai 215610753414 (non-regression.py, 77 étapes sur 77, pages sans compte en EN et FR, 1440, 390, 320, 200 %, 400 %) : « DÉFAUTS À CORRIGER (19) » puis « RÉFÉRENCE : première mesure de ce thème » ; aucun des 19 ne vient de ce point : 9 cibles-44 du lien de la notice vidéo, corrigées en 8cf98e4, et 10 fausses alertes d'outil signalées (anneau-aaa ×6, T0730 ×4). Version 2.0.0 : mesure entière signée de 3099618 (77 étapes sur 77, thème d'essai 215610753414) rejugée sans --refaire : 0 défaut, 0 régression ; contrôle complet de l'arbre numéroté 2.0.0 : code 0, 459 OK, 0 ÉCHEC, 0 ALERTE."
     },
     {
       "id": "code-referentiel-ref-francais-interface-1",
-      "version": "1.13.0",
+      "version": "2.0.0",
       "etat": "corrige",
       "ou": "locales/fr.json:32",
       "commit": "abe3a6b",
-      "raison": "Relevé au contrôle de 658e040 (1.12.0) : 122 relevé(s) L0194, L0198 dans locales/fr.json, sections/announcement-bar.liquid, sections/collage.liquid, sections/collapsible-content.liquid, sections/collection-list.liquid, sections/comparison.liquid. Corrigé sur flyer-en-cours (0908fa9). Contrôle complet de 8cf98e4 (verifier-theme.py) : code 0, 0 ÉCHEC, ref_francais_interface_1 à 0 relevé. Mesure entière signée de 6a13171 sur le thème d'essai 215610753414 (non-regression.py, 77 étapes sur 77, pages sans compte en EN et FR, 1440, 390, 320, 200 %, 400 %) : « DÉFAUTS À CORRIGER (19) » puis « RÉFÉRENCE : première mesure de ce thème » ; aucun des 19 ne vient de ce point : 9 cibles-44 du lien de la notice vidéo, corrigées en 8cf98e4, et 10 fausses alertes d'outil signalées (anneau-aaa ×6, T0730 ×4).",
+      "raison": "Relevé au contrôle de 658e040 (1.12.0) : 122 relevé(s) L0194, L0198 dans locales/fr.json, sections/announcement-bar.liquid, sections/collage.liquid, sections/collapsible-content.liquid, sections/collection-list.liquid, sections/comparison.liquid. Corrigé sur flyer-en-cours (0908fa9). Contrôle complet de 8cf98e4 (verifier-theme.py) : code 0, 0 ÉCHEC, ref_francais_interface_1 à 0 relevé. Mesure entière signée de 6a13171 sur le thème d'essai 215610753414 (non-regression.py, 77 étapes sur 77, pages sans compte en EN et FR, 1440, 390, 320, 200 %, 400 %) : « DÉFAUTS À CORRIGER (19) » puis « RÉFÉRENCE : première mesure de ce thème » ; aucun des 19 ne vient de ce point : 9 cibles-44 du lien de la notice vidéo, corrigées en 8cf98e4, et 10 fausses alertes d'outil signalées (anneau-aaa ×6, T0730 ×4). Version 2.0.0 : mesure entière signée de 3099618 (77 étapes sur 77, thème d'essai 215610753414) rejugée sans --refaire : 0 défaut, 0 régression ; contrôle complet de l'arbre numéroté 2.0.0 : code 0, 459 OK, 0 ÉCHEC, 0 ALERTE.",
       "mesure_sur": [
         "sections/announcement-bar.liquid",
         "sections/collage.liquid",
@@ -2953,52 +2953,52 @@
     },
     {
       "id": "code-referentiel-ref-francais-interface-3",
-      "version": "1.13.0",
+      "version": "2.0.0",
       "etat": "corrige",
       "ou": "sections/search.liquid:20",
       "commit": "2473a5f",
-      "raison": "Relevé au contrôle de 658e040 (1.12.0) : 2 relevé(s) L0237 dans sections/search.liquid, snippets/search-overlay.liquid. Corrigé sur flyer-en-cours (0908fa9, 2473a5f). Contrôle complet de 8cf98e4 (verifier-theme.py) : code 0, 0 ÉCHEC, ref_francais_interface_3 à 0 relevé. Mesure entière signée de 6a13171 sur le thème d'essai 215610753414 (non-regression.py, 77 étapes sur 77, pages sans compte en EN et FR, 1440, 390, 320, 200 %, 400 %) : « DÉFAUTS À CORRIGER (19) » puis « RÉFÉRENCE : première mesure de ce thème » ; aucun des 19 ne vient de ce point : 9 cibles-44 du lien de la notice vidéo, corrigées en 8cf98e4, et 10 fausses alertes d'outil signalées (anneau-aaa ×6, T0730 ×4).",
+      "raison": "Relevé au contrôle de 658e040 (1.12.0) : 2 relevé(s) L0237 dans sections/search.liquid, snippets/search-overlay.liquid. Corrigé sur flyer-en-cours (0908fa9, 2473a5f). Contrôle complet de 8cf98e4 (verifier-theme.py) : code 0, 0 ÉCHEC, ref_francais_interface_3 à 0 relevé. Mesure entière signée de 6a13171 sur le thème d'essai 215610753414 (non-regression.py, 77 étapes sur 77, pages sans compte en EN et FR, 1440, 390, 320, 200 %, 400 %) : « DÉFAUTS À CORRIGER (19) » puis « RÉFÉRENCE : première mesure de ce thème » ; aucun des 19 ne vient de ce point : 9 cibles-44 du lien de la notice vidéo, corrigées en 8cf98e4, et 10 fausses alertes d'outil signalées (anneau-aaa ×6, T0730 ×4). Version 2.0.0 : mesure entière signée de 3099618 (77 étapes sur 77, thème d'essai 215610753414) rejugée sans --refaire : 0 défaut, 0 régression ; contrôle complet de l'arbre numéroté 2.0.0 : code 0, 459 OK, 0 ÉCHEC, 0 ALERTE.",
       "mesure_sur": [
         "snippets/search-overlay.liquid"
       ]
     },
     {
       "id": "code-referentiel-ref-francais-interface-4",
-      "version": "1.13.0",
+      "version": "2.0.0",
       "etat": "corrige",
       "ou": "locales/fr.json:193",
       "commit": "abe3a6b",
-      "raison": "Relevé au contrôle de 658e040 (1.12.0) : L0202, L0224, L0229, L0231, L0257 corrigés sur flyer-en-cours (locales EN et FR, compte client) ; L0234 (« Indisponible », terme du glossaire) ne sort plus depuis la correction de l'outil (PR 62). Contrôle complet de 8cf98e4 (verifier-theme.py) : code 0, 0 ÉCHEC, ref_francais_interface_4 à 0 relevé. Mesure entière signée de 6a13171 sur le thème d'essai 215610753414 (non-regression.py, 77 étapes sur 77, pages sans compte en EN et FR, 1440, 390, 320, 200 %, 400 %) : « DÉFAUTS À CORRIGER (19) » puis « RÉFÉRENCE : première mesure de ce thème » ; aucun des 19 ne vient de ce point : 9 cibles-44 du lien de la notice vidéo, corrigées en 8cf98e4, et 10 fausses alertes d'outil signalées (anneau-aaa ×6, T0730 ×4)."
+      "raison": "Relevé au contrôle de 658e040 (1.12.0) : L0202, L0224, L0229, L0231, L0257 corrigés sur flyer-en-cours (locales EN et FR, compte client) ; L0234 (« Indisponible », terme du glossaire) ne sort plus depuis la correction de l'outil (PR 62). Contrôle complet de 8cf98e4 (verifier-theme.py) : code 0, 0 ÉCHEC, ref_francais_interface_4 à 0 relevé. Mesure entière signée de 6a13171 sur le thème d'essai 215610753414 (non-regression.py, 77 étapes sur 77, pages sans compte en EN et FR, 1440, 390, 320, 200 %, 400 %) : « DÉFAUTS À CORRIGER (19) » puis « RÉFÉRENCE : première mesure de ce thème » ; aucun des 19 ne vient de ce point : 9 cibles-44 du lien de la notice vidéo, corrigées en 8cf98e4, et 10 fausses alertes d'outil signalées (anneau-aaa ×6, T0730 ×4). Version 2.0.0 : mesure entière signée de 3099618 (77 étapes sur 77, thème d'essai 215610753414) rejugée sans --refaire : 0 défaut, 0 régression ; contrôle complet de l'arbre numéroté 2.0.0 : code 0, 459 OK, 0 ÉCHEC, 0 ALERTE."
     },
     {
       "id": "code-referentiel-ref-francais-typographie-2",
-      "version": "1.13.0",
+      "version": "2.0.0",
       "etat": "corrige",
       "ou": "locales/fr.json:12",
       "commit": "abe3a6b",
-      "raison": "Relevé au contrôle de 658e040 (1.12.0) : 35 relevé(s) L0059 dans locales/fr.json, locales/fr.schema.json. Corrigé sur flyer-en-cours (0908fa9, 2473a5f). Contrôle complet de 8cf98e4 (verifier-theme.py) : code 0, 0 ÉCHEC, ref_francais_typographie_2 à 0 relevé. Mesure entière signée de 6a13171 sur le thème d'essai 215610753414 (non-regression.py, 77 étapes sur 77, pages sans compte en EN et FR, 1440, 390, 320, 200 %, 400 %) : « DÉFAUTS À CORRIGER (19) » puis « RÉFÉRENCE : première mesure de ce thème » ; aucun des 19 ne vient de ce point : 9 cibles-44 du lien de la notice vidéo, corrigées en 8cf98e4, et 10 fausses alertes d'outil signalées (anneau-aaa ×6, T0730 ×4).",
+      "raison": "Relevé au contrôle de 658e040 (1.12.0) : 35 relevé(s) L0059 dans locales/fr.json, locales/fr.schema.json. Corrigé sur flyer-en-cours (0908fa9, 2473a5f). Contrôle complet de 8cf98e4 (verifier-theme.py) : code 0, 0 ÉCHEC, ref_francais_typographie_2 à 0 relevé. Mesure entière signée de 6a13171 sur le thème d'essai 215610753414 (non-regression.py, 77 étapes sur 77, pages sans compte en EN et FR, 1440, 390, 320, 200 %, 400 %) : « DÉFAUTS À CORRIGER (19) » puis « RÉFÉRENCE : première mesure de ce thème » ; aucun des 19 ne vient de ce point : 9 cibles-44 du lien de la notice vidéo, corrigées en 8cf98e4, et 10 fausses alertes d'outil signalées (anneau-aaa ×6, T0730 ×4). Version 2.0.0 : mesure entière signée de 3099618 (77 étapes sur 77, thème d'essai 215610753414) rejugée sans --refaire : 0 défaut, 0 régression ; contrôle complet de l'arbre numéroté 2.0.0 : code 0, 459 OK, 0 ÉCHEC, 0 ALERTE.",
       "mesure_sur": [
         "locales/fr.schema.json"
       ]
     },
     {
       "id": "code-referentiel-ref-francais-typographie-3",
-      "version": "1.13.0",
+      "version": "2.0.0",
       "etat": "corrige",
       "ou": "locales/fr.schema.json:47",
       "commit": "6a13171",
-      "raison": "Relevé au contrôle de 658e040 (1.12.0) : 3 relevé(s) L0020, L0062 dans locales/fr.json, locales/fr.schema.json. Corrigé sur flyer-en-cours (0908fa9, 2473a5f). Contrôle complet de 8cf98e4 (verifier-theme.py) : code 0, 0 ÉCHEC, ref_francais_typographie_3 à 0 relevé. Mesure entière signée de 6a13171 sur le thème d'essai 215610753414 (non-regression.py, 77 étapes sur 77, pages sans compte en EN et FR, 1440, 390, 320, 200 %, 400 %) : « DÉFAUTS À CORRIGER (19) » puis « RÉFÉRENCE : première mesure de ce thème » ; aucun des 19 ne vient de ce point : 9 cibles-44 du lien de la notice vidéo, corrigées en 8cf98e4, et 10 fausses alertes d'outil signalées (anneau-aaa ×6, T0730 ×4).",
+      "raison": "Relevé au contrôle de 658e040 (1.12.0) : 3 relevé(s) L0020, L0062 dans locales/fr.json, locales/fr.schema.json. Corrigé sur flyer-en-cours (0908fa9, 2473a5f). Contrôle complet de 8cf98e4 (verifier-theme.py) : code 0, 0 ÉCHEC, ref_francais_typographie_3 à 0 relevé. Mesure entière signée de 6a13171 sur le thème d'essai 215610753414 (non-regression.py, 77 étapes sur 77, pages sans compte en EN et FR, 1440, 390, 320, 200 %, 400 %) : « DÉFAUTS À CORRIGER (19) » puis « RÉFÉRENCE : première mesure de ce thème » ; aucun des 19 ne vient de ce point : 9 cibles-44 du lien de la notice vidéo, corrigées en 8cf98e4, et 10 fausses alertes d'outil signalées (anneau-aaa ×6, T0730 ×4). Version 2.0.0 : mesure entière signée de 3099618 (77 étapes sur 77, thème d'essai 215610753414) rejugée sans --refaire : 0 défaut, 0 régression ; contrôle complet de l'arbre numéroté 2.0.0 : code 0, 459 OK, 0 ÉCHEC, 0 ALERTE.",
       "mesure_sur": [
         "locales/fr.json"
       ]
     },
     {
       "id": "code-referentiel-ref-langues-vue-shopify-1",
-      "version": "1.13.0",
+      "version": "2.0.0",
       "etat": "corrige",
       "ou": "sections/announcement-bar.liquid:458",
       "commit": "0908fa9",
-      "raison": "Relevé au contrôle de 658e040 (1.12.0) : 69 relevé(s) T0403 dans sections/announcement-bar.liquid, sections/collage.liquid, sections/collapsible-content.liquid, sections/collection-list.liquid, sections/comparison.liquid, sections/countdown.liquid. Corrigé sur flyer-en-cours (0908fa9, 2473a5f). Contrôle complet de 8cf98e4 (verifier-theme.py) : code 0, 0 ÉCHEC, ref_langues_vue_shopify_1 à 0 relevé. Mesure entière signée de 6a13171 sur le thème d'essai 215610753414 (non-regression.py, 77 étapes sur 77, pages sans compte en EN et FR, 1440, 390, 320, 200 %, 400 %) : « DÉFAUTS À CORRIGER (19) » puis « RÉFÉRENCE : première mesure de ce thème » ; aucun des 19 ne vient de ce point : 9 cibles-44 du lien de la notice vidéo, corrigées en 8cf98e4, et 10 fausses alertes d'outil signalées (anneau-aaa ×6, T0730 ×4).",
+      "raison": "Relevé au contrôle de 658e040 (1.12.0) : 69 relevé(s) T0403 dans sections/announcement-bar.liquid, sections/collage.liquid, sections/collapsible-content.liquid, sections/collection-list.liquid, sections/comparison.liquid, sections/countdown.liquid. Corrigé sur flyer-en-cours (0908fa9, 2473a5f). Contrôle complet de 8cf98e4 (verifier-theme.py) : code 0, 0 ÉCHEC, ref_langues_vue_shopify_1 à 0 relevé. Mesure entière signée de 6a13171 sur le thème d'essai 215610753414 (non-regression.py, 77 étapes sur 77, pages sans compte en EN et FR, 1440, 390, 320, 200 %, 400 %) : « DÉFAUTS À CORRIGER (19) » puis « RÉFÉRENCE : première mesure de ce thème » ; aucun des 19 ne vient de ce point : 9 cibles-44 du lien de la notice vidéo, corrigées en 8cf98e4, et 10 fausses alertes d'outil signalées (anneau-aaa ×6, T0730 ×4). Version 2.0.0 : mesure entière signée de 3099618 (77 étapes sur 77, thème d'essai 215610753414) rejugée sans --refaire : 0 défaut, 0 régression ; contrôle complet de l'arbre numéroté 2.0.0 : code 0, 459 OK, 0 ÉCHEC, 0 ALERTE.",
       "mesure_sur": [
         "sections/collage.liquid",
         "sections/collapsible-content.liquid",
@@ -3009,33 +3009,33 @@
     },
     {
       "id": "code-referentiel-ref-langues-vue-shopify-2",
-      "version": "1.13.0",
+      "version": "2.0.0",
       "etat": "corrige",
       "ou": "locales/en.default.json:6",
       "commit": "abe3a6b",
-      "raison": "Relevé au contrôle de 658e040 (1.12.0) : 18 relevé(s) T0395, T0436 dans locales/en.default.json, sections/customer-addresses.liquid. Corrigé sur flyer-en-cours (0908fa9). Contrôle complet de 8cf98e4 (verifier-theme.py) : code 0, 0 ÉCHEC, ref_langues_vue_shopify_2 à 0 relevé. Mesure entière signée de 6a13171 sur le thème d'essai 215610753414 (non-regression.py, 77 étapes sur 77, pages sans compte en EN et FR, 1440, 390, 320, 200 %, 400 %) : « DÉFAUTS À CORRIGER (19) » puis « RÉFÉRENCE : première mesure de ce thème » ; aucun des 19 ne vient de ce point : 9 cibles-44 du lien de la notice vidéo, corrigées en 8cf98e4, et 10 fausses alertes d'outil signalées (anneau-aaa ×6, T0730 ×4).",
+      "raison": "Relevé au contrôle de 658e040 (1.12.0) : 18 relevé(s) T0395, T0436 dans locales/en.default.json, sections/customer-addresses.liquid. Corrigé sur flyer-en-cours (0908fa9). Contrôle complet de 8cf98e4 (verifier-theme.py) : code 0, 0 ÉCHEC, ref_langues_vue_shopify_2 à 0 relevé. Mesure entière signée de 6a13171 sur le thème d'essai 215610753414 (non-regression.py, 77 étapes sur 77, pages sans compte en EN et FR, 1440, 390, 320, 200 %, 400 %) : « DÉFAUTS À CORRIGER (19) » puis « RÉFÉRENCE : première mesure de ce thème » ; aucun des 19 ne vient de ce point : 9 cibles-44 du lien de la notice vidéo, corrigées en 8cf98e4, et 10 fausses alertes d'outil signalées (anneau-aaa ×6, T0730 ×4). Version 2.0.0 : mesure entière signée de 3099618 (77 étapes sur 77, thème d'essai 215610753414) rejugée sans --refaire : 0 défaut, 0 régression ; contrôle complet de l'arbre numéroté 2.0.0 : code 0, 459 OK, 0 ÉCHEC, 0 ALERTE.",
       "mesure_sur": [
         "sections/customer-addresses.liquid"
       ]
     },
     {
       "id": "code-referentiel-ref-lignes-de-panier-composees-1",
-      "version": "1.13.0",
+      "version": "2.0.0",
       "etat": "corrige",
       "ou": "sections/cart-drawer.liquid:1457",
       "commit": "69435bb",
-      "raison": "Relevé au contrôle de 658e040 (1.12.0) : 2 relevé(s) T1840 dans sections/cart-drawer.liquid, sections/cart.liquid. Corrigé sur flyer-en-cours (0908fa9). Contrôle complet de 8cf98e4 (verifier-theme.py) : code 0, 0 ÉCHEC, ref_lignes_de_panier_composees_1 à 0 relevé. Mesure entière signée de 6a13171 sur le thème d'essai 215610753414 (non-regression.py, 77 étapes sur 77, pages sans compte en EN et FR, 1440, 390, 320, 200 %, 400 %) : « DÉFAUTS À CORRIGER (19) » puis « RÉFÉRENCE : première mesure de ce thème » ; aucun des 19 ne vient de ce point : 9 cibles-44 du lien de la notice vidéo, corrigées en 8cf98e4, et 10 fausses alertes d'outil signalées (anneau-aaa ×6, T0730 ×4).",
+      "raison": "Relevé au contrôle de 658e040 (1.12.0) : 2 relevé(s) T1840 dans sections/cart-drawer.liquid, sections/cart.liquid. Corrigé sur flyer-en-cours (0908fa9). Contrôle complet de 8cf98e4 (verifier-theme.py) : code 0, 0 ÉCHEC, ref_lignes_de_panier_composees_1 à 0 relevé. Mesure entière signée de 6a13171 sur le thème d'essai 215610753414 (non-regression.py, 77 étapes sur 77, pages sans compte en EN et FR, 1440, 390, 320, 200 %, 400 %) : « DÉFAUTS À CORRIGER (19) » puis « RÉFÉRENCE : première mesure de ce thème » ; aucun des 19 ne vient de ce point : 9 cibles-44 du lien de la notice vidéo, corrigées en 8cf98e4, et 10 fausses alertes d'outil signalées (anneau-aaa ×6, T0730 ×4). Version 2.0.0 : mesure entière signée de 3099618 (77 étapes sur 77, thème d'essai 215610753414) rejugée sans --refaire : 0 défaut, 0 régression ; contrôle complet de l'arbre numéroté 2.0.0 : code 0, 459 OK, 0 ÉCHEC, 0 ALERTE.",
       "mesure_sur": [
         "sections/cart.liquid"
       ]
     },
     {
       "id": "code-referentiel-ref-mise-en-page-1",
-      "version": "1.13.0",
+      "version": "2.0.0",
       "etat": "corrige",
       "ou": "assets/critical.css:1303",
       "commit": "8cf98e4",
-      "raison": "Relevé au contrôle de 658e040 (1.12.0) : 20 relevé(s) T0951, T0952 dans assets/critical.css, sections/cart-drawer.liquid, sections/cart.liquid, sections/featured-product.liquid, sections/product.liquid, sections/quick-order-list.liquid. Corrigé sur flyer-en-cours (0908fa9, 59de072). Contrôle complet de 8cf98e4 (verifier-theme.py) : code 0, 0 ÉCHEC, ref_mise_en_page_1 à 0 relevé. Mesure entière signée de 6a13171 sur le thème d'essai 215610753414 (non-regression.py, 77 étapes sur 77, pages sans compte en EN et FR, 1440, 390, 320, 200 %, 400 %) : « DÉFAUTS À CORRIGER (19) » puis « RÉFÉRENCE : première mesure de ce thème » ; aucun des 19 ne vient de ce point : 9 cibles-44 du lien de la notice vidéo, corrigées en 8cf98e4, et 10 fausses alertes d'outil signalées (anneau-aaa ×6, T0730 ×4). Fichier retouché en 8cf98e4 après cette mesure (cibles de 44 px), remesuré en ciblé sur le thème d'essai : a11y.cjs sur pages/flyer-all-sections, EN 1440 et EN/FR 390, 320, 200 %, 400 % : lien de la notice vidéo 151,4 × 44,8 (EN) et 190,7 × 44,8 (FR) au lieu de 151 × 29, 0 relevé sur lui ; sonde du rendu : lien du résumé d'erreurs du contact 121,3 × 49,6, retour et lien de politique de la fiche 44 px de haut à 1440 et 48 à 390.",
+      "raison": "Relevé au contrôle de 658e040 (1.12.0) : 20 relevé(s) T0951, T0952 dans assets/critical.css, sections/cart-drawer.liquid, sections/cart.liquid, sections/featured-product.liquid, sections/product.liquid, sections/quick-order-list.liquid. Corrigé sur flyer-en-cours (0908fa9, 59de072). Contrôle complet de 8cf98e4 (verifier-theme.py) : code 0, 0 ÉCHEC, ref_mise_en_page_1 à 0 relevé. Mesure entière signée de 6a13171 sur le thème d'essai 215610753414 (non-regression.py, 77 étapes sur 77, pages sans compte en EN et FR, 1440, 390, 320, 200 %, 400 %) : « DÉFAUTS À CORRIGER (19) » puis « RÉFÉRENCE : première mesure de ce thème » ; aucun des 19 ne vient de ce point : 9 cibles-44 du lien de la notice vidéo, corrigées en 8cf98e4, et 10 fausses alertes d'outil signalées (anneau-aaa ×6, T0730 ×4). Fichier retouché en 8cf98e4 après cette mesure (cibles de 44 px), remesuré en ciblé sur le thème d'essai : a11y.cjs sur pages/flyer-all-sections, EN 1440 et EN/FR 390, 320, 200 %, 400 % : lien de la notice vidéo 151,4 × 44,8 (EN) et 190,7 × 44,8 (FR) au lieu de 151 × 29, 0 relevé sur lui ; sonde du rendu : lien du résumé d'erreurs du contact 121,3 × 49,6, retour et lien de politique de la fiche 44 px de haut à 1440 et 48 à 390. Version 2.0.0 : mesure entière signée de 3099618 (77 étapes sur 77, thème d'essai 215610753414) rejugée sans --refaire : 0 défaut, 0 régression ; contrôle complet de l'arbre numéroté 2.0.0 : code 0, 459 OK, 0 ÉCHEC, 0 ALERTE.",
       "mesure_sur": [
         "sections/cart-drawer.liquid",
         "sections/cart.liquid",
@@ -3046,11 +3046,11 @@
     },
     {
       "id": "code-referentiel-ref-mise-en-page-2",
-      "version": "1.13.0",
+      "version": "2.0.0",
       "etat": "corrige",
       "ou": "sections/announcement-bar.liquid:76",
       "commit": "0908fa9",
-      "raison": "Relevé au contrôle de 658e040 (1.12.0) : 115 relevé(s) T0988, T0989, T0995 dans assets/critical.css, sections/announcement-bar.liquid, sections/blog.liquid, sections/cart-drawer.liquid, sections/slideshow.liquid, templates/gift_card.liquid. Corrigé sur flyer-en-cours (0908fa9, 2473a5f, 59de072). Contrôle complet de 8cf98e4 (verifier-theme.py) : code 0, 0 ÉCHEC, ref_mise_en_page_2 à 0 relevé. Mesure entière signée de 6a13171 sur le thème d'essai 215610753414 (non-regression.py, 77 étapes sur 77, pages sans compte en EN et FR, 1440, 390, 320, 200 %, 400 %) : « DÉFAUTS À CORRIGER (19) » puis « RÉFÉRENCE : première mesure de ce thème » ; aucun des 19 ne vient de ce point : 9 cibles-44 du lien de la notice vidéo, corrigées en 8cf98e4, et 10 fausses alertes d'outil signalées (anneau-aaa ×6, T0730 ×4).",
+      "raison": "Relevé au contrôle de 658e040 (1.12.0) : 115 relevé(s) T0988, T0989, T0995 dans assets/critical.css, sections/announcement-bar.liquid, sections/blog.liquid, sections/cart-drawer.liquid, sections/slideshow.liquid, templates/gift_card.liquid. Corrigé sur flyer-en-cours (0908fa9, 2473a5f, 59de072). Contrôle complet de 8cf98e4 (verifier-theme.py) : code 0, 0 ÉCHEC, ref_mise_en_page_2 à 0 relevé. Mesure entière signée de 6a13171 sur le thème d'essai 215610753414 (non-regression.py, 77 étapes sur 77, pages sans compte en EN et FR, 1440, 390, 320, 200 %, 400 %) : « DÉFAUTS À CORRIGER (19) » puis « RÉFÉRENCE : première mesure de ce thème » ; aucun des 19 ne vient de ce point : 9 cibles-44 du lien de la notice vidéo, corrigées en 8cf98e4, et 10 fausses alertes d'outil signalées (anneau-aaa ×6, T0730 ×4). Version 2.0.0 : mesure entière signée de 3099618 (77 étapes sur 77, thème d'essai 215610753414) rejugée sans --refaire : 0 défaut, 0 régression ; contrôle complet de l'arbre numéroté 2.0.0 : code 0, 459 OK, 0 ÉCHEC, 0 ALERTE.",
       "mesure_sur": [
         "assets/critical.css",
         "sections/blog.liquid",
@@ -3061,11 +3061,11 @@
     },
     {
       "id": "code-referentiel-ref-navigateurs-et-compatibilite-2",
-      "version": "1.13.0",
+      "version": "2.0.0",
       "etat": "corrige",
       "ou": "sections/collection.liquid:288",
-      "commit": "69435bb",
-      "raison": "Relevé au contrôle de 658e040 (1.12.0) : 7 relevé(s) T1008, T1030, T1043 dans assets/critical.css, sections/cart-drawer.liquid, sections/collage.liquid, sections/collection.liquid, sections/video.liquid, snippets/b2b-location.liquid. Corrigé sur flyer-en-cours (0908fa9, 2473a5f, 59de072). Contrôle complet de 8cf98e4 (verifier-theme.py) : code 0, 0 ÉCHEC, ref_navigateurs_et_compatibilite_2 à 0 relevé. Mesure entière signée de 6a13171 sur le thème d'essai 215610753414 (non-regression.py, 77 étapes sur 77, pages sans compte en EN et FR, 1440, 390, 320, 200 %, 400 %) : « DÉFAUTS À CORRIGER (19) » puis « RÉFÉRENCE : première mesure de ce thème » ; aucun des 19 ne vient de ce point : 9 cibles-44 du lien de la notice vidéo, corrigées en 8cf98e4, et 10 fausses alertes d'outil signalées (anneau-aaa ×6, T0730 ×4).",
+      "commit": "3099618",
+      "raison": "Relevé au contrôle de 658e040 (1.12.0) : 7 relevé(s) T1008, T1030, T1043 dans assets/critical.css, sections/cart-drawer.liquid, sections/collage.liquid, sections/collection.liquid, sections/video.liquid, snippets/b2b-location.liquid. Corrigé sur flyer-en-cours (0908fa9, 2473a5f, 59de072). Contrôle complet de 8cf98e4 (verifier-theme.py) : code 0, 0 ÉCHEC, ref_navigateurs_et_compatibilite_2 à 0 relevé. Mesure entière signée de 6a13171 sur le thème d'essai 215610753414 (non-regression.py, 77 étapes sur 77, pages sans compte en EN et FR, 1440, 390, 320, 200 %, 400 %) : « DÉFAUTS À CORRIGER (19) » puis « RÉFÉRENCE : première mesure de ce thème » ; aucun des 19 ne vient de ce point : 9 cibles-44 du lien de la notice vidéo, corrigées en 8cf98e4, et 10 fausses alertes d'outil signalées (anneau-aaa ×6, T0730 ×4). Version 2.0.0 : mesure entière signée de 3099618 (77 étapes sur 77, thème d'essai 215610753414) rejugée sans --refaire : 0 défaut, 0 régression ; contrôle complet de l'arbre numéroté 2.0.0 : code 0, 459 OK, 0 ÉCHEC, 0 ALERTE.",
       "mesure_sur": [
         "assets/critical.css",
         "sections/cart-drawer.liquid",
@@ -3076,38 +3076,38 @@
     },
     {
       "id": "code-referentiel-ref-noms-propres-et-marques-1",
-      "version": "1.13.0",
+      "version": "2.0.0",
       "etat": "corrige",
-      "ou": "CHANGELOG.md:14",
-      "commit": "8cf98e4",
-      "raison": "Relevé au contrôle de 658e040 (1.12.0) : 12 relevé(s) L1152 dans CHANGELOG.md, docs/INSTALLATION.md. Corrigé sur flyer-en-cours (2473a5f). Contrôle complet de 8cf98e4 (verifier-theme.py) : code 0, 0 ÉCHEC, ref_noms_propres_et_marques_1 à 0 relevé. Mesure entière signée de 6a13171 sur le thème d'essai 215610753414 (non-regression.py, 77 étapes sur 77, pages sans compte en EN et FR, 1440, 390, 320, 200 %, 400 %) : « DÉFAUTS À CORRIGER (19) » puis « RÉFÉRENCE : première mesure de ce thème » ; aucun des 19 ne vient de ce point : 9 cibles-44 du lien de la notice vidéo, corrigées en 8cf98e4, et 10 fausses alertes d'outil signalées (anneau-aaa ×6, T0730 ×4). Fichier retouché en 8cf98e4 après cette mesure : une phrase de plus dans les notes en attente (cibles de 44 px), aucun autre changement.",
+      "ou": "CHANGELOG.md:18",
+      "commit": "9c38a7f",
+      "raison": "Relevé au contrôle de 658e040 (1.12.0) : 12 relevé(s) L1152 dans CHANGELOG.md, docs/INSTALLATION.md. Corrigé sur flyer-en-cours (2473a5f). Contrôle complet de 8cf98e4 (verifier-theme.py) : code 0, 0 ÉCHEC, ref_noms_propres_et_marques_1 à 0 relevé. Mesure entière signée de 6a13171 sur le thème d'essai 215610753414 (non-regression.py, 77 étapes sur 77, pages sans compte en EN et FR, 1440, 390, 320, 200 %, 400 %) : « DÉFAUTS À CORRIGER (19) » puis « RÉFÉRENCE : première mesure de ce thème » ; aucun des 19 ne vient de ce point : 9 cibles-44 du lien de la notice vidéo, corrigées en 8cf98e4, et 10 fausses alertes d'outil signalées (anneau-aaa ×6, T0730 ×4). Fichier retouché en 8cf98e4 après cette mesure : une phrase de plus dans les notes en attente (cibles de 44 px), aucun autre changement. Version 2.0.0 : mesure entière signée de 3099618 (77 étapes sur 77, thème d'essai 215610753414) rejugée sans --refaire : 0 défaut, 0 régression ; contrôle complet de l'arbre numéroté 2.0.0 : code 0, 459 OK, 0 ÉCHEC, 0 ALERTE.",
       "mesure_sur": [
         "docs/INSTALLATION.md"
       ]
     },
     {
       "id": "code-referentiel-ref-oeil-langue-1",
-      "version": "1.13.0",
+      "version": "2.0.0",
       "etat": "corrige",
       "ou": "locales/en.default.json:148",
       "commit": "abe3a6b",
-      "raison": "Relevé au contrôle de 658e040 (1.12.0) : 1 relevé(s) L1011 dans locales/en.default.json. Corrigé sur flyer-en-cours (0908fa9). Contrôle complet de 8cf98e4 (verifier-theme.py) : code 0, 0 ÉCHEC, ref_oeil_langue_1 à 0 relevé. Mesure entière signée de 6a13171 sur le thème d'essai 215610753414 (non-regression.py, 77 étapes sur 77, pages sans compte en EN et FR, 1440, 390, 320, 200 %, 400 %) : « DÉFAUTS À CORRIGER (19) » puis « RÉFÉRENCE : première mesure de ce thème » ; aucun des 19 ne vient de ce point : 9 cibles-44 du lien de la notice vidéo, corrigées en 8cf98e4, et 10 fausses alertes d'outil signalées (anneau-aaa ×6, T0730 ×4)."
+      "raison": "Relevé au contrôle de 658e040 (1.12.0) : 1 relevé(s) L1011 dans locales/en.default.json. Corrigé sur flyer-en-cours (0908fa9). Contrôle complet de 8cf98e4 (verifier-theme.py) : code 0, 0 ÉCHEC, ref_oeil_langue_1 à 0 relevé. Mesure entière signée de 6a13171 sur le thème d'essai 215610753414 (non-regression.py, 77 étapes sur 77, pages sans compte en EN et FR, 1440, 390, 320, 200 %, 400 %) : « DÉFAUTS À CORRIGER (19) » puis « RÉFÉRENCE : première mesure de ce thème » ; aucun des 19 ne vient de ce point : 9 cibles-44 du lien de la notice vidéo, corrigées en 8cf98e4, et 10 fausses alertes d'outil signalées (anneau-aaa ×6, T0730 ×4). Version 2.0.0 : mesure entière signée de 3099618 (77 étapes sur 77, thème d'essai 215610753414) rejugée sans --refaire : 0 défaut, 0 régression ; contrôle complet de l'arbre numéroté 2.0.0 : code 0, 459 OK, 0 ÉCHEC, 0 ALERTE."
     },
     {
       "id": "code-referentiel-ref-oeil-reglages-1",
-      "version": "1.13.0",
+      "version": "2.0.0",
       "etat": "corrige",
       "ou": "sections/comparison.liquid:498",
       "commit": "69435bb",
-      "raison": "Relevé au contrôle de 658e040 (1.12.0) : T1160 sur le prix tapé d'une colonne du tableau comparatif ; la colonne a un réglage de type product (id product, libellé « price_product ») dont le prix Shopify passe en premier, ajouté sur flyer-en-cours et décrit dans les notes 1.13.0 (Changed, « Important: comparison prices »). Contrôle complet de 8cf98e4 (verifier-theme.py) : code 0, 0 ÉCHEC, ref_oeil_reglages_1 à 0 relevé. Mesure entière signée de 6a13171 sur le thème d'essai 215610753414 (non-regression.py, 77 étapes sur 77, pages sans compte en EN et FR, 1440, 390, 320, 200 %, 400 %) : « DÉFAUTS À CORRIGER (19) » puis « RÉFÉRENCE : première mesure de ce thème » ; aucun des 19 ne vient de ce point : 9 cibles-44 du lien de la notice vidéo, corrigées en 8cf98e4, et 10 fausses alertes d'outil signalées (anneau-aaa ×6, T0730 ×4)."
+      "raison": "Relevé au contrôle de 658e040 (1.12.0) : T1160 sur le prix tapé d'une colonne du tableau comparatif ; la colonne a un réglage de type product (id product, libellé « price_product ») dont le prix Shopify passe en premier, ajouté sur flyer-en-cours et décrit dans les notes 1.13.0 (Changed, « Important: comparison prices »). Contrôle complet de 8cf98e4 (verifier-theme.py) : code 0, 0 ÉCHEC, ref_oeil_reglages_1 à 0 relevé. Mesure entière signée de 6a13171 sur le thème d'essai 215610753414 (non-regression.py, 77 étapes sur 77, pages sans compte en EN et FR, 1440, 390, 320, 200 %, 400 %) : « DÉFAUTS À CORRIGER (19) » puis « RÉFÉRENCE : première mesure de ce thème » ; aucun des 19 ne vient de ce point : 9 cibles-44 du lien de la notice vidéo, corrigées en 8cf98e4, et 10 fausses alertes d'outil signalées (anneau-aaa ×6, T0730 ×4). Version 2.0.0 : mesure entière signée de 3099618 (77 étapes sur 77, thème d'essai 215610753414) rejugée sans --refaire : 0 défaut, 0 régression ; contrôle complet de l'arbre numéroté 2.0.0 : code 0, 459 OK, 0 ÉCHEC, 0 ALERTE."
     },
     {
       "id": "code-referentiel-ref-outils-de-controle-de-la-langue-2",
-      "version": "1.13.0",
+      "version": "2.0.0",
       "etat": "corrige",
       "ou": "locales/en.default.json:378",
       "commit": "abe3a6b",
-      "raison": "Relevé au contrôle de 658e040 (1.12.0) : 6 relevé(s) L0726 dans locales/en.default.json, locales/en.default.schema.json, sections/faq.liquid, templates/index.json. Corrigé sur flyer-en-cours (0908fa9, 2473a5f). Contrôle complet de 8cf98e4 (verifier-theme.py) : code 0, 0 ÉCHEC, ref_outils_de_controle_de_la_langue_2 à 0 relevé. Mesure entière signée de 6a13171 sur le thème d'essai 215610753414 (non-regression.py, 77 étapes sur 77, pages sans compte en EN et FR, 1440, 390, 320, 200 %, 400 %) : « DÉFAUTS À CORRIGER (19) » puis « RÉFÉRENCE : première mesure de ce thème » ; aucun des 19 ne vient de ce point : 9 cibles-44 du lien de la notice vidéo, corrigées en 8cf98e4, et 10 fausses alertes d'outil signalées (anneau-aaa ×6, T0730 ×4).",
+      "raison": "Relevé au contrôle de 658e040 (1.12.0) : 6 relevé(s) L0726 dans locales/en.default.json, locales/en.default.schema.json, sections/faq.liquid, templates/index.json. Corrigé sur flyer-en-cours (0908fa9, 2473a5f). Contrôle complet de 8cf98e4 (verifier-theme.py) : code 0, 0 ÉCHEC, ref_outils_de_controle_de_la_langue_2 à 0 relevé. Mesure entière signée de 6a13171 sur le thème d'essai 215610753414 (non-regression.py, 77 étapes sur 77, pages sans compte en EN et FR, 1440, 390, 320, 200 %, 400 %) : « DÉFAUTS À CORRIGER (19) » puis « RÉFÉRENCE : première mesure de ce thème » ; aucun des 19 ne vient de ce point : 9 cibles-44 du lien de la notice vidéo, corrigées en 8cf98e4, et 10 fausses alertes d'outil signalées (anneau-aaa ×6, T0730 ×4). Version 2.0.0 : mesure entière signée de 3099618 (77 étapes sur 77, thème d'essai 215610753414) rejugée sans --refaire : 0 défaut, 0 régression ; contrôle complet de l'arbre numéroté 2.0.0 : code 0, 459 OK, 0 ÉCHEC, 0 ALERTE.",
       "mesure_sur": [
         "locales/en.default.schema.json",
         "sections/faq.liquid",
@@ -3116,43 +3116,43 @@
     },
     {
       "id": "code-referentiel-ref-performance-2",
-      "version": "1.13.0",
+      "version": "2.0.0",
       "etat": "corrige",
       "ou": "snippets/css-variables.liquid:94",
       "commit": "2473a5f",
-      "raison": "Relevé au contrôle de 658e040 (1.12.0) : 2 relevé(s) T0799 dans snippets/css-variables.liquid. Corrigé sur flyer-en-cours (2473a5f). Contrôle complet de 8cf98e4 (verifier-theme.py) : code 0, 0 ÉCHEC, ref_performance_2 à 0 relevé. Mesure entière signée de 6a13171 sur le thème d'essai 215610753414 (non-regression.py, 77 étapes sur 77, pages sans compte en EN et FR, 1440, 390, 320, 200 %, 400 %) : « DÉFAUTS À CORRIGER (19) » puis « RÉFÉRENCE : première mesure de ce thème » ; aucun des 19 ne vient de ce point : 9 cibles-44 du lien de la notice vidéo, corrigées en 8cf98e4, et 10 fausses alertes d'outil signalées (anneau-aaa ×6, T0730 ×4)."
+      "raison": "Relevé au contrôle de 658e040 (1.12.0) : 2 relevé(s) T0799 dans snippets/css-variables.liquid. Corrigé sur flyer-en-cours (2473a5f). Contrôle complet de 8cf98e4 (verifier-theme.py) : code 0, 0 ÉCHEC, ref_performance_2 à 0 relevé. Mesure entière signée de 6a13171 sur le thème d'essai 215610753414 (non-regression.py, 77 étapes sur 77, pages sans compte en EN et FR, 1440, 390, 320, 200 %, 400 %) : « DÉFAUTS À CORRIGER (19) » puis « RÉFÉRENCE : première mesure de ce thème » ; aucun des 19 ne vient de ce point : 9 cibles-44 du lien de la notice vidéo, corrigées en 8cf98e4, et 10 fausses alertes d'outil signalées (anneau-aaa ×6, T0730 ×4). Version 2.0.0 : mesure entière signée de 3099618 (77 étapes sur 77, thème d'essai 215610753414) rejugée sans --refaire : 0 défaut, 0 régression ; contrôle complet de l'arbre numéroté 2.0.0 : code 0, 459 OK, 0 ÉCHEC, 0 ALERTE."
     },
     {
       "id": "code-referentiel-ref-performance-3",
-      "version": "1.13.0",
+      "version": "2.0.0",
       "etat": "corrige",
       "ou": "sections/quick-order-list.liquid:95",
       "commit": "abe3a6b",
-      "raison": "Relevé au contrôle de 658e040 (1.12.0) : T0809, T0812, T0813, T0815, T0818 corrigés sur flyer-en-cours ; T0806 ne sort plus depuis la correction de l'outil (PR 62) ; T0808 corrigé en abe3a6b : la commande rapide ne parcourt plus product.variants (une rangée par valeur de la première option, value.variant, lien vers la page produit pour les autres combinaisons). Rangées comparées sur la page de toutes les sections, collection de la démo : 21 rangées et 21 formulaires sur la démo (ancien code) comme sur le thème d'essai, EN 1440 et FR 390, aucune erreur Liquid. Contrôle complet de 8cf98e4 (verifier-theme.py) : code 0, 0 ÉCHEC, ref_performance_3 à 0 relevé. Mesure entière signée de 6a13171 sur le thème d'essai 215610753414 (non-regression.py, 77 étapes sur 77, pages sans compte en EN et FR, 1440, 390, 320, 200 %, 400 %) : « DÉFAUTS À CORRIGER (19) » puis « RÉFÉRENCE : première mesure de ce thème » ; aucun des 19 ne vient de ce point : 9 cibles-44 du lien de la notice vidéo, corrigées en 8cf98e4, et 10 fausses alertes d'outil signalées (anneau-aaa ×6, T0730 ×4)."
+      "raison": "Relevé au contrôle de 658e040 (1.12.0) : T0809, T0812, T0813, T0815, T0818 corrigés sur flyer-en-cours ; T0806 ne sort plus depuis la correction de l'outil (PR 62) ; T0808 corrigé en abe3a6b : la commande rapide ne parcourt plus product.variants (une rangée par valeur de la première option, value.variant, lien vers la page produit pour les autres combinaisons). Rangées comparées sur la page de toutes les sections, collection de la démo : 21 rangées et 21 formulaires sur la démo (ancien code) comme sur le thème d'essai, EN 1440 et FR 390, aucune erreur Liquid. Contrôle complet de 8cf98e4 (verifier-theme.py) : code 0, 0 ÉCHEC, ref_performance_3 à 0 relevé. Mesure entière signée de 6a13171 sur le thème d'essai 215610753414 (non-regression.py, 77 étapes sur 77, pages sans compte en EN et FR, 1440, 390, 320, 200 %, 400 %) : « DÉFAUTS À CORRIGER (19) » puis « RÉFÉRENCE : première mesure de ce thème » ; aucun des 19 ne vient de ce point : 9 cibles-44 du lien de la notice vidéo, corrigées en 8cf98e4, et 10 fausses alertes d'outil signalées (anneau-aaa ×6, T0730 ×4). Version 2.0.0 : mesure entière signée de 3099618 (77 étapes sur 77, thème d'essai 215610753414) rejugée sans --refaire : 0 défaut, 0 régression ; contrôle complet de l'arbre numéroté 2.0.0 : code 0, 459 OK, 0 ÉCHEC, 0 ALERTE."
     },
     {
       "id": "code-referentiel-ref-qualite-du-css-et-du-js-1",
-      "version": "1.13.0",
+      "version": "2.0.0",
       "etat": "corrige",
       "ou": "assets/critical.css:231",
       "commit": "8cf98e4",
-      "raison": "Relevé au contrôle de 658e040 (1.12.0) : T1597, T1599 corrigés sur flyer-en-cours ; T1638 (classes BEM du projet) ne sort plus depuis la correction de l'outil (PR 62). Contrôle complet de 8cf98e4 (verifier-theme.py) : code 0, 0 ÉCHEC, ref_qualite_du_css_et_du_js_1 à 0 relevé. Mesure entière signée de 6a13171 sur le thème d'essai 215610753414 (non-regression.py, 77 étapes sur 77, pages sans compte en EN et FR, 1440, 390, 320, 200 %, 400 %) : « DÉFAUTS À CORRIGER (19) » puis « RÉFÉRENCE : première mesure de ce thème » ; aucun des 19 ne vient de ce point : 9 cibles-44 du lien de la notice vidéo, corrigées en 8cf98e4, et 10 fausses alertes d'outil signalées (anneau-aaa ×6, T0730 ×4). Fichier retouché en 8cf98e4 après cette mesure (cibles de 44 px), remesuré en ciblé sur le thème d'essai : a11y.cjs sur pages/flyer-all-sections, EN 1440 et EN/FR 390, 320, 200 %, 400 % : lien de la notice vidéo 151,4 × 44,8 (EN) et 190,7 × 44,8 (FR) au lieu de 151 × 29, 0 relevé sur lui ; sonde du rendu : lien du résumé d'erreurs du contact 121,3 × 49,6, retour et lien de politique de la fiche 44 px de haut à 1440 et 48 à 390."
+      "raison": "Relevé au contrôle de 658e040 (1.12.0) : T1597, T1599 corrigés sur flyer-en-cours ; T1638 (classes BEM du projet) ne sort plus depuis la correction de l'outil (PR 62). Contrôle complet de 8cf98e4 (verifier-theme.py) : code 0, 0 ÉCHEC, ref_qualite_du_css_et_du_js_1 à 0 relevé. Mesure entière signée de 6a13171 sur le thème d'essai 215610753414 (non-regression.py, 77 étapes sur 77, pages sans compte en EN et FR, 1440, 390, 320, 200 %, 400 %) : « DÉFAUTS À CORRIGER (19) » puis « RÉFÉRENCE : première mesure de ce thème » ; aucun des 19 ne vient de ce point : 9 cibles-44 du lien de la notice vidéo, corrigées en 8cf98e4, et 10 fausses alertes d'outil signalées (anneau-aaa ×6, T0730 ×4). Fichier retouché en 8cf98e4 après cette mesure (cibles de 44 px), remesuré en ciblé sur le thème d'essai : a11y.cjs sur pages/flyer-all-sections, EN 1440 et EN/FR 390, 320, 200 %, 400 % : lien de la notice vidéo 151,4 × 44,8 (EN) et 190,7 × 44,8 (FR) au lieu de 151 × 29, 0 relevé sur lui ; sonde du rendu : lien du résumé d'erreurs du contact 121,3 × 49,6, retour et lien de politique de la fiche 44 px de haut à 1440 et 48 à 390. Version 2.0.0 : mesure entière signée de 3099618 (77 étapes sur 77, thème d'essai 215610753414) rejugée sans --refaire : 0 défaut, 0 régression ; contrôle complet de l'arbre numéroté 2.0.0 : code 0, 459 OK, 0 ÉCHEC, 0 ALERTE."
     },
     {
       "id": "code-referentiel-ref-qualite-du-css-et-du-js-2",
-      "version": "1.13.0",
+      "version": "2.0.0",
       "etat": "corrige",
-      "ou": "sections/product.liquid:1264",
-      "commit": "8cf98e4",
-      "raison": "Relevé au contrôle de 658e040 (1.12.0) : T1600, T1601, T1624, T1630, T1640, T1642, T1644 corrigés sur flyer-en-cours ; T1641 corrigé en abe3a6b : le survol du bouton « Buy it now » sans marque passe de 0,4,0 (critical.css) à 0,3,0 dans la feuille de product et featured-product, qui suit celle de Shopify. Mesuré sur le thème d'essai, /products/overshirt, survol du bouton : EN 1440, FR 1440 et EN 390, texte rgb(26,26,26) sur fond rgb(246,246,246), jamais le bleu rgb(19,111,153) de Shopify ; bouton d'ajout voisin inchangé (blanc sur rgb(26,26,26)). Contrôle complet de 8cf98e4 (verifier-theme.py) : code 0, 0 ÉCHEC, ref_qualite_du_css_et_du_js_2 à 0 relevé « a corriger » (1 relevé(s) d'information, non bloquants). Mesure entière signée de 6a13171 sur le thème d'essai 215610753414 (non-regression.py, 77 étapes sur 77, pages sans compte en EN et FR, 1440, 390, 320, 200 %, 400 %) : « DÉFAUTS À CORRIGER (19) » puis « RÉFÉRENCE : première mesure de ce thème » ; aucun des 19 ne vient de ce point : 9 cibles-44 du lien de la notice vidéo, corrigées en 8cf98e4, et 10 fausses alertes d'outil signalées (anneau-aaa ×6, T0730 ×4). Fichier retouché en 8cf98e4 après cette mesure (cibles de 44 px), remesuré en ciblé sur le thème d'essai : a11y.cjs sur pages/flyer-all-sections, EN 1440 et EN/FR 390, 320, 200 %, 400 % : lien de la notice vidéo 151,4 × 44,8 (EN) et 190,7 × 44,8 (FR) au lieu de 151 × 29, 0 relevé sur lui ; sonde du rendu : lien du résumé d'erreurs du contact 121,3 × 49,6, retour et lien de politique de la fiche 44 px de haut à 1440 et 48 à 390."
+      "ou": "sections/product.liquid:1271",
+      "commit": "3099618",
+      "raison": "Relevé au contrôle de 658e040 (1.12.0) : T1600, T1601, T1624, T1630, T1640, T1642, T1644 corrigés sur flyer-en-cours ; T1641 corrigé en abe3a6b : le survol du bouton « Buy it now » sans marque passe de 0,4,0 (critical.css) à 0,3,0 dans la feuille de product et featured-product, qui suit celle de Shopify. Mesuré sur le thème d'essai, /products/overshirt, survol du bouton : EN 1440, FR 1440 et EN 390, texte rgb(26,26,26) sur fond rgb(246,246,246), jamais le bleu rgb(19,111,153) de Shopify ; bouton d'ajout voisin inchangé (blanc sur rgb(26,26,26)). Contrôle complet de 8cf98e4 (verifier-theme.py) : code 0, 0 ÉCHEC, ref_qualite_du_css_et_du_js_2 à 0 relevé « a corriger » (1 relevé(s) d'information, non bloquants). Mesure entière signée de 6a13171 sur le thème d'essai 215610753414 (non-regression.py, 77 étapes sur 77, pages sans compte en EN et FR, 1440, 390, 320, 200 %, 400 %) : « DÉFAUTS À CORRIGER (19) » puis « RÉFÉRENCE : première mesure de ce thème » ; aucun des 19 ne vient de ce point : 9 cibles-44 du lien de la notice vidéo, corrigées en 8cf98e4, et 10 fausses alertes d'outil signalées (anneau-aaa ×6, T0730 ×4). Fichier retouché en 8cf98e4 après cette mesure (cibles de 44 px), remesuré en ciblé sur le thème d'essai : a11y.cjs sur pages/flyer-all-sections, EN 1440 et EN/FR 390, 320, 200 %, 400 % : lien de la notice vidéo 151,4 × 44,8 (EN) et 190,7 × 44,8 (FR) au lieu de 151 × 29, 0 relevé sur lui ; sonde du rendu : lien du résumé d'erreurs du contact 121,3 × 49,6, retour et lien de politique de la fiche 44 px de haut à 1440 et 48 à 390. Version 2.0.0 : mesure entière signée de 3099618 (77 étapes sur 77, thème d'essai 215610753414) rejugée sans --refaire : 0 défaut, 0 régression ; contrôle complet de l'arbre numéroté 2.0.0 : code 0, 459 OK, 0 ÉCHEC, 0 ALERTE."
     },
     {
       "id": "code-referentiel-ref-recommandees-navigateur-2",
-      "version": "1.13.0",
+      "version": "2.0.0",
       "etat": "corrige",
       "ou": "sections/featured-product.liquid:400",
-      "commit": "6a13171",
-      "raison": "Relevé au contrôle de 658e040 (1.12.0) : 5 relevé(s) T1413, T1414, T1420 dans sections/featured-product.liquid, sections/product.liquid, sections/quick-view.liquid, snippets/selling-plan-picker.liquid. Corrigé sur flyer-en-cours (0908fa9, 2473a5f). Contrôle complet de 8cf98e4 (verifier-theme.py) : code 0, 0 ÉCHEC, ref_recommandees_navigateur_2 à 0 relevé. Mesure entière signée de 6a13171 sur le thème d'essai 215610753414 (non-regression.py, 77 étapes sur 77, pages sans compte en EN et FR, 1440, 390, 320, 200 %, 400 %) : « DÉFAUTS À CORRIGER (19) » puis « RÉFÉRENCE : première mesure de ce thème » ; aucun des 19 ne vient de ce point : 9 cibles-44 du lien de la notice vidéo, corrigées en 8cf98e4, et 10 fausses alertes d'outil signalées (anneau-aaa ×6, T0730 ×4).",
+      "commit": "3099618",
+      "raison": "Relevé au contrôle de 658e040 (1.12.0) : 5 relevé(s) T1413, T1414, T1420 dans sections/featured-product.liquid, sections/product.liquid, sections/quick-view.liquid, snippets/selling-plan-picker.liquid. Corrigé sur flyer-en-cours (0908fa9, 2473a5f). Contrôle complet de 8cf98e4 (verifier-theme.py) : code 0, 0 ÉCHEC, ref_recommandees_navigateur_2 à 0 relevé. Mesure entière signée de 6a13171 sur le thème d'essai 215610753414 (non-regression.py, 77 étapes sur 77, pages sans compte en EN et FR, 1440, 390, 320, 200 %, 400 %) : « DÉFAUTS À CORRIGER (19) » puis « RÉFÉRENCE : première mesure de ce thème » ; aucun des 19 ne vient de ce point : 9 cibles-44 du lien de la notice vidéo, corrigées en 8cf98e4, et 10 fausses alertes d'outil signalées (anneau-aaa ×6, T0730 ×4). Version 2.0.0 : mesure entière signée de 3099618 (77 étapes sur 77, thème d'essai 215610753414) rejugée sans --refaire : 0 défaut, 0 régression ; contrôle complet de l'arbre numéroté 2.0.0 : code 0, 459 OK, 0 ÉCHEC, 0 ALERTE.",
       "mesure_sur": [
         "sections/product.liquid",
         "sections/quick-view.liquid",
@@ -3161,19 +3161,19 @@
     },
     {
       "id": "code-referentiel-ref-referencement-2",
-      "version": "1.13.0",
+      "version": "2.0.0",
       "etat": "corrige",
       "ou": "snippets/meta-tags.liquid:96",
       "commit": "2473a5f",
-      "raison": "Relevé au contrôle de 658e040 (1.12.0) : 1 relevé(s) T0826 dans snippets/meta-tags.liquid. Corrigé sur flyer-en-cours (2473a5f). Contrôle complet de 8cf98e4 (verifier-theme.py) : code 0, 0 ÉCHEC, ref_referencement_2 à 0 relevé. Mesure entière signée de 6a13171 sur le thème d'essai 215610753414 (non-regression.py, 77 étapes sur 77, pages sans compte en EN et FR, 1440, 390, 320, 200 %, 400 %) : « DÉFAUTS À CORRIGER (19) » puis « RÉFÉRENCE : première mesure de ce thème » ; aucun des 19 ne vient de ce point : 9 cibles-44 du lien de la notice vidéo, corrigées en 8cf98e4, et 10 fausses alertes d'outil signalées (anneau-aaa ×6, T0730 ×4)."
+      "raison": "Relevé au contrôle de 658e040 (1.12.0) : 1 relevé(s) T0826 dans snippets/meta-tags.liquid. Corrigé sur flyer-en-cours (2473a5f). Contrôle complet de 8cf98e4 (verifier-theme.py) : code 0, 0 ÉCHEC, ref_referencement_2 à 0 relevé. Mesure entière signée de 6a13171 sur le thème d'essai 215610753414 (non-regression.py, 77 étapes sur 77, pages sans compte en EN et FR, 1440, 390, 320, 200 %, 400 %) : « DÉFAUTS À CORRIGER (19) » puis « RÉFÉRENCE : première mesure de ce thème » ; aucun des 19 ne vient de ce point : 9 cibles-44 du lien de la notice vidéo, corrigées en 8cf98e4, et 10 fausses alertes d'outil signalées (anneau-aaa ×6, T0730 ×4). Version 2.0.0 : mesure entière signée de 3099618 (77 étapes sur 77, thème d'essai 215610753414) rejugée sans --refaire : 0 défaut, 0 régression ; contrôle complet de l'arbre numéroté 2.0.0 : code 0, 459 OK, 0 ÉCHEC, 0 ALERTE."
     },
     {
       "id": "code-referentiel-ref-securite-du-code-2",
-      "version": "1.13.0",
+      "version": "2.0.0",
       "etat": "corrige",
       "ou": ".theme-check.yml:1",
       "commit": "2473a5f",
-      "raison": "Relevé au contrôle de 658e040 (1.12.0) : 15 relevé(s) T1531, T1533 dans .theme-check.yml, sections/contact.liquid, snippets/address-fields.liquid. Corrigé sur flyer-en-cours (2473a5f). Contrôle complet de 8cf98e4 (verifier-theme.py) : code 0, 0 ÉCHEC, ref_securite_du_code_2 à 0 relevé « a corriger » (18 relevé(s) d'information, non bloquants). Mesure entière signée de 6a13171 sur le thème d'essai 215610753414 (non-regression.py, 77 étapes sur 77, pages sans compte en EN et FR, 1440, 390, 320, 200 %, 400 %) : « DÉFAUTS À CORRIGER (19) » puis « RÉFÉRENCE : première mesure de ce thème » ; aucun des 19 ne vient de ce point : 9 cibles-44 du lien de la notice vidéo, corrigées en 8cf98e4, et 10 fausses alertes d'outil signalées (anneau-aaa ×6, T0730 ×4).",
+      "raison": "Relevé au contrôle de 658e040 (1.12.0) : 15 relevé(s) T1531, T1533 dans .theme-check.yml, sections/contact.liquid, snippets/address-fields.liquid. Corrigé sur flyer-en-cours (2473a5f). Contrôle complet de 8cf98e4 (verifier-theme.py) : code 0, 0 ÉCHEC, ref_securite_du_code_2 à 0 relevé « a corriger » (18 relevé(s) d'information, non bloquants). Mesure entière signée de 6a13171 sur le thème d'essai 215610753414 (non-regression.py, 77 étapes sur 77, pages sans compte en EN et FR, 1440, 390, 320, 200 %, 400 %) : « DÉFAUTS À CORRIGER (19) » puis « RÉFÉRENCE : première mesure de ce thème » ; aucun des 19 ne vient de ce point : 9 cibles-44 du lien de la notice vidéo, corrigées en 8cf98e4, et 10 fausses alertes d'outil signalées (anneau-aaa ×6, T0730 ×4). Version 2.0.0 : mesure entière signée de 3099618 (77 étapes sur 77, thème d'essai 215610753414) rejugée sans --refaire : 0 défaut, 0 régression ; contrôle complet de l'arbre numéroté 2.0.0 : code 0, 459 OK, 0 ÉCHEC, 0 ALERTE.",
       "mesure_sur": [
         "sections/contact.liquid",
         "snippets/address-fields.liquid"
@@ -3181,19 +3181,19 @@
     },
     {
       "id": "code-referentiel-ref-tests-bilingues-1",
-      "version": "1.13.0",
+      "version": "2.0.0",
       "etat": "corrige",
       "ou": "locales/en.default.json:111",
       "commit": "abe3a6b",
-      "raison": "Relevé au contrôle de 658e040 (1.12.0) : T1566 corrigé sur flyer-en-cours ; T1583 ({{ shop }} reçoit shop.name) ne sort plus depuis la correction de l'outil (PR 62). Contrôle complet de 8cf98e4 (verifier-theme.py) : code 0, 0 ÉCHEC, ref_tests_bilingues_1 à 0 relevé. Mesure entière signée de 6a13171 sur le thème d'essai 215610753414 (non-regression.py, 77 étapes sur 77, pages sans compte en EN et FR, 1440, 390, 320, 200 %, 400 %) : « DÉFAUTS À CORRIGER (19) » puis « RÉFÉRENCE : première mesure de ce thème » ; aucun des 19 ne vient de ce point : 9 cibles-44 du lien de la notice vidéo, corrigées en 8cf98e4, et 10 fausses alertes d'outil signalées (anneau-aaa ×6, T0730 ×4)."
+      "raison": "Relevé au contrôle de 658e040 (1.12.0) : T1566 corrigé sur flyer-en-cours ; T1583 ({{ shop }} reçoit shop.name) ne sort plus depuis la correction de l'outil (PR 62). Contrôle complet de 8cf98e4 (verifier-theme.py) : code 0, 0 ÉCHEC, ref_tests_bilingues_1 à 0 relevé. Mesure entière signée de 6a13171 sur le thème d'essai 215610753414 (non-regression.py, 77 étapes sur 77, pages sans compte en EN et FR, 1440, 390, 320, 200 %, 400 %) : « DÉFAUTS À CORRIGER (19) » puis « RÉFÉRENCE : première mesure de ce thème » ; aucun des 19 ne vient de ce point : 9 cibles-44 du lien de la notice vidéo, corrigées en 8cf98e4, et 10 fausses alertes d'outil signalées (anneau-aaa ×6, T0730 ×4). Version 2.0.0 : mesure entière signée de 3099618 (77 étapes sur 77, thème d'essai 215610753414) rejugée sans --refaire : 0 défaut, 0 régression ; contrôle complet de l'arbre numéroté 2.0.0 : code 0, 459 OK, 0 ÉCHEC, 0 ALERTE."
     },
     {
       "id": "code-referentiel-ref-textes-caches-alt-aria-meta-2",
-      "version": "1.13.0",
+      "version": "2.0.0",
       "etat": "corrige",
       "ou": "sections/announcement-bar.liquid:31",
       "commit": "0908fa9",
-      "raison": "Relevé au contrôle de 658e040 (1.12.0) : 15 relevé(s) L1234, L1256, L1266 dans locales/fr.json, sections/announcement-bar.liquid, sections/header.liquid, sections/slideshow.liquid, snippets/customer-styles.liquid, snippets/wishlist-button.liquid. Corrigé sur flyer-en-cours (0908fa9, 2473a5f). Contrôle complet de 8cf98e4 (verifier-theme.py) : code 0, 0 ÉCHEC, ref_textes_caches_alt_aria_meta_2 à 0 relevé. Mesure entière signée de 6a13171 sur le thème d'essai 215610753414 (non-regression.py, 77 étapes sur 77, pages sans compte en EN et FR, 1440, 390, 320, 200 %, 400 %) : « DÉFAUTS À CORRIGER (19) » puis « RÉFÉRENCE : première mesure de ce thème » ; aucun des 19 ne vient de ce point : 9 cibles-44 du lien de la notice vidéo, corrigées en 8cf98e4, et 10 fausses alertes d'outil signalées (anneau-aaa ×6, T0730 ×4).",
+      "raison": "Relevé au contrôle de 658e040 (1.12.0) : 15 relevé(s) L1234, L1256, L1266 dans locales/fr.json, sections/announcement-bar.liquid, sections/header.liquid, sections/slideshow.liquid, snippets/customer-styles.liquid, snippets/wishlist-button.liquid. Corrigé sur flyer-en-cours (0908fa9, 2473a5f). Contrôle complet de 8cf98e4 (verifier-theme.py) : code 0, 0 ÉCHEC, ref_textes_caches_alt_aria_meta_2 à 0 relevé. Mesure entière signée de 6a13171 sur le thème d'essai 215610753414 (non-regression.py, 77 étapes sur 77, pages sans compte en EN et FR, 1440, 390, 320, 200 %, 400 %) : « DÉFAUTS À CORRIGER (19) » puis « RÉFÉRENCE : première mesure de ce thème » ; aucun des 19 ne vient de ce point : 9 cibles-44 du lien de la notice vidéo, corrigées en 8cf98e4, et 10 fausses alertes d'outil signalées (anneau-aaa ×6, T0730 ×4). Version 2.0.0 : mesure entière signée de 3099618 (77 étapes sur 77, thème d'essai 215610753414) rejugée sans --refaire : 0 défaut, 0 régression ; contrôle complet de l'arbre numéroté 2.0.0 : code 0, 459 OK, 0 ÉCHEC, 0 ALERTE.",
       "mesure_sur": [
         "locales/fr.json",
         "sections/header.liquid",
@@ -3204,11 +3204,11 @@
     },
     {
       "id": "code-referentiel-ref-tics-d-ecriture-des-ia-2",
-      "version": "1.13.0",
+      "version": "2.0.0",
       "etat": "corrige",
-      "ou": "CHANGELOG.md:238",
-      "commit": "8cf98e4",
-      "raison": "Relevé au contrôle de 658e040 (1.12.0) : 55 relevé(s) L0928, L0947 dans CHANGELOG.md, locales/en.default.schema.json, locales/fr.schema.json, sections/collection.liquid, sections/custom-liquid.liquid, sections/header.liquid. Corrigé sur flyer-en-cours (0908fa9, 2473a5f). Contrôle complet de 8cf98e4 (verifier-theme.py) : code 0, 0 ÉCHEC, ref_tics_d_ecriture_des_ia_2 à 0 relevé. Mesure entière signée de 6a13171 sur le thème d'essai 215610753414 (non-regression.py, 77 étapes sur 77, pages sans compte en EN et FR, 1440, 390, 320, 200 %, 400 %) : « DÉFAUTS À CORRIGER (19) » puis « RÉFÉRENCE : première mesure de ce thème » ; aucun des 19 ne vient de ce point : 9 cibles-44 du lien de la notice vidéo, corrigées en 8cf98e4, et 10 fausses alertes d'outil signalées (anneau-aaa ×6, T0730 ×4). Fichier retouché en 8cf98e4 après cette mesure : une phrase de plus dans les notes en attente (cibles de 44 px), aucun autre changement.",
+      "ou": "CHANGELOG.md:244",
+      "commit": "9c38a7f",
+      "raison": "Relevé au contrôle de 658e040 (1.12.0) : 55 relevé(s) L0928, L0947 dans CHANGELOG.md, locales/en.default.schema.json, locales/fr.schema.json, sections/collection.liquid, sections/custom-liquid.liquid, sections/header.liquid. Corrigé sur flyer-en-cours (0908fa9, 2473a5f). Contrôle complet de 8cf98e4 (verifier-theme.py) : code 0, 0 ÉCHEC, ref_tics_d_ecriture_des_ia_2 à 0 relevé. Mesure entière signée de 6a13171 sur le thème d'essai 215610753414 (non-regression.py, 77 étapes sur 77, pages sans compte en EN et FR, 1440, 390, 320, 200 %, 400 %) : « DÉFAUTS À CORRIGER (19) » puis « RÉFÉRENCE : première mesure de ce thème » ; aucun des 19 ne vient de ce point : 9 cibles-44 du lien de la notice vidéo, corrigées en 8cf98e4, et 10 fausses alertes d'outil signalées (anneau-aaa ×6, T0730 ×4). Fichier retouché en 8cf98e4 après cette mesure : une phrase de plus dans les notes en attente (cibles de 44 px), aucun autre changement. Version 2.0.0 : mesure entière signée de 3099618 (77 étapes sur 77, thème d'essai 215610753414) rejugée sans --refaire : 0 défaut, 0 régression ; contrôle complet de l'arbre numéroté 2.0.0 : code 0, 459 OK, 0 ÉCHEC, 0 ALERTE.",
       "mesure_sur": [
         "locales/en.default.schema.json",
         "locales/fr.schema.json",
@@ -3219,11 +3219,11 @@
     },
     {
       "id": "code-referentiel-ref-tics-d-ecriture-des-ia-3",
-      "version": "1.13.0",
+      "version": "2.0.0",
       "etat": "corrige",
       "ou": "locales/en.default.json:361",
       "commit": "abe3a6b",
-      "raison": "Relevé au contrôle de 658e040 (1.12.0) : 68 relevé(s) L0933, L0941, L0944, L0950, L0954, L0956 dans docs/DESIGN.md, docs/INSTALLATION.md, locales/en.default.json, locales/en.default.schema.json, locales/fr.json, locales/fr.schema.json. Corrigé sur flyer-en-cours (0908fa9, 2473a5f). Contrôle complet de 8cf98e4 (verifier-theme.py) : code 0, 0 ÉCHEC, ref_tics_d_ecriture_des_ia_3 à 0 relevé. Mesure entière signée de 6a13171 sur le thème d'essai 215610753414 (non-regression.py, 77 étapes sur 77, pages sans compte en EN et FR, 1440, 390, 320, 200 %, 400 %) : « DÉFAUTS À CORRIGER (19) » puis « RÉFÉRENCE : première mesure de ce thème » ; aucun des 19 ne vient de ce point : 9 cibles-44 du lien de la notice vidéo, corrigées en 8cf98e4, et 10 fausses alertes d'outil signalées (anneau-aaa ×6, T0730 ×4).",
+      "raison": "Relevé au contrôle de 658e040 (1.12.0) : 68 relevé(s) L0933, L0941, L0944, L0950, L0954, L0956 dans docs/DESIGN.md, docs/INSTALLATION.md, locales/en.default.json, locales/en.default.schema.json, locales/fr.json, locales/fr.schema.json. Corrigé sur flyer-en-cours (0908fa9, 2473a5f). Contrôle complet de 8cf98e4 (verifier-theme.py) : code 0, 0 ÉCHEC, ref_tics_d_ecriture_des_ia_3 à 0 relevé. Mesure entière signée de 6a13171 sur le thème d'essai 215610753414 (non-regression.py, 77 étapes sur 77, pages sans compte en EN et FR, 1440, 390, 320, 200 %, 400 %) : « DÉFAUTS À CORRIGER (19) » puis « RÉFÉRENCE : première mesure de ce thème » ; aucun des 19 ne vient de ce point : 9 cibles-44 du lien de la notice vidéo, corrigées en 8cf98e4, et 10 fausses alertes d'outil signalées (anneau-aaa ×6, T0730 ×4). Version 2.0.0 : mesure entière signée de 3099618 (77 étapes sur 77, thème d'essai 215610753414) rejugée sans --refaire : 0 défaut, 0 régression ; contrôle complet de l'arbre numéroté 2.0.0 : code 0, 459 OK, 0 ÉCHEC, 0 ALERTE.",
       "mesure_sur": [
         "docs/DESIGN.md",
         "docs/INSTALLATION.md",
@@ -3236,17 +3236,17 @@
       "id": "code-referentiel-ref-tracabilite-regle-controle-preuve-1",
       "version": "1.12.0",
       "etat": "defaut_outil",
-      "ou": "CHANGELOG.md:244",
+      "ou": "CHANGELOG.md:250",
       "commit": "8cf98e4",
       "raison": "T1973 ×2 sur les entrées publiées de la 1.11.1 et de la 1.5.0, versions vendues dont le numéro et le journal ne changent plus. L'outil a été corrigé (PR 62) : ref_tracabilite_regle_controle_preuve_1 à 0 relevé au contrôle complet de 8cf98e4."
     },
     {
       "id": "code-referentiel-ref-traduction-technique-shopify-1",
-      "version": "1.13.0",
+      "version": "2.0.0",
       "etat": "corrige",
       "ou": "sections/announcement-bar.liquid:458",
       "commit": "0908fa9",
-      "raison": "Relevé au contrôle de 658e040 (1.12.0) : 69 relevé(s) L0577 dans sections/announcement-bar.liquid, sections/collage.liquid, sections/collapsible-content.liquid, sections/collection-list.liquid, sections/comparison.liquid, sections/countdown.liquid. Corrigé sur flyer-en-cours (0908fa9, 2473a5f). Contrôle complet de 8cf98e4 (verifier-theme.py) : code 0, 0 ÉCHEC, ref_traduction_technique_shopify_1 à 0 relevé. Mesure entière signée de 6a13171 sur le thème d'essai 215610753414 (non-regression.py, 77 étapes sur 77, pages sans compte en EN et FR, 1440, 390, 320, 200 %, 400 %) : « DÉFAUTS À CORRIGER (19) » puis « RÉFÉRENCE : première mesure de ce thème » ; aucun des 19 ne vient de ce point : 9 cibles-44 du lien de la notice vidéo, corrigées en 8cf98e4, et 10 fausses alertes d'outil signalées (anneau-aaa ×6, T0730 ×4).",
+      "raison": "Relevé au contrôle de 658e040 (1.12.0) : 69 relevé(s) L0577 dans sections/announcement-bar.liquid, sections/collage.liquid, sections/collapsible-content.liquid, sections/collection-list.liquid, sections/comparison.liquid, sections/countdown.liquid. Corrigé sur flyer-en-cours (0908fa9, 2473a5f). Contrôle complet de 8cf98e4 (verifier-theme.py) : code 0, 0 ÉCHEC, ref_traduction_technique_shopify_1 à 0 relevé. Mesure entière signée de 6a13171 sur le thème d'essai 215610753414 (non-regression.py, 77 étapes sur 77, pages sans compte en EN et FR, 1440, 390, 320, 200 %, 400 %) : « DÉFAUTS À CORRIGER (19) » puis « RÉFÉRENCE : première mesure de ce thème » ; aucun des 19 ne vient de ce point : 9 cibles-44 du lien de la notice vidéo, corrigées en 8cf98e4, et 10 fausses alertes d'outil signalées (anneau-aaa ×6, T0730 ×4). Version 2.0.0 : mesure entière signée de 3099618 (77 étapes sur 77, thème d'essai 215610753414) rejugée sans --refaire : 0 défaut, 0 régression ; contrôle complet de l'arbre numéroté 2.0.0 : code 0, 459 OK, 0 ÉCHEC, 0 ALERTE.",
       "mesure_sur": [
         "sections/collage.liquid",
         "sections/collapsible-content.liquid",
@@ -3257,11 +3257,11 @@
     },
     {
       "id": "code-referentiel-ref-traduction-technique-shopify-2",
-      "version": "1.13.0",
+      "version": "2.0.0",
       "etat": "corrige",
       "ou": "sections/announcement-bar.liquid:479",
       "commit": "0908fa9",
-      "raison": "Relevé au contrôle de 658e040 (1.12.0) : 38 relevé(s) L0578 dans sections/announcement-bar.liquid, sections/comparison.liquid, sections/faq.liquid, sections/lookbook.liquid, sections/related-products.liquid, sections/slideshow.liquid. Corrigé sur flyer-en-cours (0908fa9, 2473a5f). Contrôle complet de 8cf98e4 (verifier-theme.py) : code 0, 0 ÉCHEC, ref_traduction_technique_shopify_2 à 0 relevé. Mesure entière signée de 6a13171 sur le thème d'essai 215610753414 (non-regression.py, 77 étapes sur 77, pages sans compte en EN et FR, 1440, 390, 320, 200 %, 400 %) : « DÉFAUTS À CORRIGER (19) » puis « RÉFÉRENCE : première mesure de ce thème » ; aucun des 19 ne vient de ce point : 9 cibles-44 du lien de la notice vidéo, corrigées en 8cf98e4, et 10 fausses alertes d'outil signalées (anneau-aaa ×6, T0730 ×4).",
+      "raison": "Relevé au contrôle de 658e040 (1.12.0) : 38 relevé(s) L0578 dans sections/announcement-bar.liquid, sections/comparison.liquid, sections/faq.liquid, sections/lookbook.liquid, sections/related-products.liquid, sections/slideshow.liquid. Corrigé sur flyer-en-cours (0908fa9, 2473a5f). Contrôle complet de 8cf98e4 (verifier-theme.py) : code 0, 0 ÉCHEC, ref_traduction_technique_shopify_2 à 0 relevé. Mesure entière signée de 6a13171 sur le thème d'essai 215610753414 (non-regression.py, 77 étapes sur 77, pages sans compte en EN et FR, 1440, 390, 320, 200 %, 400 %) : « DÉFAUTS À CORRIGER (19) » puis « RÉFÉRENCE : première mesure de ce thème » ; aucun des 19 ne vient de ce point : 9 cibles-44 du lien de la notice vidéo, corrigées en 8cf98e4, et 10 fausses alertes d'outil signalées (anneau-aaa ×6, T0730 ×4). Version 2.0.0 : mesure entière signée de 3099618 (77 étapes sur 77, thème d'essai 215610753414) rejugée sans --refaire : 0 défaut, 0 régression ; contrôle complet de l'arbre numéroté 2.0.0 : code 0, 459 OK, 0 ÉCHEC, 0 ALERTE.",
       "mesure_sur": [
         "sections/comparison.liquid",
         "sections/faq.liquid",
@@ -3272,11 +3272,11 @@
     },
     {
       "id": "code-referentiel-ref-traductions-perimees-1",
-      "version": "1.13.0",
+      "version": "2.0.0",
       "etat": "corrige",
       "ou": "locales/en.default.schema.json:38",
       "commit": "6a13171",
-      "raison": "Relevé au contrôle de 658e040 (1.12.0) : 45 relevé(s) L0871, L0872, L0880 dans .kiosk/corrections.json, locales/en.default.json, locales/en.default.schema.json, locales/fr.json, sections/countdown.liquid, templates/page.toutes-sections.json. Corrigé sur flyer-en-cours (0908fa9, 2473a5f). Contrôle complet de 8cf98e4 (verifier-theme.py) : code 0, 0 ÉCHEC, ref_traductions_perimees_1 à 0 relevé. Mesure entière signée de 6a13171 sur le thème d'essai 215610753414 (non-regression.py, 77 étapes sur 77, pages sans compte en EN et FR, 1440, 390, 320, 200 %, 400 %) : « DÉFAUTS À CORRIGER (19) » puis « RÉFÉRENCE : première mesure de ce thème » ; aucun des 19 ne vient de ce point : 9 cibles-44 du lien de la notice vidéo, corrigées en 8cf98e4, et 10 fausses alertes d'outil signalées (anneau-aaa ×6, T0730 ×4).",
+      "raison": "Relevé au contrôle de 658e040 (1.12.0) : 45 relevé(s) L0871, L0872, L0880 dans .kiosk/corrections.json, locales/en.default.json, locales/en.default.schema.json, locales/fr.json, sections/countdown.liquid, templates/page.toutes-sections.json. Corrigé sur flyer-en-cours (0908fa9, 2473a5f). Contrôle complet de 8cf98e4 (verifier-theme.py) : code 0, 0 ÉCHEC, ref_traductions_perimees_1 à 0 relevé. Mesure entière signée de 6a13171 sur le thème d'essai 215610753414 (non-regression.py, 77 étapes sur 77, pages sans compte en EN et FR, 1440, 390, 320, 200 %, 400 %) : « DÉFAUTS À CORRIGER (19) » puis « RÉFÉRENCE : première mesure de ce thème » ; aucun des 19 ne vient de ce point : 9 cibles-44 du lien de la notice vidéo, corrigées en 8cf98e4, et 10 fausses alertes d'outil signalées (anneau-aaa ×6, T0730 ×4). Version 2.0.0 : mesure entière signée de 3099618 (77 étapes sur 77, thème d'essai 215610753414) rejugée sans --refaire : 0 défaut, 0 régression ; contrôle complet de l'arbre numéroté 2.0.0 : code 0, 459 OK, 0 ÉCHEC, 0 ALERTE.",
       "mesure_sur": [
         ".kiosk/corrections.json",
         "locales/en.default.json",
@@ -3287,35 +3287,91 @@
     },
     {
       "id": "code-referentiel-ref-vente-hors-theme-store-2",
-      "version": "1.13.0",
+      "version": "2.0.0",
       "etat": "corrige",
-      "ou": "CHANGELOG.md:244",
-      "commit": "8cf98e4",
-      "raison": "Relevé au contrôle de 658e040 (1.12.0) : T1693, T1706 corrigés sur flyer-en-cours (CHANGELOG, README.txt, layout) ; T1704 sur les entrées publiées ne sort plus depuis la correction de l'outil (PR 62). Les notes de version ne décrivent plus qu'une version (1.13.0). Contrôle complet de 8cf98e4 (verifier-theme.py) : code 0, 0 ÉCHEC, ref_vente_hors_theme_store_2 à 0 relevé « a corriger » (1 relevé(s) d'information, non bloquants). Mesure entière signée de 6a13171 sur le thème d'essai 215610753414 (non-regression.py, 77 étapes sur 77, pages sans compte en EN et FR, 1440, 390, 320, 200 %, 400 %) : « DÉFAUTS À CORRIGER (19) » puis « RÉFÉRENCE : première mesure de ce thème » ; aucun des 19 ne vient de ce point : 9 cibles-44 du lien de la notice vidéo, corrigées en 8cf98e4, et 10 fausses alertes d'outil signalées (anneau-aaa ×6, T0730 ×4). Fichier retouché en 8cf98e4 après cette mesure : une phrase de plus dans les notes en attente (cibles de 44 px), aucun autre changement."
+      "ou": "CHANGELOG.md:250",
+      "commit": "9c38a7f",
+      "raison": "Relevé au contrôle de 658e040 (1.12.0) : T1693, T1706 corrigés sur flyer-en-cours (CHANGELOG, README.txt, layout) ; T1704 sur les entrées publiées ne sort plus depuis la correction de l'outil (PR 62). Les notes de version ne décrivent plus qu'une version (1.13.0). Contrôle complet de 8cf98e4 (verifier-theme.py) : code 0, 0 ÉCHEC, ref_vente_hors_theme_store_2 à 0 relevé « a corriger » (1 relevé(s) d'information, non bloquants). Mesure entière signée de 6a13171 sur le thème d'essai 215610753414 (non-regression.py, 77 étapes sur 77, pages sans compte en EN et FR, 1440, 390, 320, 200 %, 400 %) : « DÉFAUTS À CORRIGER (19) » puis « RÉFÉRENCE : première mesure de ce thème » ; aucun des 19 ne vient de ce point : 9 cibles-44 du lien de la notice vidéo, corrigées en 8cf98e4, et 10 fausses alertes d'outil signalées (anneau-aaa ×6, T0730 ×4). Fichier retouché en 8cf98e4 après cette mesure : une phrase de plus dans les notes en attente (cibles de 44 px), aucun autre changement. Version 2.0.0 : mesure entière signée de 3099618 (77 étapes sur 77, thème d'essai 215610753414) rejugée sans --refaire : 0 défaut, 0 régression ; contrôle complet de l'arbre numéroté 2.0.0 : code 0, 459 OK, 0 ÉCHEC, 0 ALERTE."
     },
     {
       "id": "complement-a03a2d75",
-      "version": "1.13.0",
+      "version": "2.0.0",
       "etat": "corrige",
       "ou": ".kiosk/referentiel-exceptions.json:2",
       "commit": "abe3a6b",
-      "raison": "Clone des outils mis à jour (merge --ff-only, 19107cc = origin/main ; git diff --quiet des contrôles : 0) ; .kiosk/referentiel-exceptions.json vidé en abe3a6b (« exceptions »: []) : les 56 exceptions sortaient « sans relevé », les 4 « à juger » (T0217 et T1174 du collage, T0808 de la commande rapide, T1641 du bouton de paiement) sont corrigées en abe3a6b ; contrôle complet de 8cf98e4 : code 0, 0 ÉCHEC, aucun de ces relevés."
+      "raison": "Clone des outils mis à jour (merge --ff-only, 19107cc = origin/main ; git diff --quiet des contrôles : 0) ; .kiosk/referentiel-exceptions.json vidé en abe3a6b (« exceptions »: []) : les 56 exceptions sortaient « sans relevé », les 4 « à juger » (T0217 et T1174 du collage, T0808 de la commande rapide, T1641 du bouton de paiement) sont corrigées en abe3a6b ; contrôle complet de 8cf98e4 : code 0, 0 ÉCHEC, aucun de ces relevés. Version 2.0.0 : mesure entière signée de 3099618 (77 étapes sur 77, thème d'essai 215610753414) rejugée sans --refaire : 0 défaut, 0 régression ; contrôle complet de l'arbre numéroté 2.0.0 : code 0, 459 OK, 0 ÉCHEC, 0 ALERTE."
     },
     {
       "id": "complement-98b74310",
-      "version": "1.13.0",
+      "version": "2.0.0",
       "etat": "corrige",
       "ou": "sections/quick-order-list.liquid:95",
       "commit": "abe3a6b",
-      "raison": "Corrigés en abe3a6b : T1641 (survol du bouton sans marque à 0,3,0 dans product et featured-product), T0808 (options_with_values au lieu de product.variants), T0217 et T1174 (réglage principal title du bloc vidéo du collage, absent de la 1.10.11). Contrôle complet de 8cf98e4 : code 0, 0 ÉCHEC, ces quatre relevés ne sortent plus. Survol mesuré sur le thème d'essai, /products/overshirt : EN 1440, FR 1440, EN 390, texte rgb(26,26,26) sur rgb(246,246,246) ; commande rapide : 21 rangées et 21 formulaires avant et après, EN 1440 et FR 390."
+      "raison": "Corrigés en abe3a6b : T1641 (survol du bouton sans marque à 0,3,0 dans product et featured-product), T0808 (options_with_values au lieu de product.variants), T0217 et T1174 (réglage principal title du bloc vidéo du collage, absent de la 1.10.11). Contrôle complet de 8cf98e4 : code 0, 0 ÉCHEC, ces quatre relevés ne sortent plus. Survol mesuré sur le thème d'essai, /products/overshirt : EN 1440, FR 1440, EN 390, texte rgb(26,26,26) sur rgb(246,246,246) ; commande rapide : 21 rangées et 21 formulaires avant et après, EN 1440 et FR 390. Version 2.0.0 : mesure entière signée de 3099618 (77 étapes sur 77, thème d'essai 215610753414) rejugée sans --refaire : 0 défaut, 0 régression ; contrôle complet de l'arbre numéroté 2.0.0 : code 0, 459 OK, 0 ÉCHEC, 0 ALERTE."
     },
     {
       "id": "complement-7503bc88",
-      "version": "1.13.0",
+      "version": "2.0.0",
       "etat": "corrige",
       "ou": "snippets/video-notice.liquid:44",
       "commit": "8cf98e4",
-      "raison": "Chaque cause des 498 relevés de la démo 1.12.0 (message de ce6b057) revue sur flyer-en-cours et corrigée en 690c7b5, 9cffbdc, 0908fa9, 59de072, 69435bb, 2473a5f, abe3a6b, 6a13171. La mesure entière signée de 6a13171 (77 étapes sur 77) en laisse 19 : 9 cibles-44 (T0482) du lien de la notice vidéo, pages/flyer-all-sections, EN 1440, 390, 320, 200 %, 400 % et FR 390, 320, 200 %, 400 % (lien 151 × 29, FR 191 × 29) ; corrigées en 8cf98e4 (inline-block, min-height 44px, padding-block 12px ; même défaut corrigé sur les liens du résumé d'erreurs, le retour et les liens de politique de la fiche, le résumé du retrait, les liens du compte) et remesurées en ciblé sur le thème d'essai, mêmes page, largeurs et langues : 151,4 × 44,8 (EN), 190,7 × 44,8 (FR), 0 relevé sur le lien ; sonde : résumé d'erreurs 121,3 × 49,6, retour et politique 44 px à 1440, 48 à 390. Les 10 autres sont des fausses alertes d'outil (anneau-aaa de a.fl-qol__title à 320 ×2 et de div.fl-comparison__scroll à 200 % et 400 % ×4, T0730 ×4), signalées à la session des outils."
+      "raison": "Chaque cause des 498 relevés de la démo 1.12.0 (message de ce6b057) revue sur flyer-en-cours et corrigée en 690c7b5, 9cffbdc, 0908fa9, 59de072, 69435bb, 2473a5f, abe3a6b, 6a13171. La mesure entière signée de 6a13171 (77 étapes sur 77) en laisse 19 : 9 cibles-44 (T0482) du lien de la notice vidéo, pages/flyer-all-sections, EN 1440, 390, 320, 200 %, 400 % et FR 390, 320, 200 %, 400 % (lien 151 × 29, FR 191 × 29) ; corrigées en 8cf98e4 (inline-block, min-height 44px, padding-block 12px ; même défaut corrigé sur les liens du résumé d'erreurs, le retour et les liens de politique de la fiche, le résumé du retrait, les liens du compte) et remesurées en ciblé sur le thème d'essai, mêmes page, largeurs et langues : 151,4 × 44,8 (EN), 190,7 × 44,8 (FR), 0 relevé sur le lien ; sonde : résumé d'erreurs 121,3 × 49,6, retour et politique 44 px à 1440, 48 à 390. Les 10 autres sont des fausses alertes d'outil (anneau-aaa de a.fl-qol__title à 320 ×2 et de div.fl-comparison__scroll à 200 % et 400 % ×4, T0730 ×4), signalées à la session des outils. Version 2.0.0 : mesure entière signée de 3099618 (77 étapes sur 77, thème d'essai 215610753414) rejugée sans --refaire : 0 défaut, 0 régression ; contrôle complet de l'arbre numéroté 2.0.0 : code 0, 459 OK, 0 ÉCHEC, 0 ALERTE."
+    },
+    {
+      "id": "complement-1e3bbef5",
+      "version": "2.0.0",
+      "etat": "corrige",
+      "ou": ".kiosk/mesure-essai.json:1",
+      "commit": "9c38a7f",
+      "raison": "Hôtes pour lesquels le proxy de la session injecte des identifiants, dits sans valeur avant toute mesure : mcjnmm-7s.myshopify.com et theme-kit-access.shopifyapps.com ; la boutique y est, donc chaque mesure a été lancée signée (KIOSK_BOUTIQUE_SIGNEE=1 : « requêtes signées, pas de REPOS ») : mesure entière signée de 3099618 sur le thème d'essai 215610753414 (77 étapes sur 77, /tmp/kiosk-mesures/flyer/1.12.0-3099618-essai-215610753414), rejugée avec non-regression.py de f1d1303 sans --refaire : complète, 0 incomplet, 0 défaut, 0 régression, dernière ligne « RÉFÉRENCE » ; 234 variantes mesurées, 16 non reproductibles, 9 refusées ; verdict rangé dans .kiosk/mesure-essai.json et .kiosk/mesure-entiere/."
+    },
+    {
+      "id": "complement-24a0a467",
+      "version": "2.0.0",
+      "etat": "corrige",
+      "ou": ".kiosk/mesure-essai.json:1",
+      "commit": "9c38a7f",
+      "raison": "Reprise depuis flyer-en-cours (9ecc792 et suivants), mesure entière refaite sur le dernier commit de code : mesure entière signée de 3099618 sur le thème d'essai 215610753414 (77 étapes sur 77, /tmp/kiosk-mesures/flyer/1.12.0-3099618-essai-215610753414), rejugée avec non-regression.py de f1d1303 sans --refaire : complète, 0 incomplet, 0 défaut, 0 régression, dernière ligne « RÉFÉRENCE » ; 234 variantes mesurées, 16 non reproductibles, 9 refusées ; verdict rangé dans .kiosk/mesure-essai.json et .kiosk/mesure-entiere/. La commande de fond s'est arrêtée une fois à 2 h (étape 56 sur 77) et a repris la même commande ; trois passes Lighthouse sous le plancher de charge ont été refaites par --refaire avant le rejugement."
+    },
+    {
+      "id": "complement-e6fab2da",
+      "version": "2.0.0",
+      "etat": "corrige",
+      "ou": ".kiosk/mesure-essai.json:1",
+      "commit": "9c38a7f",
+      "raison": "Clone des outils mis à jour avant chaque mesure (ce6b057, puis fdefa61, f1d1303, f40d40d ; diff des contrôles à 0). Journal de la mesure de 3099618 relu : 0 ligne « boutique refuse », « BOUTIQUE SATURÉE » ou « BOUTIQUE DE RETOUR », donc aucune ligne de canal à écrire ; seuls refus, ceux du proxy de la session vers la télémétrie de Shopify (otlp-http-production, monorail-edge, error-analytics-sessions-production, shop.app, shopify-assets.shopifycdn.com)."
+    },
+    {
+      "id": "complement-8642171a",
+      "version": "2.0.0",
+      "etat": "corrige",
+      "ou": "config/settings_schema.json:5",
+      "commit": "9c38a7f",
+      "raison": "Version numérotée seulement après la mesure entière signée de 3099618 sur le thème d'essai 215610753414 (77 étapes sur 77, /tmp/kiosk-mesures/flyer/1.12.0-3099618-essai-215610753414), rejugée avec non-regression.py de f1d1303 sans --refaire : complète, 0 incomplet, 0 défaut, 0 régression, dernière ligne « RÉFÉRENCE » ; 234 variantes mesurées, 16 non reproductibles, 9 refusées ; verdict rangé dans .kiosk/mesure-essai.json et .kiosk/mesure-entiere/, et le contrôle complet de l'arbre numéroté 2.0.0 (outils f40d40d) : code 0, 459 OK, 11 INFO, 0 ÉCHEC, 0 ALERTE, trace « la version peut se numeroter ». Le numéro 1.13.0, essayé avant, donnait 2 ALERTE (T1704, T2027) et n'a pas été commité."
+    },
+    {
+      "id": "complement-0d660aab",
+      "version": "2.0.0",
+      "etat": "corrige",
+      "ou": "release-notes.md:1",
+      "commit": "7a60950",
+      "raison": "Outils mis à jour (fdefa61) ; titre « ## 1.13.0 » retiré de la première ligne de release-notes.md en 7a60950 (T1157, T0139, T1705). T0730 de l'accueil /en mobile et LCP de products/field-jacket vérifiés : largeurs des images du premier écran revues en 3099618 (uses-responsive-images passé sur l'image LCP, field-jacket servi en 650 pour 637 px au lieu de 700), traces Chrome et contre-épreuve Lantern envoyées à la session des outils ; les deux relevés restants étaient des fausses alertes de non-regression.py, corrigées par la PR 71 ; mesure entière signée de 3099618 sur le thème d'essai 215610753414 (77 étapes sur 77, /tmp/kiosk-mesures/flyer/1.12.0-3099618-essai-215610753414), rejugée avec non-regression.py de f1d1303 sans --refaire : complète, 0 incomplet, 0 défaut, 0 régression, dernière ligne « RÉFÉRENCE » ; 234 variantes mesurées, 16 non reproductibles, 9 refusées ; verdict rangé dans .kiosk/mesure-essai.json et .kiosk/mesure-entiere/."
+    },
+    {
+      "id": "complement-37308429",
+      "version": "2.0.0",
+      "etat": "corrige",
+      "ou": ".kiosk/mesure-essai.json:1",
+      "commit": "9c38a7f",
+      "raison": "Clone des outils mis à jour (f1d1303, diff des contrôles à 0, scripts de mesure .cjs identiques à origin/main) ; même commande de mesure entière relancée sans --refaire, aucune étape refaite, seul le jugement recalculé : mesure entière signée de 3099618 sur le thème d'essai 215610753414 (77 étapes sur 77, /tmp/kiosk-mesures/flyer/1.12.0-3099618-essai-215610753414), rejugée avec non-regression.py de f1d1303 sans --refaire : complète, 0 incomplet, 0 défaut, 0 régression, dernière ligne « RÉFÉRENCE » ; 234 variantes mesurées, 16 non reproductibles, 9 refusées ; verdict rangé dans .kiosk/mesure-essai.json et .kiosk/mesure-entiere/."
+    },
+    {
+      "id": "complement-b62951bb",
+      "version": "2.0.0",
+      "etat": "corrige",
+      "ou": "config/settings_schema.json:5",
+      "commit": "9c38a7f",
+      "raison": "Version 2.0.0 numérotée sur 3099618 sans toucher au code mesuré (config/settings_schema.json:5, README.txt:1, entrée datée du CHANGELOG qui dit pourquoi elle est majeure : deux réglages globaux ajoutés, card_media_gallery et card_show_rating), mesure rangée ; contrôle complet de l'arbre numéroté (outils f40d40d) : code 0, 459 OK, 0 ÉCHEC, 0 ALERTE ; T2027 ne sort plus à 2.0.0, le CHANGELOG n'a pas été réécrit pour le faire taire."
     }
   ]
 }
