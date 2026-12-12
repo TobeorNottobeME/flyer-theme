@@ -82,7 +82,7 @@
           <svg class="fl-caret" aria-hidden="true" focusable="false" width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </summary>
 
-        <div class="fl-toolbar__facets" data-facets-sheet>
+        <div class="fl-toolbar__facets" id="{{ form_id }}-sheet" data-facets-sheet>
           {%- comment -%}
             Phones: the facets open as a full-screen sheet, with its own title
             and close button on top and, at the bottom, one button that applies
@@ -310,6 +310,21 @@
     </div>
   </form>
 
+  {%- if results.filters.size > 0 -%}
+    {%- comment -%}
+      Phones: once the toolbar has scrolled away, this copy of the filter
+      button waits at the bottom of the screen and opens the same sheet. The
+      script shows it only then; without the script it stays hidden.
+    {%- endcomment -%}
+    <button type="button" class="fl-btn fl-toolbar__float" aria-expanded="false" aria-controls="{{ form_id }}-sheet" data-facets-float hidden>
+      <span>{{ 'collections.filters.filter_button' | t }}</span>
+      {%- if active_count > 0 -%}
+        <span class="fl-facet__badge" aria-hidden="true">{{ active_count }}</span>
+        <span class="visually-hidden">{{ 'collections.filters.selected' | t: count: active_count }}</span>
+      {%- endif -%}
+    </button>
+  {%- endif -%}
+
   {%- if active_count > 0 -%}
     <div class="fl-active-filters">
       <ul class="fl-active-filters__list" role="list">
@@ -407,6 +422,10 @@
 
         document.addEventListener('click', this.onDocClick, { signal: this.flSignal });
         this.addEventListener('keydown', this.onKeydown, { signal: this.flSignal });
+        // Escape closes the phone sheet even when the focus is not inside it
+        // (a click on its plain text leaves the focus on the page).
+        this.onDocKeydown = this.handleDocKeydown.bind(this);
+        document.addEventListener('keydown', this.onDocKeydown, { signal: this.flSignal });
         if (this.mq.addEventListener) this.mq.addEventListener('change', this.onMqChange, { signal: this.flSignal });
 
         // Phones: the facets open as a full-screen sheet. Its bottom button applies
@@ -420,6 +439,27 @@
         if (this.drawer) this.drawer.addEventListener('toggle', this.onDrawerToggle, { signal: this.flSignal });
         const close = this.querySelector('[data-facets-close]');
         if (close) close.addEventListener('click', () => this.closeSheet(), { signal: this.flSignal });
+
+        // Phones: when the filter button has scrolled out of sight (under the
+        // sticky header counts as out of sight), a floating copy shows at the
+        // bottom of the screen and opens the same sheet.
+        this.floatButton = this.querySelector('[data-facets-float]');
+        const toggle = this.drawer && this.drawer.querySelector('summary');
+        if (this.floatButton && toggle && 'IntersectionObserver' in window) {
+          const offset = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sticky-offset')) || 24;
+          this.toggleInView = true;
+          this.floatObserver = new IntersectionObserver((entries) => {
+            for (const entry of entries) this.toggleInView = entry.isIntersecting;
+            this.syncFloat();
+          }, { rootMargin: `-${Math.max(0, offset - 24)}px 0px 0px 0px` });
+          this.floatObserver.observe(toggle);
+          // It presses the toolbar's own button: the sheet opens by one path,
+          // with its history entry and its focus, whichever button was used.
+          this.floatButton.addEventListener('click', () => {
+            this.sheetOpener = this.floatButton;
+            toggle.click();
+          }, { signal: this.flSignal });
+        }
         // Back from the next page (bfcache): the grid is shown at full strength.
         window.addEventListener('pageshow', this.onPageShow, { signal: this.flSignal });
 
@@ -430,13 +470,31 @@
 
         if (this.flListeners) this.flListeners.abort();
         document.removeEventListener('click', this.onDocClick);
+        document.removeEventListener('keydown', this.onDocKeydown);
         if (this.form) this.form.removeEventListener('submit', this.onSubmit);
         if (this.form) this.form.removeEventListener('change', this.onSheetChange);
         if (this.drawer) this.drawer.removeEventListener('toggle', this.onDrawerToggle);
         window.removeEventListener('pageshow', this.onPageShow);
         if (this.mq && this.mq.removeEventListener) this.mq.removeEventListener('change', this.onMqChange);
         if (this.countController) this.countController.abort();
+        if (this.floatObserver) this.floatObserver.disconnect();
         document.documentElement.classList.remove('fl-facets-sheet-open');
+      }
+
+      // The floating filter button: phones only (the sheet), and only while the
+      // toolbar's own button is out of sight.
+      syncFloat() {
+        if (!this.floatButton) return;
+        this.floatButton.hidden = !this.isSheet() || this.toggleInView !== false;
+      }
+
+      // Focus back on the button that opened the sheet: the floating one when it
+      // is still shown (the page does not jump back to the toolbar), else the
+      // toolbar's own.
+      focusOpener() {
+        const opener = this.sheetOpener && !this.sheetOpener.hidden ? this.sheetOpener : this.drawer.querySelector('summary');
+        this.sheetOpener = null;
+        if (opener) opener.focus();
       }
 
       isSheet() {
@@ -447,17 +505,38 @@
         const open = this.isSheet() && this.drawer.open;
         // The page under the sheet does not scroll with it.
         document.documentElement.classList.toggle('fl-facets-sheet-open', open);
+        if (this.floatButton) this.floatButton.setAttribute('aria-expanded', String(open));
+        // Back (button or gesture) closes the sheet instead of leaving the page:
+        // the shared overlay-history snippet adds the entry and its popstate
+        // listener calls closeSheet(true). Closed any other way, the entry is
+        // taken back off; closed by Back, it is already gone. A submit leaves
+        // the sheet open while the next page loads: the entry stays, as the
+        // search does when a suggestion is followed.
+        if (open && !this.sheetInHistory && window.flHistory) {
+          this.sheetInHistory = true;
+          window.flHistory.open('facets', () => this.closeSheet(true));
+        } else if (!open && this.sheetInHistory) {
+          this.sheetInHistory = false;
+          if (window.flHistory && !this.keepHistory) window.flHistory.close('facets');
+        }
+        if (!open) this.keepHistory = false;
         if (open) {
+          // One layer at a time: a modal <dialog> still open (the menu drawer,
+          // the quick view) sits in the top layer, over the sheet, and keeps the
+          // focus and Escape to itself. It closes first, giving the focus back
+          // to its opener, and the sheet then takes the focus.
+          for (const dialog of this.modalDialogs()) dialog.close();
           const first = this.drawer.querySelector('.fl-facets__first, .fl-facet > summary');
           if (first) first.focus({ preventScroll: true });
         }
       }
 
-      closeSheet() {
+      // fromBack: the Back button closed it, its history entry is already gone.
+      closeSheet(fromBack) {
         if (!this.drawer) return;
+        this.keepHistory = fromBack === true;
         this.drawer.removeAttribute('open');
-        const toggle = this.drawer.querySelector('summary');
-        if (toggle) toggle.focus();
+        this.focusOpener();
       }
 
       handleSheetChange(event) {
@@ -523,6 +602,12 @@
           this.drawer.classList.add('fl-toolbar__drawer--inline');
           document.documentElement.classList.remove('fl-facets-sheet-open');
           this.closeFacets();
+          // The sheet open on a phone became the column of a wider screen: its
+          // history entry goes, or Back would fold the column away.
+          if (this.sheetInHistory) {
+            this.sheetInHistory = false;
+            if (window.flHistory) window.flHistory.close('facets');
+          }
         } else {
           this.drawer.classList.remove('fl-toolbar__drawer--inline');
           this.drawer.removeAttribute('open');
@@ -530,6 +615,7 @@
           for (const facet of this.facets) facet.open = facet.hasAttribute('data-facet-open');
         }
         this.syncSheetRole();
+        this.syncFloat();
       }
 
       toggleValues(button) {
@@ -702,10 +788,30 @@
           return;
         }
         if (this.drawer && this.drawer.open && !this.drawer.classList.contains('fl-toolbar__drawer--inline')) {
-          this.drawer.removeAttribute('open');
-          const toggle = this.drawer.querySelector('summary');
-          if (toggle) toggle.focus();
+          this.closeSheet();
         }
+      }
+
+      handleDocKeydown(event) {
+        // Inside the toolbar, handleKeydown already answers.
+        if (event.key !== 'Escape' || this.contains(event.target)) return;
+        if (!this.isSheet() || !this.drawer.open) return;
+        // A modal dialog opened over the sheet takes this Escape for itself.
+        if (this.modalDialogs().length) return;
+        this.closeSheet();
+      }
+
+      // The modal <dialog> elements open outside the toolbar: only those sit in
+      // the top layer; a non-modal one (a third-party banner) is left alone.
+      modalDialogs() {
+        return Array.from(document.querySelectorAll('dialog[open]')).filter((dialog) => {
+          if (this.contains(dialog) || typeof dialog.close !== 'function') return false;
+          try {
+            return dialog.matches(':modal');
+          } catch {
+            return true;
+          }
+        });
       }
 
       closeFacets() {

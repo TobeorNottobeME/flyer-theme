@@ -428,6 +428,32 @@
       width: 100%;
     }
 
+    /* The floating filter button (shown by the script once the toolbar has
+       scrolled away): bottom centre, over the grid, under the header and
+       every layer. */
+    .fl-toolbar__float {
+      position: fixed;
+      inset-inline: 0;
+      bottom: calc(16px + env(safe-area-inset-bottom));
+      z-index: var(--z-index-facets);
+      width: max-content;
+      min-height: 48px;
+      /* Centred by its margins: .fl-btn:active owns the transform. */
+      margin-inline: auto;
+      box-shadow: 0 4px 16px rgb(0 0 0 / 18%);
+    }
+
+    .fl-toolbar__float .fl-facet__badge {
+      background: var(--color-on-accent);
+      color: var(--color-accent);
+    }
+
+    /* Keyboard focus moving down the grid stops above the floating button
+       (WCAG 2.4.11). */
+    :root:has(.fl-toolbar__float:not([hidden])) {
+      scroll-padding-bottom: 88px;
+    }
+
     /* One button applies everything in the sheet. */
     .fl-toolbar__drawer:not(.fl-toolbar__drawer--inline) .fl-facet__apply,
     .fl-toolbar__drawer:not(.fl-toolbar__drawer--inline) .fl-facet__price-apply {

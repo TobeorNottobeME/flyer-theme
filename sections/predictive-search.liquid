@@ -189,6 +189,14 @@
     grid-column: 1 / -1;
   }
 
+  /* Group titles keep the case of their text: capitals are harder to scan in
+     a list of suggestions. Compound selector: .fl-eyebrow, in critical.css,
+     loads after this sheet and sets the capitals. */
+  .fl-eyebrow.fl-search__group-title {
+    letter-spacing: 0.02em;
+    text-transform: none;
+  }
+
   .fl-search__list {
     list-style: none;
     margin: 0;
@@ -290,8 +298,7 @@
 
   .fl-search__product-vendor {
     font-size: var(--font-size-2xs);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    letter-spacing: 0.02em;
     overflow-wrap: anywhere;
   }
 {% endstylesheet %}

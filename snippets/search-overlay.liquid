@@ -510,6 +510,11 @@
 
     open(opener) {
       if (!this.overlay || this.isOpen()) return;
+      // One layer at a time: a modal <dialog> still open (the menu drawer, the
+      // quick view) sits in the top layer, over this search, and keeps the
+      // focus and Escape to itself. It closes first, giving the focus back to
+      // its opener; the search then takes the focus.
+      this.closeModalDialogs();
       this.lastFocus = opener || document.activeElement;
       document.addEventListener('keydown', this._onKeydown);
       document.addEventListener('focusin', this._onFocusIn, true);
@@ -551,6 +556,21 @@
         if (!this.overlay.classList.contains('is-open')) this.overlay.hidden = true;
       }, 400);
       if (this.lastFocus && this.lastFocus.focus) this.lastFocus.focus();
+    }
+
+    // Closes the modal <dialog> elements open outside the search; a non-modal
+    // one (a third-party banner) is left alone.
+    closeModalDialogs() {
+      for (const dialog of document.querySelectorAll('dialog[open]')) {
+        if (this.overlay.contains(dialog) || typeof dialog.close !== 'function') continue;
+        let modal = true;
+        try {
+          modal = dialog.matches(':modal');
+        } catch {
+          // A browser without :modal: an open <dialog> is taken as modal.
+        }
+        if (modal) dialog.close();
+      }
     }
 
     // Only a modal dialog sits in the top layer, out of reach of focus(); a
